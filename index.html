@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="description" content="MoodLoop Cards: Christmas &amp; New Year card maker 2027 with 24 animated designs — Boxing Day, Australian summer Christmas, Tokyo &amp; Seoul couples, Russian Orthodox. 2 free designs, plus Premium 3D animated cards with custom animation, animated sender name, voice message and video message in English, Spanish, French, German, Korean, Japanese or Russian.">
-<meta name="keywords" content="free Christmas card maker, Christmas card maker online, New Year card maker 2027, free greeting card maker, funny Christmas cards, Christmas card messages, Boxing Day card, German Christmas card, Korean Christmas card, Japanese Christmas card, Russian Christmas card, WhatsApp Christmas card, personalised greeting card">
+<meta name="keywords" content="free Christmas card maker, Christmas card maker online, New Year card maker 2027, free greeting card maker, animated greeting cards, funny Christmas cards, Christmas card messages, Boxing Day card, summer Christmas card Australia, Orthodox Christmas card, birthday card maker, thank you card, good luck card, love card, German Christmas card, Korean Christmas card, Japanese Christmas card, Russian Christmas card, WhatsApp Christmas card, WhatsApp Status card, personalised greeting card">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="MoodLoop Cards">
 <meta name="theme-color" content="#12a5b4">
@@ -15,6 +15,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://moodloopcards.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://moodloopcards.netlify.app/?lang=en">
+<link rel="alternate" hreflang="es" href="https://moodloopcards.netlify.app/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://moodloopcards.netlify.app/?lang=fr">
+<link rel="alternate" hreflang="de" href="https://moodloopcards.netlify.app/?lang=de">
+<link rel="alternate" hreflang="ko" href="https://moodloopcards.netlify.app/?lang=ko">
+<link rel="alternate" hreflang="ja" href="https://moodloopcards.netlify.app/?lang=ja">
+<link rel="alternate" hreflang="ru" href="https://moodloopcards.netlify.app/?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://moodloopcards.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MoodLoop Cards">
 <meta property="og:locale" content="en_US">
@@ -191,6 +199,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Premium payment stays on this page — you never go to another website to pay. Enter the name on your PayPal, scan the QR code or send $2.99 to sandipkumar622@gmail.com, tap “I have paid”, and Premium unlocks here after a short verification wait."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What greeting cards are trending right now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Seasonal picks on MoodLoop right now include Boxing Day, Australian and New Zealand summer Christmas, Orthodox Christmas (7 January), New Year 2027 countdown, birthday, thank-you, good-luck and love cards. Tap a trending pick on the page to preview that design on your card."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I buy MoodLoop gifts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cards are made on this page. MoodLoop art on stickers, shirts and gifts is in the Redbubble and Spreadshirt shops linked from this page, with gift ideas on the MoodLoop blog and Pinterest."
           }
         },
         {
@@ -797,7 +821,39 @@
     .lang-switch{width:100%}
     .lang-switch select{flex:1}
   }
+  .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .hero-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;
+    padding:13px 24px;border-radius:999px;font-weight:900;text-decoration:none;font-size:1rem}
+  .hero-cta .go{background:var(--pink-deep);color:#fff;box-shadow:0 12px 26px rgba(217,79,122,.28)}
+  .hero-cta .go:hover{background:#bf3f68}
+  .hero-cta .alt{background:#fff;color:var(--navy);border:2px solid var(--line)}
+  .hero-cta .alt:hover{border-color:var(--aqua);color:var(--aqua-dark)}
+  .store-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .store-row a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;
+    background:var(--navy);color:#fff;border-radius:999px;font-weight:900;font-size:.9rem;text-decoration:none}
+  .store-row a:hover{background:var(--aqua-dark)}
+  .trending{padding:30px 0 2px}
+  .trending h2{text-align:center;font-size:clamp(1.5rem,4vw,2rem);font-weight:600}
+  .trending .sub{text-align:center;color:var(--ink);font-weight:600;max-width:640px;margin:8px auto 18px}
+  .trend-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:820px){.trend-grid{grid-template-columns:1fr 1fr}}
+  .trend-card{border:2px solid var(--line);background:#fff;border-radius:18px;padding:16px 14px;
+    font-weight:900;color:var(--navy);text-align:center;min-height:76px;
+    box-shadow:0 8px 20px rgba(23,50,79,.06);transition:transform .18s,border-color .18s}
+  .trend-card:hover{transform:translateY(-3px);border-color:var(--pink)}
+  .trend-card small{display:block;margin-top:4px;font-weight:800;color:var(--pink-deep);
+    font-size:.74rem;letter-spacing:.05em;text-transform:uppercase}
+  .why{margin-top:22px}
+  .why h3{text-align:center;font-size:1.3rem;font-weight:600;margin-bottom:14px}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:820px){.why-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:460px){.why-grid{grid-template-columns:1fr}.trend-grid{grid-template-columns:1fr 1fr}}
+  .why-card{background:linear-gradient(160deg,#fff,#eefaf8);border:2px solid var(--mint);
+    border-radius:18px;padding:16px}
+  .why-card h4{font-family:"Fredoka",sans-serif;font-size:1.02rem;font-weight:600;margin:0 0 5px}
+  .why-card p{margin:0;color:var(--ink);font-weight:600;font-size:.92rem}
   @media (prefers-reduced-motion:reduce){
+    .trend-card:hover{transform:none}
     .ticker-track,.chat-fab,.float-heart,.typing i{animation:none}
     .reveal{opacity:1;transform:none;transition:none}
     .chat-panel.show{animation:none}
@@ -825,7 +881,8 @@
         <a href="#messages">Message ideas</a>
         <a href="#about">About</a>
         <a href="#faq">FAQ</a>
-        <a href="#loved">Happy senders</a>
+        <a href="#loved">Happy customers</a>
+        <a href="#shops">Shops</a>
         <a href="#" class="openChat">Help chat</a>
         <a class="hot" href="#support">Support MoodLoop</a>
       </nav>
@@ -851,6 +908,17 @@
       <div class="stat"><b data-count="3">3</b><span>download sizes</span></div>
       <div class="stat"><b data-count="1">1</b><span>minute to make</span></div>
     </div>
+    <div class="hero-cta">
+      <a class="go" href="#card-maker">Make a free card</a>
+      <a class="alt" href="#pricing">See Premium $2.99</a>
+      <a class="alt" href="#shops">Shop gifts &amp; stickers</a>
+    </div>
+    <div class="store-row" aria-label="MoodLoop shops and pages">
+      <a href="https://www.redbubble.com/people/MoodLoopCo/shop" target="_blank" rel="noopener">Redbubble shop</a>
+      <a href="https://moodloop.myspreadshop.com" target="_blank" rel="noopener">Spreadshirt shop</a>
+      <a href="https://moodloopco.blogspot.com" target="_blank" rel="noopener">MoodLoop blog</a>
+      <a href="https://www.pinterest.com/moodloopco/" target="_blank" rel="noopener">Pinterest</a>
+    </div>
     <ul class="trust-strip"><li><span class="tick" aria-hidden="true">✓</span>No sign-up needed</li><li><span class="tick" aria-hidden="true">✓</span>Free designs download instantly</li><li><span class="tick" aria-hidden="true">✓</span>Your card is made in your browser</li><li><span class="tick" aria-hidden="true">✓</span>Clear pricing — Premium is $2.99 per card</li></ul>
   </section>
 
@@ -859,6 +927,21 @@
       <span>Merry Christmas</span><span>Happy New Year 2027</span><span>Boxing Day</span><span>Summer Christmas AU/NZ</span><span>Orthodox Christmas · 7 January</span><span>Birthday</span><span>Thank You</span><span>Good Luck</span><span>Love You</span><span>Couples</span><span>For Mom &amp; Dad</span><span>For Grandparents</span><span>For Best Friends</span><span>For Coworkers</span>
     </div>
   </div>
+
+  <section class="trending" id="trending" aria-labelledby="h-trending">
+    <h2 id="h-trending">Trending now</h2>
+    <p class="sub">Popular picks for this season — tap one to preview it on your card.</p>
+    <div class="trend-grid">
+      <button type="button" class="trend-card" data-trend="boxing-koala">Boxing Day<small>UK · AU · NZ</small></button>
+      <button type="button" class="trend-card" data-trend="summer-santa">Summer Christmas AU/NZ<small>Beach &amp; BBQ</small></button>
+      <button type="button" class="trend-card" data-trend="orthodox">Orthodox Christmas · 7 January<small>Elegant</small></button>
+      <button type="button" class="trend-card" data-trend="countdown-2027">Countdown to 2027<small>Party</small></button>
+      <button type="button" class="trend-card" data-trend="birthday-cake">Birthday<small>All ages</small></button>
+      <button type="button" class="trend-card" data-trend="thankyou-bouquet">Thank You<small>Kindness</small></button>
+      <button type="button" class="trend-card" data-trend="goodluck-clover">Good Luck<small>New start</small></button>
+      <button type="button" class="trend-card" data-trend="love-hearts">Love You<small>Couples</small></button>
+    </div>
+  </section>
 
   <main class="maker" id="card-maker">
     <div>
@@ -1031,6 +1114,8 @@
         <div class="row">
           <a href="https://www.redbubble.com/people/MoodLoopCo/shop" target="_blank" rel="noopener">Shop on Redbubble</a>
           <a class="alt" href="https://moodloop.myspreadshop.com" target="_blank" rel="noopener">Shop on Spreadshirt</a>
+          <a class="alt" href="https://moodloopco.blogspot.com" target="_blank" rel="noopener">Read the blog</a>
+          <a class="alt" href="https://www.pinterest.com/moodloopco/" target="_blank" rel="noopener">Follow on Pinterest</a>
         </div>
       </div>
     </div>
@@ -1044,7 +1129,7 @@
 
 
   <section class="loved" id="loved" aria-labelledby="h-loved">
-    <h2 id="h-loved">Happy senders, happy inboxes</h2>
+    <h2 id="h-loved">Happy customers, happy inboxes</h2>
     <p class="sub">A forwarded picture is easy to forget. A card with their name, your words and a little animation feels personal — whoever you are sending it to, and whatever your age.</p>
     <div class="loved-grid">
       <article class="moment">
@@ -1071,6 +1156,15 @@
       <div class="age"><span class="ic" style="background:#e8f8f6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b7a87" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 18V7a3 3 0 0 1 3-3h13v13H7a3 3 0 0 0-3 3Zm0 0a3 3 0 0 0 3 3h13"/></svg></span><h3>Teens &amp; students</h3><p>Funny, shareable cards for friends and chats.</p></div>
       <div class="age"><span class="ic" style="background:#fff3d6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b97a12" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span><h3>Adults &amp; work</h3><p>Polite, elegant cards for partners, bosses and clients.</p></div>
       <div class="age"><span class="ic" style="background:#eaf7ee"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d7a4f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0 1 14 0c0 3.5-3 7-7 10Z"/><circle cx="12" cy="11" r="2.6"/></svg></span><h3>Seniors</h3><p>Clear text, warm wishes, no sign-up to fuss with.</p></div>
+    </div>
+    <div class="why">
+      <h3>Why people choose MoodLoop</h3>
+      <div class="why-grid">
+        <div class="why-card"><h4>Original artwork</h4><p>Cheerful MoodLoop characters drawn for these cards, stickers and gifts.</p></div>
+        <div class="why-card"><h4>Clear price, no subscription</h4><p>2 designs free forever. Premium is $2.99 per card, paid on this page.</p></div>
+        <div class="why-card"><h4>Help chat on this page</h4><p>Instant answers about cards, price, sizes and WhatsApp — no sign-up.</p></div>
+        <div class="why-card"><h4>Shops, blog &amp; Pinterest linked</h4><p>Find the same art on Redbubble and Spreadshirt, with ideas on our blog and Pinterest.</p></div>
+      </div>
     </div>
     <div class="send-strip" aria-label="Send your card on"><span>WhatsApp</span><span>Facebook</span><span>X</span><span>Story / Status</span><span>Download PNG</span><span>Voice message</span><span>Video message</span></div>
   </section>
@@ -1182,6 +1276,14 @@
       <p>Premium payment stays on this page — you never go to another website to pay. Enter the name on your PayPal, scan the QR code or send $2.99 to sandipkumar622@gmail.com, tap “I have paid”, and Premium unlocks here after a short verification wait.</p>
     </details>
     <details>
+      <summary>What greeting cards are trending right now?</summary>
+      <p>Seasonal picks on MoodLoop right now include Boxing Day, Australian and New Zealand summer Christmas, Orthodox Christmas (7 January), New Year 2027 countdown, birthday, thank-you, good-luck and love cards. Tap a trending pick on the page to preview that design on your card.</p>
+    </details>
+    <details>
+      <summary>Where can I buy MoodLoop gifts?</summary>
+      <p>Cards are made on this page. MoodLoop art on stickers, shirts and gifts is in the <a href="https://www.redbubble.com/people/MoodLoopCo/shop" target="_blank" rel="noopener">Redbubble</a> and <a href="https://moodloop.myspreadshop.com" target="_blank" rel="noopener">Spreadshirt</a> shops linked from this page, with gift ideas on the <a href="https://moodloopco.blogspot.com" target="_blank" rel="noopener">MoodLoop blog</a> and <a href="https://www.pinterest.com/moodloopco/" target="_blank" rel="noopener">Pinterest</a>.</p>
+    </details>
+    <details>
       <summary>What size is the downloaded greeting card?</summary>
       <p>Choose Card (1080 × 1350), Feed post (1080 × 1080) or Story / Status (1080 × 1920). Every size downloads as a PNG image.</p>
     </details>
@@ -1248,8 +1350,8 @@
   </section>
 
   <section class="shops" id="shops">
-    <h2>More MoodLoop goodies</h2>
-    <p class="sub">Free cards are free forever, and Premium designs are $2.99. If you would like the same cheerful art on real things, here is where to find it.</p>
+    <h2>Shop MoodLoop everywhere</h2>
+    <p class="sub">Make your card here, then find the same cheerful art on real things — every MoodLoop shop and page, linked in one place.</p>
     <div class="shop-grid">
       <a class="shop" href="https://www.redbubble.com/people/MoodLoopCo/shop" target="_blank" rel="noopener">
         <span class="dot" style="background:#ffe3ee"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d94f7a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
@@ -1283,7 +1385,7 @@
           <li><a href="#pricing">Free vs Premium</a></li>
           <li><a href="#messages">Message ideas</a></li>
           <li><a href="#faq">Card FAQ</a></li>
-          <li><a href="#loved">Happy senders</a></li>
+          <li><a href="#loved">Happy customers</a></li>
           <li><a href="#" class="openChat">Help chat</a></li>
         </ul>
       </div>
@@ -1321,6 +1423,8 @@
     <div class="row">
       <a href="https://www.redbubble.com/people/MoodLoopCo/shop" target="_blank" rel="noopener">Shop on Redbubble</a>
       <a class="alt" href="https://moodloop.myspreadshop.com" target="_blank" rel="noopener">Shop on Spreadshirt</a>
+      <a class="alt" href="https://moodloopco.blogspot.com" target="_blank" rel="noopener">Read the blog</a>
+      <a class="alt" href="https://www.pinterest.com/moodloopco/" target="_blank" rel="noopener">Follow on Pinterest</a>
     </div>
     <button type="button" class="close" id="modalClose">Make another card</button>
   </div>
@@ -2980,6 +3084,20 @@ document.querySelectorAll("[data-filter]").forEach(function(btn){
   });
 });
 
+document.querySelectorAll("[data-trend]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var d=DESIGNS.filter(function(x){return x.id===btn.dataset.trend;})[0];
+    if(!d)return;
+    document.querySelectorAll("[data-filter]").forEach(function(b){
+      b.setAttribute("aria-pressed",b.dataset.filter==="all"?"true":"false");});
+    gallery.querySelectorAll(".design").forEach(function(el){el.hidden=false;});
+    selectDesign(d);
+    document.getElementById("card-maker").scrollIntoView(
+      {behavior:reducedMotion?"auto":"smooth",block:"start"});
+    toast(tr("Trending pick loaded — make it yours below."));
+  });
+});
+
 var fontsEl=document.getElementById("fonts");
 FONTS.forEach(function(f){
   var b=document.createElement("button");b.type="button";
@@ -3493,7 +3611,7 @@ var I18N_ROWS=[
 ["Pricing","Precios","Tarifs","Preise","가격","料金","Цены"],
 ["Message ideas","Ideas de mensajes","Idées de messages","Nachrichtenideen","메시지 아이디어","メッセージ案","Идеи сообщений"],
 ["About","Nosotros","À propos","Über uns","소개","私たちについて","О нас"],
-["Happy senders","Remitentes felices","Expéditeurs heureux","Glückliche Absender","행복한 보낸 사람","幸せな送信者","Счастливые отправители"],
+["Happy customers","Clientes felices","Clients heureux","Glückliche Kunden","행복한 고객","幸せなお客様","Счастливые клиенты"],
 ["Help chat","Chat de ayuda","Chat d'aide","Hilfe-Chat","도움 채팅","ヘルプチャット","Чат помощи"],
 ["Support MoodLoop","Apoya a MoodLoop","Soutenir MoodLoop","MoodLoop unterstützen","MoodLoop 후원","MoodLoopを応援","Поддержать MoodLoop"],
 ["Language","Idioma","Langue","Sprache","언어","言語","Язык"],
@@ -3601,7 +3719,7 @@ var I18N_ROWS=[
 ["1. Pick & personalise","1. Elige y personaliza","1. Choisissez et personnalisez","1. Auswählen & personalisieren","1. 선택하고 꾸미기","1. 選んでカスタマイズ","1. Выберите и персонализируйте"],
 ["2. Download or share","2. Descarga o comparte","2. Téléchargez ou partagez","2. Herunterladen oder teilen","2. 다운로드 또는 공유","2. ダウンロードまたは共有","2. Скачайте или поделитесь"],
 ["3. Make their day","3. Haz su día especial","3. Illuminez leur journée","3. Machen Sie ihren Tag besonders","3. 기쁜 하루 선물하기","3. 相手の一日を特別に","3. Сделайте их день особенным"],
-["Happy senders, happy inboxes","Remitentes felices, bandejas felices","Expéditeurs heureux, boîtes heureuses","Glückliche Absender, glückliche Postfächer","행복한 보낸 사람, 행복한 받은 편지함","幸せな送信者、幸せな受信箱","Счастливые отправители — счастливые получатели"],
+["Happy customers, happy inboxes","Clientes felices, bandejas felices","Clients heureux, boîtes heureuses","Glückliche Kunden, glückliche Postfächer","행복한 고객, 행복한 받은 편지함","幸せなお客様、幸せな受信箱","Счастливые клиенты — счастливые получатели"],
 ["For Mom or Dad, far away","Para mamá o papá, lejos","Pour maman ou papa, au loin","Für Mama oder Papa in der Ferne","멀리 있는 엄마 아빠에게","遠くのお母さん・お父さんへ","Для мамы или папы вдалеке"],
 ["For a best friend","Para un mejor amigo","Pour un meilleur ami","Für einen besten Freund","가장 친한 친구에게","親友へ","Для лучшего друга"],
 ["For grandparents & family","Para abuelos y familia","Pour les grands-parents et la famille","Für Großeltern & Familie","조부모님과 가족에게","祖父母と家族へ","Для бабушки, дедушки и семьи"],
@@ -3622,7 +3740,7 @@ var I18N_ROWS=[
 ["About MoodLoop Cards","Sobre MoodLoop Cards","À propos de MoodLoop Cards","Über MoodLoop Cards","MoodLoop Cards 소개","MoodLoop Cardsについて","О MoodLoop Cards"],
 ["Christmas & New Year message ideas","Ideas de mensajes navideños","Idées de messages de Noël et du Nouvel An","Nachrichtenideen für Weihnachten & Neujahr","크리스마스 & 새해 메시지 아이디어","クリスマス＆新年のメッセージ案","Идеи сообщений к Рождеству и Новому году"],
 ["Privacy, pricing & help","Privacidad, precios y ayuda","Confidentialité, prix et aide","Datenschutz, Preise & Hilfe","개인정보, 가격 및 도움말","プライバシー・料金・ヘルプ","Конфиденциальность, цены и помощь"],
-["More MoodLoop goodies","Más productos MoodLoop","Plus de produits MoodLoop","Mehr von MoodLoop","더 많은 MoodLoop 상품","MoodLoopグッズをもっと","Ещё товары MoodLoop"],
+["Shop MoodLoop everywhere","Compra MoodLoop en todas partes","MoodLoop partout","MoodLoop überall shoppen","어디서나 MoodLoop 쇼핑","どこでもMoodLoopで購入","MoodLoop везде"],
 ["Make a card","Crear una tarjeta","Créer une carte","Karte erstellen","카드 만들기","カードを作る","Создать открытку"],
 ["Free card maker","Creador gratuito","Créateur gratuit","Kostenloser Karten-Ersteller","무료 카드 만들기","無料カード作成","Бесплатный создатель открыток"],
 ["Free vs Premium","Gratis vs Premium","Gratuit vs Premium","Kostenlos vs. Premium","무료 vs 프리미엄","無料 vs プレミアム","Бесплатно и Premium"],
@@ -3670,8 +3788,37 @@ var I18N_ROWS=[
  "전달받은 사진은 쉽게 잊혀요. 이름과 내 말, 애니메이션이 담긴 카드는 누구에게든, 어떤 나이든 특별하게 느껴집니다.",
  "転送された画像は忘れられがち。名前とあなたの言葉、アニメーション入りのカードは、誰にでも、どの年齢でも特別に感じられます。",
  "Пересланную картинку легко забыть. Открытка с именем, вашими словами и анимацией ощущается личной — для любого человека и возраста."],
-["Premium — $2.99","Premium — $2.99","Premium — 2,99 $","Premium — 2,99 $","프리미엄 — $2.99","プレミアム — $2.99","Premium — $2.99"]
-
+["Premium — $2.99","Premium — $2.99","Premium — 2,99 $","Premium — 2,99 $","프리미엄 — $2.99","プレミアム — $2.99","Premium — $2.99"],
+["Shops","Tiendas","Boutiques","Shops","상점","ショップ","Магазины"],
+["See Premium $2.99","Ver Premium $2.99","Voir Premium 2,99 $","Premium ansehen 2,99 $","프리미엄 보기 $2.99","プレミアムを見る $2.99","Смотреть Premium $2.99"],
+["Shop gifts & stickers","Regalos y pegatinas","Cadeaux et stickers","Geschenke & Sticker shoppen","선물·스티커 쇼핑","ギフトとステッカーを購入","Подарки и стикеры"],
+["Redbubble shop","Tienda Redbubble","Boutique Redbubble","Redbubble-Shop","Redbubble 상점","Redbubbleショップ","Магазин Redbubble"],
+["Spreadshirt shop","Tienda Spreadshirt","Boutique Spreadshirt","Spreadshirt-Shop","Spreadshirt 상점","Spreadshirtショップ","Магазин Spreadshirt"],
+["MoodLoop blog","Blog de MoodLoop","Blog MoodLoop","MoodLoop-Blog","MoodLoop 블로그","MoodLoopブログ","Блог MoodLoop"],
+["Trending now","Tendencias ahora","Tendances du moment","Gerade im Trend","지금 인기","今のトレンド","Сейчас в тренде"],
+["Popular picks for this season — tap one to preview it on your card.","Favoritos de esta temporada: toca uno para verlo en tu tarjeta.","Les favoris de la saison — touchez-en un pour l'apercevoir sur votre carte.","Beliebte Auswahl dieser Saison — tippen Sie darauf, um sie auf Ihrer Karte zu sehen.","이번 시즌 인기 선택 — 눌러서 카드에 미리 보세요.","今シーズンの人気ピック — タップしてカードでプレビュー。","Популярный выбор сезона — нажмите, чтобы увидеть на открытке."],
+["Boxing Day","Boxing Day","Lendemain de Noël","Boxing Day","박싱데이","ボクシングデー","День подарков"],
+["Summer Christmas AU/NZ","Navidad de verano AU/NZ","Noël d'été AU/NZ","Sommer-Weihnachten AU/NZ","여름 크리스마스 AU/NZ","夏のクリスマス AU/NZ","Летнее Рождество AU/NZ"],
+["Beach & BBQ","Playa y barbacoa","Plage et barbecue","Strand & BBQ","해변과 바비큐","ビーチとBBQ","Пляж и барбекю"],
+["Orthodox Christmas · 7 January","Navidad ortodoxa · 7 de enero","Noël orthodoxe · 7 janvier","Orthodoxes Weihnachten · 7. Januar","정교회 크리스마스 · 1월 7일","正教会のクリスマス・1月7日","Православное Рождество · 7 января"],
+["Countdown to 2027","Cuenta atrás para 2027","Compte à rebours 2027","Countdown bis 2027","2027 카운트다운","2027年へのカウントダウン","Обратный отсчёт до 2027"],
+["Party","Fiesta","Fête","Party","파티","パーティー","Вечеринка"],
+["All ages","Todas las edades","Tous âges","Alle Altersgruppen","모든 연령","全年齢","Все возрасты"],
+["Kindness","Amabilidad","Gentillesse","Freundlichkeit","친절","優しさ","Доброта"],
+["New start","Nuevo comienzo","Nouveau départ","Neustart","새로운 시작","新しいスタート","Новый старт"],
+["Read the blog","Leer el blog","Lire le blog","Blog lesen","블로그 읽기","ブログを読む","Читать блог"],
+["Follow on Pinterest","Seguir en Pinterest","Suivre sur Pinterest","Auf Pinterest folgen","Pinterest 팔로우","Pinterestをフォロー","Подписаться в Pinterest"],
+["Why people choose MoodLoop","Por qué eligen MoodLoop","Pourquoi choisir MoodLoop","Warum MoodLoop","사람들이 MoodLoop을 선택하는 이유","MoodLoopが選ばれる理由","Почему выбирают MoodLoop"],
+["Original artwork","Arte original","Art original","Originale Kunst","오리지널 아트워크","オリジナルアート","Оригинальные рисунки"],
+["Cheerful MoodLoop characters drawn for these cards, stickers and gifts.","Personajes alegres de MoodLoop dibujados para estas tarjetas, pegatinas y regalos.","Des personnages MoodLoop joyeux dessinés pour ces cartes, stickers et cadeaux.","Fröhliche MoodLoop-Figuren, gezeichnet für diese Karten, Sticker und Geschenke.","이 카드, 스티커, 선물을 위해 그린 밝은 MoodLoop 캐릭터.","これらのカード、ステッカー、ギフトのために描かれた明るいMoodLoopキャラクター。","Весёлые персонажи MoodLoop, нарисованные для этих открыток, стикеров и подарков."],
+["Clear price, no subscription","Precio claro, sin suscripción","Prix clair, sans abonnement","Klarer Preis, kein Abo","명확한 가격, 구독 없음","明確な料金、サブスクなし","Честная цена, без подписки"],
+["2 designs free forever. Premium is $2.99 per card, paid on this page.","2 diseños gratis para siempre. Premium cuesta $2.99 por tarjeta, pagado en esta página.","2 designs gratuits pour toujours. Premium coûte 2,99 $ par carte, payé sur cette page.","2 Designs für immer kostenlos. Premium kostet 2,99 $ pro Karte, bezahlt auf dieser Seite.","디자인 2개는 영원히 무료. 프리미엄은 카드당 $2.99, 이 페이지에서 결제.","2デザインは永久無料。プレミアムは1枚$2.99、このページで支払い。","2 дизайна бесплатны навсегда. Premium — $2.99 за открытку, оплата на этой странице."],
+["Help chat on this page","Chat de ayuda en esta página","Chat d'aide sur cette page","Hilfe-Chat auf dieser Seite","이 페이지의 도움 채팅","このページのヘルプチャット","Чат помощи на этой странице"],
+["Instant answers about cards, price, sizes and WhatsApp — no sign-up.","Respuestas instantáneas sobre tarjetas, precio, tamaños y WhatsApp, sin registro.","Réponses instantanées sur les cartes, le prix, les formats et WhatsApp, sans inscription.","Sofortige Antworten zu Karten, Preis, Größen und WhatsApp — ohne Anmeldung.","카드, 가격, 크기, WhatsApp에 대한 즉시 답변 — 가입 불필요.","カード、料金、サイズ、WhatsAppへの即時回答 — 登録不要。","Мгновенные ответы об открытках, цене, размерах и WhatsApp — без регистрации."],
+["Shops, blog & Pinterest linked","Tiendas, blog y Pinterest enlazados","Boutiques, blog et Pinterest liés","Shops, Blog & Pinterest verlinkt","상점·블로그·Pinterest 연결","ショップ・ブログ・Pinterest連携","Магазины, блог и Pinterest связаны"],
+["Find the same art on Redbubble and Spreadshirt, with ideas on our blog and Pinterest.","Encuentra el mismo arte en Redbubble y Spreadshirt, con ideas en nuestro blog y Pinterest.","Retrouvez le même art sur Redbubble et Spreadshirt, avec des idées sur notre blog et Pinterest.","Finden Sie dieselbe Kunst bei Redbubble und Spreadshirt, mit Ideen in Blog und Pinterest.","같은 아트를 Redbubble과 Spreadshirt에서, 아이디어는 블로그와 Pinterest에서 만나세요.","同じアートをRedbubbleとSpreadshirtで、アイデアはブログとPinterestで。","То же искусство на Redbubble и Spreadshirt, идеи — в блоге и Pinterest."],
+["Make your card here, then find the same cheerful art on real things — every MoodLoop shop and page, linked in one place.","Crea tu tarjeta aquí y encuentra el mismo arte alegre en cosas reales: todas las tiendas y páginas de MoodLoop, enlazadas en un solo lugar.","Créez votre carte ici, puis retrouvez le même art joyeux sur de vrais objets — toutes les boutiques et pages MoodLoop, réunies ici.","Erstellen Sie Ihre Karte hier und finden Sie dieselbe fröhliche Kunst auf echten Dingen — alle MoodLoop-Shops und -Seiten an einem Ort.","여기서 카드를 만들고, 같은 밝은 아트를 실제 상품으로 만나세요 — 모든 MoodLoop 상점과 페이지를 한곳에 연결했어요.","ここでカードを作り、同じ明るいアートを実際のグッズで — すべてのMoodLoopショップとページを一か所にリンク。","Создайте открытку здесь, а то же весёлое искусство найдите на настоящих вещах — все магазины и страницы MoodLoop в одном месте."],
+["Trending pick loaded — make it yours below.","Tendencia cargada: hazla tuya abajo.","Tendance chargée — personnalisez-la ci-dessous.","Trend-Auswahl geladen — machen Sie sie unten zu Ihrer.","인기 선택을 불러왔어요 — 아래에서 꾸며보세요.","トレンドを読み込みました — 下でカスタマイズ。","Тренд загружен — персонализируйте ниже."],
 ];
 var I18N={es:{},fr:{},de:{},ko:{},ja:{},ru:{}};
 var I18N_LANGS=["es","fr","de","ko","ja","ru"];
@@ -3980,7 +4127,7 @@ document.addEventListener("keydown",function(e){
       hero.appendChild(s);
     });
   }
-  var revealEls=document.querySelectorAll(".panel,.moment,.age,.price-card,.shop,.seo-card,.msg-item,.how>div,.stat");
+  var revealEls=document.querySelectorAll(".panel,.moment,.age,.price-card,.shop,.seo-card,.msg-item,.how>div,.stat,.trend-card,.why-card");
   if("IntersectionObserver" in window&&!reducedMotion){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(en){
@@ -4018,6 +4165,11 @@ document.addEventListener("keydown",function(e){
   if(sel)sel.addEventListener("change",function(){setUiLang(sel.value,true);});
   var prefs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"en"];
   var detected="en";
+  try{
+    var q=new URLSearchParams(window.location.search).get("lang");
+    if(q&&["en","es","fr","de","ko","ja","ru"].indexOf(q.toLowerCase())>-1)
+      prefs=[q.toLowerCase()];
+  }catch(e){}
   for(var i=0;i<prefs.length;i++){
     var code=String(prefs[i]||"").toLowerCase().slice(0,2);
     if(["en","es","fr","de","ko","ja","ru"].indexOf(code)>-1){detected=code;break;}
