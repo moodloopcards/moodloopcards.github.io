@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="MoodLoop Cards: Christmas &amp; New Year card maker 2027 with 18 animated designs — Boxing Day, Australian summer Christmas, Tokyo &amp; Seoul couples, Russian Orthodox. 2 free designs, plus Premium 3D animated cards with custom animation, animated sender name, voice message and video message in English, Spanish, French, German, Korean, Japanese or Russian.">
+<meta name="description" content="MoodLoop Cards: Christmas &amp; New Year card maker 2027 with 24 animated designs — Boxing Day, Australian summer Christmas, Tokyo &amp; Seoul couples, Russian Orthodox. 2 free designs, plus Premium 3D animated cards with custom animation, animated sender name, voice message and video message in English, Spanish, French, German, Korean, Japanese or Russian.">
 <meta name="keywords" content="free Christmas card maker, Christmas card maker online, New Year card maker 2027, free greeting card maker, funny Christmas cards, Christmas card messages, Boxing Day card, German Christmas card, Korean Christmas card, Japanese Christmas card, Russian Christmas card, WhatsApp Christmas card, personalised greeting card">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="author" content="MoodLoop Cards">
@@ -93,7 +93,7 @@
       ],
       "description": "Free online Christmas card maker and New Year card maker 2027 with personalised messages in English, Spanish, French, German, Korean, Japanese and Russian for the USA, UK, Europe, Australia, New Zealand, Korea, Japan and Russia, PNG download and WhatsApp sharing.",
       "featureList": [
-        "18 animated greeting card designs",
+        "24 animated greeting card designs",
         "2 free designs with PNG download",
         "Messages in 7 languages",
         "Custom animation and 3D card styles",
@@ -128,7 +128,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "Pick a design",
-          "text": "Choose one of 18 animated designs — 2 are free — and preview it live."
+          "text": "Choose one of 24 animated designs — 2 are free — and preview it live."
         },
         {
           "@type": "HowToStep",
@@ -158,7 +158,7 @@
           "name": "Is this Christmas card maker really free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Two basic designs are free to personalise, download as a PNG and share, with no sign-up. Premium ($2.99 per card) unlocks all 18 designs, custom and 3D animation, an animated sender name, a voice message, a video message and no watermark."
+            "text": "Yes. Two basic designs are free to personalise, download as a PNG and share, with no sign-up. Premium ($2.99 per card) unlocks all 24 designs, custom and 3D animation, an animated sender name, a voice message, a video message and no watermark."
           }
         },
         {
@@ -692,6 +692,117 @@
   footer .cols a:hover{color:var(--aqua-dark);text-decoration:underline}
   footer .cols p{margin:0;color:var(--ink);font-weight:600;font-size:.93rem}
   footer .legal{border-top:1px solid var(--line);padding-top:16px;font-size:.9rem}
+
+  /* ---- lively update: stats, ticker, happy senders, chat, motion ---- */
+  .lang-switch{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.9rem}
+  .lang-switch select{width:auto;min-height:44px;padding:9px 38px 9px 14px;border-radius:999px;
+    border:2px solid var(--mint);background:#fff;font-weight:900}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:880px;margin:18px auto 0}
+  @media (max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 10px;
+    box-shadow:0 8px 20px rgba(23,50,79,.06)}
+  .stat b{font-family:"Fredoka",sans-serif;font-size:1.9rem;font-weight:700;color:var(--aqua-dark);display:block;line-height:1}
+  .stat:nth-child(2) b{color:var(--pink-deep)} .stat:nth-child(3) b{color:#b97a12} .stat:nth-child(4) b{color:#1d7a4f}
+  .stat span{font-weight:900;font-size:.82rem;color:var(--ink)}
+  .ticker{overflow:hidden;margin:22px calc(-1 * var(--gutter)) 0;padding:12px 0;
+    background:linear-gradient(90deg,var(--aqua-dark),var(--aqua),var(--pink-deep));
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .ticker-track{display:flex;gap:14px;width:max-content;animation:tick 34s linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker span{flex:none;background:rgba(255,255,255,.16);color:#fff;font-weight:900;
+    padding:8px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);white-space:nowrap}
+  @keyframes tick{to{transform:translateX(-50%)}}
+  .float-heart{position:absolute;pointer-events:none;opacity:.55;animation:floatUp 7s ease-in-out infinite}
+  @keyframes floatUp{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+  .hero{position:relative}
+  .reveal{transform:translateY(18px);transition:transform .6s ease}
+  @keyframes revealFallback{to{opacity:1;transform:none}}
+  .reveal.in{opacity:1;transform:none}
+  .loved{padding:36px 0 6px;position:relative}
+  .loved h2{text-align:center;font-size:clamp(1.5rem,4vw,2rem);font-weight:600}
+  .loved .sub{text-align:center;color:var(--ink);font-weight:600;max-width:680px;margin:8px auto 20px}
+  .loved-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:820px){.loved-grid{grid-template-columns:1fr}}
+  .moment{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:20px;
+    box-shadow:0 10px 24px rgba(23,50,79,.06);transition:transform .2s,border-color .2s}
+  .moment:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--pink)}
+  .moment .face{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
+  .moment h3{font-size:1.08rem;font-weight:600;margin-bottom:6px}
+  .moment p{margin:0;color:var(--ink);font-weight:600;font-size:.95rem}
+  .moment .tip{margin-top:12px;background:var(--pink-soft);color:var(--pink-deep);
+    font-weight:900;font-size:.86rem;border-radius:12px;padding:9px 12px}
+  .ages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  @media (max-width:820px){.ages{grid-template-columns:1fr 1fr}}
+  @media (max-width:420px){.ages{grid-template-columns:1fr}}
+  .age{background:linear-gradient(160deg,#fff,#eefaf8);border:2px solid var(--mint);
+    border-radius:18px;padding:16px;text-align:center}
+  .age h3{font-size:1rem;font-weight:600;margin:8px 0 4px}
+  .age p{margin:0;color:var(--ink);font-weight:600;font-size:.9rem}
+  .age .ic{width:46px;height:46px;margin:0 auto;border-radius:50%;display:grid;place-items:center}
+  .send-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .send-strip span{background:var(--navy);color:#fff;font-weight:900;font-size:.86rem;
+    padding:8px 16px;border-radius:999px}
+  .frame-chips button[aria-pressed="true"]{background:#e8f8f6;border-color:var(--aqua);color:var(--aqua-dark)}
+  /* Help chat */
+  .chat-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:40;display:flex;align-items:center;gap:9px;border:0;border-radius:999px;
+    background:linear-gradient(135deg,var(--aqua),var(--pink-deep));color:#fff;
+    font-weight:900;padding:14px 20px;min-height:56px;box-shadow:0 16px 34px rgba(23,50,79,.32);
+}
+  @keyframes fabBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .chat-fab .dot{position:absolute;top:8px;right:12px;width:11px;height:11px;border-radius:50%;
+    background:#7fe3a0;border:2px solid #fff}
+  .chat-panel{position:fixed;right:max(14px,env(safe-area-inset-right,0px));
+    bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:41;width:min(392px,calc(100vw - 28px));max-height:min(620px,calc(100dvh - 120px));
+    background:var(--paper);border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+    display:none;flex-direction:column;overflow:hidden}
+  .chat-panel.show{display:flex;animation:chatIn .25s ease}
+  @keyframes chatIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+  .chat-head{display:flex;align-items:center;gap:11px;padding:14px 16px;color:#fff;
+    background:linear-gradient(135deg,var(--aqua-dark),var(--pink-deep))}
+  .chat-head .ava{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;
+    display:grid;place-items:center}
+  .chat-head b{font-family:"Fredoka",sans-serif;font-size:1.08rem;display:block;line-height:1.15}
+  .chat-head small{font-weight:800;opacity:.92}
+  .chat-close{margin-left:auto;border:0;background:rgba(255,255,255,.2);color:#fff;
+    width:44px;height:44px;min-height:44px;border-radius:50%;font-size:1.15rem;font-weight:900}
+  .chat-log{padding:14px;overflow-y:auto;display:grid;gap:10px;align-content:start;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff8ec}
+  .msg-b{max-width:88%;padding:11px 14px;border-radius:18px;font-weight:600;line-height:1.45;
+    overflow-wrap:anywhere}
+  .msg-b.bot{background:#fff;border:2px solid var(--line);border-bottom-left-radius:6px;justify-self:start}
+  .msg-b.me{background:var(--aqua);color:#fff;border-bottom-right-radius:6px;justify-self:end}
+  .msg-b a{font-weight:900}
+  .msg-b .act{display:inline-flex;margin-top:9px;background:var(--pink-deep);color:#fff;border:0;
+    border-radius:999px;padding:9px 16px;font-weight:900;min-height:44px;align-items:center}
+  .typing{display:inline-flex;gap:5px;padding:13px 16px}
+  .typing i{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:tp 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes tp{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+  .chat-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 2px;background:#fff8ec}
+  .chat-chips button{border:2px solid var(--pink);background:#fff;color:var(--pink-deep);
+    border-radius:999px;padding:7px 13px;font-weight:900;font-size:.84rem;min-height:40px}
+  .chat-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:2px solid var(--line)}
+  .chat-form input{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:600;color:var(--navy);
+    border:2px solid var(--line);border-radius:999px;padding:11px 16px;background:var(--paper)}
+  .chat-form input:focus{outline:none;border-color:var(--aqua)}
+  .chat-form button{flex:none;border:0;border-radius:999px;background:var(--pink-deep);color:#fff;
+    font-weight:900;padding:11px 18px;min-height:48px}
+  @media (max-width:720px){
+    .chat-fab{padding:13px 17px}
+    .chat-panel{right:10px;width:calc(100vw - 20px)}
+    .lang-switch{width:100%}
+    .lang-switch select{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track,.chat-fab,.float-heart,.typing i{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .chat-panel.show{animation:none}
+    .moment:hover{transform:none}
+  }
 </style>
 </head>
 <body>
@@ -714,8 +825,18 @@
         <a href="#messages">Message ideas</a>
         <a href="#about">About</a>
         <a href="#faq">FAQ</a>
+        <a href="#loved">Happy senders</a>
+        <a href="#" class="openChat">Help chat</a>
         <a class="hot" href="#support">Support MoodLoop</a>
       </nav>
+      <label class="lang-switch"><span id="langSwitchLabel">Language</span>
+        <select id="uiLang" aria-label="Website language">
+          <option value="en">English</option><option value="es">Español</option>
+          <option value="fr">Français</option><option value="de">Deutsch</option>
+          <option value="ko">한국어</option><option value="ja">日本語</option>
+          <option value="ru">Русский</option>
+        </select>
+      </label>
     </div>
   </header>
 
@@ -723,15 +844,27 @@
     <h1><span class="t">MoodLoop Cards</span> — Free Christmas Card Maker &amp; <span class="p">New Year Cards 2027</span></h1>
     <p>Make a personalised Christmas or New Year greeting card online in 1 minute. Start with 2 free designs, or preview Premium: all designs, custom animation, 3D card styles, your sender name animated into the card, a voice message and a video message — in English, Spanish, French, German, Korean, Japanese or Russian. Payment stays on this page.</p>
     <p class="timing">Christmas cards peak Dec 20–25 and New Year wishes Dec 28–31 — send yours today.</p>
-    <div class="badges"><span>18 animated designs</span><span>2 free</span><span>Premium $2.99</span><span>3D animation</span><span>Voice + video message</span><span>Pay on this page</span></div>
+    <div class="badges"><span>24 animated designs</span><span>2 free</span><span>Premium $2.99</span><span>3D animation</span><span>Voice + video message</span><span>For all ages</span><span>Pay on this page</span></div>
+    <div class="stats" aria-label="MoodLoop Cards at a glance">
+      <div class="stat"><b data-count="24">24</b><span>animated designs</span></div>
+      <div class="stat"><b data-count="7">7</b><span>languages</span></div>
+      <div class="stat"><b data-count="3">3</b><span>download sizes</span></div>
+      <div class="stat"><b data-count="1">1</b><span>minute to make</span></div>
+    </div>
     <ul class="trust-strip"><li><span class="tick" aria-hidden="true">✓</span>No sign-up needed</li><li><span class="tick" aria-hidden="true">✓</span>Free designs download instantly</li><li><span class="tick" aria-hidden="true">✓</span>Your card is made in your browser</li><li><span class="tick" aria-hidden="true">✓</span>Clear pricing — Premium is $2.99 per card</li></ul>
   </section>
+
+  <div class="ticker" aria-label="Card occasions">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Merry Christmas</span><span>Happy New Year 2027</span><span>Boxing Day</span><span>Summer Christmas AU/NZ</span><span>Orthodox Christmas · 7 January</span><span>Birthday</span><span>Thank You</span><span>Good Luck</span><span>Love You</span><span>Couples</span><span>For Mom &amp; Dad</span><span>For Grandparents</span><span>For Best Friends</span><span>For Coworkers</span>
+    </div>
+  </div>
 
   <main class="maker" id="card-maker">
     <div>
       <section class="panel" aria-labelledby="h-design">
         <h2 id="h-design"><span class="step">1</span> Pick a design</h2>
-        <p class="hint">18 hand-drawn animated designs: funny, cute, elegant, Boxing Day, Australian summer, Tokyo &amp; Seoul couples and Russian Orthodox Christmas. 2 are free; tap any design to preview it live.</p>
+        <p class="hint">24 hand-drawn animated designs: funny, cute, elegant, Boxing Day, Australian summer, Tokyo &amp; Seoul couples, Russian Orthodox Christmas, birthday, thank-you, good-luck and love cards for every age. 2 are free; tap any design to preview it live.</p>
         <div class="filters" role="group" aria-label="Filter designs">
           <button type="button" data-filter="all" aria-pressed="true">All designs</button>
           <button type="button" data-filter="christmas" aria-pressed="false">Christmas</button>
@@ -739,6 +872,7 @@
           <button type="button" data-filter="special" aria-pressed="false">Boxing Day &amp; Summer</button>
           <button type="button" data-filter="couples" aria-pressed="false">Couples</button>
           <button type="button" data-filter="elegant" aria-pressed="false">Elegant</button>
+          <button type="button" data-filter="everyday" aria-pressed="false">Birthday &amp; more</button>
         </div>
         <div class="gallery" id="gallery"></div>
       </section>
@@ -823,6 +957,14 @@
         <div class="fonts" id="fonts" role="group" aria-label="Message font"></div>
         <label class="f" id="colour-label">Message colour</label>
         <div class="swatches" id="swatches" role="group" aria-labelledby="colour-label"></div>
+        <label class="f" id="frame-label">Card frame style</label>
+        <div class="chips frame-chips" role="group" aria-labelledby="frame-label" style="margin-top:0">
+          <button type="button" data-frame="none" aria-pressed="true">No frame</button>
+          <button type="button" data-frame="classic" aria-pressed="false">Classic (free)</button>
+          <button type="button" data-frame="confetti" aria-pressed="false">Confetti (free)</button>
+          <button type="button" data-frame="gold" aria-pressed="false">Golden <span class="lock">PREMIUM</span></button>
+          <button type="button" data-frame="hearts" aria-pressed="false">Hearts <span class="lock">PREMIUM</span></button>
+        </div>
       </section>
 
       <section class="panel studio" aria-labelledby="h-studio">
@@ -900,6 +1042,39 @@
     <div><h3>3. Make their day</h3><p>A card with their name on it beats a forwarded picture every time. Free designs cost nothing, so send a few!</p></div>
   </section>
 
+
+  <section class="loved" id="loved" aria-labelledby="h-loved">
+    <h2 id="h-loved">Happy senders, happy inboxes</h2>
+    <p class="sub">A forwarded picture is easy to forget. A card with their name, your words and a little animation feels personal — whoever you are sending it to, and whatever your age.</p>
+    <div class="loved-grid">
+      <article class="moment">
+        <span class="face" style="background:#ffe3ee"><svg width="28" height="28" viewBox="0 0 24 24" fill="#d94f7a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.4 5 6 5c2.2 0 3.6 1.2 6 3.4C14.4 6.2 15.8 5 18 5c3.6 0 5.4 3.9 3.8 7-2.3 4.4-9.8 9-9.8 9Z"/></svg></span>
+        <h3>For Mom or Dad, far away</h3>
+        <p>Pick a warm design, add their name, and let the message wizard find the words. A voice message makes it feel like a hug from home.</p>
+        <p class="tip">Sender tip: the Story size fits WhatsApp Status perfectly.</p>
+      </article>
+      <article class="moment">
+        <span class="face" style="background:#e8f8f6"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b7a87" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/><circle cx="9" cy="10" r="1" fill="#0b7a87"/><circle cx="15" cy="10" r="1" fill="#0b7a87"/></svg></span>
+        <h3>For a best friend</h3>
+        <p>Funny designs, a confetti frame and fireworks animation — made for the group chat, birthdays and “just because” days.</p>
+        <p class="tip">Sender tip: try the T-Rex Santa or Reindeer DJ for a laugh.</p>
+      </article>
+      <article class="moment">
+        <span class="face" style="background:#fff3d6"><svg width="28" height="28" viewBox="0 0 24 24" fill="#b97a12" aria-hidden="true"><path d="M12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6Z"/></svg></span>
+        <h3>For grandparents &amp; family</h3>
+        <p>Big, clear lettering, gentle designs and messages in 7 languages — easy to read, easy to send, lovely to receive.</p>
+        <p class="tip">Sender tip: the Golden Wreath and snow globe feel classic.</p>
+      </article>
+    </div>
+    <div class="ages" aria-label="Cards for every age">
+      <div class="age"><span class="ic" style="background:#ffe3ee"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d94f7a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span><h3>Kids &amp; family</h3><p>Cute animals, bright colours, simple words.</p></div>
+      <div class="age"><span class="ic" style="background:#e8f8f6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b7a87" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 18V7a3 3 0 0 1 3-3h13v13H7a3 3 0 0 0-3 3Zm0 0a3 3 0 0 0 3 3h13"/></svg></span><h3>Teens &amp; students</h3><p>Funny, shareable cards for friends and chats.</p></div>
+      <div class="age"><span class="ic" style="background:#fff3d6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b97a12" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span><h3>Adults &amp; work</h3><p>Polite, elegant cards for partners, bosses and clients.</p></div>
+      <div class="age"><span class="ic" style="background:#eaf7ee"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d7a4f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0 1 14 0c0 3.5-3 7-7 10Z"/><circle cx="12" cy="11" r="2.6"/></svg></span><h3>Seniors</h3><p>Clear text, warm wishes, no sign-up to fuss with.</p></div>
+    </div>
+    <div class="send-strip" aria-label="Send your card on"><span>WhatsApp</span><span>Facebook</span><span>X</span><span>Story / Status</span><span>Download PNG</span><span>Voice message</span><span>Video message</span></div>
+  </section>
+
   <section aria-labelledby="h-pricing" id="pricing">
     <div class="shops" style="padding-bottom:0">
       <h2 id="h-pricing">Free cards, and a little extra sparkle</h2>
@@ -915,6 +1090,7 @@
           <li>Ready-made messages in 7 languages</li>
           <li>Small “Made with MoodLoop” watermark</li>
           <li>Card size PNG download</li>
+          <li>Classic &amp; confetti card frames</li>
         </ul>
         <a class="btn primary" href="#h-design" style="grid-column:auto">Make a free card</a>
       </div>
@@ -922,13 +1098,14 @@
         <h3>MoodLoop Premium</h3>
         <p class="price">$2.99 <small>per card</small></p>
         <ul>
-          <li>All 18 designs — funny, cute, elegant, Boxing Day, AU/NZ summer, Tokyo &amp; Seoul couples, Russian Orthodox</li>
+          <li>All 24 designs — funny, cute, elegant, Boxing Day, AU/NZ summer, Tokyo &amp; Seoul couples, Russian Orthodox, birthday, thank-you, good luck &amp; love</li>
           <li>Custom animation: snow, fireworks, hearts, stars or confetti</li>
           <li>3D card styles — tilt, flip and floating</li>
           <li>Sender's name animated into the card</li>
           <li>Voice message in your chosen language</li>
           <li>Video message download</li>
           <li>Personal message wizard in 7 languages</li>
+          <li>Golden &amp; hearts card frames</li>
           <li>All sizes, no watermark</li>
         </ul>
         <button type="button" class="btn share openPremium" style="grid-column:auto">Get Premium — $2.99</button>
@@ -961,7 +1138,7 @@
     <div class="seo-grid">
       <div class="seo-card">
         <h3>Funny &amp; cute Christmas cards</h3>
-        <p>Choose from 18 designs: Santa cat, raccoon shopper, gingerbread baker, T-Rex Santa, reindeer DJ, penguin postman, Boxing Day koala, surfing summer Santa, Tokyo and Seoul couples, a golden wreath, an Orthodox cathedral, lucky cat and more — send one to your mom, dad, sister, brother, best friend, partner, boss, coworker or teacher. Add their name and a funny, sweet, formal or short message — including Boxing Day wishes for the UK, Australia and New Zealand, and sunny summer-Christmas messages with beach and BBQ vibes.</p>
+        <p>Choose from 24 designs: Santa cat, raccoon shopper, gingerbread baker, T-Rex Santa, reindeer DJ, penguin postman, Boxing Day koala, surfing summer Santa, Tokyo and Seoul couples, a golden wreath, an Orthodox cathedral, lucky cat, birthday cake, thank-you bouquet, good-luck clover, love hearts, a snow globe, a midnight countdown and more — send one to your mom, dad, sister, brother, best friend, partner, boss, coworker or teacher. Add their name and a funny, sweet, formal or short message — including Boxing Day wishes for the UK, Australia and New Zealand, and sunny summer-Christmas messages with beach and BBQ vibes.</p>
       </div>
       <div class="seo-card">
         <h3>Cards in 7 languages</h3>
@@ -978,7 +1155,7 @@
     <h2 id="h-faq">Christmas &amp; New Year card maker FAQ</h2>
     <details>
       <summary>Is this Christmas card maker really free?</summary>
-      <p>Two basic designs are free to personalise, download as a PNG and share, with no sign-up. Premium ($2.99 per card) unlocks all 18 designs, custom and 3D animation, an animated sender name, a voice message, a video message and no watermark.</p>
+      <p>Two basic designs are free to personalise, download as a PNG and share, with no sign-up. Premium ($2.99 per card) unlocks all 24 designs, custom and 3D animation, an animated sender name, a voice message, a video message and no watermark.</p>
     </details>
     <details>
       <summary>How do I pay for Premium? Do I leave this page?</summary>
@@ -1008,6 +1185,18 @@
       <summary>What size is the downloaded greeting card?</summary>
       <p>Choose Card (1080 × 1350), Feed post (1080 × 1080) or Story / Status (1080 × 1920). Every size downloads as a PNG image.</p>
     </details>
+    <details>
+      <summary>Can I make birthday, thank-you or good-luck cards too?</summary>
+      <p>Yes. Alongside Christmas and New Year, there are birthday, thank-you, good-luck and love designs — tap “Birthday &amp; more” in the design filter. Cards are made for every age: kids, teens, adults and seniors.</p>
+    </details>
+    <details>
+      <summary>Does the website open in my language?</summary>
+      <p>Yes. MoodLoop Cards detects your browser language and opens in English, Spanish, French, German, Korean, Japanese or Russian. You can change it any time with the Language menu at the top — your card language changes with it.</p>
+    </details>
+    <details>
+      <summary>How does the Help chat work?</summary>
+      <p>Tap “Help chat” and ask about free cards, Premium, WhatsApp sharing, sizes, languages or message ideas. It answers instantly on this page and can take you to the right section — no sign-up needed.</p>
+    </details>
   </section>
 
   <section class="about" id="about" aria-labelledby="h-about">
@@ -1015,7 +1204,7 @@
       <div>
         <h2 id="h-about">About MoodLoop Cards</h2>
         <p>MoodLoop Cards is an independent greeting-card studio. We draw cheerful characters — a Santa cat, a raccoon shopper, a penguin postman, a thoughtful frog — and turn them into animated Christmas and New Year cards you can personalise in about a minute, plus stickers, shirts and gifts in our shops.</p>
-        <p>Every card is made right here in your browser: pick a design, add their name and your message, then download the picture or share it on WhatsApp, Facebook or X. Two designs are free with no sign-up; Premium ($2.99 per card) unlocks all 18 designs, custom and 3D animation, a voice message and a video message.</p>
+        <p>Every card is made right here in your browser: pick a design, add their name and your message, then download the picture or share it on WhatsApp, Facebook or X. Two designs are free with no sign-up; Premium ($2.99 per card) unlocks all 24 designs, custom and 3D animation, a voice message and a video message.</p>
         <ul class="points">
           <li><span class="tick" aria-hidden="true">✓</span>Original MoodLoop artwork, drawn for these cards</li>
           <li><span class="tick" aria-hidden="true">✓</span>Messages in English, Spanish, French, German, Korean, Japanese and Russian</li>
@@ -1094,6 +1283,8 @@
           <li><a href="#pricing">Free vs Premium</a></li>
           <li><a href="#messages">Message ideas</a></li>
           <li><a href="#faq">Card FAQ</a></li>
+          <li><a href="#loved">Happy senders</a></li>
+          <li><a href="#" class="openChat">Help chat</a></li>
         </ul>
       </div>
       <div>
@@ -1139,7 +1330,7 @@
     <h2 id="premiumTitle">MoodLoop Premium</h2>
     <p class="price-big">$2.99 <small style="font-size:1rem">per card</small></p>
     <ul>
-      <li>All 18 designs, fully animated, no watermark</li>
+      <li>All 24 designs, fully animated, no watermark</li>
       <li>Custom animation + 3D tilt, flip and floating styles</li>
       <li>Sender's name animated into the card</li>
       <li>Voice message in your chosen language</li>
@@ -1185,6 +1376,27 @@
     <button type="button" class="close" id="premiumClose">Keep previewing / use a free card</button>
   </div>
 </div>
+
+<button type="button" class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="chatPanel">
+  <span class="dot" aria-hidden="true"></span>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8c-1.3 0-2.6-.3-3.7-.8L4 20l.9-5A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg>
+  <span id="chatFabLabel">Help chat</span>
+</button>
+<section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" data-no-i18n>
+  <div class="chat-head">
+    <span class="ava" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 48 48"><path d="M24 5a19 19 0 1 1-13.4 5.6" fill="none" stroke="#12a5b4" stroke-width="6" stroke-linecap="round"/><path d="M24 43a19 19 0 0 1-13.4-5.6" fill="none" stroke="#f28bb4" stroke-width="6" stroke-linecap="round" transform="rotate(180 24 24)"/><circle cx="24" cy="24" r="5.5" fill="#f6b73c"/></svg>
+    </span>
+    <span><b id="chatTitle">MoodLoop Helper</b><small id="chatSub">Instant answers · no sign-up</small></span>
+    <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm">
+    <input type="text" id="chatInput" maxlength="240" autocomplete="off" placeholder="Ask about cards, price, WhatsApp…" aria-label="Ask the MoodLoop Helper">
+    <button type="submit" id="chatSend">Send</button>
+  </form>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -1228,6 +1440,19 @@ var DESIGNS = [
    msg:"At midnight, a new chapter. May 2027 write you health, luck and beautiful surprises."},
   {id:"lucky-cat", premium:true, kind:"newyear", label:"Lucky • New Year", title:"Lucky Cat 2027", cat:"newyear", headline:"Good Luck in 2027!", headlineFr:"Bonne chance en 2027 !", headlineEs:"¡Buena suerte en 2027!", headlineDe:"Viel Glück 2027!", headlineKo:"2027년 행운 가득하세요!", headlineJa:"2027年も幸運を！", headlineRu:"Удачи в 2027 году!", sub:"2027", bg:"#b51f2d",
    msg:"Waving in good luck, good health and good money for your 2027. You deserve all three!"}
+,
+  {id:"birthday-cake", premium:true, kind:"everyday", label:"Birthday • All ages", title:"Birthday Cake Party", cat:"everyday", headline:"Happy Birthday!", headlineFr:"Joyeux anniversaire !", headlineEs:"¡Feliz cumpleaños!", headlineDe:"Alles Gute zum Geburtstag!", headlineKo:"생일 축하해요!", headlineJa:"お誕生日おめでとう！", headlineRu:"С днём рождения!", bg:"#fff0f6",
+   msg:"Happy Birthday! May your day be full of cake, confetti, and people who make you laugh until it hurts."},
+  {id:"thankyou-bouquet", premium:true, kind:"everyday", label:"Thank You • Kindness", title:"Thank-You Bouquet", cat:"everyday", headline:"Thank You!", headlineFr:"Merci !", headlineEs:"¡Gracias!", headlineDe:"Vielen Dank!", headlineKo:"감사합니다!", headlineJa:"ありがとう！", headlineRu:"Спасибо!", bg:"#eefaf3",
+   msg:"Thank you for being you. Your kindness made a real difference, and I have not forgotten it."},
+  {id:"goodluck-clover", premium:true, kind:"everyday", label:"Good Luck • New start", title:"Good-Luck Clover", cat:"everyday", headline:"Good Luck!", headlineFr:"Bonne chance !", headlineEs:"¡Buena suerte!", headlineDe:"Viel Glück!", headlineKo:"행운을 빌어요!", headlineJa:"幸運を祈ります！", headlineRu:"Удачи!", bg:"#dff5e6",
+   msg:"Good luck! Whatever comes next, you have got this — and I will be cheering for you all the way."},
+  {id:"love-hearts", premium:true, kind:"couples", label:"Love • Couples", title:"Love Hearts", cat:"everyday", headline:"Love You!", headlineFr:"Je t'aime !", headlineEs:"¡Te quiero!", headlineDe:"Ich liebe dich!", headlineKo:"사랑해요!", headlineJa:"大好きです！", headlineRu:"Люблю тебя!", bg:"#ffe3ee",
+   msg:"Just a little card to say a big thing: I love you, today and every ordinary, wonderful day."},
+  {id:"snowglobe", premium:true, kind:"christmas", label:"Classic • Cosy", title:"Christmas Snow Globe", cat:"christmas", headline:"Merry Christmas!", headlineFr:"Joyeux Noël !", headlineEs:"¡Feliz Navidad!", headlineDe:"Frohe Weihnachten!", headlineKo:"메리 크리스마스!", headlineJa:"メリークリスマス！", headlineRu:"С Рождеством!", bg:"#173a5e",
+   msg:"Wishing you a cosy Christmas — warm lights, soft snow, and everyone you love close by."},
+  {id:"countdown-2027", premium:true, kind:"newyear", label:"Countdown • Party", title:"Countdown to 2027", cat:"newyear", headline:"Happy New Year!", headlineFr:"Bonne année !", headlineEs:"¡Feliz Año Nuevo!", headlineDe:"Frohes neues Jahr!", headlineKo:"새해 복 많이 받으세요!", headlineJa:"明けましておめでとう！", headlineRu:"С Новым годом!", sub:"2027", bg:"#141038",
+   msg:"Three, two, one… Happy New Year! May 2027 bring you health, luck, and reasons to celebrate."}
 
 ];
 var PRESETS = {
@@ -1380,12 +1605,13 @@ var COLOURS = [
 var state = {design:DESIGNS[0], font:FONTS[0], colour:COLOURS[0].value, msgDirty:false,
   lang:"en", greeting:"default", pet:false, format:"portrait",
   occasion:"christmas", relation:"Friend", tone:"sweet", genSeed:0,
-  anim:"auto", threeD:"none", senderAnim:false, wizardUsed:false};
+  anim:"auto", threeD:"none", senderAnim:false, wizardUsed:false, frame:"none"};
 /* Set to true when the on-page payment flow finishes its verification wait.
    The owner confirms each payment by sender name in PayPal. */
 var PREMIUM_UNLOCKED=false;
 function isPremiumActive(){
   return !!(state.design.premium||state.anim!=="auto"||state.threeD!=="none"||
+    state.frame==="gold"||state.frame==="hearts"||
     state.senderAnim||state.pet||state.wizardUsed||state.format!=="portrait"||
     (state.font&&state.font.premium)||
     COLOURS.some(function(c){return c.value===state.colour&&c.premium;}));
@@ -2183,6 +2409,163 @@ var ART = {
   c.fillStyle="#b97a12";c.font="700 52px 'Fredoka',sans-serif";c.textAlign="center";c.fillText("福",395,762);
   headline(c,d,"#ffe9a8");
 }
+,
+"birthday-cake":function(c,d){
+  c.fillStyle="#fff0f6";c.fillRect(0,0,1080,830);
+  var cols=["#f28bb4","#12a5b4","#f6b73c","#8fe3c0","#b388ff"];
+  for(var i=0;i<70;i++){var x=(i*167+50)%1080,y=200+(i*131)%590;
+    c.save();c.translate(x,y);c.rotate(i*.9);c.fillStyle=cols[i%5];c.fillRect(-15,-5,30,10);c.restore();}
+  [[150,330],[930,320],[120,610],[960,620]].forEach(function(p,i){
+    ell(c,p[0],p[1],62,76,cols[i%5]);tri(c,p[0]-13,p[1]+76,p[0]+13,p[1]+76,p[0],p[1]+98,cols[i%5]);
+    arc(c,p[0],p[1]+150,26,Math.PI*1.1,Math.PI*1.9,"#9fb0bf",5);});
+  ell(c,540,885,620,150,"#ffe3ee");ell(c,540,812,300,36,"rgba(23,50,79,.12)");
+  ell(c,540,790,330,42,"#ffffff");ell(c,540,782,330,42,"#e8f8f6");
+  rr(c,300,640,480,150,26);c.fillStyle="#f28bb4";c.fill();
+  rr(c,340,520,400,135,24);c.fillStyle="#fff7e8";c.fill();
+  rr(c,385,415,310,120,22);c.fillStyle="#12a5b4";c.fill();
+  [330,420,510,600,690].forEach(function(x){circ(c,x,648,26,"#ffe3ee");});
+  [380,470,560,650].forEach(function(x){circ(c,x,528,23,"#f6b73c");});
+  [425,515,605].forEach(function(x){circ(c,x,423,20,"#ffffff");});
+  [400,500,580,660].forEach(function(x,i){heart(c,x,725,24,i%2?"#ffffff":"#ffd97a");});
+  [455,540,625].forEach(function(x,i){
+    rr(c,x-13,300,26,118,10);c.fillStyle=cols[i%5];c.fill();
+    line(c,x-13,330,x+13,318,"#ffffff",9);line(c,x-13,366,x+13,354,"#ffffff",9);
+    ell(c,x,272,17,30,"#ffb84d");ell(c,x,278,9,18,"#fff3c4");});
+  star(c,250,470,24,"#f6b73c");star(c,835,470,24,"#f6b73c");
+  headline(c,d,"#b02a5e");
+},
+"thankyou-bouquet":function(c,d){
+  var g=c.createLinearGradient(0,0,0,830);g.addColorStop(0,"#eefaf3");g.addColorStop(1,"#d8f3e2");
+  c.fillStyle=g;c.fillRect(0,0,1080,830);
+  snowDots(c,[[110,300],[970,300],[160,600],[925,600]],8,"#ffffff");
+  heart(c,165,445,24,"#f28bb4");heart(c,920,445,24,"#f28bb4");
+  ell(c,540,895,620,150,"#ffffff");
+  /* stems */
+  [[430,430],[500,390],[580,390],[650,430],[540,360]].forEach(function(p){
+    line(c,540,760,p[0],p[1]+40,"#2e9e6b",13);
+    ell(c,(540+p[0])/2+24,(760+p[1])/2,42,18,"#3fae7a",-.6);});
+  /* wrap */
+  tri(c,385,600,695,600,540,845,"#ffe3ee");
+  tri(c,385,600,540,845,455,600,"#ffd3e4");tri(c,695,600,540,845,625,600,"#ffd3e4");
+  arc(c,540,600,155,0,Math.PI,"#f28bb4",10);
+  ell(c,478,712,58,32,"#d94f7a",-.55);ell(c,602,712,58,32,"#d94f7a",.55);
+  circ(c,540,712,27,"#b02a5e");heart(c,540,712,17,"#ffffff");
+  /* flowers */
+  function flower(x,y,r,petal,core){
+    for(var i=0;i<8;i++){var a=i/8*Math.PI*2;
+      ell(c,x+Math.cos(a)*r*.72,y+Math.sin(a)*r*.72,r*.52,r*.34,petal,a);}
+    circ(c,x,y,r*.48,core);happyEyes(c,x,y-4,r*.2,r*.13,"#7a4a12");
+    arc(c,x,y+r*.08,r*.2,Math.PI*.15,Math.PI*.85,"#7a4a12",5);}
+  flower(415,445,86,"#f28bb4","#ffd97a");flower(665,445,86,"#b388ff","#fff3c4");
+  flower(540,375,102,"#ff8fab","#ffe9a8");flower(470,545,66,"#ffd97a","#fff7e8");
+  flower(615,545,66,"#7fd6e8","#ffffff");
+  headline(c,d,"#14634a");
+},
+"goodluck-clover":function(c,d){
+  var g=c.createLinearGradient(0,0,0,830);g.addColorStop(0,"#e7f8ec");g.addColorStop(1,"#bfeccf");
+  c.fillStyle=g;c.fillRect(0,0,1080,830);
+  circ(c,905,300,70,"#ffd97a");happyEyes(c,905,292,24,12,"#8a5a12");
+  arc(c,905,312,22,Math.PI*.15,Math.PI*.85,"#8a5a12",7);
+  [[180,340],[900,560],[170,620]].forEach(function(p){
+    ell(c,p[0],p[1],92,48,"#ffffff");circ(c,p[0]-52,p[1]-24,44,"#ffffff");circ(c,p[0]+48,p[1]-28,50,"#ffffff");});
+  ell(c,540,900,680,175,"#8fd6a8");ell(c,220,880,420,140,"#a9e3ba");ell(c,870,885,430,145,"#a9e3ba");
+  /* rainbow arc */
+  ["#f28bb4","#f6b73c","#7fd6a4","#35c4d4"].forEach(function(col,i){
+    arc(c,540,830,470-i*42,Math.PI*1.08,Math.PI*1.92,col,40);});
+  /* big clover */
+  line(c,540,800,540,585,"#1d7a4f",26);
+  ell(c,540,655,70,26,"#2e9e6b",-.7);ell(c,540,700,64,24,"#2e9e6b",.7);
+  [[540,395],[405,500],[675,500],[540,560]].forEach(function(p,i){
+    heart(c,p[0],p[1],92,i%2?"#35b873":"#2e9e6b");});
+  circ(c,540,490,34,"#ffd97a");happyEyes(c,540,484,15,9,"#7a4a12");
+  arc(c,540,496,14,Math.PI*.15,Math.PI*.85,"#7a4a12",5);
+  /* ladybug */
+  ell(c,760,745,58,46,"#e23b4e");line(c,760,702,760,788,"#5a1626",7);
+  circ(c,735,735,10,"#5a1626");circ(c,788,752,10,"#5a1626");circ(c,705,745,30,"#2c3550");
+  circ(c,696,736,6,"#ffffff");
+  [300,390,690,790].forEach(function(x,i){star(c,x,300+(i%2)*70,17,"#f6b73c");});
+  headline(c,d,"#0d5c46");
+},
+"love-hearts":function(c,d){
+  var g=c.createLinearGradient(0,0,0,830);g.addColorStop(0,"#fff0f6");g.addColorStop(1,"#ffd9e8");
+  c.fillStyle=g;c.fillRect(0,0,1080,830);
+  for(var i=0;i<34;i++){var x=(i*191+60)%1080,y=215+(i*149)%560;
+    heart(c,x,y,13+(i%4)*6,i%3?"rgba(242,139,180,.5)":"rgba(217,79,122,.45)");}
+  ell(c,540,895,640,155,"#ffffff");
+  /* two cats nose to nose */
+  function cat(cx,flip,fur,belly){
+    arc(c,cx-flip*150,700,82,Math.PI*.1,Math.PI*1.05,fur,44);
+    ell(c,cx,688,150,138,fur);ell(c,cx,720,92,92,belly);
+    ell(c,cx-78,812,58,28,fur);ell(c,cx+78,812,58,28,fur);
+    tri(c,cx-118,442,cx-96,340,cx-28,398,fur);tri(c,cx+118,442,cx+96,340,cx+28,398,fur);
+    tri(c,cx-96,418,cx-84,368,cx-48,398,"#f7a8b8");tri(c,cx+96,418,cx+84,368,cx+48,398,"#f7a8b8");
+    circ(c,cx,492,142,fur);ell(c,cx,558,78,54,belly);
+    happyEyes(c,cx,486,58,24,"#17324f");
+    tri(c,cx-15,528,cx+15,528,cx,548,"#e2607e");
+    arc(c,cx-18,552,20,Math.PI*.15,Math.PI*.85,"#17324f",6);
+    arc(c,cx+18,552,20,Math.PI*.15,Math.PI*.85,"#17324f",6);
+    ell(c,cx-102,542,29,17,"rgba(242,139,180,.9)");ell(c,cx+102,542,29,17,"rgba(242,139,180,.9)");
+  }
+  cat(375,1,"#f6b26b","#ffe3c2");cat(705,-1,"#8d9aa8","#eef3f6");
+  heart(c,540,360,74,"#e23b4e");heart(c,540,352,46,"#ff6b8a");
+  star(c,430,300,18,"#ffd97a");star(c,655,300,18,"#ffd97a");
+  headline(c,d,"#b02a5e");
+},
+"snowglobe":function(c,d){
+  var g=c.createLinearGradient(0,0,0,830);g.addColorStop(0,"#122c4a");g.addColorStop(1,"#1d5a74");
+  c.fillStyle=g;c.fillRect(0,0,1080,830);
+  snowDots(c,[[90,250],[990,260],[140,560],[945,570],[240,180],[845,185]],7,"rgba(255,255,255,.9)");
+  star(c,180,400,17,"#ffd97a");star(c,905,415,15,"#ffd97a");
+  /* globe */
+  circ(c,540,500,285,"rgba(210,240,250,.28)");
+  c.save();c.beginPath();c.arc(540,500,285,0,Math.PI*2);c.clip();
+  var gg=c.createLinearGradient(0,215,0,785);gg.addColorStop(0,"#bfe9f7");gg.addColorStop(1,"#eafaff");
+  c.fillStyle=gg;c.fillRect(255,215,570,570);
+  ell(c,540,800,360,120,"#ffffff");
+  pine(c,390,715,88,"#1d7a6a");pine(c,700,720,96,"#17685a");
+  /* tree */
+  pine(c,540,700,150,"#14634a");
+  [[500,520],[575,555],[525,610],[590,645],[490,660]].forEach(function(p,i){
+    circ(c,p[0],p[1],15,["#e23b4e","#f6b73c","#f28bb4"][i%3]);});
+  star(c,540,378,30,"#ffd97a");
+  rr(c,632,688,76,62,10);c.fillStyle="#d94f7a";c.fill();rr(c,660,688,20,62,6);c.fillStyle="#ffd97a";c.fill();
+  rr(c,372,700,64,52,10);c.fillStyle="#12a5b4";c.fill();rr(c,396,700,16,52,5);c.fillStyle="#ffffff";c.fill();
+  for(var i=0;i<60;i++){circ(c,285+(i*97)%510,245+(i*71)%500,3+(i%4)*2,"rgba(255,255,255,.95)");}
+  c.restore();
+  arc(c,540,500,285,0,Math.PI*2,"rgba(255,255,255,.85)",10);
+  arc(c,455,350,150,Math.PI*1.05,Math.PI*1.45,"rgba(255,255,255,.75)",22);
+  /* base */
+  rr(c,355,752,370,78,24);c.fillStyle="#8a4b2a";c.fill();
+  rr(c,330,818,420,34,16);c.fillStyle="#6e3a20";c.fill();
+  heart(c,540,792,26,"#ffd97a");
+  headline(c,d,"#ffffff");
+},
+"countdown-2027":function(c,d){
+  var g=c.createLinearGradient(0,0,0,830);g.addColorStop(0,"#100b33");g.addColorStop(1,"#33206e");
+  c.fillStyle=g;c.fillRect(0,0,1080,830);
+  for(var i=0;i<70;i++){circ(c,(i*173+40)%1080,200+(i*211)%580,2+(i%3)*1.7,"rgba(255,255,255,.9)");}
+  function burst(x,y,r,col){for(var j=0;j<12;j++){var a=j/12*Math.PI*2;
+    line(c,x+Math.cos(a)*r*.35,y+Math.sin(a)*r*.35,x+Math.cos(a)*r,y+Math.sin(a)*r,col,9);
+    circ(c,x+Math.cos(a)*r*1.14,y+Math.sin(a)*r*1.14,8,col);}circ(c,x,y,11,"#ffffff");}
+  burst(185,520,92,"#f28bb4");burst(900,520,98,"#35c4d4");burst(540,330,66,"#ffd97a");
+  /* big numbers */
+  c.save();c.textAlign="center";c.textBaseline="middle";
+  c.font="700 300px 'Fredoka','Nunito',sans-serif";
+  c.shadowColor="rgba(246,183,60,.8)";c.shadowBlur=42;
+  var ng=c.createLinearGradient(240,430,840,730);
+  ng.addColorStop(0,"#ffd97a");ng.addColorStop(.55,"#f6a05c");ng.addColorStop(1,"#f28bb4");
+  c.fillStyle=ng;c.fillText("2027",540,585);c.restore();
+  /* party hats + glasses */
+  c.save();c.translate(330,415);c.rotate(-.22);
+  tri(c,-58,10,58,10,0,-132,"#35c4d4");line(c,-34,-42,34,-42,"#ffffff",14);circ(c,0,-140,20,"#f28bb4");c.restore();
+  c.save();c.translate(755,415);c.rotate(.22);
+  tri(c,-58,10,58,10,0,-132,"#f28bb4");line(c,-34,-42,34,-42,"#ffffff",14);circ(c,0,-140,20,"#ffd97a");c.restore();
+  var cols=["#f28bb4","#f6b73c","#35c4d4","#8fe3c0"];
+  for(i=0;i<36;i++){var x=(i*149+50)%1080,y=250+(i*113)%520;
+    c.save();c.translate(x,y);c.rotate(i*.8);c.fillStyle=cols[i%4];c.fillRect(-15,-5,30,10);c.restore();}
+  ell(c,540,905,660,150,"#0c0826");
+  headline(c,d,"#ffffff");
+}
 
 };
 
@@ -2208,6 +2591,38 @@ function decoDots(c,w,h){
     var x=(i*173+61)%w, y=(i*271+37)%h;
     circ(c,x,y,4+(i%4)*2,cols[i%3]);
   }
+}
+function drawFrame(c,w,h){
+  var f=state.frame;if(!f||f==="none")return;
+  c.save();
+  if(f==="classic"){
+    rr(c,20,20,w-40,h-40,34);c.strokeStyle="#12a5b4";c.lineWidth=12;c.stroke();
+    rr(c,44,44,w-88,h-88,26);c.strokeStyle="#f28bb4";c.lineWidth=5;c.stroke();
+    [[44,44],[w-44,44],[44,h-44],[w-44,h-44]].forEach(function(p){circ(c,p[0],p[1],13,"#f6b73c");});
+  }else if(f==="gold"){
+    var g=c.createLinearGradient(0,0,w,h);
+    g.addColorStop(0,"#b97a12");g.addColorStop(.5,"#ffd97a");g.addColorStop(1,"#b97a12");
+    rr(c,18,18,w-36,h-36,36);c.strokeStyle=g;c.lineWidth=16;c.stroke();
+    rr(c,46,46,w-92,h-92,26);c.strokeStyle="rgba(185,122,18,.75)";c.lineWidth=4;c.stroke();
+    [[46,46],[w-46,46],[46,h-46],[w-46,h-46]].forEach(function(p){star(c,p[0],p[1],24,"#e8a93c");});
+  }else if(f==="confetti"){
+    var cols=["#f28bb4","#12a5b4","#f6b73c","#8fe3c0","#b388ff"],i,x,y;
+    for(i=0;i<46;i++){x=34+i*(w-68)/45;
+      c.save();c.translate(x,30);c.rotate(i*.9);c.fillStyle=cols[i%5];c.fillRect(-14,-5,28,10);c.restore();
+      c.save();c.translate(x,h-30);c.rotate(i*1.1);c.fillStyle=cols[(i+2)%5];c.fillRect(-14,-5,28,10);c.restore();}
+    for(i=0;i<34;i++){y=60+i*(h-120)/33;
+      circ(c,30,y,8,cols[i%5]);circ(c,w-30,y,8,cols[(i+3)%5]);}
+  }else if(f==="hearts"){
+    rr(c,22,22,w-44,h-44,34);c.strokeStyle="rgba(217,79,122,.65)";c.lineWidth=6;c.stroke();
+    var i,x,y;
+    for(i=0;i<15;i++){x=70+i*(w-140)/14;
+      heart(c,x,42,17,i%2?"#f28bb4":"#e23b4e");
+      heart(c,x,h-42,17,i%2?"#e23b4e":"#f28bb4");}
+    for(i=0;i<11;i++){y=110+i*(h-220)/10;
+      heart(c,42,y,14,i%2?"#f28bb4":"#e23b4e");
+      heart(c,w-42,y,14,i%2?"#e23b4e":"#f28bb4");}
+  }
+  c.restore();
 }
 var baseCanvas=document.createElement("canvas");
 var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2324,8 +2739,9 @@ function drawCard(){
     c.fillText(brand,bx,fmt.brandY+2);
     c.textAlign="center";
   }
+  drawFrame(c,W,H);
   document.getElementById("premiumNote").classList.toggle("show",premiumLocked());
-  document.getElementById("dlLabel").textContent=premiumLocked()?"Premium — $2.99":"Download card (PNG)";
+  document.getElementById("dlLabel").textContent=premiumLocked()?(typeof tr==="function"?tr("Premium — $2.99"):"Premium — $2.99"):(typeof tr==="function"?tr("Download card (PNG)"):"Download card (PNG)");
   updateShareLinks();
   renderFrame(performance.now());
 }
@@ -2546,7 +2962,7 @@ function selectDesign(d){
     el.setAttribute("aria-pressed",el.dataset.id===d.id?"true":"false");});
   if(!state.msgDirty)document.getElementById("msg").value=d.msg;
   if(d.cat!=="christmas"&&state.greeting==="boxing")state.greeting="default";
-  if(state.occasion!=="holidays"){
+  if(state.occasion!=="holidays"&&(d.cat==="christmas"||d.cat==="newyear")){
     state.occasion=d.cat;
     document.querySelectorAll("[data-occasion]").forEach(function(b){
       b.setAttribute("aria-pressed",b.dataset.occasion===d.cat?"true":"false");});
@@ -2604,7 +3020,7 @@ msgEl.value=state.design.msg;updateCount();
 msgEl.addEventListener("input",function(){state.msgDirty=true;updateCount();drawCard();});
 function renderPresets(){
   var box=document.getElementById("presets");box.innerHTML="";
-  PRESETS[state.lang][state.design.cat].forEach(function(pr){
+  (PRESETS[state.lang][state.design.cat]||PRESETS[state.lang].christmas).forEach(function(pr){
     var b=document.createElement("button");b.type="button";b.textContent=pr.label;
     b.title=pr.text;b.setAttribute("aria-label",pr.label);
     b.addEventListener("click",function(){
@@ -2635,8 +3051,9 @@ document.querySelectorAll("[data-lang]").forEach(function(btn){
     document.querySelectorAll("[data-lang]").forEach(function(b){
       b.setAttribute("aria-pressed",b===btn?"true":"false");});
     document.getElementById("generate").textContent=GEN_LABEL[state.lang];
+    if(typeof setUiLang==="function")setUiLang(state.lang,false);
     if(!state.msgDirty){
-      msgEl.value=PRESETS[state.lang][state.design.cat][1].text;updateCount();
+      msgEl.value=(PRESETS[state.lang][state.design.cat]||PRESETS[state.lang].christmas)[1].text;updateCount();
     }
     renderPresets();renderGreetings();renderOptions();drawCard();
   });
@@ -2674,6 +3091,14 @@ document.getElementById("petToggle").addEventListener("click",function(){
   this.setAttribute("aria-pressed",state.pet?"true":"false");
   drawCard();
   if(state.pet)toast("Paw prints added — put your pet's name in \u201cFrom you\u201d.");
+});
+document.querySelectorAll("[data-frame]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    state.frame=btn.dataset.frame;
+    document.querySelectorAll("[data-frame]").forEach(function(b){
+      b.setAttribute("aria-pressed",b===btn?"true":"false");});
+    drawCard();
+  });
 });
 document.querySelectorAll("[data-format]").forEach(function(btn){
   btn.addEventListener("click",function(){
@@ -2734,7 +3159,9 @@ document.getElementById("senderAnimToggle").addEventListener("click",function(){
 });
 document.getElementById("resetFree").addEventListener("click",function(){
   state.anim="auto";state.threeD="none";state.senderAnim=false;
-  state.pet=false;state.wizardUsed=false;state.format="portrait";
+  state.pet=false;state.wizardUsed=false;state.format="portrait";state.frame="none";
+  document.querySelectorAll("[data-frame]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.frame==="none"?"true":"false");});
   state.font=FONTS[0];state.colour=COLOURS[0].value;
   document.querySelectorAll("[data-anim]").forEach(function(b){
     b.setAttribute("aria-pressed",b.dataset.anim==="auto"?"true":"false");});
@@ -2753,7 +3180,7 @@ document.getElementById("resetFree").addEventListener("click",function(){
     var free=DESIGNS.filter(function(d){return !d.premium;})[0];
     selectDesign(free);
   }
-  msgEl.value=PRESETS[state.lang][state.design.cat][1].text;
+  msgEl.value=(PRESETS[state.lang][state.design.cat]||PRESETS[state.lang].christmas)[1].text;
   state.msgDirty=false;updateCount();drawCard();
   toast("Back to a free card — download is unlocked.");
 });
@@ -2851,7 +3278,7 @@ function cardBlob(cb){
     cb(new Blob([arr],{type:"image/png"}));
   }catch(e){cb(null);}
 }
-function openPremium(){document.getElementById("premiumBack").classList.add("show");}
+function openPremium(){if(typeof closeChat==="function")closeChat();document.getElementById("premiumBack").classList.add("show");}
 document.getElementById("download").addEventListener("click",function(){
   if(premiumLocked()){openPremium();return;}
   cardBlob(function(blob){
@@ -3057,6 +3484,547 @@ document.addEventListener("keydown",function(e){
     box.appendChild(s);
   }
 })();
+
+/* ---------- auto language: whole UI in the visitor's language ---------- */
+var UI_LANG="en";
+var I18N_ROWS=[
+["Animated greeting cards","Tarjetas animadas","Cartes animées","Animierte Grußkarten","애니메이션 카드","アニメーションカード","Анимированные открытки"],
+["Card maker","Crear tarjeta","Créer une carte","Karte erstellen","카드 만들기","カード作成","Создать открытку"],
+["Pricing","Precios","Tarifs","Preise","가격","料金","Цены"],
+["Message ideas","Ideas de mensajes","Idées de messages","Nachrichtenideen","메시지 아이디어","メッセージ案","Идеи сообщений"],
+["About","Nosotros","À propos","Über uns","소개","私たちについて","О нас"],
+["Happy senders","Remitentes felices","Expéditeurs heureux","Glückliche Absender","행복한 보낸 사람","幸せな送信者","Счастливые отправители"],
+["Help chat","Chat de ayuda","Chat d'aide","Hilfe-Chat","도움 채팅","ヘルプチャット","Чат помощи"],
+["Support MoodLoop","Apoya a MoodLoop","Soutenir MoodLoop","MoodLoop unterstützen","MoodLoop 후원","MoodLoopを応援","Поддержать MoodLoop"],
+["Language","Idioma","Langue","Sprache","언어","言語","Язык"],
+["— Free Christmas Card Maker &","— Creador gratuito de tarjetas de Navidad y","— Créateur gratuit de cartes de Noël et","— Kostenloser Weihnachtskarten-Ersteller &","— 무료 크리스마스 카드 만들기 &","— 無料クリスマスカード作成 &","— Бесплатный создатель рождественских открыток и"],
+["New Year Cards 2027","Tarjetas de Año Nuevo 2027","Cartes de Nouvel An 2027","Neujahrskarten 2027","2027 새해 카드","2027年賀カード","Новогодние открытки 2027"],
+["24 animated designs","24 diseños animados","24 designs animés","24 animierte Designs","애니메이션 디자인 24개","アニメーションデザイン24種","24 анимированных дизайна"],
+["2 free","2 gratis","2 gratuits","2 kostenlos","무료 2개","無料2種","2 бесплатно"],
+["3D animation","Animación 3D","Animation 3D","3D-Animation","3D 애니메이션","3Dアニメーション","3D-анимация"],
+["Voice + video message","Mensaje de voz + video","Message vocal + vidéo","Sprach- + Videonachricht","음성 + 영상 메시지","音声＋動画メッセージ","Голосовое + видео сообщение"],
+["For all ages","Para todas las edades","Pour tous les âges","Für alle Altersgruppen","모든 연령","全年齢対応","Для всех возрастов"],
+["Pay on this page","Paga en esta página","Payez sur cette page","Auf dieser Seite bezahlen","이 페이지에서 결제","このページで支払い","Оплата на этой странице"],
+["animated designs","diseños animados","designs animés","animierte Designs","애니메이션 디자인","アニメーションデザイン","анимированных дизайнов"],
+["languages","idiomas","langues","Sprachen","언어","言語","языков"],
+["download sizes","tamaños de descarga","formats de téléchargement","Download-Größen","다운로드 크기","ダウンロードサイズ","размеров загрузки"],
+["minute to make","minuto para crear","minute pour créer","Minute zum Erstellen","분이면 완성","分で作成","минута на создание"],
+["No sign-up needed","Sin registro","Sans inscription","Keine Anmeldung nötig","가입 불필요","登録不要","Без регистрации"],
+["Free designs download instantly","Descarga instantánea gratis","Téléchargement gratuit instantané","Kostenlose Designs sofort herunterladen","무료 디자인 즉시 다운로드","無料デザインを即ダウンロード","Бесплатные дизайны скачиваются сразу"],
+["Your card is made in your browser","Tu tarjeta se crea en tu navegador","Votre carte est créée dans votre navigateur","Ihre Karte entsteht in Ihrem Browser","카드는 브라우저에서 만들어져요","カードはブラウザで作成されます","Открытка создаётся в вашем браузере"],
+["Clear pricing — Premium is $2.99 per card","Precio claro: Premium cuesta $2.99 por tarjeta","Prix clair : Premium coûte 2,99 $ par carte","Klare Preise — Premium kostet 2,99 $ pro Karte","명확한 가격 — 프리미엄 카드당 $2.99","明確な料金 — プレミアムは1枚$2.99","Честная цена — Premium $2.99 за открытку"],
+["Merry Christmas","Feliz Navidad","Joyeux Noël","Frohe Weihnachten","메리 크리스마스","メリークリスマス","С Рождеством"],
+["Happy New Year 2027","Feliz Año Nuevo 2027","Bonne année 2027","Frohes neues Jahr 2027","2027 새해 복 많이 받으세요","2027年、明けましておめでとう","С Новым 2027 годом"],
+["Birthday","Cumpleaños","Anniversaire","Geburtstag","생일","誕生日","День рождения"],
+["Thank You","Gracias","Merci","Danke","감사합니다","ありがとう","Спасибо"],
+["Good Luck","Buena suerte","Bonne chance","Viel Glück","행운을 빌어요","幸運を","Удачи"],
+["Love You","Te quiero","Je t'aime","Ich liebe dich","사랑해요","大好き","Люблю тебя"],
+["Couples","Parejas","Couples","Paare","커플","カップル","Для пар"],
+["For Mom & Dad","Para mamá y papá","Pour maman et papa","Für Mama & Papa","엄마 아빠에게","お母さん・お父さんへ","Для мамы и папы"],
+["For Grandparents","Para abuelos","Pour les grands-parents","Für Großeltern","조부모님에게","おじいちゃん・おばあちゃんへ","Для бабушки и дедушки"],
+["For Best Friends","Para mejores amigos","Pour les meilleurs amis","Für beste Freunde","가장 친한 친구에게","親友へ","Для лучших друзей"],
+["For Coworkers","Para compañeros","Pour les collègues","Für Kollegen","동료에게","同僚へ","Для коллег"],
+["Pick a design","Elige un diseño","Choisissez un design","Design auswählen","디자인 선택","デザインを選ぶ","Выберите дизайн"],
+["All designs","Todos","Tous","Alle Designs","전체 디자인","すべてのデザイン","Все дизайны"],
+["Christmas","Navidad","Noël","Weihnachten","크리스마스","クリスマス","Рождество"],
+["New Year","Año Nuevo","Nouvel An","Neujahr","새해","新年","Новый год"],
+["Boxing Day & Summer","Boxing Day y verano","Lendemain de Noël & été","Boxing Day & Sommer","박싱데이 & 여름","ボクシングデー＆夏","День подарков и лето"],
+["Elegant","Elegante","Élégant","Elegant","우아한","エレガント","Элегантные"],
+["Birthday & more","Cumpleaños y más","Anniversaire et plus","Geburtstag & mehr","생일 등","誕生日など","День рождения и другое"],
+["FREE","GRATIS","GRATUIT","KOSTENLOS","무료","無料","БЕСПЛАТНО"],
+["Tell us about them","Cuéntanos sobre esa persona","Parlez-nous de cette personne","Erzählen Sie uns von der Person","받는 분에 대해 알려주세요","相手について教えてください","Расскажите о получателе"],
+["Occasion","Ocasión","Occasion","Anlass","기념일","きっかけ","Повод"],
+["Happy Holidays","Felices Fiestas","Joyeuses Fêtes","Schöne Feiertage","행복한 연휴","素敵なホリデーを","С праздниками"],
+["Who is the recipient to you?","¿Quién es para ti?","Qui est cette personne pour vous ?","Wer ist die Person für Sie?","받는 분은 누구인가요?","相手はあなたにとって誰ですか？","Кто получатель для вас?"],
+["Tone","Tono","Ton","Ton","톤","トーン","Тон"],
+["Funny","Divertido","Drôle","Lustig","재미있게","面白く","Весёлый"],
+["Sweet","Dulce","Doux","Herzlich","따뜻하게","温かく","Тёплый"],
+["Formal","Formal","Formel","Formell","격식 있게","丁寧に","Официальный"],
+["Short","Corto","Court","Kurz","짧게","短く","Короткий"],
+["Recipient's name","Nombre de quien recibe","Nom du destinataire","Name des Empfängers","받는 분 이름","相手の名前","Имя получателя"],
+["Sender's name (your name)","Tu nombre (remitente)","Votre nom (expéditeur)","Ihr Name (Absender)","보내는 분 이름 (내 이름)","あなたの名前（差出人）","Ваше имя (отправитель)"],
+["Card language","Idioma de la tarjeta","Langue de la carte","Kartensprache","카드 언어","カードの言語","Язык открытки"],
+["Anything special you want to say?","¿Algo especial que decir?","Quelque chose de spécial à dire ?","Etwas Besonderes zu sagen?","특별히 전할 말이 있나요?","特別に伝えたいことは？","Что-то особенное хотите сказать?"],
+["optional","opcional","facultatif","optional","선택 사항","任意","необязательно"],
+["Your message — edit it freely","Tu mensaje: edítalo libremente","Votre message — modifiez-le librement","Ihre Nachricht — frei bearbeiten","메시지 — 자유롭게 수정하세요","メッセージ — 自由に編集できます","Ваше сообщение — редактируйте свободно"],
+["Greeting on the card","Saludo en la tarjeta","Message sur la carte","Gruß auf der Karte","카드 인사말","カードの挨拶","Поздравление на открытке"],
+["Sign it from your pet","Firma de tu mascota","Signé par votre animal","Von Ihrem Haustier signiert","반려동물 이름으로 서명","ペットから署名","Подпись от питомца"],
+["Mother","Madre","Mère","Mutter","어머니","母","Мама"],
+["Father","Padre","Père","Vater","아버지","父","Папа"],
+["Sister","Hermana","Sœur","Schwester","자매","姉妹","Сестра"],
+["Brother","Hermano","Frère","Bruder","형제","兄弟","Брат"],
+["Friend","Amigo/a","Ami(e)","Freund/in","친구","友達","Друг"],
+["Best friend","Mejor amigo/a","Meilleur(e) ami(e)","Beste/r Freund/in","가장 친한 친구","親友","Лучший друг"],
+["Partner / Husband / Wife","Pareja / esposo / esposa","Partenaire / mari / femme","Partner / Ehemann / Ehefrau","파트너 / 남편 / 아내","パートナー／夫／妻","Партнёр / муж / жена"],
+["Boss","Jefe/a","Patron(ne)","Chef/in","상사","上司","Начальник"],
+["Coworker","Compañero/a","Collègue","Kollege/Kollegin","동료","同僚","Коллега"],
+["Teacher","Profesor/a","Enseignant(e)","Lehrer/in","선생님","先生","Учитель"],
+["Grandparents","Abuelos","Grands-parents","Großeltern","조부모님","祖父母","Бабушка и дедушка"],
+["Child","Hijo/a","Enfant","Kind","아이","子ども","Ребёнок"],
+["Neighbor","Vecino/a","Voisin(e)","Nachbar/in","이웃","ご近所さん","Сосед"],
+["Client","Cliente","Client(e)","Kunde/Kundin","고객","お客様","Клиент"],
+["Style the message","Estilo del mensaje","Style du message","Nachricht gestalten","메시지 스타일","メッセージのスタイル","Стиль сообщения"],
+["Choose a lettering style and a colour.","Elige un estilo de letra y un color.","Choisissez une écriture et une couleur.","Schriftstil und Farbe wählen.","글꼴 스타일과 색상을 선택하세요.","文字スタイルと色を選んでください。","Выберите шрифт и цвет."],
+["Message colour","Color del mensaje","Couleur du message","Nachrichtenfarbe","메시지 색상","メッセージの色","Цвет сообщения"],
+["Card frame style","Marco de la tarjeta","Cadre de la carte","Kartenrahmen","카드 프레임 스타일","カードのフレーム","Рамка открытки"],
+["No frame","Sin marco","Sans cadre","Kein Rahmen","프레임 없음","フレームなし","Без рамки"],
+["Classic (free)","Clásico (gratis)","Classique (gratuit)","Klassisch (kostenlos)","클래식 (무료)","クラシック（無料）","Классическая (бесплатно)"],
+["Confetti (free)","Confeti (gratis)","Confettis (gratuit)","Konfetti (kostenlos)","컨페티 (무료)","紙吹雪（無料）","Конфетти (бесплатно)"],
+["Golden","Dorado","Doré","Golden","골든","ゴールド","Золотая"],
+["Hearts","Corazones","Cœurs","Herzen","하트","ハート","Сердечки"],
+["Premium animation studio","Estudio de animación Premium","Studio d'animation Premium","Premium-Animationsstudio","프리미엄 애니메이션 스튜디오","プレミアムアニメーションスタジオ","Студия анимации Premium"],
+["Custom animation","Animación personalizada","Animation personnalisée","Eigene Animation","맞춤 애니메이션","カスタムアニメーション","Своя анимация"],
+["Light (free)","Suave (gratis)","Légère (gratuite)","Leicht (kostenlos)","가볍게 (무료)","ライト（無料）","Лёгкая (бесплатно)"],
+["Snowfall","Nevada","Neige","Schneefall","눈 내리기","雪","Снегопад"],
+["Fireworks","Fuegos artificiales","Feux d'artifice","Feuerwerk","불꽃놀이","花火","Фейерверк"],
+["Stars","Estrellas","Étoiles","Sterne","별","星","Звёзды"],
+["Confetti","Confeti","Confettis","Konfetti","컨페티","紙吹雪","Конфетти"],
+["3D card style","Estilo 3D","Style 3D","3D-Kartenstil","3D 카드 스타일","3Dカードスタイル","3D-стиль открытки"],
+["Flat (free)","Plano (gratis)","Plat (gratuit)","Flach (kostenlos)","평면 (무료)","フラット（無料）","Плоская (бесплатно)"],
+["3D tilt","Inclinación 3D","Inclinaison 3D","3D-Neigung","3D 기울이기","3Dチルト","3D-наклон"],
+["3D flip","Giro 3D","Retournement 3D","3D-Drehung","3D 뒤집기","3Dフリップ","3D-переворот"],
+["Floating","Flotante","Flottant","Schwebend","떠다니기","フローティング","Парящая"],
+["Animate the sender's name","Anima tu nombre","Animez votre nom","Absendernamen animieren","보내는 분 이름 애니메이션","差出人の名前をアニメーション","Анимировать имя отправителя"],
+["Back to a free card","Volver a tarjeta gratis","Retour à une carte gratuite","Zurück zur kostenlosen Karte","무료 카드로 돌아가기","無料カードに戻る","Вернуться к бесплатной открытке"],
+["Card","Tarjeta","Carte","Karte","카드","カード","Открытка"],
+["Feed post","Publicación","Publication","Feed-Beitrag","피드 게시물","フィード投稿","Пост в ленту"],
+["Story / Status","Historia / Estado","Story / Statut","Story / Status","스토리 / 상태","ストーリー／ステータス","Сторис / статус"],
+["Download card (PNG)","Descargar tarjeta (PNG)","Télécharger la carte (PNG)","Karte herunterladen (PNG)","카드 다운로드 (PNG)","カードをダウンロード（PNG）","Скачать открытку (PNG)"],
+["Share card image","Compartir imagen","Partager l'image","Kartenbild teilen","카드 이미지 공유","カード画像を共有","Поделиться изображением"],
+["Voice message","Mensaje de voz","Message vocal","Sprachnachricht","음성 메시지","音声メッセージ","Голосовое сообщение"],
+["Video message","Mensaje de video","Message vidéo","Videonachricht","영상 메시지","動画メッセージ","Видео сообщение"],
+["Post on X","Publicar en X","Publier sur X","Auf X posten","X에 게시","Xに投稿","Опубликовать в X"],
+["Copy message","Copiar mensaje","Copier le message","Nachricht kopieren","메시지 복사","メッセージをコピー","Копировать сообщение"],
+["Love this design?","¿Te gusta este diseño?","Vous aimez ce design ?","Gefällt Ihnen dieses Design?","이 디자인이 마음에 드나요?","このデザインが好きですか？","Нравится этот дизайн?"],
+["Shop on Redbubble","Comprar en Redbubble","Boutique Redbubble","Bei Redbubble shoppen","Redbubble에서 쇼핑","Redbubbleで購入","Магазин на Redbubble"],
+["Shop on Spreadshirt","Comprar en Spreadshirt","Boutique Spreadshirt","Bei Spreadshirt shoppen","Spreadshirt에서 쇼핑","Spreadshirtで購入","Магазин на Spreadshirt"],
+["1. Pick & personalise","1. Elige y personaliza","1. Choisissez et personnalisez","1. Auswählen & personalisieren","1. 선택하고 꾸미기","1. 選んでカスタマイズ","1. Выберите и персонализируйте"],
+["2. Download or share","2. Descarga o comparte","2. Téléchargez ou partagez","2. Herunterladen oder teilen","2. 다운로드 또는 공유","2. ダウンロードまたは共有","2. Скачайте или поделитесь"],
+["3. Make their day","3. Haz su día especial","3. Illuminez leur journée","3. Machen Sie ihren Tag besonders","3. 기쁜 하루 선물하기","3. 相手の一日を特別に","3. Сделайте их день особенным"],
+["Happy senders, happy inboxes","Remitentes felices, bandejas felices","Expéditeurs heureux, boîtes heureuses","Glückliche Absender, glückliche Postfächer","행복한 보낸 사람, 행복한 받은 편지함","幸せな送信者、幸せな受信箱","Счастливые отправители — счастливые получатели"],
+["For Mom or Dad, far away","Para mamá o papá, lejos","Pour maman ou papa, au loin","Für Mama oder Papa in der Ferne","멀리 있는 엄마 아빠에게","遠くのお母さん・お父さんへ","Для мамы или папы вдалеке"],
+["For a best friend","Para un mejor amigo","Pour un meilleur ami","Für einen besten Freund","가장 친한 친구에게","親友へ","Для лучшего друга"],
+["For grandparents & family","Para abuelos y familia","Pour les grands-parents et la famille","Für Großeltern & Familie","조부모님과 가족에게","祖父母と家族へ","Для бабушки, дедушки и семьи"],
+["Kids & family","Niños y familia","Enfants et famille","Kinder & Familie","어린이와 가족","子どもと家族","Дети и семья"],
+["Teens & students","Adolescentes y estudiantes","Ados et étudiants","Teens & Studierende","청소년과 학생","ティーンと学生","Подростки и студенты"],
+["Adults & work","Adultos y trabajo","Adultes et travail","Erwachsene & Arbeit","성인과 직장","大人と仕事","Взрослые и работа"],
+["Seniors","Personas mayores","Seniors","Senioren","어르신","シニア","Старшее поколение"],
+["Download PNG","Descargar PNG","Télécharger PNG","PNG herunterladen","PNG 다운로드","PNGダウンロード","Скачать PNG"],
+["Free cards, and a little extra sparkle","Tarjetas gratis y un poco de brillo extra","Cartes gratuites et un peu de magie en plus","Kostenlose Karten und etwas Extra-Glanz","무료 카드, 그리고 반짝이는 특별함","無料カードと、ちょっとした特別感","Бесплатные открытки и немного волшебства"],
+["Free","Gratis","Gratuit","Kostenlos","무료","無料","Бесплатно"],
+["forever","para siempre","pour toujours","für immer","영원히","ずっと","навсегда"],
+["Make a free card","Crear tarjeta gratis","Créer une carte gratuite","Kostenlose Karte erstellen","무료 카드 만들기","無料カードを作る","Создать бесплатную открытку"],
+["per card","por tarjeta","par carte","pro Karte","카드당","1枚あたり","за открытку"],
+["Get Premium — $2.99","Obtener Premium — $2.99","Obtenir Premium — 2,99 $","Premium holen — 2,99 $","프리미엄 받기 — $2.99","プレミアムを入手 — $2.99","Получить Premium — $2.99"],
+["Copy PayPal email","Copiar correo de PayPal","Copier l'e-mail PayPal","PayPal-E-Mail kopieren","PayPal 이메일 복사","PayPalメールをコピー","Копировать e-mail PayPal"],
+["Scan to tip us on PayPal","Escanea para apoyarnos en PayPal","Scannez pour nous soutenir sur PayPal","Scannen, um uns per PayPal zu unterstützen","PayPal 후원을 위해 스캔하세요","PayPalで応援するにはスキャン","Отсканируйте, чтобы поддержать нас в PayPal"],
+["Christmas & New Year card maker FAQ","Preguntas frecuentes","FAQ cartes de Noël et du Nouvel An","FAQ zum Karten-Ersteller","크리스마스 & 새해 카드 FAQ","クリスマス＆新年カードFAQ","Вопросы о создателе открыток"],
+["About MoodLoop Cards","Sobre MoodLoop Cards","À propos de MoodLoop Cards","Über MoodLoop Cards","MoodLoop Cards 소개","MoodLoop Cardsについて","О MoodLoop Cards"],
+["Christmas & New Year message ideas","Ideas de mensajes navideños","Idées de messages de Noël et du Nouvel An","Nachrichtenideen für Weihnachten & Neujahr","크리스마스 & 새해 메시지 아이디어","クリスマス＆新年のメッセージ案","Идеи сообщений к Рождеству и Новому году"],
+["Privacy, pricing & help","Privacidad, precios y ayuda","Confidentialité, prix et aide","Datenschutz, Preise & Hilfe","개인정보, 가격 및 도움말","プライバシー・料金・ヘルプ","Конфиденциальность, цены и помощь"],
+["More MoodLoop goodies","Más productos MoodLoop","Plus de produits MoodLoop","Mehr von MoodLoop","더 많은 MoodLoop 상품","MoodLoopグッズをもっと","Ещё товары MoodLoop"],
+["Make a card","Crear una tarjeta","Créer une carte","Karte erstellen","카드 만들기","カードを作る","Создать открытку"],
+["Free card maker","Creador gratuito","Créateur gratuit","Kostenloser Karten-Ersteller","무료 카드 만들기","無料カード作成","Бесплатный создатель открыток"],
+["Free vs Premium","Gratis vs Premium","Gratuit vs Premium","Kostenlos vs. Premium","무료 vs 프리미엄","無料 vs プレミアム","Бесплатно и Premium"],
+["Card FAQ","Preguntas frecuentes","FAQ des cartes","Karten-FAQ","카드 FAQ","カードFAQ","Вопросы об открытках"],
+["Blog","Blog","Blog","Blog","블로그","ブログ","Блог"],
+["Privacy & help","Privacidad y ayuda","Confidentialité et aide","Datenschutz & Hilfe","개인정보 및 도움말","プライバシーとヘルプ","Конфиденциальность и помощь"],
+["Shops & support","Tiendas y apoyo","Boutiques et soutien","Shops & Support","상점 및 후원","ショップとサポート","Магазины и поддержка"],
+["Your card is ready!","¡Tu tarjeta está lista!","Votre carte est prête !","Ihre Karte ist fertig!","카드가 준비됐어요!","カードができました！","Ваша открытка готова!"],
+["Make another card","Crear otra tarjeta","Créer une autre carte","Noch eine Karte erstellen","다른 카드 만들기","もう1枚作る","Создать ещё открытку"],
+["I have paid","Ya pagué","J'ai payé","Ich habe bezahlt","결제했어요","支払いました","Я оплатил(а)"],
+["Keep previewing / use a free card","Seguir viendo / usar tarjeta gratis","Continuer / carte gratuite","Weiter ansehen / kostenlose Karte","계속 보기 / 무료 카드 사용","プレビュー続行／無料カードを使う","Продолжить просмотр / бесплатная открытка"],
+["e.g. See you at Christmas dinner on Sunday!","ej. ¡Nos vemos en la cena de Navidad el domingo!","ex. À dimanche pour le dîner de Noël !","z. B. Bis Sonntag beim Weihnachtsessen!","예: 일요일 크리스마스 저녁에 봐요!","例：日曜のクリスマスディナーで会いましょう！","напр. Увидимся в воскресенье за рождественским ужином!"],
+["Make a personalised Christmas or New Year greeting card online in 1 minute. Start with 2 free designs, or preview Premium: all designs, custom animation, 3D card styles, your sender name animated into the card, a voice message and a video message — in English, Spanish, French, German, Korean, Japanese or Russian. Payment stays on this page.",
+ "Crea una tarjeta personalizada de Navidad o Año Nuevo en 1 minuto. Empieza con 2 diseños gratis o prueba Premium: todos los diseños, animación, estilos 3D, tu nombre animado, mensaje de voz y video, en 7 idiomas. El pago se hace en esta página.",
+ "Créez une carte de Noël ou du Nouvel An personnalisée en 1 minute. Commencez avec 2 designs gratuits ou essayez Premium : tous les designs, animation, styles 3D, votre nom animé, message vocal et vidéo, en 7 langues. Le paiement reste sur cette page.",
+ "Erstellen Sie in 1 Minute eine persönliche Weihnachts- oder Neujahrskarte. Starten Sie mit 2 kostenlosen Designs oder testen Sie Premium: alle Designs, Animation, 3D-Stile, Ihr animierter Name, Sprach- und Videonachricht, in 7 Sprachen. Die Zahlung bleibt auf dieser Seite.",
+ "1분 만에 나만의 크리스마스·새해 카드를 만드세요. 무료 디자인 2개로 시작하거나 프리미엄을 미리 보세요: 모든 디자인, 애니메이션, 3D 스타일, 이름 애니메이션, 음성·영상 메시지, 7개 언어. 결제는 이 페이지에서 합니다.",
+ "1分でオリジナルのクリスマス・年賀カードを作成。無料デザイン2種から始めるか、プレミアムをプレビュー：全デザイン、アニメーション、3Dスタイル、名前アニメーション、音声・動画メッセージ、7言語対応。支払いはこのページで完結します。",
+ "Создайте персональную рождественскую или новогоднюю открытку за 1 минуту. Начните с 2 бесплатных дизайнов или попробуйте Premium: все дизайны, анимация, 3D-стили, анимированное имя, голосовое и видео сообщение, на 7 языках. Оплата — на этой странице."],
+["Christmas cards peak Dec 20–25 and New Year wishes Dec 28–31 — send yours today.",
+ "Las tarjetas de Navidad se envían del 20 al 25 de diciembre y las de Año Nuevo del 28 al 31: envía la tuya hoy.",
+ "Les cartes de Noël culminent du 20 au 25 décembre et les vœux du Nouvel An du 28 au 31 — envoyez la vôtre aujourd'hui.",
+ "Weihnachtskarten sind vom 20.–25. Dezember am beliebtesten, Neujahrswünsche vom 28.–31. — senden Sie Ihre heute.",
+ "크리스마스 카드는 12월 20–25일, 새해 인사는 12월 28–31일이 절정이에요 — 오늘 보내세요.",
+ "クリスマスカードは12月20〜25日、新年の挨拶は12月28〜31日がピーク — 今日送りましょう。",
+ "Рождественские открытки чаще всего отправляют 20–25 декабря, новогодние — 28–31 декабря. Отправьте свою сегодня."],
+["Your card is animated — watch the preview! Free cards download as a PNG picture. Premium adds richer particle animation, a voice message and a video message of the animated card.",
+ "¡Tu tarjeta está animada, mira la vista previa! Las tarjetas gratis se descargan como imagen PNG. Premium añade más animación, mensaje de voz y video.",
+ "Votre carte est animée — regardez l'aperçu ! Les cartes gratuites se téléchargent en PNG. Premium ajoute plus d'animation, un message vocal et une vidéo.",
+ "Ihre Karte ist animiert — sehen Sie sich die Vorschau an! Kostenlose Karten laden als PNG herunter. Premium bietet mehr Animation, Sprach- und Videonachricht.",
+ "카드에 애니메이션이 있어요 — 미리보기를 보세요! 무료 카드는 PNG 이미지로 다운로드됩니다. 프리미엄은 더 풍부한 애니메이션, 음성·영상 메시지를 더합니다.",
+ "カードはアニメーション付き — プレビューをご覧ください！無料カードはPNG画像でダウンロード。プレミアムでは豊かなアニメーション、音声・動画メッセージが使えます。",
+ "Ваша открытка анимирована — посмотрите предпросмотр! Бесплатные открытки скачиваются как PNG. Premium добавляет анимацию, голосовое и видео сообщение."],
+["Premium preview — this is how your card will look. Pay $2.99 on this page to unlock the download, voice and video without a watermark.",
+ "Vista previa Premium: así se verá tu tarjeta. Paga $2.99 en esta página para descargar sin marca de agua, con voz y video.",
+ "Aperçu Premium — voici votre carte. Payez 2,99 $ sur cette page pour télécharger sans filigrane, avec voix et vidéo.",
+ "Premium-Vorschau — so sieht Ihre Karte aus. Zahlen Sie 2,99 $ auf dieser Seite für Download, Stimme und Video ohne Wasserzeichen.",
+ "프리미엄 미리보기 — 카드가 이렇게 보입니다. 이 페이지에서 $2.99를 결제하면 워터마크 없이 다운로드, 음성, 영상을 사용할 수 있어요.",
+ "プレミアムプレビュー — カードはこのように見えます。このページで$2.99を支払うと、透かしなしダウンロード、音声、動画が使えます。",
+ "Предпросмотр Premium — так будет выглядеть открытка. Оплатите $2.99 на этой странице, чтобы скачать без водяного знака, с голосом и видео."],
+["A forwarded picture is easy to forget. A card with their name, your words and a little animation feels personal — whoever you are sending it to, and whatever your age.",
+ "Una imagen reenviada se olvida fácil. Una tarjeta con su nombre, tus palabras y animación se siente personal, para quien sea y a cualquier edad.",
+ "Une image transférée s'oublie vite. Une carte avec leur nom, vos mots et une animation semble personnelle, pour tous et à tout âge.",
+ "Ein weitergeleitetes Bild vergisst man leicht. Eine Karte mit ihrem Namen, Ihren Worten und Animation wirkt persönlich — für jeden und in jedem Alter.",
+ "전달받은 사진은 쉽게 잊혀요. 이름과 내 말, 애니메이션이 담긴 카드는 누구에게든, 어떤 나이든 특별하게 느껴집니다.",
+ "転送された画像は忘れられがち。名前とあなたの言葉、アニメーション入りのカードは、誰にでも、どの年齢でも特別に感じられます。",
+ "Пересланную картинку легко забыть. Открытка с именем, вашими словами и анимацией ощущается личной — для любого человека и возраста."],
+["Premium — $2.99","Premium — $2.99","Premium — 2,99 $","Premium — 2,99 $","프리미엄 — $2.99","プレミアム — $2.99","Premium — $2.99"]
+
+];
+var I18N={es:{},fr:{},de:{},ko:{},ja:{},ru:{}};
+var I18N_LANGS=["es","fr","de","ko","ja","ru"];
+I18N_ROWS.forEach(function(r){I18N_LANGS.forEach(function(l,i){I18N[l][r[0]]=r[i+1];});});
+var TITLES={en:"MoodLoop Cards — Free Christmas Card Maker & New Year Cards 2027",
+ es:"MoodLoop Cards — Tarjetas de Navidad y Año Nuevo 2027",
+ fr:"MoodLoop Cards — Cartes de Noël et du Nouvel An 2027",
+ de:"MoodLoop Cards — Weihnachts- und Neujahrskarten 2027",
+ ko:"MoodLoop Cards — 크리스마스 & 2027 새해 카드",
+ ja:"MoodLoop Cards — クリスマス＆2027年賀カード",
+ ru:"MoodLoop Cards — Рождественские и новогодние открытки 2027"};
+function tr(s){
+  if(typeof UI_LANG==="undefined"||UI_LANG==="en"||typeof I18N==="undefined")return s;
+  var m=I18N[UI_LANG];return (m&&m[s])||s;
+}
+var origText=new Map(),origAttr=new Map();
+function translateDom(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;
+    if(p.closest("[data-no-i18n],script,style,textarea,#options"))return NodeFilter.FILTER_REJECT;
+    if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(!origText.has(n))origText.set(n,n.nodeValue);
+    var orig=origText.get(n);
+    n.nodeValue=orig.match(/^\s*/)[0]+tr(orig.trim())+orig.match(/\s*$/)[0];
+  });
+  document.querySelectorAll("input[placeholder]").forEach(function(el){
+    if(el.closest("[data-no-i18n]"))return;
+    if(!origAttr.has(el))origAttr.set(el,el.getAttribute("placeholder"));
+    el.setAttribute("placeholder",tr(origAttr.get(el)));
+  });
+}
+function applyCardLang(lang){
+  state.lang=lang;
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false");});
+  document.getElementById("generate").textContent=GEN_LABEL[lang];
+  if(!state.msgDirty){
+    msgEl.value=(PRESETS[lang][state.design.cat]||PRESETS[lang].christmas)[1].text;
+    updateCount();
+  }
+  renderPresets();renderGreetings();renderOptions();drawCard();
+}
+function setUiLang(lang,syncCard){
+  if(["en","es","fr","de","ko","ja","ru"].indexOf(lang)<0)lang="en";
+  UI_LANG=lang;
+  document.documentElement.lang=lang;
+  document.title=TITLES[lang]||TITLES.en;
+  var sel=document.getElementById("uiLang");if(sel)sel.value=lang;
+  if(syncCard!==false&&state.lang!==lang)applyCardLang(lang);
+  translateDom();
+  if(typeof updateChatLang==="function")updateChatLang();
+  var dl=document.getElementById("dlLabel");
+  if(dl)dl.textContent=premiumLocked()?tr("Premium — $2.99"):tr("Download card (PNG)");
+}
+
+
+/* ---------- Help chat (instant answers on this page) ---------- */
+var CHAT={
+en:{fab:"Help chat",sub:"Instant answers · no sign-up",ph:"Ask about cards, price, WhatsApp…",send:"Send",
+ hello:"Hi! I am the MoodLoop Helper. Ask me about free cards, Premium, WhatsApp sharing, sizes, languages or message ideas — or tap a topic below.",
+ chips:["Free cards","Premium price","Send on WhatsApp","Message ideas","Birthday cards"],
+ free:"Two designs are free: Santa Cat and Stay Positive Rainbow. Pick one, add names and a message, then download the PNG — no sign-up.",
+ premium:"Premium is $2.99 per card, paid right on this page. It unlocks all 24 designs, custom and 3D animation, golden/hearts frames, voice and video messages, and no watermark.",
+ whatsapp:"Tap “Share card image” to send the picture itself, or download the PNG and attach it in WhatsApp. The Story / Status size (1080 × 1920) fits WhatsApp Status.",
+ download:"Choose a size under the preview, then tap Download. Free cards download as a PNG picture straight away.",
+ message:"Tell me who it is for in step 2, pick a tone, and tap Generate — I will write 3 personal messages in your language. Ready-made messages are free to use.",
+ voice:"Voice and video messages are Premium. The voice reads your greeting aloud in your chosen language, and the video downloads your animated card to send in chat apps.",
+ sizes:"Three sizes: Card (1080 × 1350), Feed post (1080 × 1080) and Story / Status (1080 × 1920).",
+ language:"This page opens in your browser language — English, Spanish, French, German, Korean, Japanese or Russian. Change it any time with the Language menu at the top.",
+ birthday:"Yes! Birthday, thank-you, good-luck and love designs are under “Birthday & more” in the design filter — for kids, teens, adults and seniors.",
+ ages:"Cards are made for everyone: cute animals for kids, funny shareable designs for teens, elegant cards for work and partners, and clear warm wishes for grandparents.",
+ thanks:"You are very welcome! Happy card-making.",
+ help:"For payment questions, use the PayPal email in the Support section. The owner confirms Premium by sender name and transaction ID in PayPal.",
+ def:"I can help with free cards, Premium price, WhatsApp sharing, download sizes, languages, birthday designs and message ideas. Try one of the topics below.",
+ actFree:"Make a free card",actPremium:"See Premium",actMaker:"Open card maker",actGen:"Generate messages",actBirthday:"See birthday design"},
+es:{fab:"Chat de ayuda",sub:"Respuestas instantáneas · sin registro",ph:"Pregunta sobre tarjetas, precio, WhatsApp…",send:"Enviar",
+ hello:"¡Hola! Soy el asistente de MoodLoop. Pregúntame por tarjetas gratis, Premium, WhatsApp, tamaños, idiomas o ideas de mensajes.",
+ chips:["Tarjetas gratis","Precio Premium","Enviar por WhatsApp","Ideas de mensajes","Tarjetas de cumpleaños"],
+ free:"Dos diseños son gratis: Santa Cat y Stay Positive Rainbow. Elige uno, añade nombres y mensaje, y descarga el PNG, sin registro.",
+ premium:"Premium cuesta $2.99 por tarjeta, pagado en esta página. Desbloquea los 24 diseños, animación y 3D, marcos dorado/corazones, voz y video, sin marca de agua.",
+ whatsapp:"Toca «Compartir imagen» o descarga el PNG y adjúntalo en WhatsApp. El tamaño Historia/Estado (1080 × 1920) encaja en WhatsApp.",
+ download:"Elige un tamaño bajo la vista previa y toca Descargar. Las tarjetas gratis se descargan como PNG al instante.",
+ message:"En el paso 2 dime para quién es, elige un tono y toca Generar: escribiré 3 mensajes personales en tu idioma.",
+ voice:"La voz y el video son Premium. La voz lee tu saludo en tu idioma y el video descarga tu tarjeta animada.",
+ sizes:"Tres tamaños: Tarjeta (1080 × 1350), Publicación (1080 × 1080) e Historia/Estado (1080 × 1920).",
+ language:"Esta página se abre en el idioma de tu navegador. Cámbialo cuando quieras con el menú Idioma arriba.",
+ birthday:"¡Sí! Cumpleaños, gracias, buena suerte y amor están en «Cumpleaños y más», para todas las edades.",
+ ages:"Tarjetas para todos: animales tiernos para niños, diseños divertidos para jóvenes, elegantes para trabajo y pareja, y deseos claros para abuelos.",
+ thanks:"¡De nada! Feliz creación de tarjetas.",
+ help:"Para pagos, usa el correo de PayPal en la sección de apoyo. El propietario confirma Premium por nombre e ID de transacción.",
+ def:"Puedo ayudar con tarjetas gratis, precio Premium, WhatsApp, tamaños, idiomas, cumpleaños e ideas de mensajes.",
+ actFree:"Crear tarjeta gratis",actPremium:"Ver Premium",actMaker:"Abrir creador",actGen:"Generar mensajes",actBirthday:"Ver diseño de cumpleaños"},
+fr:{fab:"Chat d'aide",sub:"Réponses instantanées · sans inscription",ph:"Demandez cartes, prix, WhatsApp…",send:"Envoyer",
+ hello:"Bonjour ! Je suis l'assistant MoodLoop. Demandez-moi les cartes gratuites, Premium, WhatsApp, les formats, les langues ou des idées de messages.",
+ chips:["Cartes gratuites","Prix Premium","Envoyer sur WhatsApp","Idées de messages","Cartes d'anniversaire"],
+ free:"Deux designs sont gratuits : Santa Cat et Stay Positive Rainbow. Choisissez, ajoutez noms et message, puis téléchargez le PNG, sans inscription.",
+ premium:"Premium coûte 2,99 $ par carte, payé sur cette page. Il débloque les 24 designs, l'animation et la 3D, les cadres doré/cœurs, la voix et la vidéo, sans filigrane.",
+ whatsapp:"Touchez « Partager l'image » ou téléchargez le PNG et joignez-le dans WhatsApp. Le format Story/Statut (1080 × 1920) convient à WhatsApp.",
+ download:"Choisissez un format sous l'aperçu, puis touchez Télécharger. Les cartes gratuites se téléchargent en PNG immédiatement.",
+ message:"À l'étape 2, dites pour qui c'est, choisissez un ton et touchez Générer : j'écrirai 3 messages personnels dans votre langue.",
+ voice:"La voix et la vidéo sont Premium. La voix lit votre message dans votre langue, la vidéo télécharge votre carte animée.",
+ sizes:"Trois formats : Carte (1080 × 1350), Publication (1080 × 1080) et Story/Statut (1080 × 1920).",
+ language:"Cette page s'ouvre dans la langue de votre navigateur. Changez-la avec le menu Langue en haut.",
+ birthday:"Oui ! Anniversaire, merci, bonne chance et amour sont dans « Anniversaire et plus », pour tous les âges.",
+ ages:"Des cartes pour tous : animaux mignons pour les enfants, designs drôles pour les ados, élégants pour le travail et les couples, vœux clairs pour les grands-parents.",
+ thanks:"Avec plaisir ! Bonne création de cartes.",
+ help:"Pour les paiements, utilisez l'e-mail PayPal dans la section soutien. Le propriétaire confirme Premium par nom et ID de transaction.",
+ def:"Je peux aider pour les cartes gratuites, le prix Premium, WhatsApp, les formats, les langues, les anniversaires et les idées de messages.",
+ actFree:"Créer une carte gratuite",actPremium:"Voir Premium",actMaker:"Ouvrir le créateur",actGen:"Générer des messages",actBirthday:"Voir le design anniversaire"},
+de:{fab:"Hilfe-Chat",sub:"Sofortige Antworten · keine Anmeldung",ph:"Fragen zu Karten, Preis, WhatsApp…",send:"Senden",
+ hello:"Hallo! Ich bin der MoodLoop-Helfer. Fragen Sie mich zu kostenlosen Karten, Premium, WhatsApp, Größen, Sprachen oder Nachrichtenideen.",
+ chips:["Kostenlose Karten","Premium-Preis","Per WhatsApp senden","Nachrichtenideen","Geburtstagskarten"],
+ free:"Zwei Designs sind kostenlos: Santa Cat und Stay Positive Rainbow. Auswählen, Namen und Nachricht hinzufügen, PNG herunterladen — ohne Anmeldung.",
+ premium:"Premium kostet 2,99 $ pro Karte, bezahlt auf dieser Seite. Alle 24 Designs, Animation und 3D, Gold-/Herzrahmen, Stimme und Video, ohne Wasserzeichen.",
+ whatsapp:"Tippen Sie auf „Kartenbild teilen“ oder laden Sie das PNG herunter und hängen Sie es in WhatsApp an. Story/Status (1080 × 1920) passt zu WhatsApp.",
+ download:"Größe unter der Vorschau wählen und auf Herunterladen tippen. Kostenlose Karten laden sofort als PNG herunter.",
+ message:"In Schritt 2 angeben, für wen die Karte ist, Ton wählen und Generieren tippen — ich schreibe 3 persönliche Nachrichten in Ihrer Sprache.",
+ voice:"Stimme und Video sind Premium. Die Stimme liest Ihren Gruß in Ihrer Sprache vor, das Video lädt Ihre animierte Karte herunter.",
+ sizes:"Drei Größen: Karte (1080 × 1350), Feed-Beitrag (1080 × 1080) und Story/Status (1080 × 1920).",
+ language:"Diese Seite öffnet sich in Ihrer Browsersprache. Ändern Sie sie jederzeit über das Sprachmenü oben.",
+ birthday:"Ja! Geburtstag, Danke, Viel Glück und Liebe finden Sie unter „Geburtstag & mehr“ — für alle Altersgruppen.",
+ ages:"Karten für alle: niedliche Tiere für Kinder, lustige Designs für Teens, elegante Karten für Arbeit und Partner, klare Wünsche für Großeltern.",
+ thanks:"Sehr gern! Viel Freude beim Kartenmachen.",
+ help:"Bei Zahlungsfragen nutzen Sie die PayPal-E-Mail im Support-Bereich. Der Inhaber bestätigt Premium per Name und Transaktions-ID.",
+ def:"Ich helfe bei kostenlosen Karten, Premium-Preis, WhatsApp, Größen, Sprachen, Geburtstag und Nachrichtenideen.",
+ actFree:"Kostenlose Karte erstellen",actPremium:"Premium ansehen",actMaker:"Karten-Ersteller öffnen",actGen:"Nachrichten erstellen",actBirthday:"Geburtstagsdesign ansehen"},
+ko:{fab:"도움 채팅",sub:"즉시 답변 · 가입 불필요",ph:"카드, 가격, WhatsApp에 대해 물어보세요…",send:"보내기",
+ hello:"안녕하세요! MoodLoop 도우미입니다. 무료 카드, 프리미엄, WhatsApp 공유, 크기, 언어, 메시지 아이디어를 물어보세요.",
+ chips:["무료 카드","프리미엄 가격","WhatsApp으로 보내기","메시지 아이디어","생일 카드"],
+ free:"무료 디자인은 Santa Cat과 Stay Positive Rainbow 2개입니다. 선택하고 이름과 메시지를 넣은 뒤 PNG를 다운로드하세요. 가입은 필요 없습니다.",
+ premium:"프리미엄은 카드당 $2.99이며 이 페이지에서 결제합니다. 디자인 24개, 애니메이션·3D, 골든/하트 프레임, 음성·영상, 워터마크 없음이 열립니다.",
+ whatsapp:"“카드 이미지 공유”를 누르거나 PNG를 다운로드해 WhatsApp에 첨부하세요. 스토리/상태 크기(1080 × 1920)가 WhatsApp에 맞습니다.",
+ download:"미리보기 아래에서 크기를 고르고 다운로드를 누르세요. 무료 카드는 PNG로 바로 다운로드됩니다.",
+ message:"2단계에서 받는 분과 톤을 고르고 생성 버튼을 누르면, 선택한 언어로 개인 메시지 3개를 써드립니다.",
+ voice:"음성과 영상은 프리미엄입니다. 음성은 선택한 언어로 인사를 읽어주고, 영상은 애니메이션 카드를 다운로드합니다.",
+ sizes:"크기는 3가지: 카드(1080 × 1350), 피드(1080 × 1080), 스토리/상태(1080 × 1920).",
+ language:"이 페이지는 브라우저 언어로 열립니다. 상단 언어 메뉴에서 언제든 바꿀 수 있어요.",
+ birthday:"네! 생일, 감사, 행운, 사랑 디자인은 “생일 등” 필터에 있어요. 모든 연령을 위한 카드입니다.",
+ ages:"모두를 위한 카드: 어린이에게는 귀여운 동물, 청소년에게는 재미있는 디자인, 직장·파트너에게는 우아한 카드, 조부모님에게는 또렷한 인사말.",
+ thanks:"천만에요! 즐거운 카드 만들기 되세요.",
+ help:"결제 문의는 후원 섹션의 PayPal 이메일을 이용하세요. 소유자가 이름과 거래 ID로 프리미엄을 확인합니다.",
+ def:"무료 카드, 프리미엄 가격, WhatsApp, 크기, 언어, 생일 디자인, 메시지 아이디어를 도와드릴 수 있어요.",
+ actFree:"무료 카드 만들기",actPremium:"프리미엄 보기",actMaker:"카드 만들기 열기",actGen:"메시지 생성",actBirthday:"생일 디자인 보기"},
+ja:{fab:"ヘルプチャット",sub:"即時回答・登録不要",ph:"カード、料金、WhatsAppについて質問…",send:"送信",
+ hello:"こんにちは！MoodLoopヘルパーです。無料カード、プレミアム、WhatsApp共有、サイズ、言語、メッセージ案について聞いてください。",
+ chips:["無料カード","プレミアム料金","WhatsAppで送る","メッセージ案","誕生日カード"],
+ free:"無料デザインはSanta CatとStay Positive Rainbowの2種。選んで名前とメッセージを入れ、PNGをダウンロード。登録不要です。",
+ premium:"プレミアムは1枚$2.99、このページで支払います。全24デザイン、アニメーション・3D、ゴールド/ハートフレーム、音声・動画、透かしなしが使えます。",
+ whatsapp:"「カード画像を共有」をタップするか、PNGをダウンロードしてWhatsAppに添付。ストーリー/ステータス（1080 × 1920）がWhatsAppに合います。",
+ download:"プレビュー下でサイズを選び、ダウンロードをタップ。無料カードはPNGですぐダウンロードできます。",
+ message:"ステップ2で相手とトーンを選び、生成をタップすると、あなたの言語で個人メッセージを3つ書きます。",
+ voice:"音声と動画はプレミアムです。音声は選んだ言語で挨拶を読み上げ、動画はアニメーションカードをダウンロードします。",
+ sizes:"サイズは3種：カード（1080 × 1350）、フィード（1080 × 1080）、ストーリー/ステータス（1080 × 1920）。",
+ language:"このページはブラウザの言語で開きます。上部の言語メニューでいつでも変更できます。",
+ birthday:"はい！誕生日、ありがとう、幸運、愛のデザインは「誕生日など」フィルターにあります。全年齢対応です。",
+ ages:"みんなのためのカード：子どもには可愛い動物、ティーンには面白いデザイン、仕事・パートナーにはエレガント、祖父母には読みやすい挨拶。",
+ thanks:"どういたしまして！カード作りを楽しんでください。",
+ help:"支払いの質問はサポート欄のPayPalメールへ。所有者が名前と取引IDでプレミアムを確認します。",
+ def:"無料カード、プレミアム料金、WhatsApp、サイズ、言語、誕生日デザイン、メッセージ案をお手伝いできます。",
+ actFree:"無料カードを作る",actPremium:"プレミアムを見る",actMaker:"カード作成を開く",actGen:"メッセージを生成",actBirthday:"誕生日デザインを見る"},
+ru:{fab:"Чат помощи",sub:"Мгновенные ответы · без регистрации",ph:"Спросите о открытках, цене, WhatsApp…",send:"Отправить",
+ hello:"Здравствуйте! Я помощник MoodLoop. Спросите о бесплатных открытках, Premium, WhatsApp, размерах, языках или идеях сообщений.",
+ chips:["Бесплатные открытки","Цена Premium","Отправить в WhatsApp","Идеи сообщений","Открытки на день рождения"],
+ free:"Два дизайна бесплатны: Santa Cat и Stay Positive Rainbow. Выберите, добавьте имена и сообщение, скачайте PNG — без регистрации.",
+ premium:"Premium стоит $2.99 за открытку, оплата на этой странице. Все 24 дизайна, анимация и 3D, золотая рамка и сердечки, голос и видео, без водяного знака.",
+ whatsapp:"Нажмите «Поделиться изображением» или скачайте PNG и прикрепите в WhatsApp. Размер Сторис/статус (1080 × 1920) подходит для WhatsApp.",
+ download:"Выберите размер под предпросмотром и нажмите Скачать. Бесплатные открытки скачиваются как PNG сразу.",
+ message:"В шаге 2 укажите получателя и тон и нажмите Создать — я напишу 3 личных сообщения на вашем языке.",
+ voice:"Голос и видео — Premium. Голос читает поздравление на выбранном языке, видео скачивает анимированную открытку.",
+ sizes:"Три размера: Открытка (1080 × 1350), Пост (1080 × 1080) и Сторис/статус (1080 × 1920).",
+ language:"Эта страница открывается на языке вашего браузера. Изменить можно в меню Язык наверху.",
+ birthday:"Да! День рождения, спасибо, удача и любовь — в фильтре «День рождения и другое», для всех возрастов.",
+ ages:"Открытки для всех: милые животные для детей, весёлые дизайны для подростков, элегантные для работы и партнёров, понятные пожелания для бабушки и дедушки.",
+ thanks:"Пожалуйста! Приятного создания открыток.",
+ help:"По вопросам оплаты используйте e-mail PayPal в разделе поддержки. Владелец подтверждает Premium по имени и ID транзакции.",
+ def:"Помогу с бесплатными открытками, ценой Premium, WhatsApp, размерами, языками, днём рождения и идеями сообщений.",
+ actFree:"Создать бесплатную открытку",actPremium:"Смотреть Premium",actMaker:"Открыть создатель",actGen:"Создать сообщения",actBirthday:"Дизайн на день рождения"}
+};
+var chatOpened=false,chatGreeted=false;
+function chatLang(){return CHAT[UI_LANG]||CHAT.en;}
+function scrollToId(id){
+  var el=document.getElementById(id);if(!el)return;
+  el.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+}
+function addChatMsg(text,who,action){
+  var log=document.getElementById("chatLog");
+  var d=document.createElement("div");d.className="msg-b "+who;d.textContent=text;
+  if(action){
+    var b=document.createElement("button");b.type="button";b.className="act";
+    b.textContent=action.label;
+    b.addEventListener("click",action.fn);
+    d.appendChild(document.createElement("br"));d.appendChild(b);
+  }
+  log.appendChild(d);log.scrollTop=log.scrollHeight;
+  return d;
+}
+function botAnswer(key){
+  var L=chatLang(),text=L[key]||L.def,action=null;
+  if(key==="free")action={label:L.actFree,fn:function(){closeChat();scrollToId("card-maker");}};
+  else if(key==="premium")action={label:L.actPremium,fn:function(){closeChat();scrollToId("pricing");}};
+  else if(key==="whatsapp"||key==="download"||key==="sizes"||key==="voice")
+    action={label:L.actMaker,fn:function(){closeChat();scrollToId("card-maker");}};
+  else if(key==="message")action={label:L.actGen,fn:function(){
+    closeChat();state.genSeed+=1;renderOptions();scrollToId("h-words");
+    toast("3 personal messages ready — tap one to use it.");}};
+  else if(key==="birthday")action={label:L.actBirthday,fn:function(){
+    closeChat();
+    var d=DESIGNS.filter(function(x){return x.id==="birthday-cake";})[0];
+    if(d)selectDesign(d);scrollToId("card-maker");}};
+  var log=document.getElementById("chatLog");
+  var typing=document.createElement("div");
+  typing.className="msg-b bot typing";typing.setAttribute("aria-hidden","true");
+  typing.innerHTML="<i></i><i></i><i></i>";log.appendChild(typing);
+  log.scrollTop=log.scrollHeight;
+  setTimeout(function(){typing.remove();addChatMsg(text,"bot",action);},
+    reducedMotion?0:620);
+}
+function chatIntent(raw){
+  var t=" "+raw.toLowerCase()+" ";
+  var langMap=[["es",["spanish","español","espanol"]],["fr",["french","français","francais"]],
+    ["de",["german","deutsch"]],["ko",["korean","한국어"]],["ja",["japanese","日本語"]],
+    ["ru",["russian","русский"]],["en",["english"]]];
+  for(var i=0;i<langMap.length;i++){
+    for(var j=0;j<langMap[i][1].length;j++){
+      if(t.indexOf(langMap[i][1][j])>-1){setUiLang(langMap[i][0],true);return "language";}
+    }
+  }
+  if(/birthday|thank.?you|good luck|love|anniversaire|cumpleaños|geburtstag|생일|誕生日|день рождения|спасибо|ありがとう|감사/.test(t))return "birthday";
+  if(/whatsapp|share|send|enviar|envoyer|senden|보내|送る|отправить/.test(t))return "whatsapp";
+  if(/premium|price|cost|pay|precio|prix|preis|가격|料金|цена|опла/.test(t))return "premium";
+  if(/free|gratis|gratuit|kostenlos|무료|無料|бесплат/.test(t))return "free";
+  if(/voice|video|voz|voix|stimme|음성|영상|音声|動画|голос|видео/.test(t))return "voice";
+  if(/size|story|status|tamaño|format|größe|크기|サイズ|размер/.test(t))return "sizes";
+  if(/download|descargar|télécharger|herunterladen|다운로드|ダウンロード|скачать/.test(t))return "download";
+  if(/message|write|mensaje|nachricht|메시지|メッセージ|сообщен|писать/.test(t))return "message";
+  if(/language|idioma|langue|sprache|언어|言語|язык/.test(t))return "language";
+  if(/kid|teen|adult|senior|grandparent|mom|dad|family|age|niño|enfant|kinder|어린이|子ども|дет/.test(t))return "ages";
+  if(/refund|help|support|ayuda|aide|hilfe|도움|ヘルプ|помощ/.test(t))return "help";
+  if(/thank|gracias|merci|danke|고마|ありがと|спасибо/.test(t))return "thanks";
+  if(/hi|hello|hola|bonjour|hallo|안녕|こんにちは|привет/.test(t))return "hello";
+  return "def";
+}
+function updateChatLang(){
+  var L=chatLang();
+  document.getElementById("chatFabLabel").textContent=L.fab;
+  document.getElementById("chatSub").textContent=L.sub;
+  document.getElementById("chatInput").placeholder=L.ph;
+  document.getElementById("chatSend").textContent=L.send;
+  var keys=["free","premium","whatsapp","message","birthday"];
+  var box=document.getElementById("chatChips");box.innerHTML="";
+  L.chips.forEach(function(label,i){
+    var b=document.createElement("button");b.type="button";b.textContent=label;
+    b.addEventListener("click",function(){addChatMsg(label,"me");botAnswer(keys[i]);});
+    box.appendChild(b);
+  });
+}
+function openChat(){
+  var panel=document.getElementById("chatPanel");
+  panel.classList.add("show");chatOpened=true;
+  document.getElementById("chatFab").setAttribute("aria-expanded","true");
+  if(!chatGreeted){chatGreeted=true;addChatMsg(chatLang().hello,"bot");}
+  setTimeout(function(){document.getElementById("chatInput").focus();},60);
+}
+function closeChat(){
+  var panel=document.getElementById("chatPanel");
+  if(panel)panel.classList.remove("show");
+  var fab=document.getElementById("chatFab");
+  if(fab)fab.setAttribute("aria-expanded","false");
+  chatOpened=false;
+}
+document.getElementById("chatFab").addEventListener("click",function(){
+  chatOpened?closeChat():openChat();
+});
+document.getElementById("chatClose").addEventListener("click",closeChat);
+document.querySelectorAll(".openChat").forEach(function(a){
+  a.addEventListener("click",function(e){e.preventDefault();openChat();});
+});
+document.getElementById("chatForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=document.getElementById("chatInput"),text=input.value.trim();
+  if(!text)return;
+  input.value="";addChatMsg(text,"me");
+  botAnswer(chatIntent(text));
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&chatOpened)closeChat();
+});
+
+/* ---------- lively motion: ticker, reveal, counters, floating hearts ---------- */
+(function(){
+  var track=document.getElementById("tickerTrack");
+  if(track){
+    var clone=track.innerHTML;track.innerHTML=clone+clone;
+    var spans=track.querySelectorAll("span");
+    for(var i=spans.length/2;i<spans.length;i++)spans[i].setAttribute("aria-hidden","true");
+  }
+  var hero=document.querySelector(".hero");
+  if(hero&&!reducedMotion){
+    [[6,18,"#f28bb4",0],[90,12,"#12a5b4",1.4],[14,72,"#f6b73c",2.2],[86,68,"#f28bb4",.8]].forEach(function(p){
+      var s=document.createElement("span");s.className="float-heart";s.setAttribute("aria-hidden","true");
+      s.style.left=p[0]+"%";s.style.top=p[1]+"%";s.style.animationDelay=p[3]+"s";
+      s.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="'+p[2]+'"><path d="M12 21s-7.5-4.6-9.8-9C.6 8.9 2.4 5 6 5c2.2 0 3.6 1.2 6 3.4C14.4 6.2 15.8 5 18 5c3.6 0 5.4 3.9 3.8 7-2.3 4.4-9.8 9-9.8 9Z"/></svg>';
+      hero.appendChild(s);
+    });
+  }
+  var revealEls=document.querySelectorAll(".panel,.moment,.age,.price-card,.shop,.seo-card,.msg-item,.how>div,.stat");
+  if("IntersectionObserver" in window&&!reducedMotion){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+      });
+    },{threshold:.1});
+    revealEls.forEach(function(el){el.classList.add("reveal");io.observe(el);});
+    setTimeout(function(){revealEls.forEach(function(el){el.classList.add("in");});},2600);
+  }
+  var counters=document.querySelectorAll("[data-count]");
+  function runCounter(el){
+    var target=+el.dataset.count;
+    if(reducedMotion){el.textContent=target;return;}
+    var start=performance.now();
+    function step(t){
+      var p=Math.min(1,(t-start)/900);
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window){
+    var cio=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){runCounter(en.target);cio.unobserve(en.target);}
+      });
+    },{threshold:.4});
+    counters.forEach(function(el){cio.observe(el);});
+  }else counters.forEach(runCounter);
+})();
+
+/* ---------- detect visitor language and open in it ---------- */
+(function(){
+  var sel=document.getElementById("uiLang");
+  if(sel)sel.addEventListener("change",function(){setUiLang(sel.value,true);});
+  var prefs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"en"];
+  var detected="en";
+  for(var i=0;i<prefs.length;i++){
+    var code=String(prefs[i]||"").toLowerCase().slice(0,2);
+    if(["en","es","fr","de","ko","ja","ru"].indexOf(code)>-1){detected=code;break;}
+  }
+  setUiLang(detected,true);
+})();
+
 drawCard();
 if(document.fonts&&document.fonts.ready){
   document.fonts.ready.then(function(){
