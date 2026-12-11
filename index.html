@@ -2819,6 +2819,7 @@ nav a:hover,nav a:focus-visible{background-size:62% 3px}
   <section class="privacy" id="privacy" aria-labelledby="h-privacy">
     <h2 id="h-privacy">Privacy, pricing &amp; help</h2>
     <p><strong>No account, no sign-up.</strong> Your card is drawn in your own browser — the names and message you type are used to make your card picture and are not sent to us. A payment-proof screenshot you choose stays in your browser too; it is not uploaded.</p>
+    <p><strong>Visitor counter.</strong> The counter at the bottom counts each visitor once. It checks your IP address, turns it into a scrambled code (a hash) in your browser and keeps only that code to recognise a repeat visit — refreshing the page does not increase the number, and your raw IP address is not stored in the counter.</p>
     <p><strong>Clear pricing.</strong> Two designs are free to download. Premium is $2.99 per card, paid on this page by PayPal — there is no subscription and no charge after that. The owner confirms Premium payments by sender name and transaction ID in PayPal.</p>
     <p><strong>Need help?</strong> Check the <a href="#faq">card FAQ</a> above, read gift ideas on the <a href="https://moodloopco.blogspot.com" target="_blank" rel="noopener">MoodLoop blog</a>, or reach us through our <a href="https://www.pinterest.com/moodloopco/" target="_blank" rel="noopener">Pinterest</a> page. For a Premium payment question, open the Premium payment panel — payment details are shown only inside that panel.</p>
   </section>
@@ -2918,9 +2919,9 @@ nav a:hover,nav a:focus-visible{background-size:62% 3px}
       </div>
     </div>
     <div class="legal">© 2026 MoodLoop Cards (MoodLoop eCards) — free animated Christmas card maker, New Year card maker 2027, birthday, thank-you and love eCards in English, Spanish, French, German, Korean, Japanese and Russian</div>
-    <p class="visitor-count" aria-label="Site visits counter">
+    <p class="visitor-count" aria-label="Unique visitors counter">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
-      <span>Visits so far</span><b id="visitorCount">…</b>
+      <span>Visitors so far</span><b id="visitorCount" aria-live="polite">…</b>
     </p>
   </footer>
 </div>
@@ -6157,7 +6158,7 @@ var I18N_ROWS=[
 ["Make a personalised Christmas eCard with their name in 30 seconds — no sign-up, and free sending is always complete. Premium ($2.99) adds no watermark, HD video, your photo and name, music, a forever envelope link and scheduled opening.","Crea una tarjeta de Navidad personalizada con su nombre en 30 segundos, sin registro, y el envío gratis siempre es completo. Premium ($2.99) añade: sin marca de agua, video HD, tu foto y nombre, música, enlace para siempre y apertura programada.","Créez une carte de Noël personnalisée avec leur nom en 30 secondes — sans inscription, envoi gratuit toujours complet. Premium (2,99 $) ajoute : sans filigrane, vidéo HD, votre photo et nom, musique, lien permanent et ouverture programmée.","Erstellen Sie in 30 Sekunden eine persönliche Weihnachtskarte mit ihrem Namen — ohne Anmeldung, kostenloses Senden immer komplett. Premium (2,99 $): kein Wasserzeichen, HD-Video, Ihr Foto und Name, Musik, ewiger Link und geplante Öffnung.","30초 만에 이름이 들어간 크리스마스 카드를 만드세요 — 가입 불필요, 무료 전송은 항상 완전합니다. 프리미엄($2.99): 워터마크 없음, HD 영상, 사진과 이름, 음악, 영원한 링크, 예약 열기.","30秒で名前入りのクリスマスカードを作成 — 登録不要、無料送信はいつも完全。プレミアム（$2.99）：透かしなし、HD動画、写真と名前、音楽、永遠のリンク、予約オープン。","Создайте персональную рождественскую открытку с именем за 30 секунд — без регистрации, бесплатная отправка всегда полная. Premium ($2.99): без водяного знака, HD-видео, ваше фото и имя, музыка, вечная ссылка и запланированное открытие."],
 ["Your turn — send a free card back.","Tu turno: envía una tarjeta gratis de vuelta.","À vous — envoyez une carte gratuite en retour.","Sie sind dran — senden Sie eine kostenlose Karte zurück.","이제 당신 차례 — 무료 카드로 답장하세요.","あなたの番です — 無料カードをお返しに送りましょう。","Ваша очередь — отправьте бесплатную открытку в ответ."],
 ["Your next card is ready — tap Send when you are happy.","Tu siguiente tarjeta está lista: toca Enviar cuando te guste.","Votre prochaine carte est prête — touchez Envoyer quand elle vous plaît.","Ihre nächste Karte ist bereit — tippen Sie auf Senden, wenn sie gefällt.","다음 카드가 준비됐어요 — 마음에 들면 보내기를 누르세요.","次のカードができました — 気に入ったら送信をタップ。","Следующая открытка готова — нажмите Отправить, когда понравится."],
-["Visits so far","Visitas hasta ahora","Visites jusqu'\u00e0 pr\u00e9sent","Besuche bisher","\uc9c0\uae08\uae4c\uc9c0\uc758 \ubc29\ubb38","\u3053\u308c\u307e\u3067\u306e\u8a2a\u554f\u6570","\u0412\u0438\u0437\u0438\u0442\u043e\u0432 \u0432\u0441\u0435\u0433\u043e"],
+["Visitors so far","Visitantes hasta ahora","Visiteurs jusqu'à présent","Besucher bisher","지금까지의 방문자","これまでの訪問者数","Посетителей всего"],
 ["Showing","Mostrando","Affichage de","Angezeigt","\ud45c\uc2dc \uc911","\u8868\u793a\u4e2d","\u041f\u043e\u043a\u0430\u0437\u0430\u043d\u043e"],
 ["of 500 designs","de 500 dise\u00f1os","sur 500 designs","von 500 Designs","/ 500\uac1c \ub514\uc790\uc778","/ 500\u30c7\u30b6\u30a4\u30f3","\u0438\u0437 500 \u0434\u0438\u0437\u0430\u0439\u043d\u043e\u0432"],
 ["Show more designs","Ver m\u00e1s dise\u00f1os","Voir plus de designs","Mehr Designs zeigen","\ub514\uc790\uc778 \ub354 \ubcf4\uae30","\u30c7\u30b6\u30a4\u30f3\u3092\u3082\u3063\u3068\u898b\u308b","\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0435\u0449\u0451 \u0434\u0438\u0437\u0430\u0439\u043d\u044b"],
@@ -7940,37 +7941,145 @@ document.addEventListener("keydown",function(e){
 
 <script>
 "use strict";
-/* Real visit counter: Abacus free counter API (no account, CORS enabled).
-   Every page load adds one hit and shows the true returned total. */
+/* Unique visitor counter, counted by IP address — one visitor, one count.
+   How it works (Abacus free counter API, no account, CORS enabled):
+   1. The visitor's IP is looked up and turned into a one-way hash in the
+      browser, so the raw IP address is never sent to or stored in the counter.
+   2. Each IP hash gets its own counter key. If that key already exists, this
+      IP has visited before: the total is only READ, never increased, so
+      refreshing the page does not change the number.
+   3. Only a brand-new IP creates its key (first hit returns value 1) and
+      increases the total by exactly one. The value===1 check also stops two
+      tabs opened at the same moment from counting the same visitor twice.
+   If the IP cannot be checked (offline, blocked), the total is read without
+   counting — the number can never inflate from a failed check. */
 (function(){
 var el=document.getElementById("visitorCount");
 if(!el||window.__moodloopCounted)return;
 window.__moodloopCounted=true;
-var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var NS="https://abacus.jasoncameron.dev";
+var TOTAL_KEY="moodloopcards-2026/site-visitors";
+var done=false,retried=false;
+
 function show(value){
   var target=Number(value);
-  if(!isFinite(target)){el.textContent="—";return;}
+  if(!isFinite(target)){fail();return;}
+  done=true;
+  /* show the exact number at once — no count-up animation, so a refresh
+     visibly shows the same number instead of a number that climbs */
+  el.textContent=target.toLocaleString();
   el.parentElement.classList.add("counted");
-  if(reduced||target<2){el.textContent=target.toLocaleString();return;}
-  var start=performance.now(),from=Math.max(0,target-Math.min(24,target));
-  function step(now){
-    var p=Math.min(1,(now-start)/700);
-    el.textContent=Math.round(from+(target-from)*p).toLocaleString();
-    if(p<1)requestAnimationFrame(step);
+}
+function fail(){
+  if(done)return;
+  el.textContent="—";
+  if(retried)return;
+  retried=true;
+  /* one quiet retry when the connection comes back or the tab is seen again */
+  var again=function(){
+    window.removeEventListener("online",again);
+    document.removeEventListener("visibilitychange",again);
+    if(!done)countVisit();
+  };
+  window.addEventListener("online",again);
+  document.addEventListener("visibilitychange",again);
+  setTimeout(again,20000);
+}
+function req(url,ms){
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},ms||6000):null;
+  return fetch(url,{cache:"no-store",credentials:"omit",
+      signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){
+      if(timer)clearTimeout(timer);
+      return r.json().catch(function(){return {};})
+        .then(function(d){return {status:r.status,value:d&&d.value,ip:d&&d.ip};});
+    },function(err){if(timer)clearTimeout(timer);throw err;});
+}
+function delay(ms){return new Promise(function(res){setTimeout(res,ms);});}
+/* read (or, for a proven new visitor, increase) the total, with retries */
+function total(increase,triesLeft){
+  return req(NS+(increase?"/hit/":"/get/")+TOTAL_KEY)
+    .then(function(r){
+      if(r.status===200&&isFinite(Number(r.value)))show(r.value);
+      else throw new Error("counter");
+    })
+    .catch(function(){
+      if(triesLeft>0)return delay(900).then(function(){return total(increase,triesLeft-1);});
+      /* a failed increase must not be retried as a read that hides it, and a
+         failed read must never turn into an increase — just show the dash */
+      fail();
+    });
+}
+function readTotal(){return total(false,2);}
+function hashIp(ip){
+  var text="moodloopcards-2026:"+ip;
+  if(window.crypto&&crypto.subtle&&window.TextEncoder){
+    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text))
+      .then(function(buf){
+        var hex="",bytes=new Uint8Array(buf);
+        for(var i=0;i<bytes.length;i++)hex+=("0"+bytes[i].toString(16)).slice(-2);
+        return hex.slice(0,40);
+      })
+      .catch(function(){return fallbackHash(text);});
   }
-  requestAnimationFrame(step);
+  return Promise.resolve(fallbackHash(text));
+}
+function fallbackHash(text){
+  /* only for non-secure contexts without crypto.subtle */
+  var h1=0x811c9dc5,h2=0x01000193,out="",i,c;
+  for(var round=0;round<5;round++){
+    for(i=0;i<text.length;i++){
+      c=text.charCodeAt(i)+round;
+      h1=Math.imul(h1^c,0x01000193)>>>0;
+      h2=Math.imul(h2+c,0x85ebca6b)>>>0;
+    }
+    out+=("0000000"+h1.toString(16)).slice(-8);
+  }
+  return out.slice(0,40);
+}
+function lookupIp(){
+  /* IPv4 first: it stays stable for a household far longer than IPv6,
+     whose privacy addresses rotate and would recount the same visitor */
+  return req("https://api.ipify.org?format=json",5000)
+    .then(function(r){if(r.ip)return r.ip;throw new Error("ip");})
+    .catch(function(){
+      return req("https://api64.ipify.org?format=json",5000)
+        .then(function(r){return r.ip||null;})
+        .catch(function(){return null;});
+    });
 }
 function countVisit(){
-var ctrl=("AbortController" in window)?new AbortController():null;
-var timer=ctrl?setTimeout(function(){ctrl.abort();},6000):null;
-fetch("https://abacus.jasoncameron.dev/hit/moodloopcards-2026/site-visitors",
-      {cache:"no-store",signal:ctrl?ctrl.signal:undefined})
-  .then(function(r){if(!r.ok)throw new Error("counter");return r.json();})
-  .then(function(d){if(timer)clearTimeout(timer);show(d.value);})
-  .catch(function(){if(timer)clearTimeout(timer);el.textContent="—";});
+  /* bots, audit browsers and prerendered pages are shown the number
+     but never counted as visitors */
+  if(navigator.webdriver){readTotal();return;}
+  if(document.prerendering){
+    document.addEventListener("prerenderingchange",countVisit,{once:true});
+    return;
+  }
+  lookupIp().then(function(ip){
+    if(!ip){readTotal();return;}
+    return hashIp(ip).then(function(hash){
+      var key="moodloopcards-2026/ip-"+hash;
+      return req(NS+"/get/"+key).then(function(r){
+        if(r.status===200){readTotal();return;} /* seen before: refresh changes nothing */
+        if(r.status!==404)throw new Error("counter");
+        return claimNewVisitor(key);
+      }).catch(function(){
+        /* the check itself failed — claiming is still safe, because only a
+           first-ever hit (value 1) is allowed to increase the total */
+        return claimNewVisitor(key);
+      });
+    });
+  }).catch(function(){readTotal();});
 }
-if("requestIdleCallback" in window)requestIdleCallback(countVisit,{timeout:2500});
-else setTimeout(countVisit,900);
+function claimNewVisitor(key){
+  return req(NS+"/hit/"+key).then(function(r){
+    if(r.status===200&&Number(r.value)===1)total(true,2); /* genuinely new IP: +1 */
+    else readTotal(); /* another tab claimed it first, or already known */
+  }).catch(function(){readTotal();});
+}
+countVisit();
 })();
 </script>
 
