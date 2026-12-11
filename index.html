@@ -2357,7 +2357,7 @@ nav a:hover,nav a:focus-visible{background-size:62% 3px}
           <button type="button" class="template-card" data-template data-design="gingerbread" data-font="hand" data-colour="#9a6a00" data-frame="classic" data-msg="Baked with love for {to}: gingerbread hugs, cinnamon wishes and a Christmas as sweet as you."><span class="mini" style="background:linear-gradient(145deg,#7a4a24,#f6b73c);font-family:'Caveat',cursive;font-size:1.3rem">Baked With Love</span><b>Baked With Love</b><small>Premium template</small></button>
           <button type="button" class="template-card" data-template data-design="sweater" data-font="rounded" data-colour="#1d7a4f" data-frame="confetti" data-msg="Ugly sweater, beautiful human. Merry Christmas, {to} — never change."><span class="mini" style="background:linear-gradient(145deg,#14664a,#e0527f)">Ugly Sweater</span><b>Funny Sweater Party</b><small>Premium template</small></button>
           <button type="button" class="template-card" data-template data-design="midnight-clock" data-font="serif" data-colour="#9a6a00" data-frame="gold" data-msg="When the clock strikes twelve, {to}, my first wish of 2027 is already yours. Happy New Year."><span class="mini" style="background:linear-gradient(145deg,#141038,#b97a12);font-family:'Playfair Display',serif;font-style:italic">Midnight Gold</span><b>Elegant Midnight</b><small>Premium template</small></button>
-          <button type="button" class="template-card" data-template data-design="frog" data-font="hand" data-colour="#1d7a4f" data-frame="confetti" data-msg="A little frog, a big wish: Happy New Year, {to}! Leap into 2027 — I will be cheering."><span class="mini" style="background:linear-gradient(145deg,#1d9e75,#8fe3c0);font-family:'Caveat',cursive;font-size:1.3rem">Leap Into 2027</span><b>Pastel Leap Year</b><small>Premium template</small></button>
+          <button type="button" class="template-card" data-template data-design="frog" data-font="hand" data-colour="#1d7a4f" data-frame="confetti" data-msg="A little frog, a big wish: Happy New Year, {to}! Leap into 2027 — I will be cheering."><span class="mini" style="background:linear-gradient(145deg,#1d9e75,#8fe3c0);font-family:'Caveat',cursive;font-size:1.3rem">Leap Into 2027</span><b>Pastel Frog Leap</b><small>Premium template</small></button>
         </div>
         <button type="button" class="pet-toggle" id="petToggle" aria-pressed="false">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="#d94f7a" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><circle cx="5.4" cy="10.6" r="2.1"/><circle cx="9.3" cy="7.6" r="2.2"/><circle cx="14.7" cy="7.6" r="2.2"/><circle cx="18.6" cy="10.6" r="2.1"/></svg>
@@ -6676,10 +6676,15 @@ try{var qs=new URLSearchParams(window.location.search).get("season");
  if(qs&&["christmas","newyear","orthodox","everyday"].indexOf(qs)>-1)seasonMode="manual";}catch(e){}
 function seasonTarget(season){
  var now=new Date(),y=now.getFullYear(),t;
- if(season==="newyear"){t=new Date(y,0,1);if(t<=now)t=new Date(y+1,0,1);}
- else if(season==="orthodox"){t=new Date(y,0,7);if(t<=now)t=new Date(y+1,0,7);}
- else{t=new Date(y,11,25);if(t<=now)t=new Date(y+1,11,25);}
- return t;}
+ function next(month,day){
+  t=new Date(y,month,day);
+  /* on the day itself the countdown reads zero, not a full year */
+  if(now>=new Date(y,month,day+1))t=new Date(y+1,month,day);
+  return t;
+ }
+ if(season==="newyear")return next(0,1);
+ if(season==="orthodox")return next(0,7);
+ return next(11,25);}
 function updateSeasonText(){
  var lang=(typeof UI_LANG!=="undefined"&&SEASON_TEXT[UI_LANG])?UI_LANG:"en";
  var tx=SEASON_TEXT[lang][seasonNow]||SEASON_TEXT.en[seasonNow];
@@ -9113,6 +9118,97 @@ if(pfDesign){
   refreshSummary();
   setInterval(refreshSummary,2500);
 }
+})();
+</script>
+<style>
+/* ===== overlap fix pass (owner notes, one by one) =====
+   1. Santa sleigh flies inside the hero picture frame, never over the
+      navigation, headline or buttons.
+   2. Garland lights get their own lane above the header text.
+   3. Floating wishes / help / preview / sticky buttons never stack.
+   4. Hero picture fills its column; on phones Santa is on screen one. */
+header{padding-top:26px}
+.garland{height:26px;z-index:44}
+.garland i{width:11px;height:15px;top:2px}
+@keyframes santaHeroFly{
+  0%{transform:translate3d(-115%,8px,0) rotate(-2deg)}
+  30%{transform:translate3d(35%,-8px,0) rotate(2deg)}
+  55%{transform:translate3d(95%,7px,0) rotate(-1.5deg)}
+  80%{transform:translate3d(155%,-7px,0) rotate(2deg)}
+  100%{transform:translate3d(215%,6px,0) rotate(-1deg)}
+}
+.hero-visual .santa-fly{
+  position:absolute!important;left:0!important;top:6px!important;bottom:auto!important;z-index:3!important;
+  width:min(235px,54%);opacity:1;pointer-events:none;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.45)) drop-shadow(0 0 12px rgba(255,217,122,.55));
+  animation:santaHeroFly 13s linear infinite!important;animation-delay:-3s!important}
+html[data-season="christmas"] .hero-visual .santa-fly,
+html[data-season="orthodox"] .hero-visual .santa-fly,
+html[data-season="newyear"] .hero-visual .santa-fly{display:block!important}
+html[data-season="everyday"] .hero-visual .santa-fly{display:none!important}
+.hero-visual .season-badge{z-index:6!important;background:#fffdf7!important}
+.hero-visual figcaption{z-index:6!important}
+/* hero artwork fills the whole column — no empty band under Santa */
+@media (min-width:981px){
+  .hero-visual{align-self:stretch}
+  .hero-visual img{height:100%;max-height:none;aspect-ratio:auto;object-fit:cover}
+}
+/* floating layers take turns instead of covering each other */
+body:has(.preview-peek.show) .wish-bubble,
+body:has(.preview-peek.show) .chat-fab,
+body:has(.pagepop.show) .wish-bubble,
+body:has(.storepop.show) .wish-bubble,
+body:has(.chat-panel.show) .wish-bubble{display:none!important}
+/* sticky main button glows instead of scaling over its neighbour */
+@keyframes stickyGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(246,183,60,.0)}
+  50%{box-shadow:0 0 0 5px rgba(246,183,60,.45)}}
+#stickyMain{animation:stickyGlow 2.6s ease-in-out infinite!important}
+@media (max-width:720px){
+  header{padding-top:24px}
+  .hero-grid{display:flex;flex-direction:column;gap:12px}
+  .hero-copy{display:contents}
+  /* Santa picture on the first phone screen, right under the headline */
+  .hero-copy h1{order:1}
+  .hero-copy .trust-pill{order:2}
+  .hero-visual{order:3;width:100%}
+  .hero-copy>p{order:4}
+  .hero-copy .hero-cta{order:5}
+  .hero-copy .quick-start{order:6}
+  .hero-copy .badges{order:7}
+  .hero-visual img{aspect-ratio:16/9.4;max-height:30dvh}
+  .hero-visual .santa-fly{width:min(180px,52%);top:4px!important}
+  .hero-visual figcaption{left:8px;bottom:8px;gap:5px;flex-wrap:nowrap}
+  .hero-visual figcaption button{font-size:.76rem;padding:7px 10px;min-height:40px;white-space:nowrap}
+  /* wishes + help side by side above the sticky bar, compact */
+  .wish-bubble{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-width:calc(100vw - 92px);padding:4px 4px 4px 12px;gap:6px}
+  body:has(.sticky-cta.show) .wish-bubble{
+    bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wish-bubble .wish-text{font-size:.86rem;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;max-width:118px}
+  .wish-bubble .wish-go{min-height:38px;padding:6px 10px;font-size:.88rem;white-space:nowrap}
+  .wish-bubble .wish-x{width:32px;height:32px;min-height:32px}
+  .chat-fab{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:50px;height:50px;min-height:50px;padding:0;justify-content:center}
+  body:has(.sticky-cta.show) .chat-fab{
+    bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .chat-panel{bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (prefers-reduced-motion:reduce){
+  /* owner instruction: festive motion stays visible in her Chrome */
+  .hero-visual .santa-fly{animation:santaHeroFly 13s linear infinite!important;animation-delay:-3s!important}
+  #stickyMain{animation:stickyGlow 2.6s ease-in-out infinite!important}
+}
+</style>
+<script>
+"use strict";
+(function(){
+/* Move the flying Santa into the hero frame so he is clearly seen
+   opening the page, but can never cover text or buttons again. */
+var sleigh=document.querySelector(".santa-fly"),
+    frame=document.querySelector(".hero-visual");
+if(sleigh&&frame&&sleigh.parentElement!==frame)frame.appendChild(sleigh);
 })();
 </script>
 </body>
