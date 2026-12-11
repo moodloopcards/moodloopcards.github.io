@@ -8720,5 +8720,206 @@ footer .cols ul{gap:4px}
   .wish-bubble .wish-go{white-space:nowrap;min-height:40px;padding:7px 10px}
 }
 </style>
+<style>
+/* ===== animation visibility fix (owner request: Santa, snow and the
+   floating buttons must clearly move on every Chrome) =====
+   Earlier layers hid Santa behind the page content (z-index 2, under the
+   hero image), switched the whole-page snow off, let the wishes bubble
+   vanish after 12 seconds, and removed every animation when the system
+   reported prefers-reduced-motion — which is why a Chrome with animation
+   effects off showed a still page. This final layer puts the festive
+   motion in front, keeps it running, and starts Santa mid-screen so he
+   is visible the moment the page opens. */
+@keyframes santaFlyClear{
+  0%{transform:translate3d(-115%,16px,0) rotate(-2deg)}
+  25%{transform:translate3d(27vw,-18px,0) rotate(2deg)}
+  50%{transform:translate3d(54vw,12px,0) rotate(-1.5deg)}
+  75%{transform:translate3d(81vw,-16px,0) rotate(2deg)}
+  100%{transform:translate3d(calc(100vw + 60px),10px,0) rotate(-1deg)}
+}
+@keyframes pageSnowFall{
+  0%{transform:translate3d(0,-3vh,0)}
+  50%{transform:translate3d(calc(var(--sw,20px) * .6),52vh,0)}
+  100%{transform:translate3d(var(--sw,20px),109vh,0)}
+}
+@keyframes wishFloat{
+  0%,100%{transform:translateY(0) rotate(-.7deg)}
+  50%{transform:translateY(-10px) rotate(.7deg)}
+}
+@keyframes wishGoPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.09)}
+}
+@keyframes chatFloat{
+  0%,100%{transform:translateY(0) rotate(-1deg);
+    box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 0 0 rgba(246,183,60,.55)}
+  50%{transform:translateY(-11px) rotate(1deg);
+    box-shadow:0 26px 44px rgba(0,0,0,.5),0 0 0 10px rgba(246,183,60,0)}
+}
+@keyframes chatDotPing{
+  0%{box-shadow:0 0 0 0 rgba(127,227,160,.85)}
+  75%,100%{box-shadow:0 0 0 10px rgba(127,227,160,0)}
+}
+/* Santa sleigh: in front of the page, flying left to right, always moving */
+html[data-season="christmas"] .santa-fly,
+html[data-season="orthodox"] .santa-fly,
+html[data-season="newyear"] .santa-fly{
+  display:block!important;position:fixed;left:0;top:92px;bottom:auto;
+  z-index:45;width:min(290px,60vw);opacity:1;pointer-events:none;
+  filter:drop-shadow(0 12px 16px rgba(0,0,0,.45)) drop-shadow(0 0 14px rgba(255,217,122,.55));
+  animation:santaFlyClear 17s linear infinite!important;
+  animation-delay:-4s!important;will-change:transform}
+.santa-fly svg{display:block;width:100%;height:auto}
+/* Snow over the whole page, not only inside the hero picture */
+html[data-season="christmas"] .snow,
+html[data-season="orthodox"] .snow,
+html[data-season="newyear"] .snow{
+  display:block!important;position:fixed;inset:0;z-index:43;
+  pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-14px;border-radius:50%;background:#fff;
+  box-shadow:0 0 9px rgba(255,255,255,.95),0 0 3px #fff;
+  animation:pageSnowFall linear infinite!important;will-change:transform}
+.santa-snow{display:block!important}
+.santa-snow i{animation:santaSnow linear infinite!important}
+/* Garland lights keep twinkling */
+html[data-season="christmas"] .garland,
+html[data-season="orthodox"] .garland,
+html[data-season="newyear"] .garland{display:block!important;z-index:44}
+.garland i{animation:bulb 1.7s ease-in-out infinite alternate!important}
+/* Floating wishes button: floats, glows, and stays until closed */
+.wish-bubble{z-index:46;border-color:#ffd97a;
+  box-shadow:0 20px 44px rgba(0,0,0,.45),0 0 0 3px rgba(246,183,60,.35);
+  animation:wishFloat 2.6s ease-in-out infinite!important}
+.wish-bubble .wish-go{animation:wishGoPulse 1.9s ease-in-out infinite!important}
+body.popup-open .wish-bubble,
+body:has(.modal-back.show) .wish-bubble,
+body:has(.envelope-back.show) .wish-bubble{display:none!important}
+/* Floating help button: clear bob with a gold ring pulse */
+.chat-fab{z-index:46;animation:chatFloat 2.8s ease-in-out infinite!important}
+.chat-fab .dot{animation:chatDotPing 1.8s ease-out infinite!important}
+#stickyMain{animation:wishGoPulse 2.6s ease-in-out infinite!important}
+/* The rest of the page motion stays alive too */
+.lightwheel{animation:wheelSpin 46s linear infinite!important}
+.lightwheel.w2{animation-duration:64s!important;animation-direction:reverse!important}
+.design-track{animation:designScroll 52s linear infinite!important}
+.anim-bounce{animation:badgeBounce 2.6s ease-in-out infinite!important}
+.anim-wiggle{animation:badgeWiggle 2.9s ease-in-out infinite!important}
+.anim-ring{animation:badgeRing 2.4s ease-out infinite!important}
+.anim-gold{animation:badgeGold 2.7s ease-in-out infinite!important}
+.anim-float{animation:badgeFloat 3.2s ease-in-out infinite!important}
+.anim-slide{animation:badgeSlide 2.8s ease-in-out infinite!important}
+.anim-flip{animation:badgeFlip 4.6s ease-in-out infinite!important}
+@media (max-width:720px){
+  html[data-season="christmas"] .santa-fly,
+  html[data-season="orthodox"] .santa-fly,
+  html[data-season="newyear"] .santa-fly{
+    top:126px;width:min(205px,54vw)}
+  /* wishes bubble and help button side by side, never overlapping */
+  .wish-bubble{max-width:calc(100vw - 108px)}
+  .wish-bubble .wish-text{white-space:normal;line-height:1.12}
+  .wish-bubble .wish-go{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  /* Owner instruction: the festive animation must show in her Chrome even
+     when the system animation-effects setting reports reduced motion. */
+  html[data-season="christmas"] .santa-fly,
+  html[data-season="orthodox"] .santa-fly,
+  html[data-season="newyear"] .santa-fly{
+    display:block!important;
+    animation:santaFlyClear 17s linear infinite!important;
+    animation-delay:-4s!important}
+  html[data-season="christmas"] .snow,
+  html[data-season="orthodox"] .snow,
+  html[data-season="newyear"] .snow{display:block!important}
+  .snow i{animation:pageSnowFall linear infinite!important}
+  .santa-snow{display:block!important}
+  .santa-snow i{animation:santaSnow linear infinite!important}
+  .garland i{animation:bulb 1.7s ease-in-out infinite alternate!important}
+  .wish-bubble{animation:wishFloat 2.6s ease-in-out infinite!important}
+  .wish-bubble .wish-go{animation:wishGoPulse 1.9s ease-in-out infinite!important}
+  .chat-fab{animation:chatFloat 2.8s ease-in-out infinite!important}
+  .chat-fab .dot{animation:chatDotPing 1.8s ease-out infinite!important}
+  #stickyMain{animation:wishGoPulse 2.6s ease-in-out infinite!important}
+  .lightwheel{animation:wheelSpin 46s linear infinite!important}
+  .design-track{animation:designScroll 52s linear infinite!important}
+  .anim-bounce{animation:badgeBounce 2.6s ease-in-out infinite!important}
+  .anim-wiggle{animation:badgeWiggle 2.9s ease-in-out infinite!important}
+  .anim-ring{animation:badgeRing 2.4s ease-out infinite!important}
+  .anim-gold{animation:badgeGold 2.7s ease-in-out infinite!important}
+  .anim-float{animation:badgeFloat 3.2s ease-in-out infinite!important}
+  .anim-slide{animation:badgeSlide 2.8s ease-in-out infinite!important}
+  .anim-flip{animation:badgeFlip 4.6s ease-in-out infinite!important}
+}
+</style>
+<script>
+"use strict";
+(function(){
+/* Whole-page snowflakes (the .snow layer was switched off and empty). */
+var snow=document.getElementById("snow");
+if(snow&&!snow.children.length){
+  var n=window.innerWidth<720?46:78,i,f,size;
+  for(i=0;i<n;i++){
+    f=document.createElement("i");
+    size=3+Math.random()*5.5;
+    f.style.width=f.style.height=size.toFixed(1)+"px";
+    f.style.left=(Math.random()*100)+"%";
+    f.style.opacity=(0.55+Math.random()*0.45).toFixed(2);
+    f.style.animationDuration=(6+Math.random()*7).toFixed(2)+"s";
+    f.style.animationDelay=(-Math.random()*13).toFixed(2)+"s";
+    f.style.setProperty("--sw",Math.round(-42+Math.random()*84)+"px");
+    snow.appendChild(f);
+  }
+}
+/* Snow over Santa in the hero frame, even if reduced motion skipped it. */
+var heroSnow=document.getElementById("santaSnow");
+if(heroSnow&&!heroSnow.children.length){
+  var hn=window.innerWidth<720?24:38,j,hf,hs;
+  for(j=0;j<hn;j++){
+    hf=document.createElement("i");
+    hs=2.5+Math.random()*4.5;
+    hf.style.width=hf.style.height=hs.toFixed(1)+"px";
+    hf.style.left=(Math.random()*100)+"%";
+    hf.style.opacity=(0.55+Math.random()*0.45).toFixed(2);
+    hf.style.animationDuration=(4.5+Math.random()*4.5).toFixed(2)+"s";
+    hf.style.animationDelay=(-Math.random()*9).toFixed(2)+"s";
+    hf.style.setProperty("--sw",Math.round(-26+Math.random()*52)+"px");
+    heroSnow.appendChild(hf);
+  }
+}
+/* Floating wishes: stay on screen until the visitor closes them
+   (the old layer hid the bubble by itself after 12 seconds). */
+var bubble=document.getElementById("wishBubble"),
+    wtext=document.getElementById("wishText"),
+    closeBtn=document.getElementById("wishClose"),
+    userClosed=false;
+if(bubble){
+  if(closeBtn)closeBtn.addEventListener("click",function(){
+    userClosed=true;bubble.style.display="none";
+  });
+  setInterval(function(){
+    if(userClosed)return;
+    if(bubble.classList.contains("bye"))bubble.classList.remove("bye");
+    if(bubble.style.display==="none")bubble.style.display="";
+  },700);
+  var WISHES=["Merry Christmas!","Happy New Year 2027!","Feliz Navidad!",
+    "Joyeux Noël !","Frohe Weihnachten!","메리 크리스마스!","メリークリスマス!",
+    "С Рождеством!","Happy Birthday!","Thank you!","Love you!"],wi=0;
+  function rotateWish(){
+    if(userClosed||!wtext)return;
+    wtext.classList.add("swap");
+    setTimeout(function(){
+      wi=(wi+1)%WISHES.length;
+      wtext.textContent=WISHES[wi];
+      wtext.classList.remove("swap");
+    },320);
+  }
+  var reduced=window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* The first rotation runs in the older layer unless reduced motion
+     stopped it; take over once that layer would have hidden the bubble. */
+  setTimeout(function(){setInterval(rotateWish,3600);},reduced?600:12800);
+}
+})();
+</script>
 </body>
 </html>
