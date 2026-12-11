@@ -1418,7 +1418,7 @@ nav a.hot{background:linear-gradient(135deg,#e0527f,#c93a68);border-color:transp
 .trend-card{padding:8px 8px 12px;border:2px solid rgba(255,255,255,.55);border-radius:20px;
   background:linear-gradient(165deg,#fffdf7,#eefaf8);overflow:hidden;
   box-shadow:0 16px 34px rgba(0,0,0,.35);transform-style:preserve-3d;will-change:transform}
-.trend-card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;
+.trend-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;
   border-radius:13px;margin-bottom:9px;background:#0d4453}
 .trend-card:hover{border-color:var(--gold);box-shadow:0 24px 46px rgba(0,0,0,.45)}
 .culture-row button{background:rgba(255,255,255,.12);border-color:rgba(255,179,205,.7);color:#ffd7e6}
@@ -1433,7 +1433,7 @@ nav a.hot{background:linear-gradient(135deg,#e0527f,#c93a68);border-color:transp
 .design-band:hover .design-track{animation-play-state:paused}
 .design-track button{flex:none;width:132px;padding:5px;border-radius:16px;border:2px solid rgba(255,255,255,.5);
   background:#fffdf7;box-shadow:0 12px 26px rgba(0,0,0,.35)}
-.design-track img{width:100%;aspect-ratio:360/277;object-fit:cover;display:block;border-radius:11px}
+.design-track img{width:100%;height:auto;aspect-ratio:360/277;object-fit:cover;display:block;border-radius:11px}
 .design-track b{display:block;font-size:.74rem;color:var(--navy);padding:6px 2px 3px;line-height:1.2;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .design-track button:hover{border-color:var(--gold);transform:translateY(-4px) rotate(-1deg)}
@@ -7453,13 +7453,35 @@ function designCanvas(id){
   var b=document.querySelector('#gallery .design[data-id="'+id+'"] canvas');
   return b||null;
 }
-function artImg(id,alt){
-  var c=designCanvas(id);if(!c)return null;
+/* Render the artwork itself at high resolution (never a downscaled copy of
+   the small gallery thumbnail), so every card stays razor sharp on retina
+   screens and when zoomed. Results are cached per design + size. */
+var artCache={};
+function artImg(id,alt,w){
+  w=w||720;
+  var h=Math.round(w*830/1080),key=id+"@"+w;
   var img=document.createElement("img");
-  try{var t=document.createElement("canvas");t.width=180;t.height=139;
-    t.getContext("2d").drawImage(c,0,0,180,139);
-    img.src=t.toDataURL("image/jpeg",0.68);}catch(e){return null;}
-  img.alt=alt||"";img.loading="lazy";img.decoding="async";
+  try{
+    if(!artCache[key]){
+      var t=document.createElement("canvas");t.width=w;t.height=h;
+      var ctx=t.getContext("2d");
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+      var d=(typeof DESIGNS!=="undefined")?
+        DESIGNS.filter(function(x){return x.id===id;})[0]:null;
+      if(d&&typeof ART!=="undefined"&&ART[id]){
+        ctx.scale(w/1080,h/830);ART[id](ctx,d);
+      }else{
+        var c=designCanvas(id);if(!c)return null;
+        ctx.drawImage(c,0,0,w,h);
+      }
+      artCache[key]=t.toDataURL("image/jpeg",0.95);
+    }
+    img.src=artCache[key];
+  }catch(e){return null;}
+  img.alt=alt||"";img.decoding="async";
+  /* the big Popular-picks art decodes straight away — no blank boxes */
+  img.loading=(w>=1000)?"eager":"lazy";
+  if(w>=1000&&"fetchPriority" in img)img.fetchPriority="high";
   return img;
 }
 function buildArt(){
@@ -7501,7 +7523,7 @@ function buildArt(){
   document.querySelectorAll(".trend-card[data-trend]").forEach(function(card){
     if(card.querySelector("img"))return;
     if(window.paintDesignThumb)paintDesignThumb(card.dataset.trend);
-    var img=artImg(card.dataset.trend,"");
+    var img=artImg(card.dataset.trend,"",1600);
     if(img)card.insertBefore(img,card.firstChild);
   });
 }
