@@ -2180,10 +2180,6 @@ nav a:hover,nav a:focus-visible{background-size:62% 3px}
       </label>
     </div>
   </header>
-    <p class="visitor-count" aria-label="Site visits counter">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
-      <span>Visits so far</span><b id="visitorCount">…</b>
-    </p>
 
   <section class="hero">
     <div class="hero-grid">
@@ -2922,6 +2918,10 @@ nav a:hover,nav a:focus-visible{background-size:62% 3px}
       </div>
     </div>
     <div class="legal">© 2026 MoodLoop Cards (MoodLoop eCards) — free animated Christmas card maker, New Year card maker 2027, birthday, thank-you and love eCards in English, Spanish, French, German, Korean, Japanese and Russian</div>
+    <p class="visitor-count" aria-label="Site visits counter">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span>Visits so far</span><b id="visitorCount">…</b>
+    </p>
   </footer>
 </div>
 
@@ -8250,8 +8250,8 @@ label.f,.lang-row span{font-size:1.02rem;color:#0e2a42}
 .compare-row{font-size:1.02rem}
 .compare-row span{color:#1a344d}
 footer,footer p,footer li,footer a{font-size:1rem}
-/* visitor counter: big and clear at the very top */
-.visitor-count{display:flex;width:fit-content;max-width:100%;margin:14px auto 4px;
+/* visitor counter: big and clear in the footer, at the bottom of the page */
+footer .visitor-count{display:flex;width:fit-content;max-width:100%;margin:20px auto 6px;
   align-items:center;gap:12px;padding:12px 26px;border-radius:999px;
   background:linear-gradient(120deg,#0b7a87,#c93a68);border:2.5px solid #ffd97a;
   color:#ffffff;font-size:1.18rem;font-weight:900;
