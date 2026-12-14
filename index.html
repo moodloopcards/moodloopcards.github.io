@@ -12602,8 +12602,8 @@ if(premiumBack&&window.MutationObserver){
 /* ---- owner PIN gate (second lock after the private link) ----
    Only a PBKDF2 hash of the PIN is in this page (210k rounds), so the
    PIN cannot be read or feasibly guessed from the source. */
-var PIN_SALT="cb19750913fbbe89e2443fb20398b07e";
-var PIN_HASH="861ec714cf802d0067b94b4146517070dc04deba4689d830f4bf0bd43c7ae030";
+var PIN_SALT="17153e20d49f67e20291a178c5a1b255";
+var PIN_HASH="088d158f9fbadfd6282dc40ca54f78925635344ff75f492e2802c9a9dc20b415";
 var pinVerified=false,pinFails=0,pinLockUntil=0,idleTimer=null,hiddenAt=0;
 function hexToBytes(hex){
   var out=new Uint8Array(hex.length/2);
