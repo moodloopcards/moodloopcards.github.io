@@ -14297,5 +14297,209 @@ html[data-season="everyday"] .hero-santa{display:block!important}
   .stats{margin-right:66px}
 }
 </style>
+<style id="ml-v2-fix">
+/* ===== v2 owner bugfix 2026-12-16: visible snow, Show more that
+   visibly opens, shorter page, design polish =====
+   Root causes: (1) snow flakes were 1.2-3.5px white at low opacity
+   with almost no edge, so they vanished on light panels (and crawled
+   under reduced-motion); (2) Show more added designs BELOW the fold
+   inside the gallery's own scroll box without scrolling it, so a tap
+   looked like nothing happened; (3) hero + ticker + stats + reviews
+   form stacked into a very long page. */
+#mlSnowV2{position:fixed;inset:0;width:100%;height:100%;z-index:60;
+  pointer-events:none}
+@media print{#mlSnowV2{display:none!important}}
+/* sticky jump nav */
+.ml-jump{position:sticky;top:8px;z-index:55;display:flex;gap:8px;
+  justify-content:center;flex-wrap:wrap;margin:10px auto 4px;
+  padding:8px 10px;max-width:760px;border-radius:999px;
+  background:rgba(14,42,66,.92);border:2px solid rgba(255,217,122,.65);
+  box-shadow:0 14px 34px rgba(8,32,48,.4);backdrop-filter:blur(8px)}
+.ml-jump a{color:#fff;font-weight:900;text-decoration:none;
+  padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;
+  border-radius:999px;background:rgba(255,255,255,.1)}
+.ml-jump a:hover,.ml-jump a:focus-visible{background:#0b7a87;color:#fff;
+  outline:3px solid #ffd97a;outline-offset:2px}
+/* Show more feedback */
+.ml-more-status{display:block;text-align:center;font-weight:900;
+  color:#0d5c46;margin:8px auto 2px;min-height:1.4em}
+.design.ml-new{animation:mlNewRing 1.6s ease-in-out 2}
+@keyframes mlNewRing{0%,100%{box-shadow:0 0 0 0 rgba(246,183,60,0)}
+  50%{box-shadow:0 0 0 5px rgba(246,183,60,.95)}}
+@media (prefers-reduced-motion:reduce){.design.ml-new{animation:none;
+  outline:4px solid #f6b73c;outline-offset:2px}}
+/* shorter page feel */
+.hero{padding-top:6px!important;gap:8px 14px!important}
+.hero-visual img{max-height:308px!important}
+.season-bar{padding:8px 12px!important;margin-top:8px!important}
+.stats{margin-top:8px!important}
+.store-row{margin-top:8px!important}
+.trust-strip{padding:7px 12px!important;margin-top:8px!important}
+.ticker{margin-top:8px!important;padding:8px!important}
+.ticker-track{display:flex!important;flex-wrap:nowrap!important;
+  overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch}
+.ticker-track button{flex:0 0 auto;white-space:nowrap}
+.maker{gap:12px!important;padding-top:10px!important}
+.panel{padding:12px 14px!important;margin-bottom:8px!important}
+.gallery{max-height:372px!important}
+.ml-fold{margin:7px 0!important}
+.ml-fold>summary{padding:11px 14px!important;min-height:52px}
+.reviews{margin-top:8px!important;padding:14px 16px!important}
+footer{padding-top:10px!important}
+@media (max-width:720px){
+  .hero-visual img{max-height:22dvh!important}
+  .gallery{max-height:348px!important}
+  .ml-jump{top:6px;padding:6px;border-radius:22px}
+  .ml-jump a{padding:8px 12px;font-size:.92rem}
+  .panel{padding:11px 10px!important}
+}
+/* overflow/contrast polish */
+html,body{overflow-x:clip}
+img,canvas,video{max-width:100%}
+.design-count b,.ml-more-status{font-variant-numeric:tabular-nums}
+</style>
+<script>
+"use strict";
+(function(){
+  function $(id){return document.getElementById(id);}
+  var reduced=window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 1. snow you can actually see falling ---------- */
+  var old=$("mlSnowCanvas"); if(old)old.remove();
+  var dom=$("snow"); if(dom)dom.innerHTML="";
+  var cv=document.createElement("canvas");
+  cv.id="mlSnowV2";cv.setAttribute("aria-hidden","true");
+  document.body.appendChild(cv);
+  var ctx=cv.getContext&&cv.getContext("2d"),W=0,H=0,flakes=[],last=0;
+  function makeFlake(anywhere){
+    return{x:Math.random()*Math.max(W,1),
+      y:anywhere?Math.random()*Math.max(H,1):-12-Math.random()*30,
+      r:2+Math.random()*3.2,                 /* 2-5.2px: clearly visible */
+      vy:55+Math.random()*65,                /* 55-120 px/s falling */
+      sway:Math.random()*Math.PI*2,sw:8+Math.random()*18,
+      o:.85+Math.random()*.15,star:Math.random()<.18};
+  }
+  function drawFlake(f){
+    ctx.globalAlpha=f.o;
+    if(f.star){
+      ctx.strokeStyle="#ffffff";ctx.lineWidth=1.8;ctx.lineCap="round";
+      ctx.shadowColor="rgba(8,90,105,.85)";ctx.shadowBlur=3;
+      ctx.beginPath();
+      for(var a=0;a<3;a++){var ang=a*Math.PI/3+f.sway*.2;
+        ctx.moveTo(f.x-Math.cos(ang)*f.r*2,f.y-Math.sin(ang)*f.r*2);
+        ctx.lineTo(f.x+Math.cos(ang)*f.r*2,f.y+Math.sin(ang)*f.r*2);}
+      ctx.stroke();ctx.shadowBlur=0;
+    }else{
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.2832);
+      ctx.fillStyle="#ffffff";ctx.fill();
+      ctx.strokeStyle="rgba(8,90,105,.55)";ctx.lineWidth=1.1;ctx.stroke();
+    }
+  }
+  function size(){
+    var ow=W,oh=H;
+    W=window.innerWidth||document.documentElement.clientWidth||360;
+    H=window.innerHeight||document.documentElement.clientHeight||640;
+    var dpr=Math.min(window.devicePixelRatio||1,1.75);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);
+    var target=reduced?26:(W<720?44:76);
+    if(ow&&oh)for(var i=0;i<flakes.length;i++){
+      flakes[i].x*=W/ow;flakes[i].y*=H/oh;}
+    while(flakes.length<target)flakes.push(makeFlake(true));
+    if(flakes.length>target)flakes.length=target;
+    if(reduced&&ctx){ctx.clearRect(0,0,W,H);
+      flakes.forEach(drawFlake);ctx.globalAlpha=1;}
+  }
+  if(ctx){
+    size();
+    var rt=null;
+    window.addEventListener("resize",function(){
+      clearTimeout(rt);rt=setTimeout(size,140);});
+    document.addEventListener("visibilitychange",function(){last=0;});
+    if(!reduced){
+      var loop=function(t){
+        requestAnimationFrame(loop);
+        if(document.hidden){last=0;return;}
+        var dt=last?Math.min(50,t-last)/1000:0.016;last=t;
+        ctx.clearRect(0,0,W,H);
+        for(var i=0;i<flakes.length;i++){var f=flakes[i];
+          f.y+=f.vy*dt;f.sway+=dt*1.6;f.x+=Math.sin(f.sway)*f.sw*dt;
+          if(f.y>H+12){flakes[i]=makeFlake(false);f=flakes[i];}
+          if(f.x>W+12)f.x=-12;else if(f.x<-12)f.x=W+12;
+          drawFlake(f);
+        }
+        ctx.globalAlpha=1;
+      };
+      requestAnimationFrame(loop);
+    }
+  }
+  window.__mlSnowV2={canvas:cv,count:function(){return flakes.length;},
+    reduced:!!reduced};
+
+  /* ---------- 2. Show more visibly opens the new designs ---------- */
+  var more=$("designMore"),gallery=$("gallery");
+  if(more&&gallery&&!$("mlMoreStatus")){
+    var status=document.createElement("span");
+    status.id="mlMoreStatus";status.className="ml-more-status";
+    status.setAttribute("aria-live","polite");
+    more.parentNode.insertBefore(status,more.nextSibling);
+    var prevShown=0;
+    more.addEventListener("click",function(){
+      prevShown=parseInt(($("designShown")||{}).textContent,10)||0;
+    },true); /* capture: read count before the page handler adds 24 */
+    more.addEventListener("click",function(){
+      setTimeout(function(){
+        var shown=parseInt(($("designShown")||{}).textContent,10)||0;
+        var matched=parseInt(($("designMatched")||{}).textContent,10)||0;
+        var visible=[].slice.call(
+          gallery.querySelectorAll(".design:not([hidden])"));
+        var firstNew=visible[prevShown]||visible[visible.length-1];
+        var added=Math.max(0,shown-prevShown);
+        status.textContent=added?
+          ("+"+added+" designs added below — showing "+shown+
+           " of "+matched+" matching designs"):"";
+        visible.slice(prevShown).forEach(function(el){
+          el.classList.add("ml-new");
+          if(window.paintDesignThumb)window.paintDesignThumb(el.dataset.id);
+          setTimeout(function(){el.classList.remove("ml-new");},3400);
+        });
+        if(firstNew){
+          var gr=gallery.getBoundingClientRect(),
+              er=firstNew.getBoundingClientRect();
+          gallery.scrollTo({top:Math.max(0,
+            gallery.scrollTop+(er.top-gr.top)-14),
+            behavior:reduced?"auto":"smooth"});
+          firstNew.setAttribute("data-ml-first-new","1");
+        }
+      },60);
+    });
+  }
+
+  /* ---------- 3. sticky jump nav + fold the review form ---------- */
+  var header=document.querySelector("header");
+  if(header&&!document.querySelector(".ml-jump")){
+    var nav=document.createElement("nav");
+    nav.className="ml-jump";nav.setAttribute("aria-label","Jump to section");
+    nav.innerHTML='<a href="#card-maker">Designs</a>'+
+      '<a href="#card-maker">Make a card</a>'+
+      '<a href="#pricing">Prices</a>'+
+      '<a href="#reviews">Reviews</a>'+
+      '<a href="#faq">FAQ</a>';
+    header.parentNode.insertBefore(nav,header.nextSibling);
+  }
+  var rvForm=$("rvForm");
+  if(rvForm&&!rvForm.closest("details")){
+    var d=document.createElement("details");d.className="ml-fold ml-fold-in";
+    var s=document.createElement("summary");
+    s.innerHTML="<span>Write a review<small>Real customers only — "+
+      "your review is copied, then you send it to us</small></span>";
+    var body=document.createElement("div");body.className="ml-fold-body";
+    rvForm.parentNode.insertBefore(d,rvForm);
+    d.appendChild(s);d.appendChild(body);body.appendChild(rvForm);
+  }
+})();
+</script>
 </body>
 </html>
