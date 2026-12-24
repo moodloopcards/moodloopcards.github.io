@@ -180,7 +180,7 @@
         "Voice message",
         "Video message",
         "WhatsApp Status size 1080 x 1920",
-        "AI custom message writer — describe a memory or feeling and get 4 personal messages"
+        "Message helper — describe a memory or feeling and get 4 personal messages"
       ],
       "offers": [
         {
@@ -222,10 +222,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Can AI write a custom message for my greeting card?",
+          "name": "Can the Message Helper write a custom message for my greeting card?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. In the AI Custom Message Writer, tell it in your own words who the card is for and add a memory or feeling — for example that your best friend helped you move house and loves chai. Pick the occasion (Christmas, New Year 2027, birthday, love, thank-you and more), mood and length, and it writes 4 fresh personal messages in your card language. Tap one to put it on your card, copy it, or ask for 4 new ones. It is free and works right on this page."
+            "text": "Yes. In the Message Helper, tell it in your own words who the card is for and add a memory or feeling — for example that your best friend helped you move house and loves chai. Pick the occasion (Christmas, New Year 2027, birthday, love, thank-you and more), mood and length, and it writes 4 fresh personal messages in your card language. Tap one to put it on your card, copy it, or ask for 4 new ones. It is free and works right on this page."
           }
         },
         {
@@ -3913,7 +3913,7 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
         <a href="#messages"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg>Christmas &amp; New Year message ideas</a>
         <a href="#about"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/></svg>About</a>
         <a href="#faq"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".7" fill="currentColor"/></svg>FAQ</a>
-        <a href="#ai-writer"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S4.7 16 2.9 11.9C1.6 8.9 3.5 5.5 6.8 5.5c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3.3 0 5.2 3.4 3.9 6.4C19.3 16 12 20.5 12 20.5Z"/></svg>AI message writer</a>
+        <a href="#ai-writer"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.5S4.7 16 2.9 11.9C1.6 8.9 3.5 5.5 6.8 5.5c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3.3 0 5.2 3.4 3.9 6.4C19.3 16 12 20.5 12 20.5Z"/></svg>Message helper</a>
         <a href="#" class="openChat"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8c-1.3 0-2.6-.3-3.7-.8L4 20l.9-5A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg>Help chat</a>
         <a class="hot" href="#support"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10v10M4 14h16M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg>Support MoodLoop</a>
       </nav>
@@ -3936,7 +3936,7 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
     <p>Send Merry Christmas wishes and Happy New Year 2027 greetings as a personalized animated eCard with their name in about 30 seconds — no sign-up, and free sending is always complete. Premium ($2.99) adds no watermark, HD video, your photo and name, music, an envelope link and scheduled opening.</p>
     <p class="lang-words">Feliz Navidad • carte de vœux • Weihnachtskarte &amp; guten Rutsch • 메리 크리스마스 • メリークリスマス＆年賀状 • С Рождеством и Дед Мороз</p>
     <p class="timing" id="seasonTiming">Christmas cards peak Dec 20–25 and New Year wishes Dec 28–31 — send yours today. <span id="mlSeasonLine"></span></p><div class="ml-price-strip" aria-label="MoodLoop prices"><span><b>10 free designs</b> · send free, no sign-up</span><span>Premium <b>$2.99</b> one time</span><span>10-pack <b>$14.99</b></span><span>15-pack <b>$19.99</b></span><button type="button" data-popup="pricing">See Free vs Premium &amp; packs</button></div><div class="ml-trust" aria-label="Trust"><span>Preview before you pay</span><span>Secure payment on Gumroad</span><span>License key unlocks instantly</span><span>One-time price, no subscription</span></div><div class="ml-compare" aria-label="Free versus Premium"><div><h3>Free — $0</h3><ul><li>10 free designs</li><li>Add a name and message</li><li>Download and share, no sign-up</li></ul></div><div><h3>Premium — $2.99 one time</h3><ul><li>602 Premium designs to choose from (576 Premium HD · 26 Signature)</li><li>No watermark, photo, music and HD video</li><li>Paste your Gumroad license key and unlock instantly</li></ul></div></div><p><strong>See it first:</strong> preview any design with your name and message before you pay. You only pay if you love it.</p>
-    <div class="badges" role="group" aria-label="Quick links: designs, free cards, sending, Premium, photo and music, WhatsApp, languages"><button type="button" class="badge-btn anim-bounce" data-jump="designs"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8L19 15.5Z"/></svg>612 animated designs</button><button type="button" class="badge-btn anim-wiggle" data-jump="free"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10v10M4 14h16M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg>10 free designs</button><button type="button" class="badge-btn anim-ring" data-jump="sending"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg>Free sending</button><button type="button" class="badge-btn anim-gold" data-jump="premium"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8Z"/><path d="M5 21h14"/></svg>Premium $2.99</button><button type="button" class="badge-btn anim-float" data-jump="photo-music"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Photo + music</button><button type="button" class="badge-btn anim-slide" data-jump="whatsapp"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8c-1.3 0-2.6-.3-3.7-.8L4 20l.9-5A8 8 0 1 1 21 12Z"/><path d="M9.2 8.6c.3-.7 1.2-.8 1.6-.2l.7 1.1c.2.4.1.9-.2 1.2l-.5.5a7.5 7.5 0 0 0 2.5 2.5l.5-.5c.3-.3.8-.4 1.2-.2l1.1.7c.6.4.5 1.3-.2 1.6-2.9 1.3-8-3.8-6.7-6.7Z"/></svg>WhatsApp ready</button><button type="button" class="badge-btn anim-flip" data-jump="languages"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg>7 languages</button><a class="badge-btn" href="#ai-writer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none"><svg class="ml-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 19 9.5-9.5M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7L15 4Z"/></svg>AI message writer</a></div>
+    <div class="badges" role="group" aria-label="Quick links: designs, free cards, sending, Premium, photo and music, WhatsApp, languages"><button type="button" class="badge-btn anim-bounce" data-jump="designs"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8L19 15.5Z"/></svg>612 animated designs</button><button type="button" class="badge-btn anim-wiggle" data-jump="free"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10v10M4 14h16M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg>10 free designs</button><button type="button" class="badge-btn anim-ring" data-jump="sending"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg>Free sending</button><button type="button" class="badge-btn anim-gold" data-jump="premium"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8Z"/><path d="M5 21h14"/></svg>Premium $2.99</button><button type="button" class="badge-btn anim-float" data-jump="photo-music"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>Photo + music</button><button type="button" class="badge-btn anim-slide" data-jump="whatsapp"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-8 8c-1.3 0-2.6-.3-3.7-.8L4 20l.9-5A8 8 0 1 1 21 12Z"/><path d="M9.2 8.6c.3-.7 1.2-.8 1.6-.2l.7 1.1c.2.4.1.9-.2 1.2l-.5.5a7.5 7.5 0 0 0 2.5 2.5l.5-.5c.3-.3.8-.4 1.2-.2l1.1.7c.6.4.5 1.3-.2 1.6-2.9 1.3-8-3.8-6.7-6.7Z"/></svg>WhatsApp ready</button><button type="button" class="badge-btn anim-flip" data-jump="languages"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9Z"/></svg>7 languages</button><a class="badge-btn" href="#ai-writer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none"><svg class="ml-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 19 9.5-9.5M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7L15 4Z"/></svg>Message helper</a></div>
     <div class="hero-cta">
       <a class="go" href="#card-maker"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 19 9.5-9.5M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7L15 4ZM20 11l.5 1.3 1.3.5-1.3.5L20 14.6l-.5-1.3-1.3-.5 1.3-.5L20 11ZM8.5 3l.5 1.3 1.3.5-1.3.5L8.5 6.6 8 5.3 6.7 4.8 8 4.3 8.5 3Z"/></svg>Make a free card</a>
       <button type="button" class="alt openEnvelope"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="m4 8 8 6 8-6"/></svg>Preview envelope reveal</button>
@@ -4093,13 +4093,13 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
         <div class="options" id="options" aria-label="Generated message options"></div>
         <div class="ai-writer" id="ai-writer">
           <div class="ai-head">
-            <span class="ai-badge"><svg class="ml-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 19 9.5-9.5M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7L15 4ZM20 11l.5 1.3 1.3.5-1.3.5L20 14.6l-.5-1.3-1.3-.5 1.3-.5L20 11Z"/></svg>AI</span>
+            <span class="ai-badge"><svg class="ml-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 19 9.5-9.5M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7L15 4ZM20 11l.5 1.3 1.3.5-1.3.5L20 14.6l-.5-1.3-1.3-.5 1.3-.5L20 11Z"/></svg>Free</span>
             <div>
-              <h3>AI Custom Message Writer</h3>
-              <p>Tell it in your own words — who it is for, a memory, what you feel. It writes 4 fresh, personal messages for your card. Free, right here, in your card language.</p>
+              <h3>Message Helper</h3>
+              <p>Tell it in your own words — who it is for, a memory, what you feel. It combines ready-made message templates on this page (no AI model is called and nothing is sent anywhere) to suggest 4 messages for your card. Free, right here, in your card language.</p>
             </div>
           </div>
-          <label class="f" for="aiPrompt">Your words for the AI <span class="count">a memory, a feeling, a little detail</span></label>
+          <label class="f" for="aiPrompt">Your words for the helper <span class="count">a memory, a feeling, a little detail</span></label>
           <textarea id="aiPrompt" maxlength="180" rows="3" placeholder="e.g. For my best friend — she helped me move house this year, loves chai and old songs, I miss our late-night talks"></textarea>
           <div class="ai-ideas" role="group" aria-label="Message ideas">
             <button type="button" data-ai-idea="For my mom — she always makes my favorite food and I never say thank you enough" data-ai-mood="emotional" data-ai-occ="christmas">For Mom, emotional</button>
@@ -4144,14 +4144,14 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
               </div>
             </div>
           </div>
-          <button type="button" class="ai-generate" id="aiGenerate"><svg class="ml-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 19 9.5-9.5M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7L15 4ZM20 11l.5 1.3 1.3.5-1.3.5L20 14.6l-.5-1.3-1.3-.5 1.3-.5L20 11Z"/></svg><span id="aiGenLabel">Write my custom message with AI</span></button>
+          <button type="button" class="ai-generate" id="aiGenerate"><svg class="ml-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 19 9.5-9.5M15 4l.7 1.8L17.5 6.5l-1.8.7L15 9l-.7-1.8L12.5 6.5l1.8-.7L15 4ZM20 11l.5 1.3 1.3.5-1.3.5L20 14.6l-.5-1.3-1.3-.5 1.3-.5L20 11Z"/></svg><span id="aiGenLabel">Write my custom messages</span></button>
           <div class="ai-results" id="aiResults" aria-live="polite"></div>
           <div class="ai-rewrite" role="group" aria-label="Rewrite the message on your card">
             <span>Rewrite my card message:</span>
-            <button type="button" data-ai-rewrite="sweeter">Sweeter</button>
-            <button type="button" data-ai-rewrite="funnier">Funnier</button>
-            <button type="button" data-ai-rewrite="emotional">More emotional</button>
-            <button type="button" data-ai-rewrite="shorter">Shorter</button>
+            <button type="button" data-msg-rewrite="sweeter">Sweeter</button>
+            <button type="button" data-msg-rewrite="funnier">Funnier</button>
+            <button type="button" data-msg-rewrite="emotional">More emotional</button>
+            <button type="button" data-msg-rewrite="shorter">Shorter</button>
           </div>
         </div>
 
@@ -4672,8 +4672,8 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
   <div class="ml-seo-guide"><h3>Free Christmas card with a name, without sign-up</h3><p>Pick one of the 10 free designs, add their name and your message, then download or share it on WhatsApp. Free sending is complete; Premium is optional and unlocks Premium designs with credits (26 Signature cards at 2 credits each plus 576 Premium HD colorway editions at 1 credit each), no watermark, photo, music, voice and video for $2.99 one time, or packs of 10 for $14.99 and 15 for $19.99.</p><h3>Tarjetas de Navidad gratis y Feliz Año Nuevo 2027</h3><p>Crea una tarjeta animada de Navidad con su nombre, sin registrarte, y compártela por WhatsApp. También hay mensajes de Año Nuevo 2027 en español y en otros 6 idiomas: English, français, Deutsch, 한국어, 日本語 y русский.</p><h3>Happy New Year 2027 eCard for WhatsApp</h3><p>Send a personalized New Year greeting with their name, a short warm message and an animated design — no app to install and no account needed for the free designs.</p><div class="ml-seo-links"><a href="#card-maker">Make a free Christmas card</a><a href="#pricing">Free vs Premium prices</a><a href="https://moodloopco.blogspot.com/" rel="noopener">MoodLoop blog</a><a href="https://ca.pinterest.com/moodloopco/" rel="noopener">MoodLoop on Pinterest</a></div></div></section><section class="faq popup-source" id="faq" aria-labelledby="h-faq">
     <h2 id="h-faq"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".7" fill="currentColor"/></svg>Christmas &amp; New Year card maker FAQ</h2>
 <details>
-<summary>Can AI write a custom message for my greeting card?</summary>
-<p>Yes — use the <a href="#ai-writer">AI Custom Message Writer</a> in step 2. Tell it in your own words who the card is for and add a memory or feeling, pick the occasion, mood and length, and it writes 4 fresh personal messages in your card language. Tap one to put it on your card, copy it, or ask for 4 new ones. Free, right on this page.</p>
+<summary>Can the Message Helper write a custom message for my greeting card?</summary>
+<p>Yes — use the <a href="#ai-writer">Message Helper</a> in step 2. Tell it in your own words who the card is for and add a memory or feeling, pick the occasion, mood and length, and it writes 4 fresh personal messages in your card language. Tap one to put it on your card, copy it, or ask for 4 new ones. Free, right on this page.</p>
 </details>
 <details>
 <summary>Where can I send free Christmas eCards online with no sign-up?</summary>
@@ -5453,7 +5453,7 @@ var state = {design:DESIGNS[0], font:FONTS[0], color:COLOURS[0].value, msgDirty:
   occasion:"christmas", relation:"Friend", tone:"sweet", genSeed:0,
   anim:"auto", threeD:"none", senderAnim:false, wizardUsed:false, frame:"none", photoImg:null, music:"none", scheduleAt:0};
 /* Set to true when the on-page payment flow finishes its verification wait.
-   The owner confirms each payment by buyer name on Gumroad. */
+   Gumroad license key unlocks instantly; order ID is fallback only. */
 var PREMIUM_UNLOCKED=false;
 var RECEIVED_CARD=false; /* recipient envelope view only — never unlocks the editor */
 function isPremiumActive(){
@@ -7623,7 +7623,17 @@ window.applyGalleryFilter=function(f){
   applyGallery();
 };
 DESIGNS.forEach(function(d){d.tier=!d.premium?"free":(d.motif?"premiumhd":"signature");d.credits=d.tier==="signature"?2:(d.tier==="premiumhd"?1:0);});
-DESIGNS.sort(function(a,b){var r={free:0,signature:1,premiumhd:2};
+var ML_SEASON=(function(){var d=new Date(),m=d.getMonth()+1,day=d.getDate();
+  if(m===12&&day>=26)return["newyear","christmas","birthday","thankyou","love","goodluck"];
+  if(m===12||m===11)return["christmas","newyear","birthday","thankyou","love","goodluck"];
+  if(m===1)return["newyear","birthday","thankyou","love","goodluck","christmas"];
+  if(m===2)return["love","birthday","thankyou","goodluck","christmas","newyear"];
+  if(m===5)return["thankyou","love","birthday","goodluck","christmas","newyear"];
+  return["birthday","thankyou","love","goodluck","christmas","newyear"];})();
+function mlSeasonRank(d){var i=ML_SEASON.indexOf(d.cat);return i<0?9:i;}
+DESIGNS.sort(function(a,b){var sr=mlSeasonRank(a)-mlSeasonRank(b);
+  if(sr)return sr;
+  var r={free:0,signature:1,premiumhd:2};
   if(r[a.tier]!==r[b.tier])return r[a.tier]-r[b.tier];
   if(a.tier==="premiumhd"){var sa=segmentOf(a),sb=segmentOf(b);
     if(sa!==sb)return sa<sb?-1:1;
@@ -8226,6 +8236,31 @@ document.addEventListener("keydown",function(e){
 /* ---------- auto language: whole UI in the visitor's language ---------- */
 var UI_LANG="en";
 var I18N_ROWS=[
+["Christmas & New Year card maker FAQ", "Preguntas frecuentes sobre tarjetas de Navidad y Año Nuevo", "FAQ cartes de Noël et du Nouvel An", "FAQ Weihnachts- und Neujahrskarten", "크리스마스 & 새해 카드 FAQ", "クリスマス＆新年カード FAQ", "Вопросы о рождественских и новогодних открытках"],
+["Can the Message Helper write a custom message for my greeting card?", "¿Puede el asistente de mensajes escribir un mensaje personalizado?", "L'assistant de messages peut-il écrire un message personnalisé ?", "Kann der Nachrichten-Helfer eine persönliche Nachricht schreiben?", "메시지 도우미가 맞춤 메시지를 써줄 수 있나요?", "メッセージヘルパーはカスタムメッセージを書けますか？", "Может ли помощник сообщений написать персональное поздравление?"],
+["Where can I send free Christmas eCards online with no sign-up?", "¿Dónde puedo enviar tarjetas de Navidad gratis sin registro?", "Où envoyer des cartes de Noël gratuites sans inscription ?", "Wo kann ich kostenlose Weihnachtskarten ohne Anmeldung senden?", "가입 없이 무료 크리스마스 카드를 어디서 보낼 수 있나요?", "登録なしで無料クリスマスカードを送れるのはどこですか？", "Где отправить бесплатные рождественские открытки без регистрации?"],
+["What are good Merry Christmas wishes to write in a card?", "¿Qué deseos de Feliz Navidad puedo escribir?", "Quels vœux de Joyeux Noël écrire dans une carte ?", "Welche Weihnachtswünsche passen in eine Karte?", "카드에 쓸 좋은 크리스마스 인사는 무엇인가요?", "カードに書く良いクリスマスの挨拶は？", "Какие рождественские пожелания написать в открытке?"],
+["How do I send Happy New Year 2027 wishes on WhatsApp?", "¿Cómo envío deseos de Año Nuevo 2027 por WhatsApp?", "Comment envoyer des vœux de Bonne Année 2027 sur WhatsApp ?", "Wie sende ich Neujahrswünsche 2027 per WhatsApp?", "WhatsApp으로 2027 새해 인사를 어떻게 보내나요?", "WhatsAppで2027年の新年の挨拶を送るには？", "Как отправить новогодние пожелания 2027 в WhatsApp?"],
+["Is this Christmas card maker really free?", "¿Este creador de tarjetas es realmente gratis?", "Ce créateur de cartes est-il vraiment gratuit ?", "Ist dieser Karten-Ersteller wirklich kostenlos?", "이 카드 만들기는 정말 무료인가요?", "このカード作成は本当に無料ですか？", "Этот создатель открыток действительно бесплатный?"],
+["How do I pay for Premium? Do I leave this page?", "¿Cómo pago Premium? ¿Salgo de esta página?", "Comment payer Premium ? Dois-je quitter cette page ?", "Wie zahle ich für Premium? Verlasse ich diese Seite?", "Premium 결제는 어떻게 하나요? 이 페이지를 떠나나요?", "Premiumの支払いはどうしますか？このページを離れますか？", "Как оплатить Premium? Я уйду с этой страницы?"],
+["Can I buy a pack of 10 or 15 Premium cards with one payment?", "¿Puedo comprar un paquete de 10 o 15 tarjetas Premium con un pago?", "Puis-je acheter un pack de 10 ou 15 cartes Premium en un paiement ?", "Kann ich ein 10er- oder 15er-Paket mit einer Zahlung kaufen?", "한 번 결제로 Premium 10장/15장 팩을 살 수 있나요?", "1回の支払いでPremium 10枚/15枚パックを買えますか？", "Можно ли купить пакет из 10 или 15 Premium-открыток одним платежом?"],
+["Can my card speak or play as a video?", "¿Mi tarjeta puede hablar o reproducirse como video?", "Ma carte peut-elle parler ou se lire en vidéo ?", "Kann meine Karte sprechen oder als Video laufen?", "카드가 말하거나 동영상으로 재생될 수 있나요?", "カードが話したり動画再生できますか？", "Может ли открытка говорить или играть как видео?"],
+["How do I send my card on WhatsApp?", "¿Cómo envío mi tarjeta por WhatsApp?", "Comment envoyer ma carte sur WhatsApp ?", "Wie sende ich meine Karte per WhatsApp?", "WhatsApp으로 카드를 어떻게 보내나요?", "WhatsAppでカードを送るには？", "Как отправить открытку в WhatsApp?"],
+["Can I make a Christmas card in German, Korean, Japanese or Russian?", "¿Puedo hacer una tarjeta en alemán, coreano, japonés o ruso?", "Puis-je faire une carte en allemand, coréen, japonais ou russe ?", "Kann ich eine Karte auf Deutsch, Koreanisch, Japanisch oder Russisch machen?", "독일어, 한국어, 일본어, 러시아어로 카드를 만들 수 있나요?", "ドイツ語・韓国語・日本語・ロシア語でカードを作れますか？", "Можно ли сделать открытку на немецком, корейском, японском или русском?"],
+["What should I write in a Christmas card?", "¿Qué debo escribir en una tarjeta de Navidad?", "Que dois-je écrire dans une carte de Noël ?", "Was sollte ich in eine Weihnachtskarte schreiben?", "크리스마스 카드에 무엇을 써야 하나요?", "クリスマスカードには何を書けばいいですか？", "Что написать в рождественской открытке?"],
+["Can I make a birthday, thank-you or love card here too?", "¿También puedo hacer tarjetas de cumpleaños, gracias o amor?", "Puis-je aussi faire des cartes d'anniversaire, de remerciement ou d'amour ?", "Kann ich hier auch Geburtstags-, Dankes- oder Liebeskarten machen?", "생일, 감사, 사랑 카드도 만들 수 있나요?", "誕生日・感謝・愛のカードも作れますか？", "Можно ли сделать открытку на день рождения, благодарность или любовь?"],
+["Is there a Santa Claus Christmas card with my photo and music?", "¿Hay una tarjeta de Santa Claus con mi foto y música?", "Y a-t-il une carte du Père Noël avec ma photo et de la musique ?", "Gibt es eine Weihnachtsmann-Karte mit meinem Foto und Musik?", "내 사진과 음악이 있는 산타 카드가 있나요?", "写真と音楽付きのサンタカードはありますか？", "Есть ли открытка с Дедом Морозом, моим фото и музыкой?"],
+["Do I need an app or a subscription to send a card?", "¿Necesito una app o suscripción para enviar una tarjeta?", "Faut-il une application ou un abonnement pour envoyer une carte ?", "Brauche ich eine App oder ein Abo, um eine Karte zu senden?", "카드를 보내려면 앱이나 구독이 필요한가요?", "カードを送るのにアプリや登録は必要ですか？", "Нужно ли приложение или подписка, чтобы отправить открытку?"],
+["What greeting cards are trending right now?", "¿Qué tarjetas están de moda ahora?", "Quelles cartes sont tendance en ce moment ?", "Welche Karten sind gerade im Trend?", "지금 인기 있는 카드는 무엇인가요?", "今人気のカードは何ですか？", "Какие открытки сейчас в тренде?"],
+["Where can I buy MoodLoop gifts?", "¿Dónde puedo comprar regalos MoodLoop?", "Où acheter des cadeaux MoodLoop ?", "Wo kann ich MoodLoop-Geschenke kaufen?", "MoodLoop 선물을 어디서 살 수 있나요?", "MoodLoopギフトはどこで買えますか？", "Где купить подарки MoodLoop?"],
+["What size is the downloaded greeting card?", "¿Qué tamaño tiene la tarjeta descargada?", "Quelle est la taille de la carte téléchargée ?", "Welche Größe hat die heruntergeladene Karte?", "다운로드한 카드 크기는 얼마인가요?", "ダウンロードしたカードのサイズは？", "Какой размер у скачанной открытки?"],
+["Can I add a photo and music to my Christmas card?", "¿Puedo añadir foto y música a mi tarjeta?", "Puis-je ajouter une photo et de la musique à ma carte ?", "Kann ich Foto und Musik zu meiner Karte hinzufügen?", "카드에 사진과 음악을 추가할 수 있나요?", "カードに写真と音楽を追加できますか？", "Можно ли добавить фото и музыку в открытку?"],
+["Do you have summer Christmas, nengajo, Ded Moroz, guten Rutsch and carte de vœux cards?", "¿Tienen tarjetas de Navidad de verano, nengajo, Ded Moroz, guten Rutsch y carte de vœux?", "Avez-vous des cartes Noël d'été, nengajo, Ded Moroz, guten Rutsch et carte de vœux ?", "Gibt es Sommer-Weihnachten, Nengajo, Ded Moroz, guten Rutsch und carte de vœux?", "여름 크리스마스, 연하장, 데드 모로즈 카드가 있나요?", "夏のクリスマス、年賀状、デド・モロースのカードはありますか？", "Есть ли открытки летнего Рождества, нэнгадзё и Деда Мороза?"],
+["Does the website open in my language?", "¿El sitio se abre en mi idioma?", "Le site s'ouvre-t-il dans ma langue ?", "Öffnet sich die Website in meiner Sprache?", "웹사이트가 내 언어로 열리나요?", "ウェブサイトは私の言語で開きますか？", "Открывается ли сайт на моём языке?"],
+["How does the Help chat work?", "¿Cómo funciona el chat de ayuda?", "Comment fonctionne le chat d'aide ?", "Wie funktioniert der Hilfe-Chat?", "도움말 채팅은 어떻게 작동하나요?", "ヘルプチャットはどう動きますか？", "Как работает чат помощи?"],
+["Can I make a free Christmas card with their name for mom or dad?", "¿Puedo hacer una tarjeta gratis con el nombre de mamá o papá?", "Puis-je faire une carte gratuite avec le nom de maman ou papa ?", "Kann ich eine kostenlose Karte mit Namen für Mama oder Papa machen?", "엄마나 아빠 이름이 있는 무료 카드를 만들 수 있나요?", "お母さんやお父さんの名前入り無料カードを作れますか？", "Можно ли сделать бесплатную открытку с именем для мамы или папы?"],
+["What is a good Happy New Year 2027 wish for WhatsApp Status?", "¿Qué deseo de Año Nuevo 2027 es bueno para WhatsApp Status?", "Quel vœu de Bonne Année 2027 pour WhatsApp Status ?", "Welcher Neujahrswunsch 2027 passt für WhatsApp Status?", "WhatsApp 상태에 좋은 2027 새해 인사는?", "WhatsAppステータスに良い2027年の挨拶は？", "Какое новогоднее пожелание 2027 подойдёт для статуса WhatsApp?"],
+["What if my license key does not work?", "¿Qué pasa si mi clave de licencia no funciona?", "Et si ma clé de licence ne fonctionne pas ?", "Was, wenn mein Lizenzschlüssel nicht funktioniert?", "라이선스 키가 작동하지 않으면 어떻게 하나요?", "ライセンスキーが使えない場合は？", "Что делать, если ключ лицензии не работает?"],
 ["Free • No sign-up • Your message is never stored","Gratis • Sin registro • Tu mensaje nunca se guarda","Gratuit • Sans inscription • Votre message n'est jamais conservé","Kostenlos • Keine Anmeldung • Ihre Nachricht wird nie gespeichert","무료 • 가입 불필요 • 메시지는 저장되지 않습니다","無料・登録不要・メッセージは保存されません","Бесплатно • Без регистрации • Сообщение никогда не хранится"],
 ["Preview envelope reveal","Ver apertura del sobre","Voir l'ouverture de l'enveloppe","Umschlag-Vorschau","봉투 열기 미리보기","封筒オープンをプレビュー","Предпросмотр конверта"],
 ["Auto by date","Automático por fecha","Automatique selon la date","Automatisch nach Datum","날짜 자동","日付で自動","Автоматически по дате"],
@@ -8573,7 +8608,7 @@ var I18N_ROWS=[
 ["Photo + music", "Foto + música", "Photo + musique", "Foto + Musik", "사진 + 음악", "写真＋音楽", "Фото + музыка"],
 ["WhatsApp ready", "Listo para WhatsApp", "Prêt pour WhatsApp", "WhatsApp-bereit", "WhatsApp 준비 완료", "WhatsApp対応", "Готово для WhatsApp"],
 ["7 languages", "7 idiomas", "7 langues", "7 Sprachen", "7개 언어", "7言語", "7 языков"],
-["AI message writer", "Escritor de mensajes con IA", "Rédacteur de messages IA", "KI-Nachrichtenschreiber", "AI 메시지 작성기", "AIメッセージ作成", "AI-автор сообщений"],
+["Message helper", "Asistente de mensajes", "Assistant de messages", "Nachrichten-Helfer", "메시지 도우미", "メッセージヘルパー", "Помощник сообщений"],
 ["Free design", "Diseño gratis", "Modèle gratuit", "Kostenloses Design", "무료 디자인", "無料デザイン", "Бесплатный дизайн"],
 ["Premium · Fireworks", "Premium · Fuegos artificiales", "Premium · Feux d'artifice", "Premium · Feuerwerk", "Premium · 불꽃놀이", "Premium・花火", "Premium · Фейерверк"],
 ["Premium · All ages", "Premium · Todas las edades", "Premium · Tous âges", "Premium · Alle Altersgruppen", "Premium · 모든 연령", "Premium・全年齢", "Premium · Все возрасты"],
@@ -8660,8 +8695,11 @@ function applyCardLang(lang){
   document.querySelectorAll("[data-lang]").forEach(function(b){
     b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false");});
   (document.getElementById("genLabel")||document.getElementById("generate")).textContent=GEN_LABEL[lang];
-  if(!state.msgDirty){
+  /* v50: never overwrite the user's draft on language switch.
+     Only fill a preset when the message box is empty. */
+  if(!msgEl.value.trim()){
     msgEl.value=(PRESETS[lang][state.design.cat]||PRESETS[lang].christmas)[1].text;
+    state.msgDirty=false;
     updateCount();
   }
   renderPresets();renderGreetings();renderOptions();drawCard();
@@ -8689,7 +8727,7 @@ en:{fab:"Help chat",sub:"Instant answers · no sign-up",ph:"Ask about cards, pri
  hello:"Hi! I am the MoodLoop Helper. Ask me about free cards, Premium, WhatsApp sharing, sizes, languages or message ideas — or tap a topic below.",
  chips:["Free cards","Premium price","Send on WhatsApp","Message ideas","Birthday cards"],
  free:"Ten designs are free and free sending is complete: Santa Cat, Stay Positive Rainbow, Gingerbread Baker, New Year Fireworks Cat, Birthday Cake Party, Thank-You Bouquet, Love Hearts, Good-Luck Clover, Thoughtful Frog and Penguin Postman. Use the message wizard, download in 4:5, 1:1 or 9:16, and share on WhatsApp, Telegram, KakaoTalk, LINE or email — no sign-up.",
- premium:"Premium is $2.99 per card, paid right on this page: all 612 designs, no watermark, HD video (1080px wide) plus GIF and voice, your photo and name on the card, card music, an envelope share link, and scheduled-opening option where shown.",
+ premium:"Premium HD is 1 credit ($2.99) and Signature is 2 credits, paid securely on Gumroad: 602 Premium designs to choose from, no watermark, HD video (1080px wide) plus GIF and voice, your photo and name on the card, card music, an envelope share link, and scheduled-opening option where shown.",
  whatsapp:"Tap “Share card image” to send the picture itself, or download the PNG and attach it in WhatsApp. The Story / Status size (1080 × 1920) fits WhatsApp Status.",
  download:"Choose a size under the preview, then tap Download. Free cards download as a PNG picture straight away.",
  message:"Tell me who it is for in step 2, pick a tone, and tap Generate — I will write 3 personal messages in your language. Ready-made messages are free to use.",
@@ -8699,8 +8737,9 @@ en:{fab:"Help chat",sub:"Instant answers · no sign-up",ph:"Ask about cards, pri
  birthday:"Yes! Birthday, thank-you, good-luck and love designs are under “Birthday & more” in the design filter — for kids, teens, adults and seniors.",
  ages:"Cards are made for everyone: cute animals for kids, funny shareable designs for teens, elegant cards for work and partners, and clear warm wishes for grandparents.",
  thanks:"You are very welcome! Happy card-making.",
- help:"For payment questions, open the Premium payment panel — payment details are shown only inside that panel, never on the front page. The owner confirms Premium by buyer name and Gumroad order/receipt ID.",
+ help:"For payment questions, open the Premium payment panel — payment details are shown only inside that panel, never on the front page. Paste the Gumroad license key from your receipt in the Premium panel and it unlocks instantly; the order ID is only a fallback.",
  def:"I can help with free cards, Premium price, WhatsApp sharing, download sizes, languages, birthday designs and message ideas. Try one of the topics below.",
+ refund:"Refunds: if a license key does not unlock, first paste it again exactly as shown on your Gumroad receipt. If it still fails, or you paid twice for the same unlock, contact Gumroad support from your receipt and also use Support & refunds at the bottom of this page with your Gumroad order ID — do not send card numbers or passwords. Verified duplicate or failed unlocks are refunded through Gumroad. Premium is 1 credit for a Premium HD card ($2.99) and Signature cards need 2 credits, so one $2.99 credit does not unlock a Signature card.",
  actFree:"Make a free card",actPremium:"See Premium",actMaker:"Open card maker",actGen:"Generate messages",actBirthday:"See birthday design"},
 es:{fab:"Chat de ayuda",sub:"Respuestas instantáneas · sin registro",ph:"Pregunta sobre tarjetas, precio, WhatsApp…",send:"Enviar",
  hello:"¡Hola! Soy el asistente de MoodLoop. Pregúntame por tarjetas gratis, Premium, WhatsApp, tamaños, idiomas o ideas de mensajes.",
@@ -8716,8 +8755,9 @@ es:{fab:"Chat de ayuda",sub:"Respuestas instantáneas · sin registro",ph:"Pregu
  birthday:"¡Sí! Cumpleaños, gracias, buena suerte y amor están en «Cumpleaños y más», para todas las edades.",
  ages:"Tarjetas para todos: animales tiernos para niños, diseños divertidos para jóvenes, elegantes para trabajo y pareja, y deseos claros para abuelos.",
  thanks:"¡De nada! Feliz creación de tarjetas.",
- help:"For payments, open the Premium panel and tap Pay with Gumroad. The owner confirms Premium by buyer name and Gumroad order/receipt ID before unlocking.",
+ help:"For payments, open the Premium panel and tap Pay with Gumroad. Paste the Gumroad license key from your receipt in the Premium panel and it unlocks instantly; the order ID is only a fallback.",
  def:"Puedo ayudar con tarjetas gratis, precio Premium, WhatsApp, tamaños, idiomas, cumpleaños e ideas de mensajes.",
+ refund:"Reembolsos: si tu clave de licencia no desbloquea, pégala de nuevo tal como aparece en tu recibo de Gumroad. Si sigue fallando o pagaste dos veces, contacta al soporte de Gumroad desde tu recibo y usa «Soporte y reembolsos» al final de esta página con tu ID de pedido de Gumroad. Nunca envíes números de tarjeta ni contraseñas. Los desbloqueos duplicados o fallidos verificados se reembolsan por Gumroad. Premium HD cuesta 1 crédito ($2.99); Signature necesita 2 créditos.",
  actFree:"Crear tarjeta gratis",actPremium:"Ver Premium",actMaker:"Abrir creador",actGen:"Generar mensajes",actBirthday:"Ver diseño de cumpleaños"},
 fr:{fab:"Chat d'aide",sub:"Réponses instantanées · sans inscription",ph:"Demandez cartes, prix, WhatsApp…",send:"Envoyer",
  hello:"Bonjour ! Je suis l'assistant MoodLoop. Demandez-moi les cartes gratuites, Premium, WhatsApp, les formats, les langues ou des idées de messages.",
@@ -8733,8 +8773,9 @@ fr:{fab:"Chat d'aide",sub:"Réponses instantanées · sans inscription",ph:"Dema
  birthday:"Oui ! Anniversaire, merci, bonne chance et amour sont dans « Anniversaire et plus », pour tous les âges.",
  ages:"Des cartes pour tous : animaux mignons pour les enfants, designs drôles pour les ados, élégants pour le travail et les couples, vœux clairs pour les grands-parents.",
  thanks:"Avec plaisir ! Bonne création de cartes.",
- help:"For payments, open the Premium panel and tap Pay with Gumroad. The owner confirms Premium by buyer name and Gumroad order/receipt ID before unlocking.",
+ help:"For payments, open the Premium panel and tap Pay with Gumroad. Paste the Gumroad license key from your receipt in the Premium panel and it unlocks instantly; the order ID is only a fallback.",
  def:"Je peux aider pour les cartes gratuites, le prix Premium, WhatsApp, les formats, les langues, les anniversaires et les idées de messages.",
+ refund:"Remboursements : si votre clé de licence ne débloque pas, collez-la à nouveau exactement comme sur votre reçu Gumroad. Si cela échoue encore ou si vous avez payé deux fois, contactez le support Gumroad depuis votre reçu et utilisez « Assistance et remboursements » en bas de cette page avec votre numéro de commande Gumroad. N'envoyez jamais de numéro de carte ni de mot de passe. Les déblocages en double ou échoués vérifiés sont remboursés via Gumroad. Premium HD = 1 crédit (2,99 $) ; Signature = 2 crédits.",
  actFree:"Créer une carte gratuite",actPremium:"Voir Premium",actMaker:"Ouvrir le créateur",actGen:"Générer des messages",actBirthday:"Voir le design anniversaire"},
 de:{fab:"Hilfe-Chat",sub:"Sofortige Antworten · keine Anmeldung",ph:"Fragen zu Karten, Preis, WhatsApp…",send:"Senden",
  hello:"Hallo! Ich bin der MoodLoop-Helfer. Fragen Sie mich zu kostenlosen Karten, Premium, WhatsApp, Größen, Sprachen oder Nachrichtenideen.",
@@ -8750,8 +8791,9 @@ de:{fab:"Hilfe-Chat",sub:"Sofortige Antworten · keine Anmeldung",ph:"Fragen zu 
  birthday:"Ja! Geburtstag, Danke, Viel Glück und Liebe finden Sie unter „Geburtstag & mehr“ — für alle Altersgruppen.",
  ages:"Karten für alle: niedliche Tiere für Kinder, lustige Designs für Teens, elegante Karten für Arbeit und Partner, klare Wünsche für Großeltern.",
  thanks:"Sehr gern! Viel Freude beim Kartenmachen.",
- help:"For payments, open the Premium panel and tap Pay with Gumroad. The owner confirms Premium by buyer name and Gumroad order/receipt ID before unlocking.",
+ help:"For payments, open the Premium panel and tap Pay with Gumroad. Paste the Gumroad license key from your receipt in the Premium panel and it unlocks instantly; the order ID is only a fallback.",
  def:"Ich helfe bei kostenlosen Karten, Premium-Preis, WhatsApp, Größen, Sprachen, Geburtstag und Nachrichtenideen.",
+ refund:"Rückerstattung: Wenn Ihr Lizenzschlüssel nicht freischaltet, fügen Sie ihn noch einmal genau wie auf Ihrer Gumroad-Quittung ein. Klappt es weiterhin nicht oder haben Sie doppelt gezahlt, kontaktieren Sie den Gumroad-Support über Ihre Quittung und nutzen Sie „Support & Rückerstattungen“ unten auf dieser Seite mit Ihrer Gumroad-Bestellnummer. Senden Sie nie Kartennummern oder Passwörter. Geprüfte doppelte oder fehlgeschlagene Freischaltungen werden über Gumroad erstattet. Premium HD = 1 Credit (2,99 $), Signature = 2 Credits.",
  actFree:"Kostenlose Karte erstellen",actPremium:"Premium ansehen",actMaker:"Karten-Ersteller öffnen",actGen:"Nachrichten erstellen",actBirthday:"Geburtstagsdesign ansehen"},
 ko:{fab:"도움 채팅",sub:"즉시 답변 · 가입 불필요",ph:"카드, 가격, WhatsApp에 대해 물어보세요…",send:"보내기",
  hello:"안녕하세요! MoodLoop 도우미입니다. 무료 카드, 프리미엄, WhatsApp 공유, 크기, 언어, 메시지 아이디어를 물어보세요.",
@@ -8767,8 +8809,9 @@ ko:{fab:"도움 채팅",sub:"즉시 답변 · 가입 불필요",ph:"카드, 가�
  birthday:"네! 생일, 감사, 행운, 사랑 디자인은 “생일 등” 필터에 있어요. 모든 연령을 위한 카드입니다.",
  ages:"모두를 위한 카드: 어린이에게는 귀여운 동물, 청소년에게는 재미있는 디자인, 직장·파트너에게는 우아한 카드, 조부모님에게는 또렷한 인사말.",
  thanks:"천만에요! 즐거운 카드 만들기 되세요.",
- help:"For payments, open the Premium panel and tap Pay with Gumroad. The owner confirms Premium by buyer name and Gumroad order/receipt ID before unlocking.",
+ help:"For payments, open the Premium panel and tap Pay with Gumroad. Paste the Gumroad license key from your receipt in the Premium panel and it unlocks instantly; the order ID is only a fallback.",
  def:"무료 카드, 프리미엄 가격, WhatsApp, 크기, 언어, 생일 디자인, 메시지 아이디어를 도와드릴 수 있어요.",
+ refund:"환불: 라이선스 키가 열리지 않으면 Gumroad 영수증에 표시된 그대로 다시 붙여넣으세요. 그래도 안 되거나 두 번 결제했다면 영수증에서 Gumroad 지원팀에 연락하고, 이 페이지 아래 ‘지원 및 환불’에서 Gumroad 주문 ID를 알려주세요. 카드 번호나 비밀번호는 보내지 마세요. 확인된 중복/실패 잠금 해제는 Gumroad를 통해 환불됩니다. Premium HD는 1크레딧($2.99), Signature는 2크레딧입니다.",
  actFree:"무료 카드 만들기",actPremium:"프리미엄 보기",actMaker:"카드 만들기 열기",actGen:"메시지 생성",actBirthday:"생일 디자인 보기"},
 ja:{fab:"ヘルプチャット",sub:"即時回答・登録不要",ph:"カード、料金、WhatsAppについて質問…",send:"送信",
  hello:"こんにちは！MoodLoopヘルパーです。無料カード、プレミアム、WhatsApp共有、サイズ、言語、メッセージ案について聞いてください。",
@@ -8784,8 +8827,9 @@ ja:{fab:"ヘルプチャット",sub:"即時回答・登録不要",ph:"カード�
  birthday:"はい！誕生日、ありがとう、幸運、愛のデザインは「誕生日など」フィルターにあります。全年齢対応です。",
  ages:"みんなのためのカード：子どもには可愛い動物、ティーンには面白いデザイン、仕事・パートナーにはエレガント、祖父母には読みやすい挨拶。",
  thanks:"どういたしまして！カード作りを楽しんでください。",
- help:"For payments, open the Premium panel and tap Pay with Gumroad. The owner confirms Premium by buyer name and Gumroad order/receipt ID before unlocking.",
+ help:"For payments, open the Premium panel and tap Pay with Gumroad. Paste the Gumroad license key from your receipt in the Premium panel and it unlocks instantly; the order ID is only a fallback.",
  def:"無料カード、プレミアム料金、WhatsApp、サイズ、言語、誕生日デザイン、メッセージ案をお手伝いできます。",
+ refund:"返金：ライセンスキーが開かない場合は、Gumroadの領収書どおりに正確に貼り直してください。それでも開かない、または二重に支払った場合は、領収書からGumroadサポートへ連絡し、このページ下部の「サポートと返金」でGumroad注文IDをお知らせください。カード番号やパスワードは送らないでください。確認済みの重複・失敗した解除はGumroad経由で返金されます。Premium HDは1クレジット（$2.99）、Signatureは2クレジットです。",
  actFree:"無料カードを作る",actPremium:"プレミアムを見る",actMaker:"カード作成を開く",actGen:"メッセージを生成",actBirthday:"誕生日デザインを見る"},
 ru:{fab:"Чат помощи",sub:"Мгновенные ответы · без регистрации",ph:"Спросите о открытках, цене, WhatsApp…",send:"Отправить",
  hello:"Здравствуйте! Я помощник MoodLoop. Спросите о бесплатных открытках, Premium, WhatsApp, размерах, языках или идеях сообщений.",
@@ -8801,8 +8845,9 @@ ru:{fab:"Чат помощи",sub:"Мгновенные ответы · без �
  birthday:"Да! День рождения, спасибо, удача и любовь — в фильтре «День рождения и другое», для всех возрастов.",
  ages:"Открытки для всех: милые животные для детей, весёлые дизайны для подростков, элегантные для работы и партнёров, понятные пожелания для бабушки и дедушки.",
  thanks:"Пожалуйста! Приятного создания открыток.",
- help:"For payments, open the Premium panel and tap Pay with Gumroad. The owner confirms Premium by buyer name and Gumroad order/receipt ID before unlocking.",
+ help:"For payments, open the Premium panel and tap Pay with Gumroad. Paste the Gumroad license key from your receipt in the Premium panel and it unlocks instantly; the order ID is only a fallback.",
  def:"Помогу с бесплатными открытками, ценой Premium, WhatsApp, размерами, языками, днём рождения и идеями сообщений.",
+ refund:"Возврат: если ключ лицензии не открывает карточку, вставьте его ещё раз точно как в квитанции Gumroad. Если не помогает или вы заплатили дважды, обратитесь в поддержку Gumroad из квитанции и используйте раздел «Поддержка и возвраты» внизу этой страницы, указав номер заказа Gumroad. Никогда не отправляйте номера карт или пароли. Проверенные повторные или неудачные разблокировки возвращаются через Gumroad. Premium HD — 1 кредит ($2.99), Signature — 2 кредита.",
  actFree:"Создать бесплатную открытку",actPremium:"Смотреть Premium",actMaker:"Открыть создатель",actGen:"Создать сообщения",actBirthday:"Дизайн на день рождения"}
 };
 var chatOpened=false,chatGreeted=false;
@@ -8826,6 +8871,7 @@ function addChatMsg(text,who,action){
 function botAnswer(key){
   var L=chatLang(),text=L[key]||L.def,action=null;
   if(key==="free")action={label:L.actFree,fn:function(){closeChat();scrollToId("card-maker");}};
+  else if(key==="refund")action={label:L.actPremium,fn:function(){closeChat();scrollToId("support");}};
   else if(key==="premium")action={label:L.actPremium,fn:function(){closeChat();scrollToId("pricing");}};
   else if(key==="whatsapp"||key==="download"||key==="sizes"||key==="voice")
     action={label:L.actMaker,fn:function(){closeChat();scrollToId("card-maker");}};
@@ -8854,6 +8900,7 @@ function chatIntent(raw){
       if(t.indexOf(langMap[i][1][j])>-1){setUiLang(langMap[i][0],true);return "language";}
     }
   }
+  if(/refund|reembolso|remboursement|rückerstattung|erstattung|환불|返金|возврат|license key|licence key|clave de licencia|clé de licence|lizenzschlüssel|라이선스|ライセンス|ключ лицензии/.test(t))return "refund";
   if(/birthday|thank.?you|good luck|love|anniversaire|cumpleaños|geburtstag|생일|誕生日|день рождения|спасибо|ありがとう|감사/.test(t))return "birthday";
   if(/whatsapp|share|send|enviar|envoyer|senden|보내|送る|отправить/.test(t))return "whatsapp";
   if(/premium|price|cost|pay|precio|prix|preis|가격|料金|цена|опла/.test(t))return "premium";
@@ -9363,7 +9410,7 @@ function revealEnvelope(){
   spawnBurst(300,360,["#f28bb4","#ffd97a","#ffffff"],1);
   spawnBurst(780,330,["#35c4d4","#ffd97a","#ffffff"],1);
   renderFrame(performance.now());}
- setTimeout(function(){$("envelopeMsg").hidden=false;},reduced?0:260);
+ $("envelopeSub").textContent="Your card is open — enjoy!";$("envelopeSeal").disabled=true;setTimeout(function(){$("envelopeMsg").hidden=false;},reduced?0:260);
  if(state.music&&state.music!=="none")startMusic();
 }
 function closeEnvelope(){
@@ -11981,7 +12028,7 @@ footer{padding-top:20px!important}
   },true);
   if(location.hash.length>1)openFoldFor($(location.hash.slice(1)));
 
-  /* ---------- AI custom message writer ---------- */
+  /* ---------- Message helper ---------- */
   var promptEl=$("aiPrompt"),occEl=$("aiOccasion"),genBtn=$("aiGenerate"),
       results=$("aiResults"),msgEl=$("msg");
   if(!promptEl||!genBtn||!msgEl)return;
@@ -12108,7 +12155,7 @@ footer{padding-top:20px!important}
         msgEl.dispatchEvent(new Event("input",{bubbles:true}));
         results.querySelectorAll(".ai-card").forEach(function(c){c.classList.remove("picked");});
         card.classList.add("picked");
-        if(window.toast)toast("AI message added to your card!");
+        if(window.toast)toast("Message added to your card!");
         var frame=$("cardFrame")||$("card");
         if(frame&&window.innerWidth<901)
           setTimeout(function(){frame.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});},250);
@@ -12134,20 +12181,20 @@ footer{padding-top:20px!important}
   function generate(){
     detect(promptEl.value);
     genBtn.disabled=true;
-    $("aiGenLabel").textContent="AI is writing for you…";
-    results.innerHTML='<div class="ai-writing"><i></i><i></i><i></i><span>Writing your custom messages…</span></div>';
+    $("aiGenLabel").textContent="Preparing your messages…";
+    results.innerHTML='<div class="ai-writing"><i></i><i></i><i></i><span>Preparing message ideas from ready-made templates…</span></div>';
     setTimeout(function(){
       render(buildMessages());
       genBtn.disabled=false;
-      $("aiGenLabel").textContent="Write my custom message with AI";
+      $("aiGenLabel").textContent="Write my custom messages";
     },reduced?60:650);
   }
   genBtn.addEventListener("click",function(){round++;generate();});
   /* rewrite the message already on the card */
-  document.querySelectorAll("[data-ai-rewrite]").forEach(function(b){
+  document.querySelectorAll("[data-msg-rewrite]").forEach(function(b){
     b.addEventListener("click",function(){
       var cur=msgEl.value.trim();if(!cur)return;
-      var kind=b.dataset.aiRewrite,next=cur;
+      var kind=b.dataset.msgRewrite,next=cur;
       if(kind==="sweeter"&&!/grateful|hug/i.test(cur))
         next=cur.replace(/\.?\s*$/,"")+". Sending you the biggest hug — I am so grateful for you.";
       else if(kind==="funnier"&&!/snacks|naps/i.test(cur))
@@ -12629,7 +12676,7 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
       <div class="vd-kpi"><span>Shares</span><b id="vdShares">…</b><small>WhatsApp, Telegram, share image…</small></div>
       <div class="vd-kpi"><span>Premium opened</span><b id="vdPremium">…</b><small>times the $2.99 panel opened</small></div>
       <div class="vd-kpi"><span>Unlock Premium clicks</span><b id="vdPaid">…</b><small>payment claims — verify on Gumroad</small></div>
-      <div class="vd-kpi"><span>AI messages written</span><b id="vdAi">…</b><small>AI + message-wizard generations</small></div>
+      <div class="vd-kpi"><span>Messages written</span><b id="vdAi">…</b><small>Message Helper + wizard generations</small></div>
     </div>
 
     <div class="vd-grid">
@@ -13862,7 +13909,7 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
           <div class="gd-input">Maya<span class="gd-caret"></span></div>
           <label>Your message</label>
           <div class="gd-msg">Merry Christmas, Maya! Wishing you warmth, laughter and cake.</div>
-          <span class="gd-ai"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/></svg>AI writes it for you</span>
+          <span class="gd-ai"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/></svg>Message helper writes it for you</span>
         </div>
       </div>
       <div class="gd-scene" data-scene="2" aria-hidden="true">
@@ -13966,7 +14013,7 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
   var GUIDE={
     en:{btn:"How to use · 15s video",title:"How to use MoodLoop Cards",make:"Make my free card",
       caps:["1. Pick a design you love — 612 animated cards to choose from.",
-            "2. Add their name and your message — or let the AI writer write it.",
+            "2. Add their name and your message — or let the Message Helper suggest one.",
             "3. Watch your card come alive in the live preview.",
             "4. Download it free, or share it on WhatsApp in seconds."]},
     es:{btn:"Cómo usarlo · video 15s",title:"Cómo usar MoodLoop Cards",make:"Crear mi tarjeta gratis",
@@ -14896,7 +14943,7 @@ footer{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
     d.appendChild(s);d.appendChild(body);body.appendChild(el);
     return d;
   }
-  foldIn($("ai-writer"),"AI Custom Message Writer",
+  foldIn($("ai-writer"),"Message Helper",
     "Optional — writes 4 personal messages for you");
   var presets=$("presets"),gLabel=$("greeting-label"),greetings=$("greetings");
   if(presets&&greetings&&!presets.closest("details.ml-fold")){
@@ -16308,5 +16355,22 @@ section,.panel,.hero,footer{scroll-margin-top:172px}
 <div id="mlConsent" role="region" aria-label="Analytics consent" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#fff;color:#17324f;border:1px solid #d9e6e2;border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:none"><p style="margin:0 0 8px">We use Google Analytics only if you allow it. Card names, messages and photos are not sent to Analytics.</p><button id="mlConsentYes" type="button">Allow analytics</button> <button id="mlConsentNo" type="button">No thanks</button></div>
 <script>(function(){try{if(!localStorage.getItem('ml-ga-consent'))document.getElementById('mlConsent').style.display='block';function set(v){localStorage.setItem('ml-ga-consent',v);document.getElementById('mlConsent').style.display='none';if(v==='yes'&&window.gtag)gtag('consent','update',{analytics_storage:'granted'});}document.getElementById('mlConsentYes').onclick=function(){set('yes')};document.getElementById('mlConsentNo').onclick=function(){set('no')};if(localStorage.getItem('ml-ga-consent')==='yes'&&window.gtag)gtag('consent','update',{analytics_storage:'granted'});}catch(e){}
 document.querySelectorAll('input[name*="name" i],input[id*="name" i]').forEach(function(el){el.maxLength=30;var c=document.createElement('small');c.textContent=el.value.length+'/30';el.after(c);el.addEventListener('input',function(){c.textContent=el.value.length+'/30';});});
-})();</script><p lang="es" class="sr-only">Paga de forma segura en Gumroad. Pega tu clave de licencia para desbloquear al instante.</p></body>
+})();</script><p lang="es" class="sr-only">Paga de forma segura en Gumroad. Pega tu clave de licencia para desbloquear al instante.</p><style id="ml-v50">
+/* v50 header overflow fix */
+header .bar{flex-wrap:wrap!important;max-width:100%!important}
+header nav{flex-wrap:wrap!important;overflow:visible!important;min-width:0!important;margin-left:auto!important}
+header nav a{white-space:normal!important;flex:0 1 auto!important;max-width:100%!important}
+header .lang-switch{flex:0 1 auto!important;min-width:0!important}
+header .brand{min-width:0!important}
+@media(max-width:720px){header nav{margin-left:0!important;width:100%!important}header .lang-switch{width:auto!important}}
+/* v50 envelope: flap attached to body top, card hidden until open, seal on flap tip */
+.envelope{margin-top:18px!important}
+.env-flap{left:0!important;right:0!important;top:60px!important;bottom:auto!important;height:104px!important;clip-path:polygon(0 0,100% 0,50% 100%)!important;transform-origin:50% 0!important;z-index:4!important}
+.env-seal{bottom:auto!important;top:132px!important;z-index:5!important}
+.env-card{opacity:0!important;transform:translate(-50%,70px) scale(.9)!important;pointer-events:none!important}
+.envelope.open .env-flap{transform:rotateX(180deg)!important;z-index:1!important}
+.envelope.open .env-card{opacity:1!important;transform:translate(-50%,-92px) scale(1.04) rotate(-1.5deg)!important;z-index:6!important;pointer-events:auto!important}
+.envelope.open .env-seal{opacity:0!important;pointer-events:none!important}
+</style>
+</body>
 </html>
