@@ -16517,5 +16517,80 @@ header nav a{flex:1 1 auto!important;min-width:0!important;max-width:100%!import
  .hero-cta .go{width:100%!important}
 }
 </style>
+<style id="ml-v53">
+/* v53: one primary teal button hierarchy; animation only inside card preview;
+   hero fits; sticky never overlaps; occasions wrap; labels readable */
+/* ---- animation: page is still, card preview keeps its motion ---- */
+*,*::before,*::after{animation:none!important}
+.card-frame,.card-frame *, .card-frame *::before,.card-frame *::after{animation:revert!important}
+.envelope-back .env-card,.envelope-back .env-flap{animation:revert!important}
+#seasonCanvas,.garland,.santa-fly,.bg3d,.santa-snow,.snow{display:none!important}
+html{scroll-behavior:auto!important}
+/* ---- button hierarchy: ONE primary teal ---- */
+.hero-cta .go,.btn.primary,#download,#generate,#stickyMain,#mlCartPay,#mlConsentYes{
+  background:#0f766e!important;color:#ffffff!important;border:2px solid #0b4f46!important;
+  box-shadow:0 6px 16px rgba(15,118,110,.22)!important;font-weight:800!important}
+.hero-cta .go svg,.btn.primary svg,#generate svg{color:#ffffff!important;stroke:#ffffff!important}
+/* secondary: white, ink text, clear border (everything else that was filled navy/pink/gold) */
+.hero-cta .alt,.btn.share,.btn.ghost,.btn.tg,.btn.kakao,.btn.line,.btn.mail,
+header nav a.hot,.ml-price-strip button,.store-row a,.badge-btn,.design-more,
+.hero-visual figcaption button,.season-toggle button,.reset-free,.openPremium,#mlAddCart,#mlRemoveCart{
+  background:#ffffff!important;color:#172033!important;border:2px solid #b6c2d4!important;
+  box-shadow:none!important;font-weight:700!important}
+.btn.share svg,.btn.ghost svg,.openPremium svg{color:#0b4f46!important;stroke:#0b4f46!important}
+.hero-cta .alt:hover,.btn.share:hover,.btn.ghost:hover,.badge-btn:hover,.design-more:hover{
+  border-color:#0f766e!important;color:#0b4f46!important}
+/* share brands: recognizable by left bar, not full fill */
+#wa{border-left:6px solid #1faa55!important}#tg{border-left:6px solid #229ed9!important}
+#kakao{border-left:6px solid #e6c200!important}#line{border-left:6px solid #06c755!important}
+#fb{border-left:6px solid #1877f2!important}#x{border-left:6px solid #172033!important}
+#mailShare{border-left:6px solid #0b5cad!important}
+/* selected state: teal tint + dark text (state, not a second primary) */
+.filters button[aria-pressed="true"],.ml-seg-chips button[aria-pressed="true"],
+.chips button[aria-pressed="true"],.filters button.active,.chips button.active,
+.seg button[aria-pressed="true"],.season-toggle button[aria-pressed="true"],
+.sizes button[aria-pressed="true"],.tool-row button[aria-pressed="true"]{
+  background:#d9efe9!important;color:#0b4f46!important;border:2px solid #0f766e!important}
+.filters button,.ml-seg-chips button,.chips button,.seg button,.sizes button,.tool-row button{
+  background:#ffffff!important;color:#172033!important;border:1.5px solid #c3cedd!important}
+/* mini gradient labels -> flat tint, readable */
+.quick-tile .mini,.pf-tiles .mini{background:#e6f4f1!important;color:#0b4f46!important}
+/* ---- hero fit: image fills its column, copy never overflows ---- */
+.hero{overflow:hidden!important}
+.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;align-items:stretch!important}
+.hero-copy{min-width:0!important;overflow-wrap:break-word!important}
+.hero-visual{display:flex!important;flex-direction:column!important;min-width:0!important;height:100%!important}
+.hero-visual picture{flex:1 1 auto!important;display:block!important;min-height:0!important}
+.hero-visual img{width:100%!important;height:100%!important;min-height:260px!important;object-fit:cover!important}
+.hero h1{overflow-wrap:break-word!important}
+@media(max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)!important}
+  .hero-visual img{height:auto!important;aspect-ratio:4/3!important;min-height:0!important}}
+/* ---- sticky overlap: header static on small, anchor offset on desktop,
+        bottom bar never covers footer/content ---- */
+@media(min-width:981px){html{scroll-padding-top:168px}}
+body{padding-bottom:0!important}
+.sticky-cta{z-index:40!important}
+@media(max-width:980px){header{position:static!important}html{scroll-padding-top:12px}}
+.wish-bubble{z-index:39!important}
+body:has(.sticky-cta.show){padding-bottom:96px!important}
+/* ---- occasions / ticker: wrap to fit, no marquee hiding ---- */
+.ticker{overflow:visible!important}
+.ticker-track{display:flex!important;flex-wrap:wrap!important;gap:8px!important;
+  width:auto!important;transform:none!important}
+.ticker-track button{flex:0 1 auto!important;white-space:normal!important}
+.seg.wrap,.filters,.ml-seg-chips,.chips,.badges,.season-toggle,.store-row,.ml-price-strip{
+  flex-wrap:wrap!important;max-width:100%!important}
+.seg.wrap button{flex:1 1 140px!important;white-space:normal!important;min-height:44px!important}
+/* ---- contrast labels ---- */
+.anim-note,.share-note,.tool-note,.hint,.premium-note{color:#33465e!important}
+.size-tag,.lock{background:#0b4f46!important;color:#ffffff!important;border-radius:999px!important;
+  padding:2px 9px!important;font-size:.72rem!important;font-weight:800!important}
+.sizes button small{color:#42526b!important}
+label.f,.pf-summary dt{color:#172033!important;font-weight:700!important}
+.pf-summary dd{color:#33465e!important}
+.season-badge{background:#ffffff!important;color:#0b4f46!important;border:1.5px solid #0f766e!important}
+.countdown span{background:#172033!important}.countdown small{color:#dbeafe!important}
+::placeholder{color:#52657d!important;opacity:1!important}
+</style>
 </body>
 </html>
