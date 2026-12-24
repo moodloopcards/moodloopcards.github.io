@@ -16488,5 +16488,34 @@ footer a{color:#7dd3fc!important}
 @media(max-width:640px){.wrap{padding:0 14px 40px!important}header{margin:0 -14px 20px!important;padding:0 14px!important}.hero{padding:26px 18px!important;border-radius:18px!important}.hero h1{font-size:2rem!important}.ml-compare{grid-template-columns:1fr!important}section,.panel{padding:24px 18px!important;border-radius:16px!important}.stats{grid-template-columns:1fr 1fr!important;gap:10px!important}.hero-cta a,.hero-cta button{width:100%!important}.gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+
+<style id="ml-v52">
+/* v52: header never overlaps/truncates; Make-a-card buttons always visible */
+/* two-row header: brand+store+language, then nav full width wrapping */
+html{scroll-padding-top:158px}
+header{position:sticky!important;top:0!important;z-index:60!important;overflow:visible!important}
+header .bar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 14px!important;min-height:0!important;padding:10px 0!important}
+header .brand{flex:0 1 auto!important;min-width:0!important}
+header .brand b{white-space:normal!important}
+header .store-top{flex:0 1 auto!important;min-width:0!important}
+header .lang-switch{flex:0 0 auto!important;margin-left:auto!important}
+header nav{order:10!important;flex:1 1 100%!important;width:100%!important;display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;gap:6px!important;margin:0!important;overflow:visible!important;min-width:0!important}
+header nav a{flex:1 1 auto!important;min-width:0!important;max-width:100%!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:center!important;justify-content:center!important;line-height:1.2!important;padding:9px 12px!important;min-height:44px!important}
+/* Make-a-card buttons: solid contrast, never white-on-pale, no pulse overlap */
+.hero-cta .go,#stickyMain{background:#0f766e!important;color:#ffffff!important;border:2px solid #0b4f46!important;opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important}
+.hero-cta .go svg,#stickyMain svg{color:#ffffff!important;stroke:#ffffff!important}
+.wish-bubble{background:#172033!important;color:#ffffff!important;border:2px solid #0f766e!important;opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important;max-width:min(92vw,430px)!important;z-index:65!important}
+.wish-bubble .wish-text{color:#ffffff!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.wish-bubble .wish-go{background:#ffffff!important;color:#0b4f46!important;border:2px solid #0f766e!important;opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important;flex:0 0 auto!important;white-space:nowrap!important;min-height:44px!important;padding:10px 16px!important;font-weight:900!important}
+.wish-bubble .wish-x{background:#2b3a52!important;color:#ffffff!important;opacity:1!important;visibility:visible!important;flex:0 0 auto!important}
+@media(max-width:980px){html{scroll-padding-top:16px}header{position:static!important}header nav{overflow:visible!important}}
+@media(max-width:640px){
+ header .brand b{font-size:1rem!important}
+ header .store-top b{display:inline!important}
+ header nav a{flex:1 1 30%!important;font-size:.88rem!important;padding:9px 8px!important}
+ .wish-bubble{left:10px!important;right:10px!important;width:auto!important;max-width:none!important}
+ .hero-cta .go{width:100%!important}
+}
+</style>
 </body>
 </html>
