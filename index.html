@@ -4285,7 +4285,8 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
           aria-label="Preview of your greeting card"></canvas>
       </div>
       <p class="anim-note">Your card is animated — watch the preview! Free cards download as a PNG picture. Premium adds richer particle animation, a voice message and a video message of the animated card.</p>
-      <p class="premium-note" id="premiumNote">Premium preview — this is how your card will look. Pay $2.99 with Gumroad to unlock the download, voice and video without a watermark.</p>
+      <p class="premium-note" id="premiumNote">This is your full Premium card preview. Unlock this design to download it without a watermark — 1 card $2.99, or save with a 10-card ($14.99) or 15-card ($19.99) credit pack.</p>
+      <button type="button" class="btn share openPremium" id="fullCardPay" style="display:none;width:100%;margin:8px 0">Unlock this card — Pay with Gumroad</button>
       <div class="sizes" role="group" aria-label="Card size">
         <button type="button" data-format="portrait" aria-pressed="true"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="3.5" width="11" height="17" rx="2.5"/><path d="M10 17.5h4"/></svg>Card 4:5 <span class="size-tag">FREE</span><small>1080 × 1350</small></button>
         <button type="button" data-format="square" aria-pressed="false"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>Feed 1:1 <span class="size-tag">FREE</span><small>1080 × 1080</small></button>
@@ -4557,7 +4558,7 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
       </div>
       <div class="price-card premium">
         <h3><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8Z"/><path d="M5 21h14"/></svg>MoodLoop Premium</h3>
-        <p class="price">$2.99 <small>per card</small></p>
+        <p class="price">$2.99 <small>per card</small></p><p class="plan-def-big"><strong>1 Premium card:</strong> unlock 1 Premium design and download it.</p>
         <ul>
           <li>All 612 designs — funny, cute, elegant &amp; seasonal</li>
           <li>No watermark — a clean card with nothing over your words</li>
@@ -4584,7 +4585,7 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
           <p class="pack-per">Only $1.50 per Premium card</p>
           <p class="pack-was">10 single cards would cost $29.90 — you save $14.91</p>
           <ul>
-            <li>10 Premium cards, all 612 designs</li>
+            <li>10 Premium card credits, all 612 designs</li><li>Credits are saved to your license key — use anytime</li>
             <li>No watermark, HD video, GIF &amp; voice</li>
             <li>Photo, music &amp; forever envelope links</li>
             <li>Perfect for family Christmas lists</li>
@@ -4598,7 +4599,7 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
           <p class="pack-per">Only $1.33 per Premium card</p>
           <p class="pack-was">15 single cards would cost $44.85 — you save $24.86</p>
           <ul>
-            <li>15 Premium cards, all 612 designs</li>
+            <li>15 Premium card credits, all 612 designs</li><li>Credits are saved to your license key — use anytime</li>
             <li>No watermark, HD video, GIF &amp; voice</li>
             <li>Photo, music &amp; forever envelope links</li>
             <li>Christmas + New Year + birthdays, sorted</li>
@@ -4606,7 +4607,7 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
           <button type="button" class="pack-btn" data-pack="15">Get the 15-Card Pack — $19.99</button>
         </div>
       </div>
-      <p class="pack-note">How it works: pick a pack, pay once with Gumroad and keep your Gumroad receipt. Each time you make the next card from your pack, the owner verifies your pack payment once on Gumroad, then your credits are saved on the server. One card only? Single Premium is still $2.99 USD. All pack prices are USD, one-time. Paste the license key from your Gumroad receipt and Premium unlocks instantly. Paid but it never unlocked, or paid twice? Contact us via Help chat with your transaction ID for a refund check.</p>
+      <p class="pack-note"><strong>What you get:</strong> 1 Premium card ($2.99) unlocks 1 Premium design download. The 10-Card Pack ($14.99, $1.50/card) gives you 10 Premium card credits, and the 15-Card Pack ($19.99, $1.33/card) gives you 15 credits. Credits are saved to your Gumroad license key — use them anytime, one credit per Premium card. Pay once on Gumroad, paste your license key here, and Premium unlocks instantly. No subscription. Paid but it never unlocked, or paid twice? Contact us via Help chat with your transaction ID for a refund check.</p>
     </div>
     <div class="compare" aria-label="MoodLoop compared with big eCard apps">
       <h3><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.7l6.2-.9L12 3Z"/></svg>Why senders pick MoodLoop</h3>
@@ -4950,11 +4951,11 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
     <h2 id="premiumTitle"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8Z"/><path d="M5 21h14"/></svg>MoodLoop Premium</h2>
     <p class="price-big"><span id="premiumPriceBig">$2.99</span> <small style="font-size:1rem" id="premiumPriceUnit">USD · per card · one-time</small></p>
     <div class="plan-picker" role="group" aria-label="Choose 1 card or a pack">
-      <button type="button" data-plan="1" aria-pressed="true">1 Premium card<small>$2.99</small></button>
-      <button type="button" data-plan="10" aria-pressed="false">10-Card Pack<small>$14.99 · $1.50/card</small></button>
-      <button type="button" data-plan="15" aria-pressed="false">15-Card Pack<small>$19.99 · $1.33/card</small></button>
+      <button type="button" data-plan="1" aria-pressed="true">1 Premium card<small>$2.99</small><span class="plan-def">Unlock 1 Premium design and download it</span></button>
+      <button type="button" data-plan="10" aria-pressed="false">10-Card Pack<small>$14.99 · $1.50/card</small><span class="plan-def">10 Premium card credits — use anytime</span></button>
+      <button type="button" data-plan="15" aria-pressed="false">15-Card Pack<small>$19.99 · $1.33/card</small><span class="plan-def">15 Premium card credits — use anytime</span></button>
     </div>
-    <p class="plan-note" id="planNote">One Premium card, paid once on this page. No subscription.</p>
+    <p class="plan-note" id="planNote"><strong>1 Premium card — $2.99:</strong> unlocks 1 Premium design so you can download and send it. One-time payment, no subscription. Packs give you credits saved to your license key — use them anytime, one credit per Premium card.</p>
     <p class="pay-terms"><strong>All prices are in USD</strong> (Gumroad may show your local-currency equivalent). One-time payment — no subscription, no auto-renewal. <strong>How it works:</strong> 1) Pay on Gumroad. 2) Enter name, email + Gumroad order/receipt ID here. 3) We check Gumroad and approve — this page then unlocks automatically, keep your order ID safe. <strong>Unlock rule — no confusion:</strong> after paying, enter your name, email and Gumroad order/receipt ID and tap “I have paid”. Your order is saved as <strong>PENDING</strong>. The owner checks the payment on Gumroad; <strong>only after approval does Premium unlock</strong>. If payment is not found, the order is rejected and nothing unlocks. <strong>Refunds:</strong> if you paid but Premium never unlocked, or you paid twice for the same card/pack, contact us via Help chat with your Gumroad order/receipt ID — we will check Gumroad manually and refund a duplicate or failed unlock to your original payment method on Gumroad. Once a Premium card has been downloaded or sent, that digital card is delivered, so please preview first and pay only if you love it.</p>
     <ul>
       <li>All 612 designs — funny, cute, elegant &amp; seasonal</li>
@@ -10181,7 +10182,7 @@ document.addEventListener("keydown",function(e){
     <div class="peek-tag" id="peekTag"></div>
     <div class="peek-row">
       <button type="button" class="peek-full" id="peekFull">Full card</button>
-      <button type="button" class="peek-send" id="peekSend">Send / share</button>
+      <button type="button" class="peek-send" id="peekSend">Send / share</button><button type="button" class="peek-pay openPremium" id="peekPay" style="display:none;background:#ff90e8;color:#111">Unlock — Pay with Gumroad</button>
     </div>
   </div>
   <button type="button" class="peek-x" id="peekClose" aria-label="Close preview">×</button>
@@ -13908,9 +13909,8 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
     if(big)big.textContent=money(planPrice());
     if(unit)unit.textContent=plan===1?"USD · per card · one-time":"USD · one time · "+plan+" Premium cards";
     if(note)note.textContent=plan===1?
-      "One Premium card in USD, paid once. No subscription. Your order stays PENDING until the owner verifies it on Gumroad and approves it; only then does it unlock.":
-      plan+" Premium cards for one USD payment — "+money(planPrice()/plan)+
-      " per card. Keep your Gumroad receipt: your approved pack credits are saved on the server and used one per Premium card.";
+      "1 Premium card — "+money(planPrice())+": unlocks 1 Premium design so you can download and send it. One-time payment, no subscription. Paste the license key from your Gumroad receipt and it unlocks instantly.":
+      plan+"-Card Pack — "+money(planPrice())+" ("+money(planPrice()/plan)+"/card): you get "+plan+" Premium card credits saved to your license key. Use them anytime — one credit unlocks one Premium card download. No subscription.";
     if(hint)hint.textContent="Optional proof screenshot (USD "+money(planPrice())+"). The image stays on your device; only its hash is saved with the order. The owner verifies the order ID, amount and buyer name on Gumroad before approving the unlock.";
     document.querySelectorAll("[data-price]").forEach(function(el){
       var k=el.getAttribute("data-price");
@@ -15238,5 +15238,6 @@ if(thank&&window.MutationObserver){
   else if(saved&&saved.claim){show("Previous order "+saved.id+" found — checking its status…");checkStatus();startPoll();}
 })();
 </script>
-<script>(function(){var el=document.getElementById("mlSeasonLine");if(!el)return;var n=new Date(),x=new Date(n.getFullYear(),11,25),ny=new Date(n.getFullYear()+1,0,1);var d=Math.ceil((x-n)/864e5),dny=Math.ceil((ny-n)/864e5);el.textContent=d>0?("Christmas is in "+d+" day"+(d>1?"s":"")+" — or get ahead with Happy New Year 2027."):("Happy New Year 2027 is in "+dny+" day"+(dny>1?"s":"")+" — send your wishes early.");})();</script><script>(function(){var links={1:"https://amishawave7.gumroad.com/l/wuweeq",10:"https://amishawave7.gumroad.com/l/xejcryr",15:"https://amishawave7.gumroad.com/l/adbyw"};function upd(){var b=document.querySelector('.plan-picker button[data-plan][aria-pressed="true"]');var btn=document.getElementById("gumroadBtn");if(b&&btn)btn.href=links[Number(b.getAttribute("data-plan"))]||links[1];}document.addEventListener("click",function(e){if(e.target.closest(".plan-picker button[data-plan]"))setTimeout(upd,0);});upd();})();</script><div class="ml-exit" id="mlExit" role="dialog" aria-modal="true" aria-labelledby="mlExitTitle"><div><h2 id="mlExitTitle">Before you go — your free card is ready to make</h2><p>Pick one of the 10 free designs, add their name, and send it in about 30 seconds. No sign-up, no payment.</p><button type="button" class="go2" id="mlExitGo">Make my free card</button><button type="button" id="mlExitClose">No thanks</button></div></div><script>(function(){var shown=false;function close(){document.getElementById("mlExit").classList.remove("show")}document.addEventListener("mouseleave",function(e){if(shown||e.clientY>8||window.innerWidth<900)return;shown=true;document.getElementById("mlExit").classList.add("show")});document.getElementById("mlExitClose").addEventListener("click",close);document.getElementById("mlExitGo").addEventListener("click",function(){close();var t=document.getElementById("card-maker");if(t)t.scrollIntoView({behavior:"smooth"})});})();</script></body>
+<script>(function(){var el=document.getElementById("mlSeasonLine");if(!el)return;var n=new Date(),x=new Date(n.getFullYear(),11,25),ny=new Date(n.getFullYear()+1,0,1);var d=Math.ceil((x-n)/864e5),dny=Math.ceil((ny-n)/864e5);el.textContent=d>0?("Christmas is in "+d+" day"+(d>1?"s":"")+" — or get ahead with Happy New Year 2027."):("Happy New Year 2027 is in "+dny+" day"+(dny>1?"s":"")+" — send your wishes early.");})();</script><script>(function(){var links={1:"https://amishawave7.gumroad.com/l/wuweeq",10:"https://amishawave7.gumroad.com/l/xejcryr",15:"https://amishawave7.gumroad.com/l/adbyw"};function upd(){var b=document.querySelector('.plan-picker button[data-plan][aria-pressed="true"]');var btn=document.getElementById("gumroadBtn");if(b&&btn)btn.href=links[Number(b.getAttribute("data-plan"))]||links[1];}document.addEventListener("click",function(e){if(e.target.closest(".plan-picker button[data-plan]"))setTimeout(upd,0);});upd();})();</script><div class="ml-exit" id="mlExit" role="dialog" aria-modal="true" aria-labelledby="mlExitTitle"><div><h2 id="mlExitTitle">Before you go — your free card is ready to make</h2><p>Pick one of the 10 free designs, add their name, and send it in about 30 seconds. No sign-up, no payment.</p><button type="button" class="go2" id="mlExitGo">Make my free card</button><button type="button" id="mlExitClose">No thanks</button></div></div><script>(function(){var shown=false;function close(){document.getElementById("mlExit").classList.remove("show")}document.addEventListener("mouseleave",function(e){if(shown||e.clientY>8||window.innerWidth<900)return;shown=true;document.getElementById("mlExit").classList.add("show")});document.getElementById("mlExitClose").addEventListener("click",close);document.getElementById("mlExitGo").addEventListener("click",function(){close();var t=document.getElementById("card-maker");if(t)t.scrollIntoView({behavior:"smooth"})});})();</script><style>.plan-def{display:block;font-size:.78rem;font-weight:600;opacity:.85;margin-top:4px;line-height:1.25}.plan-def-big{font-weight:700;margin:4px 0 8px}</style>
+<script>(function(){function sync(){var n=document.getElementById("premiumNote"),b=document.getElementById("fullCardPay");if(n&&b)b.style.display=n.classList.contains("show")?"block":"none";var t=document.getElementById("peekTag"),pb=document.getElementById("peekPay");if(t&&pb)pb.style.display=/Premium/.test(t.textContent)?"":"none";}setInterval(sync,600);sync();})();</script></body>
 </html>
