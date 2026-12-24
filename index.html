@@ -4950,11 +4950,23 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
     <button type="button" class="modal-x" data-close-modal="premiumBack" aria-label="Close">&times;</button>
     <h2 id="premiumTitle"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8Z"/><path d="M5 21h14"/></svg>MoodLoop Premium</h2>
     <p class="price-big"><span id="premiumPriceBig">$2.99</span> <small style="font-size:1rem" id="premiumPriceUnit">USD · per card · one-time</small></p>
-    <div class="plan-picker" role="group" aria-label="Choose 1 card or a pack">
-      <button type="button" data-plan="1" aria-pressed="true">1 Premium card<small>$2.99</small><span class="plan-def">Unlock 1 Premium design and download it</span></button>
-      <button type="button" data-plan="10" aria-pressed="false">10-Card Pack<small>$14.99 · $1.50/card</small><span class="plan-def">10 Premium card credits — use anytime</span></button>
-      <button type="button" data-plan="15" aria-pressed="false">15-Card Pack<small>$19.99 · $1.33/card</small><span class="plan-def">15 Premium card credits — use anytime</span></button>
+    <ol class="buy-steps" aria-label="How buying works">
+      <li><b>1</b><span>Choose design</span></li>
+      <li><b>2</b><span>Preview</span></li>
+      <li><b>3</b><span>Pay on Gumroad</span></li>
+      <li><b>4</b><span>Paste license key — unlock</span></li>
+    </ol>
+    <div class="quality-tiers" aria-label="Card quality">
+      <div class="tier free-tier"><strong>Free — standard quality</strong><span>10 designs · small watermark · download &amp; share · no sign-up</span></div>
+      <div class="tier premium-tier"><strong>Premium — HD quality</strong><span>602 designs · no watermark · your photo · music · HD video</span></div>
     </div>
+    <p class="plan-choose">Choose your plan:</p>
+    <div class="plan-picker" role="radiogroup" aria-label="Choose 1 card or a pack">
+      <button type="button" role="radio" data-plan="1" aria-pressed="true" aria-checked="true"><span class="radio-dot" aria-hidden="true"></span>1 Premium card<small>$2.99</small><span class="plan-def">1 credit · unlock 1 Premium HD design</span><span class="plan-selected">Selected</span></button>
+      <button type="button" role="radio" data-plan="10" aria-pressed="false" aria-checked="false"><span class="radio-dot" aria-hidden="true"></span>10-Card Pack<small>$14.99 · $1.50/card</small><span class="plan-def">10 credits · 10 Premium HD cards, use anytime</span><span class="plan-selected">Selected</span></button>
+      <button type="button" role="radio" data-plan="15" aria-pressed="false" aria-checked="false"><span class="radio-dot" aria-hidden="true"></span>15-Card Pack<small>$19.99 · $1.33/card</small><span class="plan-def">15 credits · 15 Premium HD cards, use anytime</span><span class="plan-selected">Selected</span></button>
+    </div>
+    <p class="plan-summary" id="planSummary" role="status" aria-live="polite">You selected: 1 Premium card — $2.99 total</p>
     <p class="plan-note" id="planNote"><strong>1 Premium card — $2.99:</strong> unlocks 1 Premium design so you can download and send it. One-time payment, no subscription. Packs give you credits saved to your license key — use them anytime, one credit per Premium card.</p>
     <p class="pay-terms"><strong>All prices are in USD</strong> (Gumroad may show your local-currency equivalent). One-time payment — no subscription, no auto-renewal. <strong>How it works:</strong> 1) Pay on Gumroad. 2) Enter name, email + Gumroad order/receipt ID here. 3) We check Gumroad and approve — this page then unlocks automatically, keep your order ID safe. <strong>Unlock rule — no confusion:</strong> after paying, enter your name, email and Gumroad order/receipt ID and tap “I have paid”. Your order is saved as <strong>PENDING</strong>. The owner checks the payment on Gumroad; <strong>only after approval does Premium unlock</strong>. If payment is not found, the order is rejected and nothing unlocks. <strong>Refunds:</strong> if you paid but Premium never unlocked, or you paid twice for the same card/pack, contact us via Help chat with your Gumroad order/receipt ID — we will check Gumroad manually and refund a duplicate or failed unlock to your original payment method on Gumroad. Once a Premium card has been downloaded or sent, that digital card is delivered, so please preview first and pay only if you love it.</p>
     <ul>
@@ -12217,6 +12229,22 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
 .plan-picker button small{display:block;color:var(--ink);font-weight:800}
 .plan-picker button[aria-pressed="true"]{border-color:var(--gold);background:#fff3d6;
   box-shadow:0 0 0 3px rgba(246,183,60,.35)}
+.buy-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;margin:14px 0;padding:0;text-align:center}
+.buy-steps li{background:#eef7f8;border-radius:12px;padding:8px 4px;font-weight:800;font-size:.82rem;color:var(--navy)}
+.buy-steps b{display:block;font-size:1.05rem}
+@media(max-width:480px){.buy-steps{grid-template-columns:repeat(2,1fr)}}
+.quality-tiers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+@media(max-width:480px){.quality-tiers{grid-template-columns:1fr}}
+.tier{border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left}
+.tier strong{display:block;color:var(--navy)}
+.tier span{font-weight:650;font-size:.9rem}
+.premium-tier{border-color:var(--gold);background:#fff8e6}
+.plan-choose{font-weight:900;color:var(--navy);margin:12px 0 0;text-align:left}
+.radio-dot{display:inline-block;width:16px;height:16px;border:2px solid var(--navy);border-radius:50%;margin-right:7px;vertical-align:-2px;background:#fff}
+.plan-picker button[aria-checked="true"] .radio-dot{background:var(--navy);box-shadow:inset 0 0 0 3px #fff}
+.plan-selected{display:none;color:#0b7a3e;font-weight:900;font-size:.8rem}
+.plan-picker button[aria-checked="true"] .plan-selected{display:block}
+.plan-summary{font-weight:900;color:var(--navy);background:#eaf7ee;border-radius:12px;padding:10px;margin:10px 0 0;text-align:center}
 .plan-note{font-weight:700;color:var(--ink);font-size:.92rem;margin:8px 0 0;text-align:center}
 .modal h2{padding-right:52px}
 /* owner price studio in dashboard */
@@ -13902,7 +13930,9 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
 
   function paintPlan(){
     document.querySelectorAll(".plan-picker button[data-plan]").forEach(function(b){
-      b.setAttribute("aria-pressed",Number(b.getAttribute("data-plan"))===plan?"true":"false");
+      var on=Number(b.getAttribute("data-plan"))===plan;
+      b.setAttribute("aria-pressed",on?"true":"false");
+      b.setAttribute("aria-checked",on?"true":"false");
     });
     var big=$("premiumPriceBig"),unit=$("premiumPriceUnit"),
         note=$("planNote"),hint=$("proofHint");
@@ -13911,6 +13941,9 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
     if(note)note.textContent=plan===1?
       "1 Premium card — "+money(planPrice())+": unlocks 1 Premium design so you can download and send it. One-time payment, no subscription. Paste the license key from your Gumroad receipt and it unlocks instantly.":
       plan+"-Card Pack — "+money(planPrice())+" ("+money(planPrice()/plan)+"/card): you get "+plan+" Premium card credits saved to your license key. Use them anytime — one credit unlocks one Premium card download. No subscription.";
+    var sum=$("planSummary"),lbl=$("gumroadLabel");
+    if(sum)sum.textContent="You selected: "+(plan===1?"1 Premium card":plan+"-Card Pack ("+plan+" credits)")+" — "+money(planPrice())+" total"+(plan===1?"":" · "+money(planPrice()/plan)+"/card");
+    if(lbl)lbl.textContent="Pay "+money(planPrice())+" with Gumroad";
     if(hint)hint.textContent="Optional proof screenshot (USD "+money(planPrice())+"). The image stays on your device; only its hash is saved with the order. The owner verifies the order ID, amount and buyer name on Gumroad before approving the unlock.";
     document.querySelectorAll("[data-price]").forEach(function(el){
       var k=el.getAttribute("data-price");
