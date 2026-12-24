@@ -4016,7 +4016,20 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
           <button type="button" data-filter="elegant" aria-pressed="false"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4h10l4 5-9 11L3 9l4-5Z"/><path d="M3 9h18M12 20 8.5 9 12 4l3.5 5L12 20"/></svg>Elegant</button>
           <button type="button" data-filter="everyday" aria-pressed="false"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21h16M5 21v-6.5A1.5 1.5 0 0 1 6.5 13h11A1.5 1.5 0 0 1 19 14.5V21"/><path d="M5 16.5c1.8 1.4 3.2-1.2 5 0s3.2-1.2 5 0 2.6.9 4 0M12 13V9.5"/><path d="M12 6.8c.9-1 .9-2.2 0-3.3-.9 1.1-.9 2.3 0 3.3Z"/></svg>Birthday &amp; more</button>
         </div>
-        <div class="ml-tiers" aria-label="Design tiers"><div><b>Free · Standard</b><span>10 designs · $0 · small watermark</span></div><div><b>Premium HD · 1 credit</b><span>576 colorway designs · no watermark · HD download</span></div><div><b>Signature · 2 credits</b><span>26 hand-drawn animated designs · photo, music &amp; HD video</span></div></div>
+        <div class="ml-segments" aria-label="Design collections">
+<strong>Shop by collection — every collection has its own style:</strong>
+<div class="ml-seg-chips">
+<button type="button" data-seg="christmas" data-q="christmas">🎄 Christmas · snow &amp; double frame</button>
+<button type="button" data-seg="newyear" data-q="new year">✨ New Year · gold burst</button>
+<button type="button" data-seg="birthday" data-q="birthday">🎂 Birthday · confetti party</button>
+<button type="button" data-seg="love" data-q="love">💗 Love · hearts &amp; script</button>
+<button type="button" data-seg="thanks" data-q="thank you">💐 Thank You · petals &amp; oval</button>
+<button type="button" data-seg="cute" data-q="cat">🐱 Cat &amp; Cute</button>
+<button type="button" data-seg="all" data-q="">All collections</button>
+</div>
+<p id="mlSegBenefit">Free cards send complete with a small watermark. Premium HD (1 credit) removes the watermark in HD. Signature (2 credits) adds your photo, music and HD video — pick the tier that fits the person.</p>
+</div>
+<div class="ml-tiers" aria-label="Design tiers"><div><b>Free · Standard</b><span>10 designs · $0 · small watermark</span></div><div><b>Premium HD · 1 credit</b><span>576 colorway designs · no watermark · HD download</span></div><div><b>Signature · 2 credits</b><span>26 hand-drawn animated designs · photo, music &amp; HD video</span></div></div>
         <div class="design-search"><input type="search" id="designSearch" placeholder="Search designs…" aria-label="Search designs"><p class="design-count" aria-live="polite"><span>Showing</span> <b id="designShown">24</b> <span>of</span> <b id="designMatched">612</b> <span>matching designs</span></p></div>
         <div class="gallery" id="gallery" tabindex="0" aria-label="Card designs"></div>
         <div class="design-empty" id="designEmpty" hidden>
@@ -5248,7 +5261,7 @@ var MOTIFS=[
       var kind=(occKey==="love"||occKey==="valentine"||occKey==="anniversary"||occKey==="wedding")?"couples":
         (cat==="christmas"?"christmas":(cat==="newyear"?"newyear":"everyday"));
       DESIGNS.push({id:"x-"+m[0]+"-"+pi,premium:true,kind:kind,
-        label:occ.label+" • "+pal[0],title:m[1]+" — "+pal[0],cat:cat,
+        label:occ.label+" • "+pal[0]+" • "+["Classic Arch","Ribbon Frame","Scallop Party","Corner Glow"][pi%4],title:m[1]+" — "+pal[0],cat:cat,
         headline:occ.h[0],headlineEs:occ.h[1],headlineFr:occ.h[2],headlineDe:occ.h[3],
         headlineKo:occ.h[4],headlineJa:occ.h[5],headlineRu:occ.h[6],
         sub:occKey==="newyear"?"2027":undefined,bg:pal[1],msg:occ.msg,
@@ -5617,8 +5630,11 @@ function happyEyes(c,x,y,gap,s,colour){
 function headline(c,d,colour,pill){
   c.save();c.textAlign="center";c.textBaseline="middle";
   var text=headlineText(d),size=86;
-  c.font="700 "+size+"px 'Fredoka','Noto Sans KR','Noto Sans JP','Nunito',sans-serif";
-  while(c.measureText(text).width>930&&size>40){size-=4;c.font="700 "+size+"px 'Fredoka','Noto Sans KR','Noto Sans JP','Nunito',sans-serif";}
+  var segFont=d.motif?segmentStyle(d).font:null;
+  var fam=segFont||"'Fredoka','Noto Sans KR','Noto Sans JP','Nunito',sans-serif";
+  if(segFont&&/Dancing|Caveat/.test(segFont))size=98;
+  c.font="700 "+size+"px "+fam;
+  while(c.measureText(text).width>930&&size>40){size-=4;c.font="700 "+size+"px "+fam;}
   var w=c.measureText(text).width;
   if(pill){rr(c,540-w/2-44,52,w+88,112,56);c.fillStyle=pill;c.fill();}
   c.fillStyle=colour;c.fillText(text,540,110);
@@ -6638,30 +6654,90 @@ var ART = {
 
 };
 
+/* ---------- segment styles: each occasion family gets its own layout language ---------- */
+function segmentOf(d){
+  var o=d.occ||"";
+  if(o==="christmas"||o==="holidays")return"christmas";
+  if(o==="newyear")return"newyear";
+  if(o==="birthday")return"birthday";
+  if(o==="love"||o==="valentine"||o==="anniversary"||o==="wedding")return"love";
+  if(o==="thankyou"||o==="mothers"||o==="fathers"||o==="sorry"||o==="missyou")return"thanks";
+  if(o==="halloween")return"halloween";
+  if(o==="sympathy"||o==="getwell")return"gentle";
+  if(o==="baby"||o==="easter")return"soft";
+  return"celebrate";
+}
+function segmentStyle(d){
+  var seg=segmentOf(d);
+  var map={
+    christmas:{pattern:"snow",frame:"double",backdrop:"arch",font:"'Fredoka','Noto Sans KR','Noto Sans JP',sans-serif"},
+    newyear:{pattern:"rays",frame:"corners",backdrop:"burst",font:"'Fredoka','Noto Sans KR','Noto Sans JP',sans-serif"},
+    birthday:{pattern:"confetti",frame:"scallop",backdrop:"balloon",font:"'Caveat','Noto Sans KR','Noto Sans JP',cursive"},
+    love:{pattern:"hearts",frame:"ribbon",backdrop:"heart",font:"'Dancing Script','Noto Sans KR','Noto Sans JP',cursive"},
+    thanks:{pattern:"petals",frame:"oval",backdrop:"oval",font:"'Playfair Display','Noto Sans KR','Noto Sans JP',serif"},
+    halloween:{pattern:"moons",frame:"jagged",backdrop:"moon",font:"'Fredoka','Noto Sans KR','Noto Sans JP',sans-serif"},
+    gentle:{pattern:"petals",frame:"oval",backdrop:"oval",font:"'Playfair Display','Noto Sans KR','Noto Sans JP',serif"},
+    soft:{pattern:"dots",frame:"scallop",backdrop:"arch",font:"'Caveat','Noto Sans KR','Noto Sans JP',cursive"},
+    celebrate:{pattern:"stars",frame:"corners",backdrop:"burst",font:"'Fredoka','Noto Sans KR','Noto Sans JP',sans-serif"}
+  };
+  return map[seg]||map.celebrate;
+}
+function drawSegmentFrame(c,d,a1,a2){
+  var st=segmentStyle(d);c.save();
+  if(st.frame==="double"){c.strokeStyle=a1;c.lineWidth=10;c.strokeRect(26,26,1028,778);
+    c.strokeStyle=a2;c.lineWidth=4;c.strokeRect(48,48,984,734);}
+  else if(st.frame==="corners"){c.strokeStyle=a1;c.lineWidth=14;
+    [[30,150,30,30,150,30],[930,30,1050,30,1050,150],[1050,680,1050,800,930,800],[150,800,30,800,30,680]].forEach(function(p){
+      c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3]);c.lineTo(p[4],p[5]);c.stroke();});}
+  else if(st.frame==="scallop"){for(var i=0;i<18;i++){circ(c,60+i*56,34,17,i%2?a1:a2);circ(c,60+i*56,796,17,i%2?a2:a1);}
+    for(i=0;i<13;i++){circ(c,34,90+i*56,17,i%2?a2:a1);circ(c,1046,90+i*56,17,i%2?a1:a2);}}
+  else if(st.frame==="ribbon"){c.strokeStyle=a2;c.lineWidth=6;c.strokeRect(34,34,1012,762);
+    [[34,34],[1046,34],[34,796],[1046,796]].forEach(function(p){heart(c,p[0],p[1],34,a1);});}
+  else if(st.frame==="oval"){c.strokeStyle=a1;c.lineWidth=7;
+    c.beginPath();c.ellipse(540,415,492,368,0,0,Math.PI*2);c.stroke();
+    c.strokeStyle=a2;c.lineWidth=3;c.beginPath();c.ellipse(540,415,468,346,0,0,Math.PI*2);c.stroke();}
+  else if(st.frame==="jagged"){c.strokeStyle=a1;c.lineWidth=9;c.beginPath();
+    for(var j=0;j<=24;j++){var x=24+j*43,y=j%2?52:24;j?c.lineTo(x,y):c.moveTo(x,y);}
+    for(j=0;j<=24;j++){x=1056-j*43;y=j%2?778:806;c.lineTo(x,y);}c.closePath();c.stroke();}
+  c.restore();
+}
 /* ---------- colorway edition art (original, drawn in code) ---------- */
 function drawEdition(c,d){
   var pal=PALETTES[d.pal],a1=pal[3],a2=pal[4],seed=d.seed;
   var g=c.createLinearGradient(0,0,0,830);g.addColorStop(0,pal[1]);g.addColorStop(1,pal[2]);
   c.fillStyle=g;c.fillRect(0,0,1080,830);
   /* pattern */
+  var segSt=segmentStyle(d);
   c.save();c.globalAlpha=.5;
   for(var i=0;i<26;i++){
     var x=(seed*137+i*173+61)%1080,y=190+((seed*89+i*211)%580),col=i%2?a1:a2;
-    if(seed%4===0)circ(c,x,y,5+(i%4)*2.4,col);
-    else if(seed%4===1)star(c,x,y,11+(i%3)*4,col);
-    else if(seed%4===2)heart(c,x,y,11+(i%3)*3,col);
-    else{c.save();c.translate(x,y);c.rotate(i*.8);c.fillStyle=col;c.fillRect(-14,-5,28,10);c.restore();}
+    if(segSt.pattern==="snow"){circ(c,x,y,5+(i%4)*2.4,"#ffffff");line(c,x-9,y,x+9,y,"rgba(255,255,255,.8)",3);}
+    else if(segSt.pattern==="rays"){c.save();c.translate(x,y);c.rotate(i*.7);c.fillStyle=col;c.fillRect(-22,-4,44,8);c.restore();}
+    else if(segSt.pattern==="confetti"){c.save();c.translate(x,y);c.rotate(i*.9);
+      if(i%3===0){c.fillStyle=col;c.fillRect(-15,-6,30,12);}else if(i%3===1)circ(c,0,0,9,col);else tri(c,-13,10,13,10,0,-14,col);c.restore();}
+    else if(segSt.pattern==="hearts")heart(c,x,y,11+(i%3)*3,col);
+    else if(segSt.pattern==="petals")ell(c,x,y,16,9,col,i*.8);
+    else if(segSt.pattern==="moons"){circ(c,x,y,13,col);circ(c,x+7,y-5,11,pal[2]);}
+    else if(segSt.pattern==="dots")circ(c,x,y,7+(i%3)*3,col);
+    else star(c,x,y,11+(i%3)*4,col);
   }
   c.restore();
   /* backdrop variant */
   c.save();c.globalAlpha=.20;c.fillStyle="#ffffff";
-  var v=seed%4;
-  if(v===0){c.beginPath();c.arc(540,560,252,0,Math.PI*2);c.fill();}
-  else if(v===1){rr(c,300,252,480,560,240);c.fill();}
-  else if(v===2){c.globalAlpha=.35;arc(c,540,560,258,0,Math.PI*2,a1,16);arc(c,540,560,206,0,Math.PI*2,a2,10);}
-  else{c.globalAlpha=.16;line(c,-60,760,1140,300,a1,120);line(c,-60,860,1140,400,a2,70);}
+  if(segSt.backdrop==="arch"){rr(c,300,252,480,560,240);c.fill();}
+  else if(segSt.backdrop==="burst"){c.globalAlpha=.35;arc(c,540,560,258,0,Math.PI*2,a1,16);arc(c,540,560,206,0,Math.PI*2,a2,10);
+    for(var bi=0;bi<12;bi++){var ba=bi*Math.PI/6;line(c,540+Math.cos(ba)*275,560+Math.sin(ba)*275,540+Math.cos(ba)*330,560+Math.sin(ba)*330,a1,9);}}
+  else if(segSt.backdrop==="balloon"){c.beginPath();c.arc(540,540,255,0,Math.PI*2);c.fill();
+    ell(c,205,360,72,92,a2);ell(c,880,340,62,80,a1);}
+  else if(segSt.backdrop==="heart"){heart(c,540,575,300,"rgba(255,255,255,.9)");}
+  else if(segSt.backdrop==="oval"){c.beginPath();c.ellipse(540,565,330,265,0,0,Math.PI*2);c.fill();}
+  else if(segSt.backdrop==="moon"){circ(c,850,300,95,"#ffd97a");circ(c,808,272,86,pal[2]);}
+  else{c.beginPath();c.arc(540,560,252,0,Math.PI*2);c.fill();}
   c.restore();
   ell(c,540,905,660,165,pal[5]);
+  /* layout variant: same motif, four compositions */
+  var lay=d.pal%4,layScale=[.92,1,1.07,.97][lay],layX=[-46,0,46,0][lay],layY=[16,-18,0,26][lay];
+  c.save();c.translate(540+layX,565+layY);c.scale(layScale,layScale);c.translate(-540,-565);
   var M=d.motif;
   if(M==="pine"){
     pine(c,540,745,185,"#1d7a4f");star(c,540,318,42,"#f6b73c");
@@ -6933,6 +7009,8 @@ function drawEdition(c,d){
     [[300,430],[790,430],[255,640],[830,640]].forEach(function(p,i){
       ell(c,p[0],p[1],42,52,i%2?a1:"#f6b73c");circ(c,p[0],p[1],18,"rgba(255,255,255,.5)");});
   }
+  c.restore();
+  drawSegmentFrame(c,d,a1,a2);
   headline(c,d,pal[6]);
 }
 DESIGNS.forEach(function(d){if(d.motif)ART[d.id]=drawEdition;});
@@ -7430,10 +7508,16 @@ window.applyGalleryFilter=function(f){
   applyGallery();
 };
 DESIGNS.forEach(function(d){d.tier=!d.premium?"free":(d.motif?"premiumhd":"signature");d.credits=d.tier==="signature"?2:(d.tier==="premiumhd"?1:0);});
-DESIGNS.sort(function(a,b){var r={free:0,signature:1,premiumhd:2};return r[a.tier]-r[b.tier]||String(a.motif||a.id).localeCompare(String(b.motif||b.id));});
+DESIGNS.sort(function(a,b){var r={free:0,signature:1,premiumhd:2};
+  if(r[a.tier]!==r[b.tier])return r[a.tier]-r[b.tier];
+  if(a.tier==="premiumhd"){var sa=segmentOf(a),sb=segmentOf(b);
+    if(sa!==sb)return sa<sb?-1:1;
+    if(a.pal!==b.pal)return a.pal-b.pal;
+    return String(a.motif).localeCompare(String(b.motif));}
+  return String(a.motif||a.id).localeCompare(String(b.motif||b.id));});
 DESIGNS.forEach(function(d){
   var b=document.createElement("button");
-  b.type="button";b.className="design";b.dataset.id=d.id;b.dataset.cat=d.cat;b.dataset.kind=d.kind||d.cat; b.dataset.free=d.premium?"0":"1";b.dataset.tier=d.tier;b.dataset.credits=d.credits;
+  b.type="button";b.className="design";b.dataset.id=d.id;b.dataset.segment=d.motif?segmentOf(d):(/cat|kitten|penguin|raccoon|frog|bunny|koala|reindeer/i.test(d.id+" "+d.title)?"cute":d.cat);b.dataset.cat=d.cat;b.dataset.kind=d.kind||d.cat; b.dataset.free=d.premium?"0":"1";b.dataset.tier=d.tier;b.dataset.credits=d.credits;
   b.dataset.search=mlNorm(d.title+" "+(d.label||"")+" "+d.cat+" "+(d.kind||"")+" "+(d.occ||"")+" "+
     (d.occ&&OCCASIONS[d.occ]?OCCASIONS[d.occ].label+" "+OCCASIONS[d.occ].h.join(" "):"")+" "+
     ({birthday:"cumpleanos cumpleaños anniversaire geburtstag",thankyou:"gracias merci danke",love:"amor amour liebe valentin san valentin",goodluck:"suerte chance gluck",christmas:"navidad noel weihnachten",newyear:"ano nuevo año nuevo nouvel an neujahr",valentine:"san valentin valentin",mothers:"madre mere mutter",fathers:"padre pere vater",easter:"pascua paques ostern",halloween:"halloween",anniversary:"aniversario anniversaire hochzeitstag",wedding:"boda mariage hochzeit",baby:"bebe bebe baby",graduation:"graduacion diplome abschluss",congrats:"felicidades felicitations gluckwunsch",getwell:"mejorate retablissement gute besserung",missyou:"extrano manques vermisse",sorry:"perdon pardon verzeihung",retirement:"jubilacion retraite ruhestand",housewarming:"nuevo hogar nouvelle maison neues zuhause",sympathy:"condolencias sympathie anteilnahme",holidays:"fiestas fetes feiertage"}[d.occ]||"")).toLowerCase();
@@ -15341,5 +15425,27 @@ document.addEventListener('click',function(e){var f=e.target.closest&&e.target.c
 render();
 })();
 </script>
+<style>.ml-segments{margin:14px 0;padding:14px;border:2px solid #d9c7ff;border-radius:16px;background:#fff}.ml-seg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.ml-seg-chips button{padding:10px 14px;border-radius:999px;border:2px solid #17324f;background:#fff;font-weight:800;cursor:pointer}.ml-seg-chips button[aria-pressed="true"]{background:#17324f;color:#fff}#mlSegBenefit{margin:6px 0 0}</style>
+<script>(function(){
+var BEN={
+christmas:"Christmas collection: snowy pattern, arch backdrop and a double frame. Premium HD removes the watermark for a clean print; Signature adds photo, music and HD video for family far away.",
+newyear:"New Year collection: gold burst rays and corner frame, made for WhatsApp. Premium HD is crisp on every phone; Signature adds music and HD video for midnight.",
+birthday:"Birthday collection: confetti party style with handwritten headline. Premium HD gives a clean HD download; Signature adds their photo and music.",
+love:"Love collection: heart pattern, ribbon frame and golden script. Premium HD keeps it clean and personal; Signature adds your photo together and music.",
+thanks:"Thank You collection: soft petals and an oval frame in classic serif. Premium HD looks polished for teachers and coworkers; Signature adds a photo and voice note feel with music.",
+cute:"Cat & Cute collection: our hand-drawn animal cards. Free ones send right away; Signature versions add photo, music and HD video.",
+all:"Free cards send complete with a small watermark. Premium HD (1 credit) removes the watermark in HD. Signature (2 credits) adds your photo, music and HD video."
+};
+document.querySelectorAll("[data-seg]").forEach(function(b){
+ b.setAttribute("aria-pressed",b.dataset.seg==="all"?"true":"false");
+ b.addEventListener("click",function(){
+  document.querySelectorAll("[data-seg]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+  var p=document.getElementById("mlSegBenefit");if(p)p.textContent=BEN[b.dataset.seg]||BEN.all;
+  var search=document.getElementById("designSearch");
+  if(search){search.value=b.dataset.q||"";search.dispatchEvent(new Event("input",{bubbles:true}));}
+  var g=document.getElementById("gallery");if(g)g.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+});
+})();</script>
 </body>
 </html>
