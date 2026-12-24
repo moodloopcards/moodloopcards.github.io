@@ -15378,7 +15378,8 @@ section[id],h2[id],.panel[id]{scroll-margin-top:168px}
 .ml-type-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ml-type-tabs button{flex:1;min-width:140px;padding:12px;border-radius:14px;border:2px solid #d9c7ff;background:#fff;font-weight:900;cursor:pointer}.ml-type-tabs button[aria-pressed="true"]{background:#17324f;color:#fff;border-color:#17324f}
 .design[aria-pressed="true"]{outline:4px solid #1d9e75!important;outline-offset:2px;box-shadow:0 0 0 6px #c9f0dd!important}
 .ml-cart{border:2px solid #17324f;border-radius:16px;padding:14px;margin:14px 0;background:#fffdf5}.ml-cart h3{margin:0 0 8px}.ml-cart button,.ml-cart a{display:inline-block;padding:11px 16px;border-radius:999px;font-weight:900;margin:6px 6px 0 0;cursor:pointer}.ml-cart .add{background:#1d9e75;color:#fff;border:0}.ml-cart .add.added{background:#0f6e4c}.ml-cart .add:disabled{opacity:.75;cursor:default}.ml-cart .pay{background:#ff90e8;color:#111;text-decoration:none;border:2px solid #111}.ml-cart .remove{background:#fff;border:2px solid #c93a68;color:#c93a68}
-.ml-cart .ml-plan-label{display:block;font-weight:900;margin-top:8px}.ml-cart .ml-plan-label select{margin-top:4px}
+.ml-cart .ml-plan-label{display:block;font-weight:900;margin-top:8px}
+.ml-cart [hidden],.ml-cart button[hidden],.ml-cart a[hidden],.ml-cart .ml-plan-label[hidden],#mlCartPay[hidden],#mlPlanLabel[hidden],#mlRemoveCart[hidden]{display:none!important;visibility:hidden!important}.ml-cart .ml-plan-label select{margin-top:4px}
 .ml-cart-warn{border:2px solid #d97706;background:#fff7e0;border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:700;color:#5b3a00}.ml-cart-warn p{margin:0 0 6px}.ml-cart-warn .yes{background:#d97706;color:#fff;border:0}.ml-cart-warn .no{background:#fff;border:2px solid #5b3a00;color:#5b3a00}
 .ml-cart-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,24px);z-index:90;max-width:min(92vw,480px);background:#0f6e4c;color:#fff;font-weight:900;text-align:center;padding:13px 20px;border-radius:999px;box-shadow:0 16px 38px rgba(15,60,45,.4);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none}
 .ml-cart-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -15442,8 +15443,9 @@ function render(){
    /* Free card selected: no paid checkout, no plan picker, no add-to-cart. */
    planLabel.hidden=true;pay.hidden=true;pay.removeAttribute('href');
    add.disabled=true;add.classList.remove('added');add.textContent='Free card — no payment needed';
-   if(item){line.textContent='“'+d.name+'” is free — download or share it below. Your saved cart still has “'+item.name+'” ('+planNames[item.plan]+' · '+prices[item.plan]+'); checkout is hidden while a free card is selected so you cannot pay for the wrong card. Select “'+item.name+'” again to check out, or remove it.';rm.hidden=false;}
-   else{line.textContent='“'+d.name+'” is free — no cart or payment needed. Download or share it below.';rm.hidden=true;}
+   rm.hidden=true;
+   if(item){line.textContent='“'+d.name+'” is free — download or share it below. Your saved cart still has “'+item.name+'” ('+planNames[item.plan]+' · '+prices[item.plan]+'); checkout, plan and remove are hidden while a free card is selected so you cannot pay for the wrong card. Select “'+item.name+'” again to check out or remove it.';}
+   else{line.textContent='“'+d.name+'” is free — no cart or payment needed. Download or share it below.';}
    return;
  }
  planLabel.hidden=false;add.disabled=false;
