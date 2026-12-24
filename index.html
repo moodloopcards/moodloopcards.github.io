@@ -2337,7 +2337,7 @@ nav a:hover,nav a:focus-visible{background-size:62% 3px}
 .popular-links a:hover{border-color:var(--aqua);background:linear-gradient(135deg,rgba(18,165,180,.12),rgba(242,139,180,.14));transform:translateY(-2px)}
 .popular-links a:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.popular-links a{transition:none}.popular-links a:hover{transform:none}}
-</style>
+.ml-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0}.ml-tiers div{border:1px solid #d9c7ff;border-radius:12px;padding:10px;background:#fff}.ml-tiers b,.ml-tiers span{display:block}.tag.signature{background:#7b2d8b;color:#fff}.tag.premiumhd{background:#0b7a87;color:#fff}.tag.free{background:#1d9e75;color:#fff}</style>
 <script>
 (function(){var d=new Date(),m=d.getMonth()+1,day=d.getDate(),season="everyday";
  if((m===11&&day>=25)||(m===12&&day<=25))season="christmas";
@@ -4008,7 +4008,7 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
         <h2 id="h-design"><span class="step">1</span> <svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-.9 2-1.9 0-1.2-1-1.7-1-2.8 0-1 .9-1.8 2.2-1.8H17a4.5 4.5 0 0 0 4.5-4.5C21.5 5.6 17.2 3.5 12 3.5Z"/><circle cx="7.5" cy="10" r="1.1" fill="currentColor"/><circle cx="11" cy="7" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/></svg>Pick a design</h2>
         <p class="hint">612 animated designs: 36 signature hand-drawn cards plus 576 original colorway editions for Christmas, New Year, birthday, Valentine, anniversary, Easter, Halloween, Mother’s Day, thank-you, love and more. 10 designs are free; the other 602 are Premium. NEW: Santa Hat Party, Christmas Angel and Festival Lantern designs. Search or filter, then tap any design to preview it live.</p><div class="ml-price-strip" aria-label="MoodLoop prices"><span><b>10 free designs</b> · send free, no sign-up</span><span>Premium <b>$2.99</b> one time</span><span>10-pack <b>$14.99</b></span><span>15-pack <b>$19.99</b></span><button type="button" data-popup="pricing">See Free vs Premium &amp; packs</button></div>
         <div class="filters" role="group" aria-label="Filter designs">
-          <button type="button" data-filter="all" aria-pressed="true"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></svg>All designs</button><button type="button" data-filter="free" aria-pressed="false">Free designs (10)</button>
+          <button type="button" data-filter="all" aria-pressed="true"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></svg>All designs</button><button type="button" data-filter="free" aria-pressed="false">Free · Standard (10)</button><button type="button" data-filter="signature" aria-pressed="false">Signature · 2 credits (26)</button><button type="button" data-filter="premiumhd" aria-pressed="false">Premium HD · 1 credit (576)</button>
           <button type="button" data-filter="christmas" aria-pressed="false"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 7 9h3l-4 6h4v6h4v-6h4l-4-6h3l-5-6Z"/></svg>Christmas</button>
           <button type="button" data-filter="newyear" aria-pressed="false"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12V4M12 12l5.5-5.5M12 12H4M12 12l-5.5-5.5M12 12v5M12 12l4.5 4.5M12 12l-4.5 4.5"/><circle cx="12" cy="12" r="1.4"/><path d="M5 20h.01M19 20h.01M12 21h.01" stroke-width="3"/></svg>New Year</button>
           <button type="button" data-filter="special" aria-pressed="false"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Boxing Day &amp; Summer</button>
@@ -4016,6 +4016,7 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
           <button type="button" data-filter="elegant" aria-pressed="false"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 4h10l4 5-9 11L3 9l4-5Z"/><path d="M3 9h18M12 20 8.5 9 12 4l3.5 5L12 20"/></svg>Elegant</button>
           <button type="button" data-filter="everyday" aria-pressed="false"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21h16M5 21v-6.5A1.5 1.5 0 0 1 6.5 13h11A1.5 1.5 0 0 1 19 14.5V21"/><path d="M5 16.5c1.8 1.4 3.2-1.2 5 0s3.2-1.2 5 0 2.6.9 4 0M12 13V9.5"/><path d="M12 6.8c.9-1 .9-2.2 0-3.3-.9 1.1-.9 2.3 0 3.3Z"/></svg>Birthday &amp; more</button>
         </div>
+        <div class="ml-tiers" aria-label="Design tiers"><div><b>Free · Standard</b><span>10 designs · $0 · small watermark</span></div><div><b>Premium HD · 1 credit</b><span>576 colorway designs · no watermark · HD download</span></div><div><b>Signature · 2 credits</b><span>26 hand-drawn animated designs · photo, music &amp; HD video</span></div></div>
         <div class="design-search"><input type="search" id="designSearch" placeholder="Search designs…" aria-label="Search designs"><p class="design-count" aria-live="polite"><span>Showing</span> <b id="designShown">24</b> <span>of</span> <b id="designMatched">612</b> <span>matching designs</span></p></div>
         <div class="gallery" id="gallery" tabindex="0" aria-label="Card designs"></div>
         <div class="design-empty" id="designEmpty" hidden>
@@ -4607,7 +4608,7 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
           <button type="button" class="pack-btn" data-pack="15">Get the 15-Card Pack — $19.99</button>
         </div>
       </div>
-      <p class="pack-note"><strong>What you get:</strong> 1 Premium card ($2.99) unlocks 1 Premium design download. The 10-Card Pack ($14.99, $1.50/card) gives you 10 Premium card credits, and the 15-Card Pack ($19.99, $1.33/card) gives you 15 credits. Credits are saved to your Gumroad license key — use them anytime, one credit per Premium card. Pay once on Gumroad, paste your license key here, and Premium unlocks instantly. No subscription. Paid but it never unlocked, or paid twice? Contact us via Help chat with your transaction ID for a refund check.</p>
+      <p class="pack-note"><strong>What you get:</strong> 1 Premium card ($2.99) unlocks 1 Premium design download. The 10-Card Pack ($14.99, $1.50/card) gives you 10 Premium card credits, and the 15-Card Pack ($19.99, $1.33/card) gives you 15 credits. Credits are saved to your Gumroad license key — use them anytime, Premium HD uses 1 credit and Signature uses 2 credits. Pay once on Gumroad, paste your license key here, and Premium unlocks instantly. No subscription. Paid but it never unlocked, or paid twice? Contact us via Help chat with your transaction ID for a refund check.</p>
     </div>
     <div class="compare" aria-label="MoodLoop compared with big eCard apps">
       <h3><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.7l6.2-.9L12 3Z"/></svg>Why senders pick MoodLoop</h3>
@@ -4969,12 +4970,12 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
     </div>
     <p class="plan-choose">Choose your plan:</p>
     <div class="plan-picker" role="radiogroup" aria-label="Choose 1 card or a pack">
-      <button type="button" role="radio" data-plan="1" aria-pressed="true" aria-checked="true"><span class="radio-dot" aria-hidden="true"></span>1 Premium card<small>$2.99</small><span class="plan-def">1 credit · unlock 1 Premium HD design</span><span class="plan-selected">Selected</span></button>
-      <button type="button" role="radio" data-plan="10" aria-pressed="false" aria-checked="false"><span class="radio-dot" aria-hidden="true"></span>10-Card Pack<small>$14.99 · $1.50/card</small><span class="plan-def">10 credits · 10 Premium HD cards, use anytime</span><span class="plan-selected">Selected</span></button>
-      <button type="button" role="radio" data-plan="15" aria-pressed="false" aria-checked="false"><span class="radio-dot" aria-hidden="true"></span>15-Card Pack<small>$19.99 · $1.33/card</small><span class="plan-def">15 credits · 15 Premium HD cards, use anytime</span><span class="plan-selected">Selected</span></button>
+      <button type="button" role="radio" data-plan="1" aria-pressed="true" aria-checked="true"><span class="radio-dot" aria-hidden="true"></span>1 Premium card<small>$2.99</small><span class="plan-def">1 credit · unlock 1 Premium HD design (Signature needs 2 credits)</span><span class="plan-selected">Selected</span></button>
+      <button type="button" role="radio" data-plan="10" aria-pressed="false" aria-checked="false"><span class="radio-dot" aria-hidden="true"></span>10-Card Pack<small>$14.99 · $1.50/card</small><span class="plan-def">10 credits · Premium HD 1 credit each, Signature 2 credits each</span><span class="plan-selected">Selected</span></button>
+      <button type="button" role="radio" data-plan="15" aria-pressed="false" aria-checked="false"><span class="radio-dot" aria-hidden="true"></span>15-Card Pack<small>$19.99 · $1.33/card</small><span class="plan-def">15 credits · Premium HD 1 credit each, Signature 2 credits each</span><span class="plan-selected">Selected</span></button>
     </div>
     <p class="plan-summary" id="planSummary" role="status" aria-live="polite">You selected: 1 Premium card — $2.99 total</p>
-    <p class="plan-note" id="planNote"><strong>1 Premium card — $2.99:</strong> unlocks 1 Premium design so you can download and send it. One-time payment, no subscription. Packs give you credits saved to your license key — use them anytime, one credit per Premium card.</p>
+    <p class="plan-note" id="planNote"><strong>1 Premium card — $2.99:</strong> unlocks 1 Premium design so you can download and send it. One-time payment, no subscription. Packs give you credits saved to your license key — use them anytime, Premium HD uses 1 credit and Signature uses 2 credits.</p>
     <p class="pay-terms"><strong>All prices are in USD</strong> (Gumroad may show your local-currency equivalent). One-time payment — no subscription, no auto-renewal. <strong>How it works:</strong> 1) Pay on Gumroad. 2) Enter name, email + Gumroad order/receipt ID here. 3) We check Gumroad and approve — this page then unlocks automatically, keep your order ID safe. <strong>Unlock rule — no confusion:</strong> after paying, enter your name, email and Gumroad order/receipt ID and tap “I have paid”. Your order is saved as <strong>PENDING</strong>. The owner checks the payment on Gumroad; <strong>only after approval does Premium unlock</strong>. If payment is not found, the order is rejected and nothing unlocks. <strong>Refunds:</strong> if you paid but Premium never unlocked, or you paid twice for the same card/pack, contact us via Help chat with your Gumroad order/receipt ID — we will check Gumroad manually and refund a duplicate or failed unlock to your original payment method on Gumroad. Once a Premium card has been downloaded or sent, that digital card is delivered, so please preview first and pay only if you love it.</p>
     <ul>
       <li>All 612 designs — funny, cute, elegant &amp; seasonal</li>
@@ -7406,7 +7407,7 @@ window.paintDesignThumb=function(id){
 function applyGallery(){
   var shown=0,matched=0;
   gallery.querySelectorAll(".design").forEach(function(el){
-    var ok=(galleryFilter==="all"||(galleryFilter==="free"?el.dataset.free==="1":(el.dataset.cat===galleryFilter||el.dataset.kind===galleryFilter)))&& (!galleryQuery||galleryQuery.split(" ").every(function(w){return el.dataset.search.indexOf(w)>-1;}));
+    var ok=(galleryFilter==="all"||(galleryFilter==="free"?el.dataset.tier==="free":(galleryFilter==="signature"||galleryFilter==="premiumhd"?el.dataset.tier===galleryFilter:(el.dataset.cat===galleryFilter||el.dataset.kind===galleryFilter))))&& (!galleryQuery||galleryQuery.split(" ").every(function(w){return el.dataset.search.indexOf(w)>-1;}));
     if(ok)matched++;
     var vis=ok&&shown<galleryLimit;
     if(vis)shown++;
@@ -7428,19 +7429,21 @@ window.applyGalleryFilter=function(f){
     b.setAttribute("aria-pressed",b.dataset.filter===galleryFilter?"true":"false");});
   applyGallery();
 };
+DESIGNS.forEach(function(d){d.tier=!d.premium?"free":(d.motif?"premiumhd":"signature");d.credits=d.tier==="signature"?2:(d.tier==="premiumhd"?1:0);});
+DESIGNS.sort(function(a,b){var r={signature:0,free:1,premiumhd:2};return r[a.tier]-r[b.tier]||String(a.motif||a.id).localeCompare(String(b.motif||b.id));});
 DESIGNS.forEach(function(d){
   var b=document.createElement("button");
-  b.type="button";b.className="design";b.dataset.id=d.id;b.dataset.cat=d.cat;b.dataset.kind=d.kind||d.cat; b.dataset.free=d.premium?"0":"1";
+  b.type="button";b.className="design";b.dataset.id=d.id;b.dataset.cat=d.cat;b.dataset.kind=d.kind||d.cat; b.dataset.free=d.premium?"0":"1";b.dataset.tier=d.tier;b.dataset.credits=d.credits;
   b.dataset.search=mlNorm(d.title+" "+(d.label||"")+" "+d.cat+" "+(d.kind||"")+" "+(d.occ||"")+" "+
     (d.occ&&OCCASIONS[d.occ]?OCCASIONS[d.occ].label+" "+OCCASIONS[d.occ].h.join(" "):"")+" "+
     ({birthday:"cumpleanos cumpleaños anniversaire geburtstag",thankyou:"gracias merci danke",love:"amor amour liebe valentin san valentin",goodluck:"suerte chance gluck",christmas:"navidad noel weihnachten",newyear:"ano nuevo año nuevo nouvel an neujahr",valentine:"san valentin valentin",mothers:"madre mere mutter",fathers:"padre pere vater",easter:"pascua paques ostern",halloween:"halloween",anniversary:"aniversario anniversaire hochzeitstag",wedding:"boda mariage hochzeit",baby:"bebe bebe baby",graduation:"graduacion diplome abschluss",congrats:"felicidades felicitations gluckwunsch",getwell:"mejorate retablissement gute besserung",missyou:"extrano manques vermisse",sorry:"perdon pardon verzeihung",retirement:"jubilacion retraite ruhestand",housewarming:"nuevo hogar nouvelle maison neues zuhause",sympathy:"condolencias sympathie anteilnahme",holidays:"fiestas fetes feiertage"}[d.occ]||"")).toLowerCase();
   b.setAttribute("aria-pressed",d===state.design?"true":"false");
-  b.setAttribute("aria-label","Use the "+d.title+" design"+(d.premium?" (Premium, $2.99)":" (free)"));
+  b.setAttribute("aria-label","Use the "+d.title+" design ("+(d.tier==="free"?"Free Standard":d.tier==="signature"?"Signature, 2 credits":"Premium HD, 1 credit")+")");
   var cv=document.createElement("canvas");cv.width=2;cv.height=2;
   cv.style.background=d.bg;
   var tag=document.createElement("span");
-  tag.className="tag "+(d.premium?"premium":"free");
-  tag.textContent=d.premium?"PREMIUM $2.99":"FREE";
+  tag.className="tag "+d.tier;
+  tag.textContent=d.tier==="free"?"FREE · STANDARD":(d.tier==="signature"?"SIGNATURE · 2 CREDITS":"PREMIUM HD · 1 CREDIT");
   b.appendChild(tag);
   var t=document.createElement("b");t.textContent=d.title;
   var s=document.createElement("small");s.textContent=d.label||(d.cat==="christmas"?"Christmas":"New Year");
@@ -13947,7 +13950,7 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
     if(unit)unit.textContent=plan===1?"USD · per card · one-time":"USD · one time · "+plan+" Premium cards";
     if(note)note.textContent=plan===1?
       "1 Premium card — "+money(planPrice())+": unlocks 1 Premium design so you can download and send it. One-time payment, no subscription. Paste the license key from your Gumroad receipt and it unlocks instantly.":
-      plan+"-Card Pack — "+money(planPrice())+" ("+money(planPrice()/plan)+"/card): you get "+plan+" Premium card credits saved to your license key. Use them anytime — one credit unlocks one Premium card download. No subscription.";
+      plan+"-Card Pack — "+money(planPrice())+" ("+money(planPrice()/plan)+"/card): you get "+plan+" Premium card credits saved to your license key. Use them anytime — Premium HD uses 1 credit; Signature uses 2 credits. No subscription.";
     var sum=$("planSummary"),lbl=$("gumroadLabel");
     if(sum)sum.textContent="You selected: "+(plan===1?"1 Premium card":plan+"-Card Pack ("+plan+" credits)")+" — "+money(planPrice())+" total"+(plan===1?"":" · "+money(planPrice()/plan)+"/card");
     if(lbl)lbl.textContent="Pay "+money(planPrice())+" with Gumroad";
