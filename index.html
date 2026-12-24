@@ -5253,6 +5253,42 @@ var MOTIFS=[
 ["angel","Christmas Angel",["christmas","holidays"]],
 ["lantern","Festival Lantern",["newyear","christmas","goodluck","congrats"]]
 ];
+
+/* v45: every motif carries its own message lines, so cards never share one text */
+var MOTIF_MSG={
+pine:["Like a snowy pine, you stand tall and make the season brighter.","Under the twinkling branches, I am thinking of you."],
+"gift-stack":["You are the best gift in this whole pile — no wrapping needed.","Stacking up wishes for you, one happy box at a time."],
+stocking:["Hung with care and filled with love, just for you.","May your stocking overflow with small, sweet surprises."],
+ornament:["You make every branch of life sparkle a little more.","Hanging a little shine where you will see it."],
+wreath:["A circle of warmth for your door and your heart.","Welcome home to a season of love and light."],
+candle:["Lighting a little glow for you, wherever you are.","May your days be warm and your nights peaceful."],
+snowflake:["No two snowflakes are alike — and there is nobody like you.","Sending a flurry of love your way."],
+sleigh:["Dashing through the snow to deliver this hug.","Your sleigh-load of wishes has arrived."],
+cocoa:["Warm wishes, served hot with extra marshmallows.","Take a cozy pause — you have earned it."],
+"ginger-house":["Home is sweeter with people like you in it.","Wishing you a house full of warmth and gingerbread."],
+reindeer:["Guiding my wishes straight to you, shiny nose and all.","You light up the whole team."],
+penguin:["Waddling over with a hug, just for you.","Stay cool, stay wonderful."],
+fireworks:["You deserve a sky full of celebration.","Boom — that is how amazing you are."],
+clock:["Counting down to more good times with you.","Every minute with you is a good one."],
+balloons:["Up, up and away with a bunch of happy wishes.","Holding a balloon for every reason you are great."],
+"confetti-star":["You are the star of this celebration.","Throwing confetti because you earned it."],
+champagne:["Raising a glass to you and everything ahead.","Pop, fizz, cheers — this one is for you."],
+cake:["Make a wish — I hope it is as sweet as you.","Another year, another reason to celebrate you."],
+cupcake:["Life is short: eat the cupcake, enjoy your day.","You make everything a little sweeter."],
+bouquet:["Picked these blooms to say what words cannot.","A bunch of thanks, tied with love."],
+"heart-duo":["Two hearts, one very big feeling.","Side by side is my favorite place to be."],
+clover:["Four leaves of luck, all headed your way.","Luck favors wonderful people like you."],
+rainbow:["After every storm, you are the color that returns.","Keep shining — brighter days are coming."],
+sun:["You bring the sunshine wherever you go.","Warming up your day with a big smile."],
+butterfly:["Beautiful things are unfolding for you.","Fluttering by with love and good wishes."],
+"heart-balloon":["My heart rises every time I think of you.","Floating a little love your way."],
+"wishing-star":["Wishing on a star for all your dreams.","You are somebody's lucky star — mine."],
+teacup:["A warm cup of thanks, brewed just for you.","Steeping in gratitude for you."],
+pumpkin:["Have a gourd-geous, spooky, sweet night.","No tricks — just treats and love for you."],
+"santa-hat":["Hats off to a wonderful holiday with you.","Wearing my party hat because you are worth celebrating."],
+angel:["Sending a little heavenly peace your way.","You are a blessing to everyone around you."],
+lantern:["Lighting the way to a bright and lucky year.","May your path glow with good fortune."]
+};
 (function(){
   MOTIFS.forEach(function(m,mi){
     PALETTES.forEach(function(pal,pi){
@@ -5264,7 +5300,7 @@ var MOTIFS=[
         label:occ.label+" • "+pal[0]+" • "+["Classic Arch","Ribbon Frame","Scallop Party","Corner Glow"][pi%4],title:m[1]+" — "+pal[0],cat:cat,
         headline:occ.h[0],headlineEs:occ.h[1],headlineFr:occ.h[2],headlineDe:occ.h[3],
         headlineKo:occ.h[4],headlineJa:occ.h[5],headlineRu:occ.h[6],
-        sub:occKey==="newyear"?"2027":undefined,bg:pal[1],msg:occ.msg,
+        sub:occKey==="newyear"?"2027":undefined,bg:pal[1],msg:(MOTIF_MSG[m[0]]?MOTIF_MSG[m[0]][pi%MOTIF_MSG[m[0]].length]+" ":"")+occ.msg,
         motif:m[0],pal:pi,seed:mi*16+pi,occ:occKey});
     });
   });
@@ -5562,12 +5598,18 @@ function generateMessages(){
   var note=document.getElementById("note").value.trim();
   if(note&&!/[.!?。！？]$/.test(note))note+=".";
   var seed=state.genSeed, out=[];
+  /* v45: option 1 speaks in the selected design's own words, so changing
+     the card changes the message — never one text for every design. */
+  var dmsg=(state.lang==="en"&&state.design&&state.design.msg)?String(state.design.msg)
+    .replace(/^(Merry Christmas|Happy New Year|Happy Birthday|Thank You|Love You|Good Luck|Happy Holidays|Season's Greetings|Warm Wishes|Stay Positive|Special Delivery|Sweet Christmas Wishes|Merry & Bright|Happy Boxing Day|Merry Summer Christmas|Merry Orthodox Christmas|Happy Valentine's Day|Happy Anniversary|Happy Mother's Day|Happy Father's Day|Happy Easter|Happy Halloween|Congratulations|Get Well Soon|Miss You|I'm Sorry|Happy Wedding Day|Welcome, Baby|Happy Graduation|Happy Retirement|Happy New Home|With Sympathy|Jingle All The Way|Good Luck in 2027)[!.]?\s*/i,""):"";
   for(var i=0;i<3;i++){
     var open=opens[(seed+i)%opens.length];
     var rel=bank.rel[group][(seed+i)%bank.rel[group].length];
     var tone=bank.tone[state.tone][(seed+i)%bank.tone[state.tone].length];
     var text;
-    if(state.tone==="short"){
+    if(i===0&&dmsg){
+      text=open+(to?", "+to:"")+"! "+dmsg+(from?" "+bank.from[seed%bank.from.length]+" "+from+".":"");
+    }else if(state.tone==="short"){
       text=i===2?open+(to?", "+to:"")+"! "+bank.toneExtra.short
                 :open+(to?", "+to:"")+"! "+tone;
     }else if(i===1){
@@ -6684,21 +6726,98 @@ function segmentStyle(d){
 }
 function drawSegmentFrame(c,d,a1,a2){
   var st=segmentStyle(d);c.save();
-  if(st.frame==="double"){c.strokeStyle=a1;c.lineWidth=10;c.strokeRect(26,26,1028,778);
+  if(st.frame==="double"){c.strokeStyle=a1;c.lineWidth=16;c.strokeRect(26,26,1028,778);
     c.strokeStyle=a2;c.lineWidth=4;c.strokeRect(48,48,984,734);}
-  else if(st.frame==="corners"){c.strokeStyle=a1;c.lineWidth=14;
+  else if(st.frame==="corners"){c.strokeStyle=a1;c.lineWidth=20;
     [[30,150,30,30,150,30],[930,30,1050,30,1050,150],[1050,680,1050,800,930,800],[150,800,30,800,30,680]].forEach(function(p){
       c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[2],p[3]);c.lineTo(p[4],p[5]);c.stroke();});}
   else if(st.frame==="scallop"){for(var i=0;i<18;i++){circ(c,60+i*56,34,17,i%2?a1:a2);circ(c,60+i*56,796,17,i%2?a2:a1);}
     for(i=0;i<13;i++){circ(c,34,90+i*56,17,i%2?a2:a1);circ(c,1046,90+i*56,17,i%2?a1:a2);}}
   else if(st.frame==="ribbon"){c.strokeStyle=a2;c.lineWidth=6;c.strokeRect(34,34,1012,762);
-    [[34,34],[1046,34],[34,796],[1046,796]].forEach(function(p){heart(c,p[0],p[1],34,a1);});}
-  else if(st.frame==="oval"){c.strokeStyle=a1;c.lineWidth=7;
+    [[34,34],[1046,34],[34,796],[1046,796]].forEach(function(p){heart(c,p[0],p[1],46,a1);});}
+  else if(st.frame==="oval"){c.strokeStyle=a1;c.lineWidth=11;
     c.beginPath();c.ellipse(540,415,492,368,0,0,Math.PI*2);c.stroke();
     c.strokeStyle=a2;c.lineWidth=3;c.beginPath();c.ellipse(540,415,468,346,0,0,Math.PI*2);c.stroke();}
   else if(st.frame==="jagged"){c.strokeStyle=a1;c.lineWidth=9;c.beginPath();
     for(var j=0;j<=24;j++){var x=24+j*43,y=j%2?52:24;j?c.lineTo(x,y):c.moveTo(x,y);}
     for(j=0;j<=24;j++){x=1056-j*43;y=j%2?778:806;c.lineTo(x,y);}c.closePath();c.stroke();}
+  c.restore();
+}
+
+/* v45: each segment gets a bold, unmistakable background scene of its own */
+function drawSegmentDecor(c,d,a1,a2,pal){
+  var seg=segmentOf(d);c.save();
+  var i,x,y;
+  if(seg==="christmas"){
+    /* string of glowing bulbs under the headline + pine silhouettes + snow hills */
+    c.strokeStyle="rgba(255,255,255,.85)";c.lineWidth=5;c.beginPath();
+    c.moveTo(40,176);c.quadraticCurveTo(540,268,1040,176);c.stroke();
+    for(i=0;i<13;i++){x=70+i*78;y=190+Math.sin(i/12*Math.PI)*52;
+      circ(c,x,y+16,17,[a1,a2,"#ffd97a","#8fe3c0"][i%4]);
+      circ(c,x-5,y+10,6,"rgba(255,255,255,.9)");}
+    c.globalAlpha=.55;pine(c,105,815,120,"#0d3b2e");pine(c,975,815,120,"#0d3b2e");
+    pine(c,205,830,82,"#14664a");pine(c,878,830,82,"#14664a");c.globalAlpha=1;
+    ell(c,240,880,420,110,"rgba(255,255,255,.92)");ell(c,860,895,430,120,"rgba(255,255,255,.85)");
+  }else if(seg==="newyear"){
+    /* full gold rays from the center + city skyline */
+    c.save();c.translate(540,560);c.globalAlpha=.30;
+    for(i=0;i<24;i++){c.rotate(Math.PI/12);c.fillStyle=i%2?a1:a2;
+      c.beginPath();c.moveTo(0,0);c.lineTo(760,-46);c.lineTo(760,46);c.closePath();c.fill();}
+    c.restore();
+    c.fillStyle="rgba(10,20,46,.88)";
+    [[0,690,140],[130,640,115],[240,705,100],[740,700,110],[845,645,120],[960,700,120]].forEach(function(b){c.fillRect(b[0],b[1],b[2],830-b[1]);});
+    c.fillStyle="#ffd97a";
+    [[40,730],[85,780],[180,690],[800,740],[895,695],[1000,745]].forEach(function(p){c.fillRect(p[0],p[1],18,24);});
+    for(i=0;i<16;i++)star(c,60+(i*173)%960,205+(i*97)%180,13+(i%3)*5,i%2?a1:"#ffd97a");
+  }else if(seg==="birthday"){
+    /* two rows of party bunting + side balloons */
+    for(var row=0;row<2;row++){
+      c.strokeStyle="rgba(255,255,255,.9)";c.lineWidth=5;c.beginPath();
+      c.moveTo(30,182+row*64);c.quadraticCurveTo(540,262+row*64,1050,182+row*64);c.stroke();
+      for(i=0;i<11;i++){x=80+i*92;y=198+row*64+Math.sin(i/10*Math.PI)*40;
+        tri(c,x-30,y,x+30,y,x,y+56,[a1,a2,"#35c4d4","#f6b73c","#8fe3c0"][i%5]);}}
+    ell(c,110,520,66,84,a2);ell(c,972,500,58,74,a1);ell(c,150,690,48,60,"#35c4d4");
+    ell(c,88,492,18,30,"rgba(255,255,255,.6)",-.4);ell(c,952,475,15,25,"rgba(255,255,255,.6)",-.4);
+  }else if(seg==="love"){
+    /* heart garland + giant soft hearts in the corners */
+    c.strokeStyle="rgba(255,255,255,.9)";c.lineWidth=5;c.beginPath();
+    c.moveTo(40,180);c.quadraticCurveTo(540,272,1040,180);c.stroke();
+    for(i=0;i<11;i++){x=85+i*91;y=196+Math.sin(i/10*Math.PI)*48;
+      heart(c,x,y+22,24,i%2?a1:a2);}
+    c.globalAlpha=.35;heart(c,120,720,120,a2);heart(c,965,700,105,a1);
+    heart(c,180,330,62,a1);heart(c,905,320,55,a2);c.globalAlpha=1;
+  }else if(seg==="thanks"||seg==="gentle"){
+    /* petal wreath ring + leaf vines down both sides */
+    for(i=0;i<28;i++){var an=i/28*Math.PI*2;
+      ell(c,540+Math.cos(an)*430,545+Math.sin(an)*300,34,18,i%2?a1:a2,an);}
+    for(i=0;i<7;i++){ell(c,62,300+i*72,40,20,"#2fa36b",.7);ell(c,1018,300+i*72,40,20,"#2fa36b",-.7);}
+    ell(c,540,905,680,120,"rgba(255,255,255,.55)");
+  }else if(seg==="halloween"){
+    circ(c,880,300,92,"#ffd97a");circ(c,838,272,82,pal[2]);
+    c.fillStyle="rgba(10,10,26,.9)";
+    [[240,300],[420,250],[640,290]].forEach(function(p){
+      ell(c,p[0],p[1],26,15,"rgba(10,10,26,.9)");
+      tri(c,p[0]-78,p[1]-26,p[0]-18,p[1]+4,p[0]-70,p[1]+22,"rgba(10,10,26,.9)");
+      tri(c,p[0]+78,p[1]-26,p[0]+18,p[1]+4,p[0]+70,p[1]+22,"rgba(10,10,26,.9)");});
+    c.fillStyle="rgba(10,10,26,.85)";
+    for(i=0;i<12;i++)c.fillRect(30+i*92,742,34,88);
+    c.fillRect(0,776,1080,16);
+  }else if(seg==="soft"){
+    for(i=0;i<18;i++){x=70+(i*211)%940;y=215+(i*149)%520;
+      circ(c,x,y,26+(i%3)*12,i%2?a1:a2);}
+    c.globalAlpha=.9;
+    for(i=0;i<14;i++)circ(c,45+i*78,828,42,i%2?a1:a2);
+    c.globalAlpha=1;
+  }else{ /* celebrate */
+    c.save();c.translate(540,560);c.globalAlpha=.26;
+    for(i=0;i<20;i++){c.rotate(Math.PI/10);c.fillStyle=i%2?a1:a2;
+      c.beginPath();c.moveTo(0,0);c.lineTo(740,-52);c.lineTo(740,52);c.closePath();c.fill();}
+    c.restore();
+    c.strokeStyle="rgba(255,255,255,.9)";c.lineWidth=5;c.beginPath();
+    c.moveTo(30,184);c.quadraticCurveTo(540,264,1050,184);c.stroke();
+    for(i=0;i<11;i++){x=80+i*92;y=200+Math.sin(i/10*Math.PI)*40;
+      tri(c,x-30,y,x+30,y,x,y+56,[a1,a2,"#35c4d4","#f6b73c"][i%4]);}
+  }
   c.restore();
 }
 /* ---------- colorway edition art (original, drawn in code) ---------- */
@@ -6708,22 +6827,22 @@ function drawEdition(c,d){
   c.fillStyle=g;c.fillRect(0,0,1080,830);
   /* pattern */
   var segSt=segmentStyle(d);
-  c.save();c.globalAlpha=.5;
-  for(var i=0;i<26;i++){
+  c.save();c.globalAlpha=.85;
+  for(var i=0;i<44;i++){
     var x=(seed*137+i*173+61)%1080,y=190+((seed*89+i*211)%580),col=i%2?a1:a2;
-    if(segSt.pattern==="snow"){circ(c,x,y,5+(i%4)*2.4,"#ffffff");line(c,x-9,y,x+9,y,"rgba(255,255,255,.8)",3);}
+    if(segSt.pattern==="snow"){circ(c,x,y,7+(i%4)*3.4,"#ffffff");line(c,x-14,y,x+14,y,"rgba(255,255,255,.9)",4);line(c,x,y-14,x,y+14,"rgba(255,255,255,.9)",4);}
     else if(segSt.pattern==="rays"){c.save();c.translate(x,y);c.rotate(i*.7);c.fillStyle=col;c.fillRect(-22,-4,44,8);c.restore();}
     else if(segSt.pattern==="confetti"){c.save();c.translate(x,y);c.rotate(i*.9);
       if(i%3===0){c.fillStyle=col;c.fillRect(-15,-6,30,12);}else if(i%3===1)circ(c,0,0,9,col);else tri(c,-13,10,13,10,0,-14,col);c.restore();}
-    else if(segSt.pattern==="hearts")heart(c,x,y,11+(i%3)*3,col);
-    else if(segSt.pattern==="petals")ell(c,x,y,16,9,col,i*.8);
+    else if(segSt.pattern==="hearts")heart(c,x,y,17+(i%3)*5,col);
+    else if(segSt.pattern==="petals")ell(c,x,y,26,14,col,i*.8);
     else if(segSt.pattern==="moons"){circ(c,x,y,13,col);circ(c,x+7,y-5,11,pal[2]);}
-    else if(segSt.pattern==="dots")circ(c,x,y,7+(i%3)*3,col);
-    else star(c,x,y,11+(i%3)*4,col);
+    else if(segSt.pattern==="dots")circ(c,x,y,12+(i%3)*5,col);
+    else star(c,x,y,17+(i%3)*6,col);
   }
   c.restore();
   /* backdrop variant */
-  c.save();c.globalAlpha=.20;c.fillStyle="#ffffff";
+  c.save();c.globalAlpha=.38;c.fillStyle="#ffffff";
   if(segSt.backdrop==="arch"){rr(c,300,252,480,560,240);c.fill();}
   else if(segSt.backdrop==="burst"){c.globalAlpha=.35;arc(c,540,560,258,0,Math.PI*2,a1,16);arc(c,540,560,206,0,Math.PI*2,a2,10);
     for(var bi=0;bi<12;bi++){var ba=bi*Math.PI/6;line(c,540+Math.cos(ba)*275,560+Math.sin(ba)*275,540+Math.cos(ba)*330,560+Math.sin(ba)*330,a1,9);}}
@@ -6735,6 +6854,7 @@ function drawEdition(c,d){
   else{c.beginPath();c.arc(540,560,252,0,Math.PI*2);c.fill();}
   c.restore();
   ell(c,540,905,660,165,pal[5]);
+  drawSegmentDecor(c,d,a1,a2,pal);
   /* layout variant: same motif, four compositions */
   var lay=d.pal%4,layScale=[.92,1,1.07,.97][lay],layX=[-46,0,46,0][lay],layY=[16,-18,0,26][lay];
   c.save();c.translate(540+layX,565+layY);c.scale(layScale,layScale);c.translate(-540,-565);
@@ -7186,9 +7306,13 @@ function drawCard(){
     c.textAlign="center";
   }
   drawFrame(c,W,H);
-  document.getElementById("premiumNote").classList.toggle("show",premiumLocked());
-  document.querySelectorAll(".size-tag").forEach(function(t){t.textContent=premiumLocked()?"PREMIUM $2.99":"FREE";t.classList.toggle("is-premium",premiumLocked());});
-  document.getElementById("dlLabel").textContent=premiumLocked()?(typeof tr==="function"?tr("Premium — $2.99"):"Premium — $2.99"):(typeof tr==="function"?tr("Download card (PNG)"):"Download card (PNG)");
+  var _pn=document.getElementById("premiumNote");
+  _pn.classList.toggle("show",premiumLocked());
+  if(premiumLocked())_pn.textContent=d.tier==="signature"?
+    "This is your full Signature card preview (2 credits). Unlock it to download without a watermark, with photo, music and HD video — a 10-card ($14.99) or 15-card ($19.99) credit pack covers it.":
+    "This is your full Premium HD card preview (1 credit). Unlock this design to download it without a watermark — 1 card $2.99, or save with a 10-card ($14.99) or 15-card ($19.99) credit pack.";
+  document.querySelectorAll(".size-tag").forEach(function(t){t.textContent=premiumLocked()?(d.tier==="signature"?"SIGNATURE · 2 CREDITS":"PREMIUM HD · 1 CREDIT"):"FREE";t.classList.toggle("is-premium",premiumLocked());});
+  document.getElementById("dlLabel").textContent=premiumLocked()?(d.tier==="signature"?"Signature — 2 credits":(typeof tr==="function"?tr("Premium — $2.99"):"Premium — $2.99")):(typeof tr==="function"?tr("Download card (PNG)"):"Download card (PNG)");
   updateShareLinks();
   renderFrame(performance.now());
 }
@@ -7485,7 +7609,7 @@ window.paintDesignThumb=function(id){
 function applyGallery(){
   var shown=0,matched=0;
   gallery.querySelectorAll(".design").forEach(function(el){
-    var ok=(galleryFilter==="all"||(galleryFilter==="free"?el.dataset.tier==="free":(galleryFilter==="signature"||galleryFilter==="premiumhd"?el.dataset.tier===galleryFilter:(el.dataset.cat===galleryFilter||el.dataset.kind===galleryFilter))))&& (!galleryQuery||galleryQuery.split(" ").every(function(w){return el.dataset.search.indexOf(w)>-1;}));
+    var ok=(galleryFilter==="all"||(galleryFilter==="free"?el.dataset.tier==="free":(galleryFilter==="signature"||galleryFilter==="premiumhd"?el.dataset.tier===galleryFilter:(el.dataset.cat===galleryFilter||el.dataset.kind===galleryFilter))))&& (!galleryQuery||galleryQuery.split(" ").every(function(w){return el.dataset.search.split(/[^a-z0-9]+/).some(function(word){return word===w||word===w+"s"||(w.length>=4&&word.indexOf(w)===0);});}));
     if(ok)matched++;
     var vis=ok&&shown<galleryLimit;
     if(vis)shown++;
@@ -10356,7 +10480,8 @@ function showPeek(){
     if(n)document.getElementById("peekName").textContent=n.textContent;
     document.getElementById("peekTag").textContent=t?
       (t.classList.contains("free")?"Free design — send it complete":
-       "Premium design — $2.99, preview free"):"";}
+       sel.dataset.tier==="signature"?"Signature design — 2 credits, preview free":
+       "Premium HD design — 1 credit, preview free"):"";}
   paintPeek();peek.classList.add("on");
   requestAnimationFrame(function(){peek.classList.add("show");});
   clearInterval(peekTimer);peekTimer=setInterval(paintPeek,750);
@@ -10592,7 +10717,9 @@ if(peek&&peekCv&&cardCv){
       if(tag)tag.textContent=t?
         (t.classList.contains("free")?
           "Free design \u2014 send it complete":
-          "Premium design \u2014 $2.99, preview free"):"";
+          sel.dataset.tier==="signature"?
+          "Signature design \u2014 2 credits, preview free":
+          "Premium HD design \u2014 1 credit, preview free"):"";
     }
     peekOpen=true;
     paint();
@@ -10756,7 +10883,8 @@ function designInfo(){
     var n=sel.querySelector("b"),t=sel.querySelector(".tag");
     if(n)name=n.textContent.trim();
     tag=t?(t.classList.contains("free")?"Free design — send it complete":
-           "Premium design — $2.99, preview free"):"";
+           sel.dataset.tier==="signature"?"Signature design — 2 credits, preview free":
+           "Premium HD design — 1 credit, preview free"):"";
   }
   var g=document.querySelector('#greetings button[aria-pressed="true"]');
   return {name:name,tag:tag,greet:g?("Greeting on card: "+g.textContent.trim()):""};
@@ -14035,7 +14163,8 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
     if(note)note.textContent=plan===1?
       "1 Premium card — "+money(planPrice())+": unlocks 1 Premium design so you can download and send it. One-time payment, no subscription. Paste the license key from your Gumroad receipt and it unlocks instantly.":
       plan+"-Card Pack — "+money(planPrice())+" ("+money(planPrice()/plan)+"/card): you get "+plan+" Premium card credits saved to your license key. Use them anytime — Premium HD uses 1 credit; Signature uses 2 credits. No subscription.";
-    var sum=$("planSummary"),lbl=$("gumroadLabel");
+    var sum=$("planSummary"),lbl=$("gumroadLabel"),gbtn=$("gumroadBtn");
+    if(gbtn)gbtn.href={1:"https://amishawave7.gumroad.com/l/wuweeq",10:"https://amishawave7.gumroad.com/l/xejcryr",15:"https://amishawave7.gumroad.com/l/adbyw"}[plan];
     if(sum)sum.textContent="You selected: "+(plan===1?"1 Premium card":plan+"-Card Pack ("+plan+" credits)")+" — "+money(planPrice())+" total"+(plan===1?"":" · "+money(planPrice()/plan)+"/card");
     if(lbl)lbl.textContent="Pay "+money(planPrice())+" with Gumroad";
     if(hint)hint.textContent="Optional proof screenshot (USD "+money(planPrice())+"). The image stays on your device; only its hash is saved with the order. Your license key unlocks Premium instantly.";
@@ -14072,9 +14201,18 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
       }
     });
   });
-  /* normal Premium buttons go back to the single-card plan */
+  /* Premium buttons keep the plan the cart / selected card needs —
+     resetting to $2.99 here made the checkout amount stale and wrong */
   document.querySelectorAll(".openPremium").forEach(function(b){
-    b.addEventListener("click",function(){setPlan(1);});
+    b.addEventListener("click",function(){
+      var need=0;
+      try{var c=JSON.parse(localStorage.getItem("ml-cart-v2")||"null");
+        if(c&&Array.isArray(c.items))c.items.forEach(function(it){need+=(it.qty||1)*(it.credits||0);});
+      }catch(e){}
+      var sel=document.querySelector('.design[aria-pressed="true"]');
+      if(sel)need=Math.max(need,Number(sel.dataset.credits)||0);
+      setPlan(need<=1?1:(need<=10?10:15));
+    });
   });
   /* pack payment counting (same counter record as the dashboard) */
   var paid=$("paidBtn"),packCounted={};
@@ -15366,7 +15504,7 @@ if(thank&&window.MutationObserver){
 })();
 </script>
 <script>(function(){var el=document.getElementById("mlSeasonLine");if(!el)return;var n=new Date(),x=new Date(n.getFullYear(),11,25),ny=new Date(n.getFullYear()+1,0,1);var d=Math.ceil((x-n)/864e5),dny=Math.ceil((ny-n)/864e5);el.textContent=d>0?("Christmas is in "+d+" day"+(d>1?"s":"")+" — or get ahead with Happy New Year 2027."):("Happy New Year 2027 is in "+dny+" day"+(dny>1?"s":"")+" — send your wishes early.");})();</script><script>(function(){var links={1:"https://amishawave7.gumroad.com/l/wuweeq",10:"https://amishawave7.gumroad.com/l/xejcryr",15:"https://amishawave7.gumroad.com/l/adbyw"};function upd(){var b=document.querySelector('.plan-picker button[data-plan][aria-pressed="true"]');var btn=document.getElementById("gumroadBtn");if(b&&btn)btn.href=links[Number(b.getAttribute("data-plan"))]||links[1];}document.addEventListener("click",function(e){if(e.target.closest(".plan-picker button[data-plan]"))setTimeout(upd,0);});upd();})();</script><div class="ml-exit" id="mlExit" role="dialog" aria-modal="true" aria-labelledby="mlExitTitle"><div><h2 id="mlExitTitle">Before you go — your free card is ready to make</h2><p>Pick one of the 10 free designs, add their name, and send it in about 30 seconds. No sign-up, no payment.</p><button type="button" class="go2" id="mlExitGo">Make my free card</button><button type="button" id="mlExitClose">No thanks</button></div></div><script>(function(){var shown=false;function close(){document.getElementById("mlExit").classList.remove("show")}document.addEventListener("mouseleave",function(e){if(shown||e.clientY>8||window.innerWidth<900)return;shown=true;document.getElementById("mlExit").classList.add("show")});document.getElementById("mlExitClose").addEventListener("click",close);document.getElementById("mlExitGo").addEventListener("click",function(){close();var t=document.getElementById("card-maker");if(t)t.scrollIntoView({behavior:"smooth"})});})();</script><style>.plan-def{display:block;font-size:.78rem;font-weight:600;opacity:.85;margin-top:4px;line-height:1.25}.plan-def-big{font-weight:700;margin:4px 0 8px}</style>
-<script>(function(){function sync(){var n=document.getElementById("premiumNote"),b=document.getElementById("fullCardPay");if(n&&b)b.style.display=n.classList.contains("show")?"block":"none";var t=document.getElementById("peekTag"),pb=document.getElementById("peekPay");if(t&&pb)pb.style.display=/Premium/.test(t.textContent)?"":"none";}setInterval(sync,600);sync();})();</script><style>/* v40 user-journey overlap fixes */
+<script>(function(){function sync(){var n=document.getElementById("premiumNote"),b=document.getElementById("fullCardPay");if(n&&b)b.style.display=n.classList.contains("show")?"block":"none";var t=document.getElementById("peekTag"),pb=document.getElementById("peekPay");if(t&&pb)pb.style.display=/Premium|Signature/.test(t.textContent)?"":"none";}setInterval(sync,600);sync();})();</script><style>/* v40 user-journey overlap fixes */
 header{z-index:40}
 section[id],h2[id],.panel[id]{scroll-margin-top:168px}
 .design{scroll-margin-top:172px}
@@ -15384,8 +15522,23 @@ section[id],h2[id],.panel[id]{scroll-margin-top:168px}
 .ml-cart-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,24px);z-index:90;max-width:min(92vw,480px);background:#0f6e4c;color:#fff;font-weight:900;text-align:center;padding:13px 20px;border-radius:999px;box-shadow:0 16px 38px rgba(15,60,45,.4);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none}
 .ml-cart-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.ml-cart-toast{transition:none}}
+/* v45 shopping cart rows */
+.ml-cart-count{color:#0f6e4c}
+.ml-cart-list{margin:8px 0}
+.ml-cart-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:2px solid #ead9b8;background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0}
+.ml-cart-row-main{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.ml-cart-badge{font-size:.72rem;font-weight:900;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:#e8f8f6;color:#0b6e5d}
+.ml-cart-badge.signature{background:#f3e8ff;color:#5b2a86}
+.ml-cart-badge.premiumhd{background:#fff1d6;color:#8a5a00}
+.ml-cart-line-credits{font-weight:900;color:#17324f}
+.ml-cart .ml-cart-qty{display:flex;align-items:center;gap:6px}
+.ml-cart .ml-cart-qty button{width:40px;height:40px;padding:0;margin:0;border-radius:50%;border:2px solid #17324f;background:#fff;font-size:1.15rem;line-height:1}
+.ml-cart .ml-cart-qty span{min-width:28px;text-align:center;font-weight:900;font-size:1.05rem}
+.ml-cart .ml-cart-qty .ml-cart-del{width:auto;height:40px;padding:0 14px;border-radius:999px;border-color:#c93a68;color:#c93a68;font-size:.9rem}
+
 </style>
 <script>
+/* v45: real shopping cart — many cards, quantity per card, cheapest plan */
 (function(){
 var gallery=document.getElementById('gallery'); if(!gallery)return;
 var tabs=document.createElement('div');tabs.className='ml-type-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Card type');
@@ -15393,126 +15546,184 @@ var tabs=document.createElement('div');tabs.className='ml-type-tabs';tabs.setAtt
 gallery.parentNode.insertBefore(tabs,gallery);
 function syncTabs(t){tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.typeTab===t?'true':'false');});}
 var cart=document.createElement('section');cart.className='ml-cart';cart.id='mlCart';cart.setAttribute('aria-live','polite');
-cart.innerHTML='<h3>Your cart</h3><p id="mlSelected">Select a design above.</p><p id="mlCartItem">Cart is empty.</p><div class="ml-cart-warn" id="mlCartWarn" role="alertdialog" aria-labelledby="mlCartWarnText" hidden><p id="mlCartWarnText" tabindex="-1"></p><button type="button" class="yes" id="mlCartWarnYes">Yes, use the 10-Card Pack — $14.99</button><button type="button" class="no" id="mlCartWarnNo">No, keep my plan</button></div><label class="ml-plan-label" id="mlPlanLabel">Plan <select id="mlCartPlan"><option value="1">1 Premium card — $2.99 (1 credit)</option><option value="10">10-Card Pack — $14.99 (10 credits)</option><option value="15">15-Card Pack — $19.99 (15 credits)</option></select></label><button type="button" class="add" id="mlAddCart">Add selected card to cart</button><a class="pay" id="mlCartPay" target="_blank" rel="noopener noreferrer" hidden>Checkout — Pay with Gumroad</a><button type="button" class="remove" id="mlRemoveCart" hidden>Remove from cart</button>';
+cart.innerHTML='<h3>Your cart <span id="mlCartCount" class="ml-cart-count"></span></h3>'+
+'<p id="mlSelected">Select a design above.</p>'+
+'<div id="mlCartList" class="ml-cart-list"></div>'+
+'<p id="mlCartItem">Cart is empty.</p>'+
+'<div class="ml-cart-warn" id="mlCartWarn" role="alertdialog" aria-labelledby="mlCartWarnText" hidden><p id="mlCartWarnText" tabindex="-1"></p><button type="button" class="yes" id="mlCartWarnYes">Yes, switch plan</button><button type="button" class="no" id="mlCartWarnNo">No, keep my plan</button></div>'+
+'<label class="ml-plan-label" id="mlPlanLabel">Plan <select id="mlCartPlan"><option value="1">1 Premium card — $2.99 (1 credit)</option><option value="10">10-Card Pack — $14.99 (10 credits)</option><option value="15">15-Card Pack — $19.99 (15 credits)</option></select></label>'+
+'<button type="button" class="add" id="mlAddCart">Add to cart</button>'+
+'<a class="pay" id="mlCartPay" target="_blank" rel="noopener noreferrer" hidden>Checkout — Pay with Gumroad</a>'+
+'<button type="button" class="remove" id="mlRemoveCart" hidden>Clear cart</button>';
 gallery.parentNode.insertBefore(cart,gallery.nextSibling);
 var toast=document.createElement('div');toast.className='ml-cart-toast';toast.id='mlCartToast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);
 var links={1:'https://amishawave7.gumroad.com/l/wuweeq',10:'https://amishawave7.gumroad.com/l/xejcryr',15:'https://amishawave7.gumroad.com/l/adbyw'};
 var prices={1:'$2.99',10:'$14.99',15:'$19.99'};
 var planNames={1:'1-card plan',10:'10-Card Pack',15:'15-Card Pack'};
-var planTouched=false,lastValidPlan=1,toastTimer=null,addedTimer=null,warnConfirm=null,warnCancel=null;
+var KEY='ml-cart-v2';
+var planTouched=false,toastTimer=null,warnConfirm=null,warnCancel=null;
 function el(id){return document.getElementById(id);}
 function selected(){return gallery.querySelector('.design[aria-pressed="true"]');}
-function info(node){if(!node)return null;var name=(node.querySelector('b')||{}).textContent||node.dataset.id;return{id:node.dataset.id,name:name,tier:node.dataset.tier,credits:+node.dataset.credits||0};}
+function info(node){if(!node)return null;var name=(node.querySelector('b')||{}).textContent||node.dataset.id;
+  return{id:node.dataset.id,name:name,tier:node.dataset.tier,credits:+node.dataset.credits||0};}
 function tierLabel(d){return d.tier==='free'?'Free · $0':d.tier==='signature'?'Signature · 2 credits':'Premium HD · 1 credit';}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function validItem(it){return it&&typeof it.id==='string'&&it.id&&typeof it.name==='string'&&it.name&&
+  ((it.tier==='free'&&it.credits===0)||(it.tier==='premiumhd'&&it.credits===1)||(it.tier==='signature'&&it.credits===2))&&
+  it.qty>=1&&it.qty<=99;}
 function readCart(){
- var item=null;try{item=JSON.parse(localStorage.getItem('ml-cart')||'null');}catch(e){try{localStorage.removeItem('ml-cart');}catch(e2){}return null;}
- if(!item)return null;
- var ok=item&&typeof item.id==='string'&&item.id&&typeof item.name==='string'&&item.name&&
-   ((item.tier==='premiumhd'&&item.credits===1)||(item.tier==='signature'&&item.credits===2))&&
-   [1,10,15].indexOf(item.plan)>-1&&item.plan>=item.credits;
- if(!ok){try{localStorage.removeItem('ml-cart');}catch(e){}return null;}
- return item;
+  var data=null;
+  try{data=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){try{localStorage.removeItem(KEY);}catch(e2){}}
+  if(!data){
+    /* migrate the old single-item cart */
+    try{var old=JSON.parse(localStorage.getItem('ml-cart')||'null');
+      if(old&&old.id){data={items:[{id:old.id,name:old.name,tier:old.tier,credits:old.credits,qty:1}],plan:old.plan||1};
+        localStorage.removeItem('ml-cart');saveCart(data);}
+    }catch(e){}
+  }
+  if(!data||!Array.isArray(data.items))return{items:[],plan:1};
+  data.items=data.items.filter(validItem);
+  if([1,10,15].indexOf(data.plan)<0)data.plan=1;
+  return data;
 }
-function saveCart(item){try{localStorage.setItem('ml-cart',JSON.stringify(item));}catch(e){}}
+function saveCart(data){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+function totals(data){
+  var cards=0,credits=0;
+  data.items.forEach(function(it){cards+=it.qty;credits+=it.qty*it.credits;});
+  return{cards:cards,credits:credits};
+}
+/* cheapest single plan that covers the cart */
+function recommend(credits){return credits<=1?1:(credits<=10?10:15);}
 function showToast(msg){
- toast.textContent=msg;toast.classList.add('show');
- clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},4200);
+  toast.textContent=msg;toast.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},4200);
 }
 function hideWarn(){el('mlCartWarn').hidden=true;warnConfirm=null;warnCancel=null;}
-function showSignatureWarning(design,onConfirm,onCancel){
- var warn=el('mlCartWarn'),text=el('mlCartWarnText');
- text.textContent='⚠ Signature needs 2 credits. The 1-card plan ($2.99) has only 1 credit, so it cannot unlock “'+design.name+'”. Nothing has changed yet. Switch to the 10-Card Pack ($14.99, 10 credits)?';
- warnConfirm=onConfirm;warnCancel=onCancel;warn.hidden=false;
- warn.scrollIntoView({behavior:'smooth',block:'nearest'});
- text.focus({preventScroll:true});
+function showPlanWarning(needCredits,plan,onConfirm,onCancel){
+  var warn=el('mlCartWarn'),text=el('mlCartWarnText');
+  text.textContent='⚠ Your cart needs '+needCredits+' credit(s), but the '+planNames[plan]+' ('+prices[plan]+') has only '+plan+'. Nothing has changed yet. Switch to the '+planNames[recommend(needCredits)]+' ('+prices[recommend(needCredits)]+', '+recommend(needCredits)+' credits)?';
+  el('mlCartWarnYes').textContent='Yes, use the '+planNames[recommend(needCredits)]+' — '+prices[recommend(needCredits)];
+  warnConfirm=onConfirm;warnCancel=onCancel;warn.hidden=false;
+  warn.scrollIntoView({behavior:'smooth',block:'nearest'});
+  text.focus({preventScroll:true});
 }
 el('mlCartWarnYes').onclick=function(){var f=warnConfirm;hideWarn();if(f)f();};
 el('mlCartWarnNo').onclick=function(){var f=warnCancel;hideWarn();if(f)f();showToast('Plan unchanged — nothing was added or charged.');};
 function syncPicker(plan){var picker=document.querySelector('.plan-picker button[data-plan="'+plan+'"]');if(picker)picker.click();}
 function render(){
- var d=info(selected()),item=readCart();
- var pay=el('mlCartPay'),rm=el('mlRemoveCart'),add=el('mlAddCart'),planSel=el('mlCartPlan'),planLabel=el('mlPlanLabel'),line=el('mlCartItem');
- el('mlSelected').textContent=d?('✓ Selected: '+d.name+' — '+tierLabel(d)):'Select a design above.';
- /* Self-heal a stored cart whose name/tier drifted from the live design. */
- if(item&&d&&item.id===d.id&&(item.name!==d.name||item.tier!==d.tier||item.credits!==d.credits)){
-   item.name=d.name;item.tier=d.tier;item.credits=d.credits;
-   if(item.plan>=item.credits)saveCart(item);else{item=null;try{localStorage.removeItem('ml-cart');}catch(e){}}
- }
- var mismatch=!!(item&&d&&item.id!==d.id);
- if(d&&d.tier==='free'){
-   /* Free card selected: no paid checkout, no plan picker, no add-to-cart. */
-   planLabel.hidden=true;pay.hidden=true;pay.removeAttribute('href');
-   add.disabled=true;add.classList.remove('added');add.textContent='Free card — no payment needed';
-   rm.hidden=true;
-   if(item){line.textContent='“'+d.name+'” is free — download or share it below. Your saved cart still has “'+item.name+'” ('+planNames[item.plan]+' · '+prices[item.plan]+'); checkout, plan and remove are hidden while a free card is selected so you cannot pay for the wrong card. Select “'+item.name+'” again to check out or remove it.';}
-   else{line.textContent='“'+d.name+'” is free — no cart or payment needed. Download or share it below.';}
-   return;
- }
- planLabel.hidden=false;add.disabled=false;
- if(item&&!mismatch){
-   if(!planTouched){planSel.value=String(item.plan);lastValidPlan=item.plan;}
-   line.textContent='In cart: '+item.name+' · '+planNames[item.plan]+' · '+prices[item.plan]+' · uses '+item.credits+' credit(s). After paying, paste your Gumroad license key in the Premium panel to unlock instantly.';
-   pay.href=links[item.plan];pay.textContent='Checkout — Pay '+prices[item.plan]+' with Gumroad';pay.hidden=false;rm.hidden=false;
-   add.textContent=(+planSel.value!==item.plan)?'Update cart to '+planNames[+planSel.value]+' — '+prices[+planSel.value]:'✓ In cart — tap to update';
- }else if(mismatch){
-   /* Selected design is not the cart design: hide checkout until the buyer
-      replaces the cart or re-selects the cart design. No stale checkout. */
-   pay.hidden=true;pay.removeAttribute('href');rm.hidden=false;
-   line.textContent='⚠ Your cart has “'+item.name+'” ('+planNames[item.plan]+' · '+prices[item.plan]+'), but you selected “'+d.name+'”. Checkout is hidden so you do not pay for the wrong card. Replace the cart with the selected card, or select “'+item.name+'” again.';
-   add.textContent='Replace cart with selected card';
- }else{
-   pay.hidden=true;pay.removeAttribute('href');rm.hidden=true;
-   line.textContent='Cart is empty.';
-   add.textContent='Add selected card to cart';
- }
+  var d=info(selected()),data=readCart(),t=totals(data);
+  var pay=el('mlCartPay'),rm=el('mlRemoveCart'),add=el('mlAddCart'),
+      planSel=el('mlCartPlan'),planLabel=el('mlPlanLabel'),line=el('mlCartItem'),list=el('mlCartList');
+  var inCart=d?data.items.filter(function(it){return it.id===d.id;})[0]:null;
+  el('mlSelected').textContent=d?('✓ Selected: '+d.name+' — '+tierLabel(d)+(inCart?' · already in cart ×'+inCart.qty:'')):'Select a design above.';
+  el('mlCartCount').textContent=t.cards?('('+t.cards+' card'+(t.cards>1?'s':'')+')'):'';
+  add.disabled=!d;
+  add.textContent=!d?'Add to cart':(d.tier==='free'?(inCart?'Add another free card':'Add free card to cart'):(inCart?'Add another copy to cart':'Add to cart'));
+  if(!data.items.length){
+    list.innerHTML='';
+    line.textContent='Cart is empty. Pick a design above and tap “Add to cart” — you can add many cards, like shopping.';
+    planLabel.hidden=true;pay.hidden=true;pay.removeAttribute('href');rm.hidden=true;
+    return;
+  }
+  list.innerHTML=data.items.map(function(it){
+    return '<div class="ml-cart-row"><div class="ml-cart-row-main"><b>'+esc(it.name)+'</b>'+
+      '<span class="ml-cart-badge '+it.tier+'">'+tierLabel(it)+'</span>'+
+      '<span class="ml-cart-line-credits">'+(it.credits?((it.qty*it.credits)+' credit'+(it.qty*it.credits>1?'s':'')):'$0')+'</span></div>'+
+      '<div class="ml-cart-qty"><button type="button" data-cart-act="dec" data-cart-id="'+esc(it.id)+'" aria-label="One less '+esc(it.name)+'">−</button>'+
+      '<span aria-label="Quantity">'+it.qty+'</span>'+
+      '<button type="button" data-cart-act="inc" data-cart-id="'+esc(it.id)+'" aria-label="One more '+esc(it.name)+'">+</button>'+
+      '<button type="button" class="ml-cart-del" data-cart-act="del" data-cart-id="'+esc(it.id)+'" aria-label="Remove '+esc(it.name)+' from cart">Remove</button></div></div>';
+  }).join('');
+  rm.hidden=false;
+  if(t.credits===0){
+    /* only free cards: no plan, no checkout */
+    planLabel.hidden=true;pay.hidden=true;pay.removeAttribute('href');
+    line.textContent='Total: '+t.cards+' free card(s) · $0 — no payment needed. Download or share them below, or add a Premium card.';
+    return;
+  }
+  var rec=recommend(t.credits);
+  if(!planTouched&&data.plan!==rec){data.plan=rec;saveCart(data);}
+  planSel.value=String(data.plan);
+  planLabel.hidden=false;
+  var left=data.plan-t.credits;
+  if(left<0){
+    pay.hidden=true;pay.removeAttribute('href');
+    line.textContent='⚠ Total: '+t.cards+' card(s) · '+t.credits+' credits needed. The '+planNames[data.plan]+' ('+prices[data.plan]+') is not enough — switch to the '+planNames[rec]+' ('+prices[rec]+') to check out.'+(t.credits>15?' Your cart needs more than 15 credits, so you will need a second pack after this one.':'');
+    return;
+  }
+  line.textContent='Total: '+t.cards+' card(s) · '+t.credits+' credit(s). Best plan: '+planNames[rec]+' · '+prices[rec]+
+    (left>0?(' — '+left+' credit(s) left over for more cards.'):' — exactly enough.')+
+    ' After paying, paste your Gumroad license key in the Premium panel to unlock instantly.';
+  pay.href=links[data.plan];
+  pay.textContent='Checkout — Pay '+prices[data.plan]+' with Gumroad';
+  pay.hidden=false;
 }
-function doAdd(d,plan){
- syncPicker(plan);
- saveCart({id:d.id,name:d.name,tier:d.tier,credits:d.credits,plan:plan});
- planTouched=false;lastValidPlan=plan;el('mlCartPlan').value=String(plan);
- render();
- var add=el('mlAddCart');
- add.textContent='✓ Added to cart';add.disabled=true;add.classList.add('added');
- clearTimeout(addedTimer);addedTimer=setTimeout(function(){add.classList.remove('added');render();},1800);
- showToast('✓ Added to cart: '+d.name+' — '+planNames[plan]+' · '+prices[plan]+'. Tap Checkout to pay on Gumroad.');
+function afterChange(data,msg){
+  var t=totals(data),rec=recommend(t.credits),note='';
+  if(t.credits>0&&!planTouched&&data.plan!==rec){
+    data.plan=rec;note=' Plan updated to the '+planNames[rec]+' ('+prices[rec]+') because your cart needs '+t.credits+' credits.';
+  }
+  saveCart(data);syncPicker(data.plan);render();
+  if(msg)showToast(msg+note);
 }
 el('mlAddCart').onclick=function(){
- var d=info(selected());if(!d)return;
- if(d.tier==='free'){showToast('“'+d.name+'” is free — no cart or payment needed.');return;}
- var plan=+el('mlCartPlan').value;
- if(plan<d.credits){
-   /* Never silently jump the price: warn first, change only on confirm. */
-   showSignatureWarning(d,function(){el('mlCartPlan').value='10';doAdd(d,10);},null);
-   return;
- }
- doAdd(d,plan);
+  var d=info(selected());if(!d)return;
+  var data=readCart();
+  var existing=data.items.filter(function(it){return it.id===d.id;})[0];
+  var newCredits=totals(data).credits+d.credits;
+  var doAdd=function(){
+    if(existing)existing.qty=Math.min(99,existing.qty+1);
+    else data.items.push({id:d.id,name:d.name,tier:d.tier,credits:d.credits,qty:1});
+    afterChange(data,'✓ Added to cart: '+d.name+(existing?' ×'+existing.qty:'')+'. Keep shopping or tap Checkout.');
+  };
+  if(planTouched&&newCredits>data.plan){
+    showPlanWarning(newCredits,data.plan,function(){data.plan=recommend(newCredits);planTouched=false;doAdd();},null);
+    return;
+  }
+  doAdd();
+};
+el('mlCartList').onclick=function(e){
+  var btn=e.target.closest?e.target.closest('[data-cart-act]'):null;
+  if(!btn)return;
+  var data=readCart(),id=btn.dataset.cartId,act=btn.dataset.cartAct;
+  var it=data.items.filter(function(x){return x.id===id;})[0];
+  if(!it)return;
+  if(act==='inc'){it.qty=Math.min(99,it.qty+1);afterChange(data,'✓ '+it.name+' ×'+it.qty+' in cart.');}
+  else if(act==='dec'){it.qty-=1;
+    if(it.qty<1)data.items=data.items.filter(function(x){return x.id!==id;});
+    afterChange(data,it.qty<1?('Removed '+it.name+' from cart.'):('✓ '+it.name+' ×'+it.qty+' in cart.'));}
+  else if(act==='del'){data.items=data.items.filter(function(x){return x.id!==id;});
+    afterChange(data,'Removed '+it.name+' from cart.');}
 };
 el('mlCartPlan').onchange=function(){
- var plan=+this.value,d=info(selected()),item=readCart();
- var target=(item&&d&&item.id===d.id)?item:(d&&d.tier!=='free'?d:null);
- if(target&&plan<target.credits){
-   this.value=String(lastValidPlan); /* revert until the buyer confirms */
-   showSignatureWarning(target,function(){
-     el('mlCartPlan').value='10';applyPlan(10);
-   },function(){el('mlCartPlan').value=String(lastValidPlan);render();});
-   return;
- }
- applyPlan(plan);
+  var plan=+this.value,data=readCart(),t=totals(data);
+  if(t.credits>plan){
+    this.value=String(data.plan);
+    showPlanWarning(t.credits,plan,function(){
+      var d2=readCart();d2.plan=recommend(t.credits);planTouched=false;
+      saveCart(d2);syncPicker(d2.plan);render();
+      showToast('Plan updated: '+planNames[d2.plan]+' · '+prices[d2.plan]+'.');
+    },function(){render();});
+    return;
+  }
+  data.plan=plan;planTouched=(plan!==recommend(t.credits));
+  saveCart(data);syncPicker(plan);render();
+  showToast('Plan updated: '+planNames[plan]+' · '+prices[plan]+'.');
 };
-function applyPlan(plan){
- planTouched=true;lastValidPlan=plan;syncPicker(plan);
- var d=info(selected()),item=readCart();
- if(item&&d&&item.id===d.id){item.plan=plan;saveCart(item);planTouched=false;
-   showToast('Plan updated: '+planNames[plan]+' · '+prices[plan]+' for “'+item.name+'”.');}
- render();
-}
 el('mlRemoveCart').onclick=function(){
- try{localStorage.removeItem('ml-cart');}catch(e){}
- planTouched=false;hideWarn();render();showToast('Removed from cart.');
+  saveCart({items:[],plan:1});planTouched=false;hideWarn();render();
+  showToast('Cart cleared.');
 };
 gallery.addEventListener('click',function(){hideWarn();setTimeout(render,0);});
 document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-filter]');if(f){syncTabs(f.dataset.filter);setTimeout(render,0);}});
-window.addEventListener('storage',function(e){if(e.key==='ml-cart')render();});
+/* plan picked in the Premium panel syncs back into the cart (no stale amount) */
+document.addEventListener('click',function(e){
+  var pb=e.target.closest&&e.target.closest('.plan-picker button[data-plan]');
+  if(!pb)return;
+  var plan=+pb.getAttribute('data-plan'),data=readCart(),t=totals(data);
+  if(data.plan!==plan&&t.credits<=plan){data.plan=plan;planTouched=(plan!==recommend(t.credits));saveCart(data);render();}
+});
+window.addEventListener('storage',function(e){if(e.key===KEY||e.key==='ml-cart')render();});
 render();
 })();
 </script>
@@ -15532,6 +15743,10 @@ document.querySelectorAll("[data-seg]").forEach(function(b){
  b.addEventListener("click",function(){
   document.querySelectorAll("[data-seg]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
   var p=document.getElementById("mlSegBenefit");if(p)p.textContent=BEN[b.dataset.seg]||BEN.all;
+  /* a collection is not a tier: reset Free/Premium/Signature so the
+     collection's cards actually show (Cat under Signature hid free cats) */
+  if(window.applyGalleryFilter)applyGalleryFilter("all");
+  document.querySelectorAll("[data-type-tab]").forEach(function(x){x.setAttribute("aria-pressed","false");});
   var search=document.getElementById("designSearch");
   if(search){search.value=b.dataset.q||"";search.dispatchEvent(new Event("input",{bubbles:true}));}
   var g=document.getElementById("gallery");if(g)g.scrollIntoView({behavior:"smooth",block:"start"});
@@ -15560,6 +15775,78 @@ html[data-season="christmas"] .snow,html[data-season="orthodox"] .snow,html[data
 .santa-snow i{opacity:.4!important;box-shadow:none!important}
 main,header,footer{position:relative;z-index:2}
 header{z-index:50}
+</style>
+<style id="ml-v45-design">
+/* ===== v45 professional clean shopping redesign =====
+   One calm light storefront: white cards, clear spacing, clear hierarchy.
+   Decoration stays behind the words; products and prices lead. */
+:root{--line:#e7ddcb;--shadow:0 10px 30px rgba(23,50,79,.09);--radius:20px}
+body{background:linear-gradient(180deg,#fdf8ee 0%,#f7f3ea 420px,#f3efe6 100%)!important;color:#17324f}
+.wrap{max-width:1200px;padding:0 20px}
+header{background:rgba(255,253,247,.94)!important;border-bottom:1px solid #eadfc9;box-shadow:0 4px 18px rgba(23,50,79,.06)}
+nav a{border:1px solid #e7ddcb;box-shadow:none}
+nav a:hover{border-color:#12a5b4}
+/* hero as one clean storefront card */
+.hero{background:#fffdf7;border:1px solid #eadfc9;border-radius:28px;box-shadow:var(--shadow);
+  padding:38px 34px 30px;margin:22px 0 26px;text-align:left}
+.hero h1{font-size:clamp(2.1rem,5vw,3.3rem);letter-spacing:-.01em;max-width:16ch}
+.hero p{margin:14px 0 0;max-width:58ch;font-size:1.06rem;line-height:1.6}
+.hero .timing{background:#e9f7f1;border-radius:14px;padding:10px 14px;font-weight:800}
+.ml-price-strip{border:1px solid #eadfc9;border-radius:16px;background:#fff;padding:14px 16px;gap:10px 18px}
+.ml-trust span{background:#eef6f3;color:#0b6e5d;font-size:.9rem}
+.ml-compare{gap:14px}
+.ml-compare>div{border:1px solid #eadfc9;border-radius:18px;padding:18px;box-shadow:none}
+.ml-compare h3{font-size:1.15rem}
+.ml-compare li{margin:5px 0;line-height:1.5}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+/* sections: white cards, generous breathing room */
+.panel{background:#fff!important;border:1px solid #eadfc9!important;border-radius:24px!important;
+  box-shadow:var(--shadow);padding:26px;margin:0 0 24px}
+.panel h2{font-size:1.55rem;font-weight:700;letter-spacing:-.01em}
+.panel .hint{margin:8px 0 18px 40px;font-size:.98rem;line-height:1.6;max-width:72ch}
+section{margin-bottom:24px}
+/* shopping controls */
+.filters,.ml-seg-chips,.ml-type-tabs{gap:9px}
+.filters button,.ml-seg-chips button{border:1px solid #ddd2ba;padding:10px 16px;min-height:44px;background:#fff}
+.filters button[aria-pressed="true"],.ml-seg-chips button[aria-pressed="true"]{background:#17324f;color:#fff;border-color:#17324f}
+.ml-type-tabs button{border:1px solid #ddd2ba;border-radius:16px;padding:14px;min-height:52px;background:#fff}
+.ml-type-tabs button[aria-pressed="true"]{background:#17324f;color:#fff;border-color:#17324f}
+.ml-segments{border:1px solid #eadfc9;border-radius:18px;background:#fffdf7;padding:18px}
+input[type="text"],input[type="email"],input[type="search"],textarea,select{
+  border:1.5px solid #ddd2ba;border-radius:14px;padding:13px 15px;background:#fff;font-size:1rem}
+input:focus,textarea:focus,select:focus{outline:3px solid #c9f0dd;border-color:#12a5b4}
+/* product grid: clean shop cards */
+.gallery{gap:16px;padding:4px}
+.design{background:#fff;border:1.5px solid #eadfc9;border-radius:18px;padding:10px;
+  box-shadow:0 4px 14px rgba(23,50,79,.06);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;text-align:left}
+.design:hover{transform:translateY(-3px);border-color:#12a5b4;box-shadow:0 14px 28px rgba(23,50,79,.13)}
+.design canvas{border-radius:12px;width:100%}
+.design b{font-size:.98rem;line-height:1.3;margin-top:9px;color:#17324f}
+.design small{color:#5a7186;font-weight:700;margin-top:2px}
+.design .tag{border-radius:999px;padding:5px 10px;font-size:.68rem;letter-spacing:.05em}
+/* cart: checkout panel */
+.ml-cart{background:#fff;border:1.5px solid #17324f;border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.ml-cart h3{font-size:1.3rem}
+.ml-cart .add{background:#12805c;min-height:52px;padding:13px 22px}
+.ml-cart .pay{background:#ff90e8;min-height:52px;padding:13px 22px}
+.ml-cart-row{border:1px solid #eadfc9;border-radius:16px;padding:12px 14px}
+.btn,button{font-family:inherit}
+.btn{border-radius:999px;min-height:50px;padding:13px 22px;font-weight:900}
+.card-frame{border-radius:24px;box-shadow:var(--shadow)}
+footer{margin-top:36px;padding:30px 0 44px;color:#5a7186}
+@media(max-width:720px){
+  .wrap{padding:0 14px}
+  .hero{padding:26px 20px 22px;border-radius:22px;margin:14px 0 18px}
+  .hero h1{font-size:2rem}
+  .panel{padding:20px 16px;border-radius:20px;margin-bottom:18px}
+  .panel h2{font-size:1.35rem}
+  .panel .hint{margin-left:0}
+  .gallery{gap:11px}
+  .design{padding:7px;border-radius:15px}
+  .ml-cart{padding:16px}
+  .ml-cart .add,.ml-cart .pay{width:100%;text-align:center;box-sizing:border-box}
+}
+@media(prefers-reduced-motion:reduce){.design{transition:none}.design:hover{transform:none}}
 </style>
 </body>
 </html>
