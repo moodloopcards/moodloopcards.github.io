@@ -4972,13 +4972,13 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
            style="display:block;max-width:420px;margin:0 auto;background:#ff90e8;color:#111;font-weight:900;font-size:1.15rem;text-decoration:none;padding:16px 22px;border-radius:999px;min-height:56px;box-sizing:border-box;border:2px solid #111">
           <span id="gumroadLabel">Pay with Gumroad</span>
         </a>
-        <p style="font-weight:700;margin:12px 0 0">Payment Gumroad par hoga — button dabao, Gumroad new tab me khulega. Pay karke <strong>wapas is page par aao aur Gumroad receipt me mili license key neeche paste karo</strong> — turant unlock.</p>
-        <p style="font-weight:600;margin:8px 0 0">Pay karke Gumroad receipt me mili <strong>license key</strong> neeche paste karo — Premium <strong>turant unlock</strong> ho jayega, wait nahi karna padega.</p>
+        <p style="font-weight:700;margin:12px 0 0">Payment is completed on Gumroad — tap the button and Gumroad will open in a new tab. After paying, <strong>return to this page and paste the license key from your Gumroad receipt below</strong> for instant unlock.</p>
+        <p style="font-weight:600;margin:8px 0 0">After paying, paste the <strong>license key</strong> from your Gumroad receipt below — Premium will <strong>unlock instantly</strong>, with no waiting.</p>
         <p style="text-align:center;font-weight:700;margin:16px 0 4px">— then fill this in —</p>
       </div>
 <label class="f" for="payerName"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M5 20.5c1.4-3.6 4-5.5 7-5.5s5.6 1.9 7 5.5"/></svg>Your name (the name used on Gumroad)</label>
       <input type="text" id="payerName" maxlength="60" placeholder="e.g. Alex Smith" autocomplete="name">
-      <label class="f" for="payerEmail">Your email (order status ke liye)</label>
+      <label class="f" for="payerEmail">Your email (for order status)</label>
       <input type="email" id="payerEmail" maxlength="120" placeholder="you@example.com" autocomplete="email">
       <label class="f" for="licenseKey">Gumroad license key (instant unlock)</label>
       <input type="text" id="licenseKey" maxlength="64" placeholder="Paste license key from your Gumroad receipt" autocomplete="off" style="text-transform:uppercase">
@@ -4997,10 +4997,10 @@ input::selection,textarea::selection{background:#0b7a87!important;color:#fff!imp
       </div>
       <button type="button" class="paid-btn" id="paidBtn" disabled><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>I have paid</button>
       <p class="paid-hint" id="paidHint">Enter your name and Gumroad order/receipt ID to continue.</p>
-      <div class="verify-box" id="verifyBox" role="status" aria-live="polite"><div id="orderStatusText">Order abhi bheja nahi gaya.</div></div>
+      <div class="verify-box" id="verifyBox" role="status" aria-live="polite"><div id="orderStatusText">No order has been submitted yet.</div></div>
       <div class="row"><button type="button" id="checkOrderBtn" style="background:#fff;color:var(--navy);border:2px solid var(--navy);font-weight:900;padding:12px 20px;border-radius:999px;min-height:48px">Check order status</button><button type="button" id="nextCreditBtn" hidden style="background:#fff;color:var(--navy);border:2px solid var(--navy);font-weight:900;padding:12px 20px;border-radius:999px;min-height:48px">Use next pack credit</button></div>
       <div class="thankyou" id="thankYou" role="status"></div>
-      <p class="honesty" id="payHonesty">License key se automatic verification hota hai — Gumroad receipt ki key paste karo, Premium turant khul jayega, kisi ke approve ka wait nahi. Key na mile to order ID fallback hai, woh manual check hoga.</p>
+      <p class="honesty" id="payHonesty">License keys are verified automatically — paste the key from your Gumroad receipt and Premium unlocks instantly, with no approval wait. If you do not have a key, use the order ID fallback for a manual check.</p>
     </div>
     <button type="button" class="close" id="premiumClose"><svg class="ml-ic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10v10M4 14h16M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg>Keep previewing / use a free card</button>
   </div>
@@ -11270,7 +11270,7 @@ html[data-season] .santa-snow,#santaSnow{display:none!important}
 
 <style>
 /* ===== INTEGRATED BUTTONS + GOOGLE KEYWORDS (owner, 14 Dec) =====
-   Owner: "bhut sara button lag raha jaise alag se lagaya hua hai" — every
+   Owner feedback — every
    control was its own glowing pill. Now ONE system everywhere:
    nav / badges / chips / filters / season / ticker sit inside a single
    shared track as quiet segments, only the main action (Make / Download /
@@ -12245,9 +12245,7 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
       </div>
       <h2 id="vdLockTitle">Owner Dashboard</h2>
       <p>Private link verified. Enter your 6-digit owner PIN to open the
-        visitor dashboard. Ye dashboard <strong>isi website ke andar</strong> hai —
-        iska koi alag URL nahi hai, aur public ko ye screen kabhi nahi dikhti.
-        Sirf aapke liye hai — kisi aur ko PIN mat batana.</p>
+        visitor dashboard. This dashboard is <strong>built into this website</strong> — it has no separate URL, and visitors never see this screen. It is for you only — do not share your PIN.</p>
       <form id="vdPinForm" autocomplete="off">
         <label for="vdPin">Owner PIN</label>
         <input id="vdPin" type="password" inputmode="numeric" pattern="[0-9]*"
@@ -12264,7 +12262,7 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
       <div class="vd-head-row">
         <div>
           <h2 id="vdTitle">Owner-only Visitor Data <span class="vd-live"><i></i>LIVE</span></h2>
-          <p class="vd-sub">Real-time record — har naya visitor, download aur share aate hi yahan live add ho jata hai, animated map aur graphics ke saath. Numbers refresh themselves every 10 seconds while this panel is open.</p>
+          <p class="vd-sub">Real-time record — every new visitor, download and share appears here live, with an animated map and charts. Numbers refresh themselves every 10 seconds while this panel is open.</p>
         </div>
         <div class="vd-tools">
           <button type="button" id="vdRefresh">Refresh now</button>
@@ -12277,29 +12275,29 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
       <p class="vd-status" id="vdStatus" aria-live="polite">Connecting to the counter…</p>
       <div class="vd-livebar">
         <span class="vd-clock" id="vdClock" aria-hidden="true"></span>
-        <span class="vd-delta" id="vdDelta">Panel khula hai — live counting chal rahi hai</span>
+        <span class="vd-delta" id="vdDelta">Panel open — live counting is running</span>
         <span>Next refresh</span>
         <span class="vd-next" aria-hidden="true"><i id="vdNextFill"></i></span>
       </div>
     </div>
 
     <div class="vd-howto">
-      <h3>Dashboard kahan hai? Alag URL nahi — isi website ke andar hai</h3>
+      <h3>Where is the dashboard? No separate URL — it is inside this website</h3>
       <ol class="vd-steps">
-        <li><b>1</b>Website ka wahi normal address hai jo sabko dikhta hai — dashboard ki koi dusri website ya alag URL nahi hai.</li>
-        <li><b>2</b>Aap apna <strong>private owner link</strong> kholte ho (address ke aakhir me <code>#owner=…</code> wala). Wahi link save rakhna hai, kisi ko bhejna nahi.</li>
-        <li><b>3</b>Phir apna <strong>6-digit PIN</strong> dalte ho — tab ye dashboard isi page ke upar khul jata hai.</li>
-        <li><b>4</b>Normal visitor ko koi button ya dashboard nahi dikhta. Link ka token address bar se turant hat jata hai, aur 10 minute use na karo to dashboard khud lock ho jata hai.</li>
+        <li><b>1</b>It uses the same normal website address everyone sees — there is no second website or separate dashboard URL.</li>
+        <li><b>2</b>Open your <strong>private owner link</strong> (the one ending in <code>#owner=…</code>). Keep that link saved and do not share it.</li>
+        <li><b>3</b>Then enter your <strong>6-digit PIN</strong> — the dashboard opens on top of this page.</li>
+        <li><b>4</b>Visitors never see a dashboard button. The link token is removed from the address bar immediately, and the dashboard locks itself after 10 minutes without use.</li>
       </ol>
     </div>
 
     <div class="vd-owner" id="vdOwnerStudio">
-      <h3>Owner account — yahan se kya-kya kaam kar sakte ho</h3>
-      <p><strong>1.</strong> Live visitor data, world map, downloads, shares aur payment clicks dekho (neeche sab live hai).
-      <strong>2.</strong> “Copy summary” ya “Download CSV” se record apne paas rakho.
-      <strong>3.</strong> Neeche kisi bhi product ka price badal kar <strong>Preview</strong> dekho, naya product bhi add kar sakte ho.
-      <strong>4.</strong> Kaam ho jaye to “Lock dashboard” dabao.</p>
-      <p>Ek sach baat: ye static website hai (server nahi hai), isliye price yahan badalne se pehle sirf <strong>aapke browser me preview</strong> dikhega. Sab visitors ke liye live karne ke liye “Copy price update” dabakar wo text mujhe bhej do — main teeno website par update karke live kar dunga.</p>
+      <h3>Owner account — what you can do here</h3>
+      <p><strong>1.</strong> View live visitor data, the world map, downloads, shares and payment clicks (everything below is live).
+      <strong>2.</strong> Use “Copy summary” or “Download CSV” to keep a record.
+      <strong>3.</strong> Change any product price below and <strong>Preview</strong> it; you can also add a new product.
+      <strong>4.</strong> When you are done, tap “Lock dashboard”.</p>
+      <p>Please note: this is a static website (no server), so changing a price here first shows a <strong>preview in your browser only</strong>. To make it live for all visitors, tap “Copy price update” and send that text for publishing.</p>
       <div class="vd-owner-grid">
         <div><label for="ownPriceSingle">Premium 1 card price ($)</label>
           <input id="ownPriceSingle" type="number" min="0.01" step="0.01" value="2.99" inputmode="decimal"></div>
@@ -12307,11 +12305,11 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
           <input id="ownPrice10" type="number" min="0.01" step="0.01" value="14.99" inputmode="decimal"></div>
         <div><label for="ownPrice15">15-Card Pack price ($)</label>
           <input id="ownPrice15" type="number" min="0.01" step="0.01" value="19.99" inputmode="decimal"></div>
-        <div><label for="ownNewName">Naya product naam (optional)</label>
+        <div><label for="ownNewName">New product name (optional)</label>
           <input id="ownNewName" type="text" maxlength="60" placeholder="e.g. Wedding Special Pack"></div>
-        <div><label for="ownNewPrice">Naye product ka price ($)</label>
+        <div><label for="ownNewPrice">New product price ($)</label>
           <input id="ownNewPrice" type="number" min="0.01" step="0.01" placeholder="e.g. 9.99" inputmode="decimal"></div>
-        <div><label for="ownNewNote">Naye product ki detail</label>
+        <div><label for="ownNewNote">New product details</label>
           <input id="ownNewNote" type="text" maxlength="120" placeholder="e.g. 5 wedding cards, one-time"></div>
       </div>
       <div class="vd-tools">
@@ -12335,14 +12333,14 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
 
     <div class="vd-grid">
       <div class="vd-card vd-map-card">
-        <h3>Live world map — visitor kis desh se aaya</h3>
-        <p class="vd-note">Har desh par animated bubble hai: bubble jitna bada, us desh se utne zyada visitors. Naya visitor aate hi bubble pulse karta hai aur number live badh jata hai. Map ghumao / zoom karo — desh IP se pata chalta hai, IP khud store nahi hota.</p>
+        <h3>Live world map — where visitors came from</h3>
+        <p class="vd-note">Each country has an animated bubble: the bigger the bubble, the more visitors from that country. New visitors make the bubble pulse and the number updates live. Drag or zoom the map — country is detected from IP, and the IP itself is never stored.</p>
         <div id="vdMap" role="img" aria-label="World map with animated bubbles showing visitor counts by country"></div>
         <div class="vd-map-fallback" id="vdMapFallback" aria-label="Visitor counts by country"></div>
         <div class="vd-map-legend">
-          <span><span class="vd-dot"></span>Visitors aaye hain</span>
-          <span><span class="vd-dot zero"></span>Abhi koi visitor nahi</span>
-          <span id="vdMapTop">Map load ho raha hai…</span>
+          <span><span class="vd-dot"></span>Visitors recorded</span>
+          <span><span class="vd-dot zero"></span>No visitors yet</span>
+          <span id="vdMapTop">Loading map…</span>
         </div>
       </div>
       <div class="vd-card">
@@ -12353,27 +12351,27 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
       </div>
       <div class="vd-card">
         <h3>Where visitors came from</h3>
-        <p class="vd-note">Kahan se aaye — the site or app that sent them here.</p>
+        <p class="vd-note">Where they came from — the site or app that sent them here.</p>
         <div id="vdSources"></div>
       </div>
       <div class="vd-card">
         <h3>Visitor language</h3>
-        <p class="vd-note">Kis language me page khula — browser / page language.</p>
+        <p class="vd-note">The language the page was opened in — browser / page language.</p>
         <div id="vdLangs"></div>
       </div>
       <div class="vd-card">
-        <h3>Visitor country (IP se desh)</h3>
-        <p class="vd-note">Konse desh ke IP se aaye — country is worked out from the visitor IP address, but the IP itself is never stored, only the country count. Country counting started 14 December 2026.</p>
+        <h3>Visitor country (from IP)</h3>
+        <p class="vd-note">Which country visitors came from — country is worked out from the visitor IP address, but the IP itself is never stored, only the country count. Country counting started 14 December 2026.</p>
         <div id="vdCountries"></div>
       </div>
       <div class="vd-card">
         <h3>Visitor region</h3>
-        <p class="vd-note">Kis taraf se aaye — broad region from the browser timezone, as a cross-check with the country above.</p>
+        <p class="vd-note">Which region they came from — broad region from the browser timezone, as a cross-check with the country above.</p>
         <div id="vdRegions"></div>
       </div>
       <div class="vd-card">
         <h3>Device</h3>
-        <p class="vd-note">Phone, tablet ya computer se aaye.</p>
+        <p class="vd-note">Whether they arrived by phone, tablet or computer.</p>
         <div class="vd-donut-wrap" id="vdDeviceDonut"></div>
         <div id="vdDevices"></div>
       </div>
@@ -12388,10 +12386,10 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
       <div class="vd-card">
         <h3>Live feed</h3>
         <p class="vd-note">New activity appears here in real time while this panel stays open.</p>
-        <ul class="vd-feed" id="vdFeed"><li class="vd-feed-empty">Live feed ready hai — naya visitor, download ya share aate hi yahan turant dikhega, bina page refresh kiye.</li></ul>
+        <ul class="vd-feed" id="vdFeed"><li class="vd-feed-empty">Live feed ready — new visitors, downloads and shares will appear here instantly, without refreshing the page.</li></ul>
       </div>
       <div class="vd-store" style="margin-top:0">
-        <h3>Data kahan store ho raha hai?</h3>
+        <h3>Where is the data stored?</h3>
         <p>Every number above is stored in the <strong>Abacus counter database</strong> (free counter service for static sites) under the name <code>moodloopcards-2026</code>. Each number is its own counter — for example <code>site-visitors</code> (total), <code>visits-2026-12-14</code> (today), <code>country-ca</code> (visitors from Canada), <code>src-google</code>, <code>lang-es</code>, <code>act-download</code>.</p>
         <p>Only <strong>counts</strong> are stored. No name, no IP address, no card message, no photo and no payment detail ever goes there — the page only tells the counter “one visit / one download happened”, plus its category (country, source, language, region, device). The country comes from an IP lookup service (api.country.is): it sees the visitor IP to answer “which country”, the page keeps only the country code and throws the IP away.</p>
         <p>Source, language, region, device and action counting started <strong>14 December 2026</strong>, so those totals grow from today. “Total visitors” is the older full count and keeps its earlier number.</p>
@@ -12399,7 +12397,7 @@ footer .visitor-count{flex-wrap:wrap;justify-content:center}
       </div>
       <div class="vd-card" style="grid-column:1/-1">
         <h3>Security status — website protection</h3>
-        <p class="vd-note">Jo protection is page par lagi hai, aur jo limit hai, dono saaf likhe hain.</p>
+        <p class="vd-note">The protections on this page and their limits are stated clearly below.</p>
         <ul class="vd-feed">
           <li><time>ON</time>Owner dashboard: private link + 6-digit PIN, auto-lock in 10 minutes, wrong-PIN lockout, no public button.</li>
           <li><time>ON</time>Premium preview protection: PREVIEW watermark on locked designs, no right-click / long-press save, no drag-out, print hides card art.</li>
@@ -12597,12 +12595,12 @@ function setText(id,v){
   countAnim[id]=requestAnimationFrame(step);
 }
 var EMPTY_TEXT={
- vdSources:["Abhi koi source count nahi","Pehla visitor Google, Pinterest, Facebook ya direct — jahan se bhi aayega, yahan live dikh jayega."],
- vdLangs:["Abhi koi language count nahi","Visitor jis language me page kholega, wo yahan live add ho jayegi."],
- vdCountries:["Abhi koi desh count nahi","Country counting 14 December 2026 se shuru hua hai. Pehla visitor aate hi uska desh map par aur yahan live dikhega."],
- vdRegions:["Abhi koi region count nahi","Visitor ke timezone se region yahan live add hoga."],
- vdDevices:["Abhi koi device count nahi","Phone, tablet ya computer — pehla visitor aate hi yahan dikhega."],
- vdActions:["Abhi koi action nahi","Download, share, Premium ya AI message — jo bhi hoga, yahan turant live add hoga."]};
+ vdSources:["No source counts yet","The first visitor from Google, Pinterest, Facebook or direct will appear here live."],
+ vdLangs:["No language counts yet","The language each visitor opens the page in will be added here live."],
+ vdCountries:["No country counts yet","Country counting started on 14 December 2026. The first visitor's country will appear on the map and here live."],
+ vdRegions:["No region counts yet","Region from each visitor's timezone will be added here live."],
+ vdDevices:["No device counts yet","Phone, tablet or computer — the first visitor's device will appear here."],
+ vdActions:["No actions yet","Downloads, shares, Premium and AI messages will be added here live as they happen."]};
 function renderBars(id,rows,keepAll){
   var box=document.getElementById(id);
   if(!box)return;
@@ -12619,7 +12617,7 @@ function renderBars(id,rows,keepAll){
     });
     var empty=document.createElement("div");
     empty.className="vd-empty";empty.hidden=true;
-    var t=EMPTY_TEXT[id]||["Abhi data nahi hai","Naya data aate hi yahan live dikhega."];
+    var t=EMPTY_TEXT[id]||["No data yet","New data will appear here live as it arrives."];
     var b=document.createElement("b");b.textContent=t[0];
     empty.appendChild(b);empty.appendChild(document.createTextNode(t[1]));
     box.appendChild(empty);
@@ -12733,7 +12731,7 @@ function renderDonut(){
       r[1]+" <b>"+fmt(values[r[0]])+"</b>"+
       (sum>0?" · "+Math.round(frac*100)+"%":"")+"</span>";
   });
-  if(sum===0)html+="<span>Pehla visitor aate hi device yahan live dikhega.</span>";
+  if(sum===0)html+="<span>The first visitor's device will appear here live.</span>";
   donutLegend.innerHTML=html;
 }
 function countryMax(){
@@ -12750,7 +12748,7 @@ function renderMapData(){
     top.textContent=info.topKey?
       "Sabse zyada: "+COUNTRY_LABEL[info.topKey]+" — "+fmt(info.max)+
       " visitors (map par kul "+fmt(info.total)+")":
-      "Abhi map par koi desh count nahi — pehla visitor aate hi uska desh yahan pulse karega.";
+      "No country counts on the map yet — the first visitor's country will pulse here.";
   }
   document.querySelectorAll(".vd-pin").forEach(function(pin){
     var key=pin.getAttribute("data-key"),v=values[key];
@@ -12779,12 +12777,12 @@ function renderDelta(){
   if(!el)return;
   var total=values["site-visitors"];
   if(total==null||baselineTotal==null){
-    el.textContent="Panel khula hai — live counting chal rahi hai";return;
+    el.textContent="Panel open — live counting is running";return;
   }
   var diff=total-baselineTotal;
   el.textContent=diff>0?
     "Panel khulne ke baad +"+fmt(diff)+" naye visitor"+(diff>1?"s":"")+" aaye":
-    "Panel khula hai — naya visitor aate hi yahan +1 dikhega";
+    "Panel open — each new visitor will show +1 here";
 }
 
 
@@ -13100,7 +13098,7 @@ function destroyMap(){
 var clockTimer=null,nextPollAt=0;
 function paintClock(){
   var clock=document.getElementById("vdClock");
-  if(clock)clock.textContent="Abhi ka time: "+
+  if(clock)clock.textContent="Current time: "+
     new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
   var fill=document.getElementById("vdNextFill");
   if(fill&&nextPollAt){
@@ -13780,9 +13778,9 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
   paintGuide();
 
   /* ---------- reviews: real ones only ----------
-     OWNER: jab customer ke naam + review mil jaye, yahan add karo:
+     OWNER: when a real customer name and review are available, add them here:
      {name:"Sarah", stars:5, what:"Premium card ($2.99)",
-      text:"My mom cried happy tears..."}  — bas, page par dikh jayega. */
+      text:"My mom cried happy tears..."}  — it will then appear on the page. */
   var REVIEWS=[];
   var rvList=$("rvList");
   function starsText(n){var s="";for(var i=0;i<5;i++)s+=i<n?"★":"☆";return s;}
@@ -13910,10 +13908,10 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
     if(big)big.textContent=money(planPrice());
     if(unit)unit.textContent=plan===1?"USD · per card · one-time":"USD · one time · "+plan+" Premium cards";
     if(note)note.textContent=plan===1?
-      "One Premium card in USD, paid once. No subscription. Order PENDING rahega — owner Gumroad check karke approve kare tabhi unlock hoga.":
+      "One Premium card in USD, paid once. No subscription. Your order stays PENDING until the owner verifies it on Gumroad and approves it; only then does it unlock.":
       plan+" Premium cards for one USD payment — "+money(planPrice()/plan)+
       " per card. Keep your Gumroad receipt: your approved pack credits are saved on the server and used one per Premium card.";
-    if(hint)hint.textContent="Optional proof screenshot (USD "+money(planPrice())+"). Image device par rehti hai, sirf hash order ke saath save hota hai. Owner Gumroad me order ID + amount + naam check karke approve karega — tabhi unlock.";
+    if(hint)hint.textContent="Optional proof screenshot (USD "+money(planPrice())+"). The image stays on your device; only its hash is saved with the order. The owner verifies the order ID, amount and buyer name on Gumroad before approving the unlock.";
     document.querySelectorAll("[data-price]").forEach(function(el){
       var k=el.getAttribute("data-price");
       if(prices[k]!=null)el.textContent=money(prices[k]);
@@ -14003,24 +14001,24 @@ body:has(.chat-panel.show) .guide-fab:not(.in-hero){display:none!important}
     }
     paintPlan();
     var name=($("ownNewName")||{}).value||"";
-    ownMsg("Preview lag gaya: 1 card "+money(prices.single)+", 10-pack "+
+    ownMsg("Preview applied: 1 card "+money(prices.single)+", 10-pack "+
       money(prices.pack10)+", 15-pack "+money(prices.pack15)+
-      (name.trim()?" · naya product “"+name.trim()+"” bhi note ho gaya":"")+
-      ". Ye abhi sirf aapke browser me hai — sabke liye live karne ke liye “Copy price update” karke bhej do.");
+      (name.trim()?" · new product “"+name.trim()+"” also noted":"")+
+      ". This is currently in your browser only — use “Copy price update” and send it to make it live for everyone.");
   });
   if(copyBtn)copyBtn.addEventListener("click",function(){
     var next=readPrices();
     var name=(($("ownNewName")||{}).value||"").trim(),
         np=(($("ownNewPrice")||{}).value||"").trim(),
         note=(($("ownNewNote")||{}).value||"").trim();
-    var lines=["MoodLoop price update — website par live kar do:",
+    var lines=["MoodLoop price update — please publish on the website:",
       "Premium 1 card: "+money(next.single),
       "10-Card Pack: "+money(next.pack10),
       "15-Card Pack: "+money(next.pack15)];
-    if(name)lines.push("Naya product: "+name+
+    if(name)lines.push("New product: "+name+
       (np?" — $"+Number(np).toFixed(2):"")+(note?" — "+note:""));
     var text=lines.join("\n");
-    function done(){ownMsg("Price update copy ho gaya — ye text bhej do, main teeno website par live kar dunga.");}
+    function done(){ownMsg("Price update copied — send this text to have it published on the website.");}
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done,function(){fallback();});
     }else fallback();
@@ -15122,9 +15120,8 @@ if(thank&&window.MutationObserver){
 })();
 </script>
 <script>
-/* ===== v21 payment-safe order flow (API dashboard worker par) =====
-   Order database me PENDING -> owner Gumroad check + Approve (PIN dashboard)
-   -> server unlock token -> tabhi Premium khulta hai. Bina approve, band. */
+/* ===== v21 payment-safe order flow (via the dashboard worker API) =====
+   Order PENDING in database -> owner Gumroad check + Approve (PIN dashboard) -> server unlock token -> only then Premium opens. Without approval, it stays locked. */
 (function(){
   var nameEl=document.getElementById("payerName"),emailEl=document.getElementById("payerEmail"),
       txnEl=document.getElementById("txnId"),licenseEl=document.getElementById("licenseKey"),proofEl=document.getElementById("paymentProof"),
@@ -15146,8 +15143,8 @@ if(thank&&window.MutationObserver){
       (licOk||/^[A-Z0-9][A-Z0-9-]{5,29}$/.test(txnEl.value.trim().toUpperCase()));
     paidBtn.disabled=!ok||window.PREMIUM_UNLOCKED;
     if(hint&&!window.PREMIUM_UNLOCKED)hint.textContent=ok?
-      "Ready — license key se Premium turant unlock hoga, wait nahi.":
-      "Naam, email aur Gumroad license key likho (turant unlock). Key na ho to order ID fallback hai.";
+      "Ready — your license key will unlock Premium instantly, with no waiting.":
+      "Enter your name, email and Gumroad license key for instant unlock. No key? Use the order ID fallback.";
   }
   [nameEl,emailEl,txnEl,licenseEl].filter(Boolean).forEach(function(el){el.addEventListener("input",refreshBtn);});
   async function proofHash(){
@@ -15164,27 +15161,27 @@ if(thank&&window.MutationObserver){
     if(d.unlocked){
       credits=d.order.credits_remaining;window.PREMIUM_UNLOCKED=true;
       paidBtn.textContent="Premium unlocked ✓";paidBtn.disabled=true;
-      show("Payment approve ho gaya ✓ Premium unlock hai. Credit bache: "+credits+".");
+      show("Payment approved ✓ Premium is unlocked. Credits remaining: "+credits+".");
       if(thankYou){thankYou.textContent="Thank you! Payment verified — Premium unlocked, no watermark.";thankYou.classList.add("show");}
       if(nextBtn)nextBtn.hidden=credits<=0;
       if(typeof drawCard==="function")drawCard();
       if(typeof toast==="function")toast("Payment verified — Premium unlocked.");
       return true;
     }
-    show("Order "+(d.order?d.order.status.toUpperCase():"")+" hai — approve hone par hi unlock hoga.");
+    show("Order "+(d.order?d.order.status.toUpperCase():"")+" — it will unlock once approved.");
     return false;
   }
   async function checkStatus(){
-    if(!saved||!saved.id||!saved.claim){show("Pehle order bhejo — phir status yahan dikhega.");return;}
+    if(!saved||!saved.id||!saved.claim){show("Submit an order first — its status will appear here.");return;}
     try{
       var r=await fetch(ORDER_API+"/api/orders/"+encodeURIComponent(saved.id),{headers:{"X-Order-Claim":saved.claim}});
       var d=await r.json();
-      if(!d.ok){show(d.error||"Status nahi mila.");return;}
+      if(!d.ok){show(d.error||"Status not found.");return;}
       credits=d.order.credits_remaining;
       if(d.unlock_token){saved.token=d.unlock_token;save();await verifyAndUnlock();stopPoll();}
       else show("Order "+saved.id+": "+d.message+" (Credit: "+credits+")");
       if(d.order.status==="rejected")stopPoll();
-    }catch(e){show("Status check nahi hua — internet check karke dobara dabao.");}
+    }catch(e){show("Status check failed — check your internet connection and try again.");}
   }
   function startPoll(){stopPoll();pollTimer=setInterval(checkStatus,15000);}
   function stopPoll(){if(pollTimer)clearInterval(pollTimer);pollTimer=null;}
@@ -15192,7 +15189,7 @@ if(thank&&window.MutationObserver){
     paidBtn.disabled=true;
     var lic=licenseEl?licenseEl.value.trim().toUpperCase():"";
     if(lic){
-      show("License key Gumroad se verify ho rahi hai…");
+      show("Verifying your license key with Gumroad…");
       try{
         var lr=await fetch(ORDER_API+"/api/gumroad/license",{method:"POST",headers:{"Content-Type":"application/json"},
           body:JSON.stringify({license_key:lic,plan:plan(),name:nameEl.value.trim(),email:emailEl.value.trim(),design_name:designName()})});
@@ -15201,28 +15198,28 @@ if(thank&&window.MutationObserver){
           saved={id:ld.order.id,claim:ld.claim_token,token:ld.unlock_token};save();
           await verifyAndUnlock();return;
         }
-        show((ld.error||"License verify nahi hui.")+" Card locked hai — key check karo ya order ID fallback use karo.");
+        show((ld.error||"License verification failed.")+" Your card remains locked — check the key or use the order ID fallback.");
         refreshBtn();return;
-      }catch(e){show("License verify nahi hua — internet check karke dobara try karo, ya order ID fallback use karo.");refreshBtn();return;}
+      }catch(e){show("License verification failed — check your internet connection and try again, or use the order ID fallback.");refreshBtn();return;}
     }
-    show("Order database me save ho raha hai…");
+    show("Saving your order to the database…");
     var payload=Object.assign({plan:plan(),name:nameEl.value.trim(),email:emailEl.value.trim(),
       txn_id:txnEl.value.trim().toUpperCase(),design_name:designName()},await proofHash());
     try{
       var r=await fetch(ORDER_API+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
       var d=await r.json();
-      if(!d.ok){show(d.error||"Order save nahi hua.");refreshBtn();return;}
+      if(!d.ok){show(d.error||"Your order could not be saved.");refreshBtn();return;}
       saved={id:d.order.id,claim:d.claim_token};save();
-      paidBtn.textContent="Order PENDING — approval ka wait karo";
-      show("Order "+saved.id+" PENDING hai. Owner Gumroad me payment check karke approve karega — tabhi Premium unlock hoga. Ye page khula rakho, status khud update hoga.");
+      paidBtn.textContent="Order PENDING — awaiting approval";
+      show("Order "+saved.id+" is PENDING. The owner will verify the payment on Gumroad and approve it — only then will Premium unlock. Keep this page open; the status updates automatically.");
       startPoll();
-    }catch(e){show("Order save nahi hua — internet check karke dobara try karo.");refreshBtn();}
+    }catch(e){show("Your order could not be saved — check your internet connection and try again.");refreshBtn();}
   });
   if(checkBtn)checkBtn.addEventListener("click",checkStatus);
   if(nextBtn)nextBtn.addEventListener("click",async function(){
-    if(await verifyAndUnlock()&&credits>0){sessionConsumed=false;show("Agla pack credit ready hai. Credit bache: "+credits+". Naya Premium card banao.");}
+    if(await verifyAndUnlock()&&credits>0){sessionConsumed=false;show("Your next pack credit is ready. Credits remaining: "+credits+". Create your next Premium card.");}
   });
-  /* Pehla Premium download/share = 1 credit server par use. */
+  /* First Premium download/share uses 1 server credit. */
   document.addEventListener("click",function(e){
     if(!window.PREMIUM_UNLOCKED||sessionConsumed||!saved||!saved.token)return;
     if(!e.target.closest("#download,#shareImg,#videoBtn,#gifBtn,#voiceBtn,#linkBtn,#wa,#tg,#kakao,#line,#fb,#x,#mailShare"))return;
@@ -15231,14 +15228,14 @@ if(thank&&window.MutationObserver){
       body:JSON.stringify({order_id:saved.id,unlock_token:saved.token})})
       .then(function(r){return r.json();}).then(function(d){
         if(d.order){credits=d.order.credits_remaining;
-          show("1 credit use ho gaya. Credit bache: "+credits+(credits>0?". Agla card ke liye 'Use next pack credit' dabao.":"."));
+          show("1 credit used. Credits remaining: "+credits+(credits>0?". Tap 'Use next pack credit' for your next card.":"."));
           if(nextBtn)nextBtn.hidden=credits<=0;}
       }).catch(function(){sessionConsumed=false;});
   },true);
 
   refreshBtn();
   if(saved&&saved.token)verifyAndUnlock();
-  else if(saved&&saved.claim){show("Purana order "+saved.id+" mila — status check ho raha hai…");checkStatus();startPoll();}
+  else if(saved&&saved.claim){show("Previous order "+saved.id+" found — checking its status…");checkStatus();startPoll();}
 })();
 </script>
 <script>(function(){var el=document.getElementById("mlSeasonLine");if(!el)return;var n=new Date(),x=new Date(n.getFullYear(),11,25),ny=new Date(n.getFullYear()+1,0,1);var d=Math.ceil((x-n)/864e5),dny=Math.ceil((ny-n)/864e5);el.textContent=d>0?("Christmas is in "+d+" day"+(d>1?"s":"")+" — or get ahead with Happy New Year 2027."):("Happy New Year 2027 is in "+dny+" day"+(dny>1?"s":"")+" — send your wishes early.");})();</script><script>(function(){var links={1:"https://amishawave7.gumroad.com/l/wuweeq",10:"https://amishawave7.gumroad.com/l/xejcryr",15:"https://amishawave7.gumroad.com/l/adbyw"};function upd(){var b=document.querySelector('.plan-picker button[data-plan][aria-pressed="true"]');var btn=document.getElementById("gumroadBtn");if(b&&btn)btn.href=links[Number(b.getAttribute("data-plan"))]||links[1];}document.addEventListener("click",function(e){if(e.target.closest(".plan-picker button[data-plan]"))setTimeout(upd,0);});upd();})();</script></body>
