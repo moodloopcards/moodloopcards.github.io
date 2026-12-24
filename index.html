@@ -10632,15 +10632,15 @@ if(peek&&peekCv&&cardCv){
 /* ---------- heavier snow everywhere ---------- */
 var snow=document.getElementById("snow");
 if(snow){
-  var target=window.innerWidth<720?38:68;
+  var target=window.innerWidth<720?14:24;
   while(snow.children.length<target){
     var f=document.createElement("i"),glyph=snow.children.length%5===0;
     if(glyph){f.className="ml-flake";f.textContent="❄";
       f.style.fontSize=(11+Math.random()*13).toFixed(0)+"px";}
-    else{var size=3+Math.random()*6;
+    else{var size=2+Math.random()*3.5;
       f.style.width=f.style.height=size.toFixed(1)+"px";}
     f.style.left=(Math.random()*100)+"%";
-    f.style.opacity=(0.65+Math.random()*0.35).toFixed(2);
+    f.style.opacity=(0.22+Math.random()*0.3).toFixed(2);
     f.style.animationDuration=(5.5+Math.random()*7).toFixed(2)+"s";
     f.style.animationDelay=(-Math.random()*13).toFixed(2)+"s";
     f.style.setProperty("--sw",Math.round(-46+Math.random()*92)+"px");
@@ -15377,51 +15377,140 @@ section[id],h2[id],.panel[id]{scroll-margin-top:168px}
 </style><style>
 .ml-type-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ml-type-tabs button{flex:1;min-width:140px;padding:12px;border-radius:14px;border:2px solid #d9c7ff;background:#fff;font-weight:900;cursor:pointer}.ml-type-tabs button[aria-pressed="true"]{background:#17324f;color:#fff;border-color:#17324f}
 .design[aria-pressed="true"]{outline:4px solid #1d9e75!important;outline-offset:2px;box-shadow:0 0 0 6px #c9f0dd!important}
-.ml-cart{border:2px solid #17324f;border-radius:16px;padding:14px;margin:14px 0;background:#fffdf5}.ml-cart h3{margin:0 0 8px}.ml-cart button,.ml-cart a{display:inline-block;padding:11px 16px;border-radius:999px;font-weight:900;margin:6px 6px 0 0}.ml-cart .add{background:#1d9e75;color:#fff;border:0}.ml-cart .pay{background:#ff90e8;color:#111;text-decoration:none;border:2px solid #111}.ml-cart .remove{background:#fff;border:2px solid #c93a68;color:#c93a68}
+.ml-cart{border:2px solid #17324f;border-radius:16px;padding:14px;margin:14px 0;background:#fffdf5}.ml-cart h3{margin:0 0 8px}.ml-cart button,.ml-cart a{display:inline-block;padding:11px 16px;border-radius:999px;font-weight:900;margin:6px 6px 0 0;cursor:pointer}.ml-cart .add{background:#1d9e75;color:#fff;border:0}.ml-cart .add.added{background:#0f6e4c}.ml-cart .add:disabled{opacity:.75;cursor:default}.ml-cart .pay{background:#ff90e8;color:#111;text-decoration:none;border:2px solid #111}.ml-cart .remove{background:#fff;border:2px solid #c93a68;color:#c93a68}
+.ml-cart .ml-plan-label{display:block;font-weight:900;margin-top:8px}.ml-cart .ml-plan-label select{margin-top:4px}
+.ml-cart-warn{border:2px solid #d97706;background:#fff7e0;border-radius:14px;padding:12px 14px;margin:10px 0;font-weight:700;color:#5b3a00}.ml-cart-warn p{margin:0 0 6px}.ml-cart-warn .yes{background:#d97706;color:#fff;border:0}.ml-cart-warn .no{background:#fff;border:2px solid #5b3a00;color:#5b3a00}
+.ml-cart-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,24px);z-index:90;max-width:min(92vw,480px);background:#0f6e4c;color:#fff;font-weight:900;text-align:center;padding:13px 20px;border-radius:999px;box-shadow:0 16px 38px rgba(15,60,45,.4);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none}
+.ml-cart-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.ml-cart-toast{transition:none}}
 </style>
 <script>
 (function(){
 var gallery=document.getElementById('gallery'); if(!gallery)return;
 var tabs=document.createElement('div');tabs.className='ml-type-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Card type');
-[['free','Free · $0 · 0 credits'],['premiumhd','Premium HD · 1 credit'],['signature','Signature · 2 credits']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[1];b.dataset.typeTab=x[0];b.setAttribute('aria-pressed','false');b.onclick=function(){var f=document.querySelector('[data-filter="'+x[0]+'"]');if(f)f.click();syncTabs(x[0]);};tabs.appendChild(b);});
+[['free','Free · $0 · 0 credits'],['premiumhd','Premium HD · 1 credit'],['signature','Signature · 2 credits']].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[1];b.dataset.typeTab=x[0];b.setAttribute('aria-pressed','false');b.onclick=function(){var f=document.querySelector('[data-filter="'+x[0]+'"]');if(f)f.click();syncTabs(x[0]);setTimeout(render,0);};tabs.appendChild(b);});
 gallery.parentNode.insertBefore(tabs,gallery);
 function syncTabs(t){tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.typeTab===t?'true':'false');});}
 var cart=document.createElement('section');cart.className='ml-cart';cart.id='mlCart';cart.setAttribute('aria-live','polite');
-cart.innerHTML='<h3>Your cart</h3><p id="mlSelected">Select a design above.</p><p id="mlCartItem">Cart is empty.</p><label>Plan <select id="mlCartPlan"><option value="1">1 Premium card — $2.99 (1 credit)</option><option value="10">10-Card Pack — $14.99 (10 credits)</option><option value="15">15-Card Pack — $19.99 (15 credits)</option></select></label><br><button type="button" class="add" id="mlAddCart">Add selected card to cart</button><a class="pay" id="mlCartPay" target="_blank" rel="noopener noreferrer" hidden>Checkout — Pay with Gumroad</a><button type="button" class="remove" id="mlRemoveCart" hidden>Remove from cart</button>';
+cart.innerHTML='<h3>Your cart</h3><p id="mlSelected">Select a design above.</p><p id="mlCartItem">Cart is empty.</p><div class="ml-cart-warn" id="mlCartWarn" role="alertdialog" aria-labelledby="mlCartWarnText" hidden><p id="mlCartWarnText" tabindex="-1"></p><button type="button" class="yes" id="mlCartWarnYes">Yes, use the 10-Card Pack — $14.99</button><button type="button" class="no" id="mlCartWarnNo">No, keep my plan</button></div><label class="ml-plan-label" id="mlPlanLabel">Plan <select id="mlCartPlan"><option value="1">1 Premium card — $2.99 (1 credit)</option><option value="10">10-Card Pack — $14.99 (10 credits)</option><option value="15">15-Card Pack — $19.99 (15 credits)</option></select></label><button type="button" class="add" id="mlAddCart">Add selected card to cart</button><a class="pay" id="mlCartPay" target="_blank" rel="noopener noreferrer" hidden>Checkout — Pay with Gumroad</a><button type="button" class="remove" id="mlRemoveCart" hidden>Remove from cart</button>';
 gallery.parentNode.insertBefore(cart,gallery.nextSibling);
+var toast=document.createElement('div');toast.className='ml-cart-toast';toast.id='mlCartToast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);
 var links={1:'https://amishawave7.gumroad.com/l/wuweeq',10:'https://amishawave7.gumroad.com/l/xejcryr',15:'https://amishawave7.gumroad.com/l/adbyw'};
 var prices={1:'$2.99',10:'$14.99',15:'$19.99'};
+var planNames={1:'1-card plan',10:'10-Card Pack',15:'15-Card Pack'};
+var planTouched=false,lastValidPlan=1,toastTimer=null,addedTimer=null,warnConfirm=null,warnCancel=null;
+function el(id){return document.getElementById(id);}
 function selected(){return gallery.querySelector('.design[aria-pressed="true"]');}
-function info(el){if(!el)return null;var name=(el.querySelector('b')||{}).textContent||el.dataset.id;return{id:el.dataset.id,name:name,tier:el.dataset.tier,credits:+el.dataset.credits||0};}
-function render(){
- var d=info(selected());
- document.getElementById('mlSelected').textContent=d?('✓ Selected: '+d.name+' — '+(d.tier==='free'?'Free · $0':d.tier==='signature'?'Signature · 2 credits':'Premium HD · 1 credit')):'Select a design above.';
- var item=null;try{item=JSON.parse(localStorage.getItem('ml-cart')||'null');}catch(e){}
- var pay=document.getElementById('mlCartPay'),rm=document.getElementById('mlRemoveCart');
- if(item){document.getElementById('mlCartItem').textContent='In cart: '+item.name+' · '+item.plan+'-card plan · '+prices[item.plan]+' · uses '+item.credits+' credit(s). After paying, paste your Gumroad license key in the Premium panel to unlock instantly.';
-  document.getElementById('mlCartPlan').value=String(item.plan);pay.href=links[item.plan];pay.textContent='Checkout — Pay '+prices[item.plan]+' with Gumroad';pay.hidden=false;rm.hidden=false;}
- else{document.getElementById('mlCartItem').textContent='Cart is empty.';pay.hidden=true;rm.hidden=true;}
+function info(node){if(!node)return null;var name=(node.querySelector('b')||{}).textContent||node.dataset.id;return{id:node.dataset.id,name:name,tier:node.dataset.tier,credits:+node.dataset.credits||0};}
+function tierLabel(d){return d.tier==='free'?'Free · $0':d.tier==='signature'?'Signature · 2 credits':'Premium HD · 1 credit';}
+function readCart(){
+ var item=null;try{item=JSON.parse(localStorage.getItem('ml-cart')||'null');}catch(e){try{localStorage.removeItem('ml-cart');}catch(e2){}return null;}
+ if(!item)return null;
+ var ok=item&&typeof item.id==='string'&&item.id&&typeof item.name==='string'&&item.name&&
+   ((item.tier==='premiumhd'&&item.credits===1)||(item.tier==='signature'&&item.credits===2))&&
+   [1,10,15].indexOf(item.plan)>-1&&item.plan>=item.credits;
+ if(!ok){try{localStorage.removeItem('ml-cart');}catch(e){}return null;}
+ return item;
 }
-document.getElementById('mlAddCart').onclick=function(){
+function saveCart(item){try{localStorage.setItem('ml-cart',JSON.stringify(item));}catch(e){}}
+function showToast(msg){
+ toast.textContent=msg;toast.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},4200);
+}
+function hideWarn(){el('mlCartWarn').hidden=true;warnConfirm=null;warnCancel=null;}
+function showSignatureWarning(design,onConfirm,onCancel){
+ var warn=el('mlCartWarn'),text=el('mlCartWarnText');
+ text.textContent='⚠ Signature needs 2 credits. The 1-card plan ($2.99) has only 1 credit, so it cannot unlock “'+design.name+'”. Nothing has changed yet. Switch to the 10-Card Pack ($14.99, 10 credits)?';
+ warnConfirm=onConfirm;warnCancel=onCancel;warn.hidden=false;
+ warn.scrollIntoView({behavior:'smooth',block:'nearest'});
+ text.focus({preventScroll:true});
+}
+el('mlCartWarnYes').onclick=function(){var f=warnConfirm;hideWarn();if(f)f();};
+el('mlCartWarnNo').onclick=function(){var f=warnCancel;hideWarn();if(f)f();showToast('Plan unchanged — nothing was added or charged.');};
+function syncPicker(plan){var picker=document.querySelector('.plan-picker button[data-plan="'+plan+'"]');if(picker)picker.click();}
+function render(){
+ var d=info(selected()),item=readCart();
+ var pay=el('mlCartPay'),rm=el('mlRemoveCart'),add=el('mlAddCart'),planSel=el('mlCartPlan'),planLabel=el('mlPlanLabel'),line=el('mlCartItem');
+ el('mlSelected').textContent=d?('✓ Selected: '+d.name+' — '+tierLabel(d)):'Select a design above.';
+ /* Self-heal a stored cart whose name/tier drifted from the live design. */
+ if(item&&d&&item.id===d.id&&(item.name!==d.name||item.tier!==d.tier||item.credits!==d.credits)){
+   item.name=d.name;item.tier=d.tier;item.credits=d.credits;
+   if(item.plan>=item.credits)saveCart(item);else{item=null;try{localStorage.removeItem('ml-cart');}catch(e){}}
+ }
+ var mismatch=!!(item&&d&&item.id!==d.id);
+ if(d&&d.tier==='free'){
+   /* Free card selected: no paid checkout, no plan picker, no add-to-cart. */
+   planLabel.hidden=true;pay.hidden=true;pay.removeAttribute('href');
+   add.disabled=true;add.classList.remove('added');add.textContent='Free card — no payment needed';
+   if(item){line.textContent='“'+d.name+'” is free — download or share it below. Your saved cart still has “'+item.name+'” ('+planNames[item.plan]+' · '+prices[item.plan]+'); checkout is hidden while a free card is selected so you cannot pay for the wrong card. Select “'+item.name+'” again to check out, or remove it.';rm.hidden=false;}
+   else{line.textContent='“'+d.name+'” is free — no cart or payment needed. Download or share it below.';rm.hidden=true;}
+   return;
+ }
+ planLabel.hidden=false;add.disabled=false;
+ if(item&&!mismatch){
+   if(!planTouched){planSel.value=String(item.plan);lastValidPlan=item.plan;}
+   line.textContent='In cart: '+item.name+' · '+planNames[item.plan]+' · '+prices[item.plan]+' · uses '+item.credits+' credit(s). After paying, paste your Gumroad license key in the Premium panel to unlock instantly.';
+   pay.href=links[item.plan];pay.textContent='Checkout — Pay '+prices[item.plan]+' with Gumroad';pay.hidden=false;rm.hidden=false;
+   add.textContent=(+planSel.value!==item.plan)?'Update cart to '+planNames[+planSel.value]+' — '+prices[+planSel.value]:'✓ In cart — tap to update';
+ }else if(mismatch){
+   /* Selected design is not the cart design: hide checkout until the buyer
+      replaces the cart or re-selects the cart design. No stale checkout. */
+   pay.hidden=true;pay.removeAttribute('href');rm.hidden=false;
+   line.textContent='⚠ Your cart has “'+item.name+'” ('+planNames[item.plan]+' · '+prices[item.plan]+'), but you selected “'+d.name+'”. Checkout is hidden so you do not pay for the wrong card. Replace the cart with the selected card, or select “'+item.name+'” again.';
+   add.textContent='Replace cart with selected card';
+ }else{
+   pay.hidden=true;pay.removeAttribute('href');rm.hidden=true;
+   line.textContent='Cart is empty.';
+   add.textContent='Add selected card to cart';
+ }
+}
+function doAdd(d,plan){
+ syncPicker(plan);
+ saveCart({id:d.id,name:d.name,tier:d.tier,credits:d.credits,plan:plan});
+ planTouched=false;lastValidPlan=plan;el('mlCartPlan').value=String(plan);
+ render();
+ var add=el('mlAddCart');
+ add.textContent='✓ Added to cart';add.disabled=true;add.classList.add('added');
+ clearTimeout(addedTimer);addedTimer=setTimeout(function(){add.classList.remove('added');render();},1800);
+ showToast('✓ Added to cart: '+d.name+' — '+planNames[plan]+' · '+prices[plan]+'. Tap Checkout to pay on Gumroad.');
+}
+el('mlAddCart').onclick=function(){
  var d=info(selected());if(!d)return;
- if(d.tier==='free'){document.getElementById('mlCartItem').textContent=d.name+' is free — no cart or payment needed. Download or share it below.';return;}
- var plan=+document.getElementById('mlCartPlan').value;
- if(plan<d.credits){plan=10;document.getElementById('mlCartPlan').value='10';}
- var picker=document.querySelector('.plan-picker button[data-plan="'+plan+'"]');if(picker)picker.click();
- localStorage.setItem('ml-cart',JSON.stringify({id:d.id,name:d.name,tier:d.tier,credits:d.credits,plan:plan}));
- render();
+ if(d.tier==='free'){showToast('“'+d.name+'” is free — no cart or payment needed.');return;}
+ var plan=+el('mlCartPlan').value;
+ if(plan<d.credits){
+   /* Never silently jump the price: warn first, change only on confirm. */
+   showSignatureWarning(d,function(){el('mlCartPlan').value='10';doAdd(d,10);},null);
+   return;
+ }
+ doAdd(d,plan);
 };
-document.getElementById('mlCartPlan').onchange=function(){
- var item=null;try{item=JSON.parse(localStorage.getItem('ml-cart')||'null');}catch(e){}
- var plan=+this.value;
- if(item&&plan<item.credits){plan=10;this.value='10';}
- var picker=document.querySelector('.plan-picker button[data-plan="'+plan+'"]');if(picker)picker.click();
- if(item){item.plan=plan;localStorage.setItem('ml-cart',JSON.stringify(item));}
- render();
+el('mlCartPlan').onchange=function(){
+ var plan=+this.value,d=info(selected()),item=readCart();
+ var target=(item&&d&&item.id===d.id)?item:(d&&d.tier!=='free'?d:null);
+ if(target&&plan<target.credits){
+   this.value=String(lastValidPlan); /* revert until the buyer confirms */
+   showSignatureWarning(target,function(){
+     el('mlCartPlan').value='10';applyPlan(10);
+   },function(){el('mlCartPlan').value=String(lastValidPlan);render();});
+   return;
+ }
+ applyPlan(plan);
 };
-document.getElementById('mlRemoveCart').onclick=function(){localStorage.removeItem('ml-cart');render();};
-gallery.addEventListener('click',function(){setTimeout(render,0);});
-document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-filter]');if(f)syncTabs(f.dataset.filter);});
+function applyPlan(plan){
+ planTouched=true;lastValidPlan=plan;syncPicker(plan);
+ var d=info(selected()),item=readCart();
+ if(item&&d&&item.id===d.id){item.plan=plan;saveCart(item);planTouched=false;
+   showToast('Plan updated: '+planNames[plan]+' · '+prices[plan]+' for “'+item.name+'”.');}
+ render();
+}
+el('mlRemoveCart').onclick=function(){
+ try{localStorage.removeItem('ml-cart');}catch(e){}
+ planTouched=false;hideWarn();render();showToast('Removed from cart.');
+};
+gallery.addEventListener('click',function(){hideWarn();setTimeout(render,0);});
+document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('[data-filter]');if(f){syncTabs(f.dataset.filter);setTimeout(render,0);}});
+window.addEventListener('storage',function(e){if(e.key==='ml-cart')render();});
 render();
 })();
 </script>
@@ -15447,5 +15536,28 @@ document.querySelectorAll("[data-seg]").forEach(function(b){
  });
 });
 })();</script>
+<style id="ml-v43">
+/* v43: anchor jumps land below the sticky header, never under it */
+html{scroll-padding-top:196px;scroll-padding-bottom:120px}
+section[id],h2[id],.panel[id],.design{scroll-margin-top:196px}
+@media(min-width:721px){
+  header{position:sticky!important;top:0;z-index:50;background:rgba(255,253,247,.96)}
+  .preview-col{top:196px}
+}
+@media(max-width:720px){
+  /* a tall wrapped header must not eat the phone screen or cover text */
+  header{position:static!important}
+  html{scroll-padding-top:24px}
+  section[id],h2[id],.panel[id],.design{scroll-margin-top:24px}
+  body{padding-bottom:104px} /* room for the fixed bottom CTA */
+}
+/* v43: snow is decoration behind the words, not over them */
+html[data-season="christmas"] .snow,html[data-season="orthodox"] .snow,html[data-season="newyear"] .snow,
+.snow{z-index:1!important;pointer-events:none}
+.snow i{opacity:.32!important;box-shadow:none!important}
+.santa-snow i{opacity:.4!important;box-shadow:none!important}
+main,header,footer{position:relative;z-index:2}
+header{z-index:50}
+</style>
 </body>
 </html>
