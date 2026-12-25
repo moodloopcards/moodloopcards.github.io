@@ -1049,6 +1049,27 @@ textarea.cart-field{min-height:64px;line-height:1.45}
 @media(prefers-reduced-motion:reduce){
   .preview.gif-on,.preview.gif-on img,.gif-overlay::after,.gif-eq i,.gif-pill i{animation:none}
   .gif-overlay::after{display:none}}
+/* fresh-v11 arrangement: cleaner spacing/alignment, same demo look */
+main.wrap>section{margin:0 auto;padding:56px 0 8px}
+main.wrap>section:first-child{padding-top:36px}
+main.wrap>section>h2,main.wrap>section>.eyebrow{text-align:left}
+.grid{align-items:stretch;gap:18px}
+.card{display:flex;flex-direction:column;height:100%}
+.card .body{flex:1;display:flex;flex-direction:column;gap:6px}
+.card .body .add-btn{margin-top:auto;align-self:flex-start}
+.moods{justify-content:center;gap:8px;flex-wrap:wrap}
+.mood-pill{min-height:40px;display:inline-flex;align-items:center}
+.filters,.chips{align-items:center;gap:8px;flex-wrap:wrap}
+.plan{display:flex;flex-direction:column;height:100%}
+.plan ul{flex:1}
+.stores,.store-grid{align-items:stretch;gap:14px}
+.finder .f-row{gap:8px;align-items:center}
+.hero-grid{align-items:center;gap:36px}
+.controls{align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:640px){main.wrap>section{padding:40px 0 4px}.grid{gap:12px}}
+/* image save protection: no long-press callout / drag / select */
+img,.card,.fan-card,.preview-box,.m-art,.vm-art{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+img{-webkit-user-drag:none;user-drag:none}
 </style>
 <link rel="canonical" href="https://moodloopcards.github.io/">
 <meta name="msvalidate.01" content="2F18F79BF565E0B32C34AC03430271DE">
@@ -1585,23 +1606,25 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* moods: one accent pair drives record, graph, music and headline together */
 var MOODS = [
- {id:"love",     label:"Love",      word:"feeling",  title:"Love, on loop",        img:IMG.i2,      c1:"#ff5d73", c2:"#ffb020", amp:.62, speed:1.0, spin:"16s", notes:[261.6,329.6,392,523.3,392,329.6]},
- {id:"birthday", label:"Birthday",  word:"birthday", title:"Birthday, turned up",  img:IMG.i0,  c1:"#ffb020", c2:"#ff5d73", amp:.95, speed:1.7, spin:"8s",  notes:[392,523.3,659.3,784,659.3,523.3]},
- {id:"sorry",    label:"Sorry",     word:"sorry",    title:"Sorry, softly",        img:IMG.i3,     c1:"#7ab8ff", c2:"#6c3df4", amp:.38, speed:.55, spin:"24s", notes:[220,261.6,329.6,261.6,196,261.6]},
- {id:"thanks",   label:"Thanks",    word:"thank-you",title:"Thanks, warmly",       img:IMG.i4,    c1:"#19c2a6", c2:"#ffb020", amp:.7,  speed:1.15,spin:"13s", notes:[293.7,369.99,440,587.3,440,369.99]},
- {id:"congrats", label:"Congrats",  word:"big win",  title:"Congrats, loudly",     img:IMG.i1,  c1:"#6c3df4", c2:"#ff5d73", amp:.9,  speed:1.5, spin:"9s",  notes:[329.6,415.3,493.9,659.3,493.9,415.3]},
- {id:"morning",  label:"Morning",   word:"morning",  title:"Good morning, gently", img:IMG.i5,   c1:"#ffb84d", c2:"#19c2a6", amp:.55, speed:.8,  spin:"18s", notes:[246.9,311.1,370,493.9,370,311.1]},
- {id:"night",    label:"Goodnight", word:"goodnight",title:"Goodnight, dreamy",    img:IMG.i6, c1:"#6c3df4", c2:"#7ab8ff", amp:.3,  speed:.42, spin:"30s", notes:[196,246.9,293.7,392,293.7,246.9]}
+ {id:"love",     label:"Love",      word:"feeling",  title:"Love, on loop",        img:IMG.i2,      c1:"#ff5d73", c2:"#ffb020", amp:.62, speed:1.0, spin:"16s", notes:[261.63,329.63,392,493.88,440,392]},
+ {id:"birthday", label:"Birthday",  word:"birthday", title:"Birthday, turned up",  img:IMG.i0,  c1:"#ffb020", c2:"#ff5d73", amp:.95, speed:1.7, spin:"8s",  notes:[523.25,523.25,587.33,523.25,698.46,659.25]},
+ {id:"sorry",    label:"Sorry",     word:"sorry",    title:"Sorry, softly",        img:IMG.i3,     c1:"#7ab8ff", c2:"#6c3df4", amp:.38, speed:.55, spin:"24s", notes:[440,392,349.23,329.63,293.66,329.63]},
+ {id:"thanks",   label:"Thanks",    word:"thank-you",title:"Thanks, warmly",       img:IMG.i4,    c1:"#19c2a6", c2:"#ffb020", amp:.7,  speed:1.15,spin:"13s", notes:[329.63,392,493.88,392,440,493.88]},
+ {id:"congrats", label:"Congrats",  word:"big win",  title:"Congrats, loudly",     img:IMG.i1,  c1:"#6c3df4", c2:"#ff5d73", amp:.9,  speed:1.5, spin:"9s",  notes:[392,523.25,659.25,783.99,659.25,1046.5]},
+ {id:"morning",  label:"Morning",   word:"morning",  title:"Good morning, gently", img:IMG.i5,   c1:"#ffb84d", c2:"#19c2a6", amp:.55, speed:.8,  spin:"18s", notes:[587.33,659.25,783.99,880,783.99,659.25]},
+ {id:"night",    label:"Goodnight", word:"goodnight",title:"Goodnight, dreamy",    img:IMG.i6, c1:"#6c3df4", c2:"#7ab8ff", amp:.3,  speed:.42, spin:"30s", notes:[1046.5,880,783.99,659.25,783.99,880]},
+ {id:"getwell",  label:"Get Well",  word:"get well", title:"Get well, gently",     img:IMG.i7, c1:"#19c2a6", c2:"#7ab8ff", amp:.45, speed:.7,  spin:"20s", notes:[523.25,587.33,659.25,783.99,659.25,587.33]}
 ];
 /* every mood has its OWN song: different tune, rhythm, instrument and bassline */
 var SONGS = {
- love:    {song:"Romantic piano loop",   wave:"triangle", pattern:[1,1,1.6,.8,1,1.9],     bass:[130.81,98,110,87.31,98,130.81],   kick:.22, harmony:1.5, harmonyGain:.16, echo:0},
- birthday:{song:"Birthday fanfare",      wave:"square",   pattern:[.7,.7,.7,1.4,.7,1.7],   bass:[130.81,130.81,174.61,196,174.61,130.81], kick:.65, harmony:2, harmonyGain:.10, echo:0},
- sorry:   {song:"Soft sorry piano",      wave:"sine",     pattern:[1.6,1.2,1.9,1.2,1.6,2.3],bass:[110,87.31,98,82.41,87.31,110],   kick:0,   harmony:1.5, harmonyGain:.12, echo:.16},
- thanks:  {song:"Warm thank-you tune",   wave:"triangle", pattern:[1,.8,1,.8,1.2,1.7],     bass:[146.83,110,123.47,98,110,146.83], kick:.3,  harmony:1.5, harmonyGain:.15, echo:0},
- congrats:{song:"Victory celebration",   wave:"sawtooth", pattern:[.6,.6,.6,1.2,.8,1.9],   bass:[164.81,130.81,146.83,196,164.81,130.81], kick:.55, harmony:2, harmonyGain:.08, echo:.08},
- morning: {song:"Sunrise melody",        wave:"sine",     pattern:[.9,.7,.9,1.1,.9,1.5],   bass:[123.47,98,110,146.83,110,123.47], kick:.18, harmony:2, harmonyGain:.09, echo:.06},
- night:   {song:"Dreamy lullaby",        wave:"sine",     pattern:[1.8,1.4,1.9,1.4,1.8,2.7],bass:[98,73.42,82.41,65.41,73.42,98],   kick:0,   harmony:1.5, harmonyGain:.14, echo:.34}
+ love:    {song:"Strings & piano romance", inst:"strings",  pattern:[1.4,1.2,1.8,1.2,1.6,2.2], bass:[130.81,98,110,87.31,98,130.81], kick:0,   harmony:1.5, harmonyGain:.14},
+ birthday:{song:"Brass fanfare & drums",   inst:"brass",    pattern:[.55,.55,.55,1.1,.55,1.6],  bass:[130.81,130.81,174.61,196,174.61,130.81], kick:.8, harmony:2, harmonyGain:.10},
+ sorry:   {song:"Solo soft piano",         inst:"piano",    pattern:[1.9,1.5,2.1,1.7,2.0,2.8],  bass:[0,0,0,0,0,0], kick:0, harmony:0, harmonyGain:0},
+ thanks:  {song:"Warm guitar pluck",       inst:"guitar",   pattern:[.8,.8,.8,.8,1.1,1.5],      bass:[146.83,110,123.47,98,110,146.83], kick:.15, harmony:1.5, harmonyGain:.10},
+ congrats:{song:"Victory trumpet",         inst:"trumpet",  pattern:[.5,.5,.5,1.0,.7,2.0],      bass:[164.81,130.81,146.83,196,164.81,130.81], kick:.6, harmony:2, harmonyGain:.08},
+ morning: {song:"Sunrise flute & birds",   inst:"flute",    pattern:[1.0,.8,1.1,1.3,1.0,1.6],   bass:[123.47,98,110,146.83,110,123.47], kick:0, harmony:2, harmonyGain:.07},
+ night:   {song:"Music box lullaby",       inst:"musicbox", pattern:[1.7,1.3,1.7,1.3,1.7,2.6],  bass:[0,0,0,0,0,0], kick:0, harmony:2, harmonyGain:.06},
+ getwell: {song:"Gentle harp",             inst:"harp",     pattern:[1.2,1.0,1.2,1.4,1.2,1.9],  bass:[98,110,123.47,98,110,98], kick:0, harmony:1.5, harmonyGain:.10}
 };
 MOODS.forEach(function(m){ var s=SONGS[m.id]; if(s) for(var k in s) m[k]=s[k]; });
 var SUGGEST = {
@@ -1611,7 +1634,8 @@ var SUGGEST = {
  thanks:"Thank you — for everything, and for being you.",
  congrats:"You did it! So proud of you — this is only the beginning.",
  morning:"Good morning! Today already looks brighter with you in it.",
- night:"Goodnight. Dream something beautiful — you deserve it."
+ night:"Goodnight. Dream something beautiful — you deserve it.",
+ getwell:"Thinking of you — rest up, brighter days are coming."
 };
 var mood = MOODS[0];
 var msgDirty=false;
@@ -1906,15 +1930,87 @@ function tone(freq,t,dur,type,peak,gen){
   o.onended=function(){ var i=activeSrc.indexOf(o); if(i>=0) activeSrc.splice(i,1); };
   return o;
 }
+function noiseHit(t,dur,peak,filterFreq){
+  var len=Math.max(1,Math.floor(audioCtx.sampleRate*dur));
+  var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  var d=buf.getChannelData(0);
+  for(var k=0;k<len;k++) d[k]=(Math.random()*2-1)*(1-k/len);
+  var src=audioCtx.createBufferSource(); src.buffer=buf;
+  var f=audioCtx.createBiquadFilter(); f.type="bandpass"; f.frequency.value=filterFreq; f.Q.value=.8;
+  var g=audioCtx.createGain();
+  g.gain.setValueAtTime(peak,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  src.connect(f); f.connect(g); g.connect(master);
+  src.start(t); src.stop(t+dur+.05); activeSrc.push(src);
+}
+function instTone(inst,freq,t,dur,peak){
+  var o=audioCtx.createOscillator(), g=audioCtx.createGain(), out=g;
+  var attack=.02, decay=Math.max(dur,1.2), sustain=.4;
+  if(inst==="strings"){ o.type="sawtooth"; attack=.28; sustain=.75; decay=Math.max(dur*1.6,2.2);
+    var f=audioCtx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=1400; g.connect(f); out=f;
+    var o2=audioCtx.createOscillator(), g2=audioCtx.createGain();
+    o2.type="sawtooth"; o2.frequency.value=freq*1.004; g2.gain.value=.5;
+    o2.connect(g2); g2.connect(g); o2.start(t); o2.stop(t+decay+.1); activeSrc.push(o2);
+  } else if(inst==="brass"||inst==="trumpet"){ o.type="sawtooth"; attack=.05; sustain=.8; decay=Math.max(dur,0.9);
+    var bf=audioCtx.createBiquadFilter(); bf.type="lowpass";
+    bf.frequency.setValueAtTime(inst==="trumpet"?3200:2200,t);
+    bf.frequency.exponentialRampToValueAtTime(900,t+decay);
+    g.connect(bf); out=bf;
+  } else if(inst==="piano"){ o.type="triangle"; attack=.008; sustain=.12; decay=Math.max(dur*1.8,2.4);
+  } else if(inst==="guitar"){ o.type="triangle"; attack=.004; sustain=.05; decay=.85;
+    var hf=audioCtx.createBiquadFilter(); hf.type="lowpass"; hf.frequency.value=2600; g.connect(hf); out=hf;
+  } else if(inst==="flute"){ o.type="sine"; attack=.09; sustain=.8; decay=Math.max(dur*1.3,1.6);
+    var vib=audioCtx.createOscillator(), vg=audioCtx.createGain();
+    vib.frequency.value=5.2; vg.gain.value=freq*.006;
+    vib.connect(vg); vg.connect(o.frequency); vib.start(t); vib.stop(t+decay+.1); activeSrc.push(vib);
+  } else if(inst==="musicbox"){ o.type="sine"; attack=.003; sustain=.03; decay=2.8;
+  } else if(inst==="harp"){ o.type="triangle"; attack=.006; sustain=.08; decay=1.9;
+  } else { o.type="triangle"; }
+  o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(peak,t+attack);
+  g.gain.setTargetAtTime(peak*sustain,t+attack,decay/3.5);
+  g.gain.exponentialRampToValueAtTime(.001,t+decay);
+  o.connect(g); out.connect(master);
+  o.start(t); o.stop(t+decay+.1); activeSrc.push(o);
+  o.onended=function(){ var i=activeSrc.indexOf(o); if(i>=0) activeSrc.splice(i,1); };
+  return o;
+}
+function birdChirp(t,base){
+  var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type="sine";
+  o.frequency.setValueAtTime(base,t);
+  o.frequency.exponentialRampToValueAtTime(base*1.35,t+.07);
+  o.frequency.exponentialRampToValueAtTime(base*1.1,t+.14);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(.10,t+.02);
+  g.gain.exponentialRampToValueAtTime(.001,t+.18);
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t+.22); activeSrc.push(o);
+}
 function scheduleStep(i,t){
   var dur=(gapMs/1000)*(songPattern()[i]||1);
-  var freq=mood.notes[i];
-  var type=(mood.wave==="square"||mood.wave==="sawtooth")?"triangle":(mood.wave||"triangle");
-  tone(freq,t,dur,type,.55);                       /* melody */
-  tone(freq*1.5,t,dur,"sine",mood.harmonyGain||.12); /* harmony */
-  tone(freq/2,t,dur,"sine",.16);                   /* pad root */
-  var bassFreq=(mood.bass&&mood.bass[i])||freq/2;
-  tone(bassFreq,t,dur,"sine",.42);                 /* bassline */
+  var freq=mood.notes[i], inst=mood.inst||"strings";
+  window.__mlLastInst=inst;
+  if(inst==="harp"){ /* glissando arpeggio up the chord */
+    [1,1.25,1.5,2].forEach(function(m,k){ instTone("harp",freq*m,t+k*.09,dur,.34); });
+  } else if(inst==="guitar"){ /* fingerpicked pattern */
+    instTone("guitar",freq,t,dur,.52);
+    instTone("guitar",freq*1.5,t+dur*.34,dur,.30);
+    instTone("guitar",freq*2,t+dur*.62,dur,.22);
+  } else if(inst==="musicbox"){
+    instTone("musicbox",freq,t,dur,.5);
+    instTone("musicbox",freq*3,t,dur,.10); /* music-box tine overtone */
+  } else if(inst==="piano"){ /* solo: melody + soft octave only */
+    instTone("piano",freq,t,dur,.55);
+    instTone("piano",freq*2,t,dur,.14);
+  } else {
+    instTone(inst,freq,t,dur,.55);
+    if(mood.harmony) instTone(inst,freq*mood.harmony,t,dur,mood.harmonyGain||.12);
+  }
+  if(inst==="flute"&&(i%2===0)){ birdChirp(t+dur*.55,2400+((i*317)%700)); birdChirp(t+dur*.78,2900+((i*211)%500)); }
+  var bassFreq=(mood.bass&&mood.bass[i])||0;
+  if(bassFreq>0) tone(bassFreq,t,dur,"sine",inst==="guitar"?.30:.40);
   if(mood.kick>0){
     var kick=audioCtx.createOscillator(), kg=audioCtx.createGain();
     kick.type="sine";
@@ -1925,6 +2021,11 @@ function scheduleStep(i,t){
     kg.gain.exponentialRampToValueAtTime(.001,t+.24);
     kick.connect(kg); kg.connect(master);
     kick.start(t); kick.stop(t+.28); activeSrc.push(kick);
+    if(inst==="brass"||inst==="trumpet"){
+      noiseHit(t+dur*.5,.12,.28,1800);      /* snare on off-beat */
+      noiseHit(t,.05,.12,7000);             /* hat */
+      noiseHit(t+dur*.5,.05,.12,7000);
+    }
   }
 }
 function stopSources(){
@@ -2056,7 +2157,7 @@ var CARDS=[
  {name:"Congrats, Loudly",   mood:"congrats", tier:"signature", credits:2, img:IMG.i1,  line:"For wins worth shouting about",   shape:"wide",     size:"Wide celebration card"},
  {name:"Good Morning",       mood:"morning",  tier:"free",      credits:0, img:IMG.i5,   line:"Sunrise in an envelope",          shape:"slim",     size:"Slim card"},
  {name:"Goodnight, Dreamy",  mood:"night",    tier:"premium",   credits:1, img:IMG.i6, line:"Stars, moon, sweet dreams",       shape:"tall",     size:"Tall card"},
- {name:"Get Well Soon",      mood:"thanks",   tier:"signature", credits:2, img:IMG.i7,   line:"A hug that travels by phone",     shape:"classic",  size:"Classic portrait"}
+ {name:"Get Well Soon",      mood:"getwell",   tier:"signature", credits:2, img:IMG.i7,   line:"A hug that travels by phone",     shape:"classic",  size:"Classic portrait"}
 ];
 
 /* real catalog: demo 8 first (same cards), expanded to 612 total
@@ -2064,7 +2165,7 @@ var CARDS=[
 (function(){
   var shapes=[["tall","Tall card"],["classic","Classic portrait"],["square","Square card"],["portrait","Portrait card"],["wide","Wide celebration card"],["slim","Slim card"]];
   var styles=["Golden Hour","Paper Garden","Midnight","Confetti","Sunrise","Velvet","Handmade","Starlight","Blossom","Aurora","Candlelight","Meadow","Seaside","Festival","Cozy","Dreamy","Vintage","Modern","Watercolor","Collage"];
-  var lines={love:"For the one who makes days glow",birthday:"Cake, confetti, zero small talk",sorry:"A gentle way back in",thanks:"Gratitude with a golden edge",congrats:"For wins worth shouting about",morning:"Sunrise in an envelope",night:"Stars, moon, sweet dreams"};
+  var lines={love:"For the one who makes days glow",birthday:"Cake, confetti, zero small talk",sorry:"A gentle way back in",thanks:"Gratitude with a golden edge",congrats:"For wins worth shouting about",morning:"Sunrise in an envelope",night:"Stars, moon, sweet dreams",getwell:"A hug that travels by phone"};
   function add(tier,credits,count,start){
     for(var i=0;i<count;i++){
       var m=MOODS[(start+i)%MOODS.length], sh=shapes[(start+i)%shapes.length];
@@ -2878,7 +2979,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
     {key:"birthday",mood:"birthday", text:"Birthday",     icon:"♪"},
     {key:"morning", mood:"morning",  text:"Good Morning", icon:"☀"},
     {key:"night",   mood:"night",    text:"Goodnight",    icon:"☾"},
-    {key:"getwell", mood:"thanks",   text:"Get Well",     icon:"✿"}
+    {key:"getwell", mood:"getwell",   text:"Get Well",     icon:"✿"}
   ];
   var track=document.getElementById("roadTrack");
   function makeSet(dup){
@@ -3540,12 +3641,13 @@ var mlWmStyle=document.createElement("style");
 mlWmStyle.textContent=
  ".ml-locked-art{position:relative}"+
  ".ml-locked-art{overflow:hidden;position:relative}"+
- ".ml-locked-art>img{filter:blur(4px) saturate(.8) brightness(.92)!important;transform:scale(1.05)}"+
+ ".ml-locked-art>img{filter:blur(7px) saturate(.65) brightness(.88)!important;transform:scale(1.08)}"+
  ".ml-wm{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;"+
- "display:flex;flex-wrap:wrap;align-content:space-around;justify-content:center}"+
- ".ml-wm span{transform:rotate(-18deg);font-weight:800;letter-spacing:.14em;"+
- "font-size:17px;color:rgba(255,247,230,.88);text-shadow:0 1px 8px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.9);"+
- "padding:26px 18px;white-space:nowrap}";
+ "display:flex;flex-wrap:wrap;align-content:space-around;justify-content:center;"+
+ "background:repeating-linear-gradient(-18deg,rgba(12,14,21,.16) 0 34px,transparent 34px 68px)}"+
+ ".ml-wm span{transform:rotate(-18deg);font-weight:900;letter-spacing:.14em;"+
+ "font-size:21px;color:rgba(255,247,230,.95);text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.95);"+
+ "padding:20px 14px;white-space:nowrap}";
 document.head.appendChild(mlWmStyle);
 function mlProtect(el,card){
   if(!el) return;
@@ -3555,7 +3657,7 @@ function mlProtect(el,card){
   if(locked&&!wm){
     wm=document.createElement("div"); wm.className="ml-wm"; wm.setAttribute("aria-hidden","true");
     var txt="MOODLOOP PREVIEW · "+(card.tier==="signature"?"SIGNATURE":"PREMIUM HD");
-    for(var i=0;i<8;i++){ var sp=document.createElement("span"); sp.textContent=txt; wm.appendChild(sp); }
+    for(var i=0;i<14;i++){ var sp=document.createElement("span"); sp.textContent=txt; wm.appendChild(sp); }
     el.appendChild(wm);
   }else if(!locked&&wm){ wm.remove(); }
 }
@@ -3571,6 +3673,21 @@ function mlProtectAll(){
   if(fr&&!fr.hidden) mlProtect(fr,mlCard());
 }
 setInterval(mlProtectAll,350);
+/* no save-image: right-click, drag and long-press blocked on card art
+   (old website had this; screenshot itself cannot be blocked in a
+   browser, so paid art also stays watermarked + blurred above) */
+function mlBlockSave(e){
+  var t=e.target;
+  if(t&&(t.tagName==="IMG"||(t.closest&&t.closest(".card,.fan-card,.preview-box,.m-art,.vm-art,.size-preview,.finder-result,#record")))){
+    e.preventDefault(); e.stopPropagation();
+    if(window.ML&&ML.toast) ML.toast("Preview only — download unlocks after payment.");
+    return false;
+  }
+}
+document.addEventListener("contextmenu",mlBlockSave,true);
+document.addEventListener("dragstart",mlBlockSave,true);
+function mlNoDrag(){ document.querySelectorAll("img").forEach(function(im){ im.draggable=false; im.setAttribute("draggable","false"); }); }
+mlNoDrag(); setInterval(mlNoDrag,1200);
 document.addEventListener("click",function(){ setTimeout(mlProtectAll,60); },true);
 mlProtectAll();
 document.getElementById("licenseBtn").addEventListener("click",function(){
