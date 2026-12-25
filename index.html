@@ -1159,6 +1159,69 @@ img{max-width:100%}
 .visitor-count{width:100%;text-align:center;padding:14px 10px 4px;margin-top:18px;
  border-top:1px solid rgba(255,215,130,.18);font-size:13px;letter-spacing:.04em;opacity:.85}
 .visitor-count b{color:var(--gold-soft,#f5d98b)}
+
+/* fresh-v18 compact short page */
+html{scroll-padding-top:64px}
+body{overflow-x:hidden}
+.wrap{max-width:1120px}
+section{padding:22px 0 6px!important}
+.sec-head{margin:0 0 12px!important;gap:10px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px)!important;margin:0}
+.sec-head p{font-size:14px;margin:4px 0 0;max-width:720px}
+.panel{padding:16px!important;border-radius:18px}
+.hero{padding:18px 0 10px!important;min-height:0!important}
+.hero-grid{gap:18px!important;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px)!important;line-height:1.02;margin:8px 0}
+.hero .sub{font-size:15px;margin:8px 0 12px;max-width:520px}
+.hero-cta{gap:8px;margin:0 0 12px}
+.stats{gap:8px;margin:0}
+.stat{padding:8px 10px!important;min-width:0}
+.stat b{font-size:18px!important}
+.player{padding:14px!important}
+.record-wrap{max-width:300px!important;margin:0 auto}
+.wave-box{margin-top:8px}
+#graph{height:54px!important}
+.controls,.vol-row,.moods,.autonext-row{margin-top:8px!important}
+.now{margin-top:8px}
+.now-showing{display:none}
+.road{margin:6px 0 0}
+.inside612{display:none!important}
+.search-row,.filters{margin:8px 0!important;gap:8px}
+.grid{gap:12px!important}
+.card .body{padding:10px!important}
+.plans{gap:10px!important}
+.plan{padding:14px!important}
+.plan .amt{font-size:26px!important}
+.plan ul{margin:8px 0;padding-left:16px;font-size:13px}
+.calc{margin-top:10px}
+.finder .f-row{gap:6px}
+details{padding:10px 14px!important;margin:6px 0!important}
+footer{padding:18px 0 76px!important}
+.bottombar{padding-bottom:env(safe-area-inset-bottom)}
+/* secondary sections as tabs: only one open at a time */
+.ml-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.ml-tabs button{border:1px solid rgba(255,215,130,.35);background:rgba(255,255,255,.05);color:inherit;
+ border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:42px}
+.ml-tabs button[aria-selected="true"]{background:var(--gold,#ffb020);color:#241a05;border-color:transparent}
+.ml-tabpane{display:none}
+.ml-tabpane.ml-open{display:block}
+.send-note{font-size:13px}
+@media(max-width:760px){
+ header nav{display:none!important}
+ .hero-grid{grid-template-columns:1fr!important}
+ .hero{padding-top:12px!important}
+ .hero h1{font-size:34px!important}
+ .record-wrap{max-width:250px!important}
+ .stats{display:grid;grid-template-columns:repeat(4,1fr)}
+ .plans{grid-template-columns:1fr!important}
+ .plan ul{display:none}
+ .plan{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+ .plan .btn{margin-left:auto}
+ .grid{grid-template-columns:repeat(2,1fr)!important}
+ .ml-tabs button{flex:1;padding:9px 6px;font-size:14px}
+ section{padding:16px 0 4px!important}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr!important}.hero h1{font-size:30px!important}}
 </style>
 <link rel="canonical" href="https://moodloopcards.github.io/">
 <meta name="msvalidate.01" content="2F18F79BF565E0B32C34AC03430271DE">
@@ -1280,7 +1343,7 @@ img{max-width:100%}
       <span class="sec-num">✦</span>
       <div>
         <h2>Not sure? <span class="serif">Two taps.</span></h2>
-        <p>Tell us who it is for and what the moment is — we will pick the card, write the first line, and play its mood.</p>
+        
       </div>
       <span class="sec-rule"></span>
     </div>
@@ -1363,7 +1426,7 @@ img{max-width:100%}
       <button class="chip" data-filter="fav" aria-pressed="false">♥ Favourites</button>
     </div>
     <div class="grid" id="cardGrid"></div>
-    <div style="text-align:center;margin-top:18px"><button type="button" class="btn btn-line" id="showMoreBtn">Show more designs</button></div>
+    <div style="text-align:center;margin-top:18px"><button type="button" class="btn btn-line" id="showMoreBtn">Load more designs</button></div>
   </section>
 
   <!-- WRITE -->
@@ -1397,7 +1460,7 @@ img{max-width:100%}
           <button class="btn btn-send" id="gifBtn" type="button">✦ Make my animated GIF</button>
           <button class="btn btn-line" id="copyBtn" type="button">Copy message</button>
         </div>
-        <p class="send-note"><b>Yes, it really sends.</b> Tap <b>Send</b> or <b>Download</b> and we first ask <b>which size</b> you want — Story, Post, Square, Wide or 5×7 paper — and the card <b>auto-fits</b> to that size, words and picture together. Then pick WhatsApp, Messages or email; if your browser cannot share files, it downloads instead, ready to attach anywhere. <b>Want motion?</b> This card is already moving like a GIF — floating, shining, hearts rising, music bars dancing. Tap <b>Make my animated GIF</b> and the real looping .gif appears right under the card, playing, ready to share or save (200px wide; 240 square, 320 wide — small file, easy to send).</p>
+        <details class="send-note"><summary>How sending, sizes and GIF work</summary><p><b>Yes, it really sends.</b> Tap <b>Send</b> or <b>Download</b> and we first ask <b>which size</b> you want — Story, Post, Square, Wide or 5×7 paper — and the card <b>auto-fits</b> to that size, words and picture together. Then pick WhatsApp, Messages or email; if your browser cannot share files, it downloads instead, ready to attach anywhere. <b>Want motion?</b> This card is already moving like a GIF — floating, shining, hearts rising, music bars dancing. Tap <b>Make my animated GIF</b> and the real looping .gif appears right under the card, playing, ready to share or save (200px wide; 240 square, 320 wide — small file, easy to send).</p></details>
       </div>
       <div class="preview-col">
         <div class="pv-size-row" role="group" aria-label="Preview size">
@@ -1495,8 +1558,14 @@ img{max-width:100%}
         <p id="licenseNote" style="margin-top:10px"></p>
       </div>
     </div>
+<div class="ml-tabs" role="tablist" aria-label="More">
+<button type="button" role="tab" data-mltab="how" aria-selected="true">How it works</button>
+<button type="button" role="tab" data-mltab="stores" aria-selected="false">Stores</button>
+<button type="button" role="tab" data-mltab="stickers" aria-selected="false">Stickers</button>
+<button type="button" role="tab" data-mltab="faq" aria-selected="false">FAQ</button>
+</div>
   <!-- HOW -->
-  <section id="how">
+  <section id="how" class="ml-tabpane ml-open">
     <div class="sec-head">
       <span class="sec-num">04</span>
       <div><h2>Three taps, <span class="serif">one smile</span></h2></div>
@@ -1510,7 +1579,7 @@ img{max-width:100%}
   </section>
 
   <!-- STORES -->
-  <section id="stores">
+  <section id="stores" class="ml-tabpane">
     <div class="sec-head">
       <span class="sec-num">05</span>
       <div>
@@ -1531,7 +1600,7 @@ img{max-width:100%}
   </section>
 
   <!-- STICKERS -->
-  <section id="stickers">
+  <section id="stickers" class="ml-tabpane">
     <div class="sec-head">
       <span class="sec-num">06</span>
       <div>
@@ -1544,7 +1613,7 @@ img{max-width:100%}
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
+  <section id="faq" class="ml-tabpane">
     <div class="sec-head">
       <span class="sec-num">07</span>
       <div><h2>Good <span class="serif">questions</span></h2></div>
@@ -2340,7 +2409,7 @@ function cardSnapshot(){
   return {card:c,src:c.img,msg:msg.value,from:from.value,
     to:document.getElementById("toInput").value.trim(),style:previewStyle};
 }
-var cart=[], currentFilter="all", gridLimit=24, currentQuery="", currentSort="featured", favs=[], messageMode="each";
+var cart=[], currentFilter="all", gridLimit=12, currentQuery="", currentSort="featured", favs=[], messageMode="each";
 var grid=document.getElementById("cardGrid");
 function tierLabel(c){return c.tier==="free"?"Free":c.tier==="premium"?"Premium HD":"Signature"}
 function renderCards(filter){
@@ -2410,7 +2479,7 @@ document.getElementById("filters").addEventListener("click",function(e){
 document.getElementById("cardSearch").addEventListener("input",function(){
   currentQuery=this.value; renderCards(currentFilter);
 });
-document.getElementById("showMoreBtn").addEventListener("click",function(){gridLimit+=24;renderCards(currentFilter)});
+document.getElementById("showMoreBtn").addEventListener("click",function(){gridLimit+=12;renderCards(currentFilter)});
 renderCards("all");
 if(!selectedCard) setSelectedCard(CARDS[0]);
 
@@ -4026,6 +4095,35 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
       .then(function(d){if(!handle(d))next(i+1);})
       .catch(function(){next(i+1);});
   })(0);
+})();
+</script>
+
+<script>
+/* fresh-v18 tabs + FAQ accordion (one open) + anchor opens tab */
+(function(){
+  function openTab(id,scroll){
+    var pane=document.getElementById(id);
+    if(!pane||!pane.classList.contains("ml-tabpane"))return false;
+    document.querySelectorAll(".ml-tabpane").forEach(function(p){p.classList.toggle("ml-open",p===pane);});
+    document.querySelectorAll("[data-mltab]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.mltab===id?"true":"false");});
+    if(scroll)pane.scrollIntoView({behavior:"smooth",block:"start"});
+    return true;
+  }
+  document.querySelectorAll("[data-mltab]").forEach(function(b){
+    b.addEventListener("click",function(){openTab(b.dataset.mltab,false);});
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click",function(){
+      var id=a.getAttribute("href").slice(1);
+      if(openTab(id,false)){/* let default anchor scroll to now-visible pane */}
+    });
+  });
+  if(location.hash)openTab(location.hash.slice(1),false);
+  window.__mlOpenTab=openTab;
+  var faqs=document.querySelectorAll("#faq details");
+  faqs.forEach(function(d){d.addEventListener("toggle",function(){
+    if(d.open)faqs.forEach(function(o){if(o!==d)o.open=false;});
+  });});
 })();
 </script>
 </body>
