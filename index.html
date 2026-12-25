@@ -1858,116 +1858,141 @@ setInterval(function(){
 },4200);
 document.addEventListener("visibilitychange",function(){ if(!document.hidden) draw(); });
 
-/* music: gentle arpeggio, only after a tap; tonearm drops while playing */
-var audioCtx=null, analyser=null, master=null, compNode=null, delayNode=null, delayWet=null, timer=null, volLevel=.72, lastSwipe=0;
+/* music: simple robust WebAudio lookahead scheduler (fresh-v9).
+   Play click creates/resumes the context and starts scheduling at once —
+   never gated on the resume promise. Notes are scheduled ahead at explicit
+   context times, so timer throttling cannot silence the song. */
+/*ML9-ENGINE-START*/
+var audioCtx=null, analyser=null, master=null, volLevel=.72, lastSwipe=0;
 var playBtn=document.getElementById("playBtn"), player=document.getElementById("player");
+var schedTimer=null, nextNoteTime=0, loopStartAt=0, songGen=0, activeSrc=[];
 function ensureAudio(){
   if(audioCtx) return audioCtx;
   var AC=window.AudioContext||window.webkitAudioContext;
   if(!AC) return null;
   audioCtx=new AC();
   master=audioCtx.createGain(); master.gain.value=volLevel;
-  compNode=audioCtx.createDynamicsCompressor();
-  compNode.threshold.value=-18; compNode.knee.value=24; compNode.ratio.value=6;
-  compNode.attack.value=.004; compNode.release.value=.24;
-  analyser=audioCtx.createAnalyser(); analyser.fftSize=1024; analyser.smoothingTimeConstant=.72;
+  analyser=audioCtx.createAnalyser(); analyser.fftSize=2048;
+  analyser.smoothingTimeConstant=.55;
   analyser.minDecibels=-82; analyser.maxDecibels=-18;
-  master.connect(analyser); analyser.connect(audioCtx.destination); /* direct: no compressor squash */
-  /* gentle echo send — only dreamy moods (sorry, goodnight) turn it up */
-  delayNode=audioCtx.createDelay(1); delayNode.delayTime=.3;
-  var fb=audioCtx.createGain(); fb.gain.value=.34;
-  delayWet=audioCtx.createGain(); delayWet.gain.value=0;
-  master.connect(delayNode); delayNode.connect(fb); fb.connect(delayNode);
-  delayNode.connect(delayWet); delayWet.connect(master);
+  master.connect(analyser); analyser.connect(audioCtx.destination);
   return audioCtx;
 }
 function unlockAudio(){
-  /* iOS/Safari: create + resume + a silent buffer INSIDE the tap handler */
   var ac=ensureAudio(); if(!ac) return Promise.resolve(false);
   try{
     var buf=ac.createBuffer(1,1,ac.sampleRate), srcNode=ac.createBufferSource();
     srcNode.buffer=buf; srcNode.connect(ac.destination); srcNode.start(0);
   }catch(e){}
-  if(ac.state==="running") return Promise.resolve(true);
-  return ac.resume().then(function(){ return ac.state==="running"; },
-                          function(){ return false; });
+  if(ac.state!=="running"){ try{ var p=ac.resume(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
+  return Promise.resolve(true);
 }
-function pluck(freq){
-  var now=audioCtx.currentTime;
-  var peak=mood.wave==="square"?.42:mood.wave==="sawtooth"?.34:1.0;
+function songPattern(){ return mood.pattern||mood.notes.map(function(){return 1}); }
+function loopDurSec(){
+  return (gapMs/1000)*songPattern().reduce(function(a,b){return a+b},0);
+}
+function tone(freq,t,dur,type,peak,gen){
   var o=audioCtx.createOscillator(), g=audioCtx.createGain();
-  o.type=mood.wave||"triangle"; o.frequency.value=freq;
-  g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(peak,now+.025);
-  g.gain.setTargetAtTime(peak*.42,now+.03,.34);
-  g.gain.exponentialRampToValueAtTime(.001,now+2.1);
-  o.connect(g); g.connect(master); o.start(now); o.stop(now+2.2);
-  /* sustained pad chord so the song never sounds like single beeps */
-  [1,1.5,2].forEach(function(mult,pi){
-    var po=audioCtx.createOscillator(), pg=audioCtx.createGain();
-    po.type="sine"; po.frequency.value=freq*mult/2;
-    pg.gain.setValueAtTime(0,now);
-    pg.gain.linearRampToValueAtTime(.11/(pi+1),now+.18);
-    pg.gain.setTargetAtTime(.045/(pi+1),now+.2,.7);
-    pg.gain.exponentialRampToValueAtTime(.001,now+2.6);
-    po.connect(pg); pg.connect(master); po.start(now); po.stop(now+2.7);
-  });
-  if(mood.harmony){
-    var oh=audioCtx.createOscillator(), gh=audioCtx.createGain();
-    oh.type="sine"; oh.frequency.value=freq*mood.harmony;
-    gh.gain.setValueAtTime(0,now); gh.gain.linearRampToValueAtTime(mood.harmonyGain||.12,now+.05);
-    gh.gain.exponentialRampToValueAtTime(.001,now+1.3);
-    oh.connect(gh); gh.connect(master); oh.start(now); oh.stop(now+1.4);
-  }
-  var bassFreq=(mood.bass&&mood.bass[step])||freq/2;
-  var o2=audioCtx.createOscillator(), g2=audioCtx.createGain();
-  o2.type="sine"; o2.frequency.value=bassFreq;
-  g2.gain.setValueAtTime(0,now); g2.gain.linearRampToValueAtTime(.52,now+.05);
-  g2.gain.setTargetAtTime(.2,now+.06,.5);
-  g2.gain.exponentialRampToValueAtTime(.001,now+2.2);
-  o2.connect(g2); g2.connect(master); o2.start(now); o2.stop(now+2.3);
+  o.type=type; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(peak,t+.03);
+  g.gain.setTargetAtTime(peak*.45,t+.04,.28);
+  g.gain.exponentialRampToValueAtTime(.001,t+Math.max(dur,1.6));
+  o.connect(g); g.connect(master);
+  o.start(t); o.stop(t+Math.max(dur,1.6)+.1);
+  activeSrc.push(o);
+  o.onended=function(){ var i=activeSrc.indexOf(o); if(i>=0) activeSrc.splice(i,1); };
+  return o;
+}
+function scheduleStep(i,t){
+  var dur=(gapMs/1000)*(songPattern()[i]||1);
+  var freq=mood.notes[i];
+  var type=(mood.wave==="square"||mood.wave==="sawtooth")?"triangle":(mood.wave||"triangle");
+  tone(freq,t,dur,type,.55);                       /* melody */
+  tone(freq*1.5,t,dur,"sine",mood.harmonyGain||.12); /* harmony */
+  tone(freq/2,t,dur,"sine",.16);                   /* pad root */
+  var bassFreq=(mood.bass&&mood.bass[i])||freq/2;
+  tone(bassFreq,t,dur,"sine",.42);                 /* bassline */
   if(mood.kick>0){
     var kick=audioCtx.createOscillator(), kg=audioCtx.createGain();
     kick.type="sine";
-    kick.frequency.setValueAtTime(118,now);
-    kick.frequency.exponentialRampToValueAtTime(48,now+.16);
-    kg.gain.setValueAtTime(0,now);
-    kg.gain.linearRampToValueAtTime(.6*mood.kick+.08,now+.012);
-    kg.gain.exponentialRampToValueAtTime(.001,now+.24);
-    kick.connect(kg); kg.connect(master); kick.start(now); kick.stop(now+.28);
+    kick.frequency.setValueAtTime(118,t);
+    kick.frequency.exponentialRampToValueAtTime(48,t+.16);
+    kg.gain.setValueAtTime(0.0001,t);
+    kg.gain.linearRampToValueAtTime(.5*mood.kick+.06,t+.012);
+    kg.gain.exponentialRampToValueAtTime(.001,t+.24);
+    kick.connect(kg); kg.connect(master);
+    kick.start(t); kick.stop(t+.28); activeSrc.push(kick);
   }
 }
-function restartMusic(){
-  /* the song restarts in the NEW mood the moment the mood changes */
-  clearTimeout(timer); timer=null; step=0;
+function stopSources(){
+  songGen++;
+  activeSrc.slice().forEach(function(o){ try{o.stop()}catch(e){} });
+  activeSrc=[];
+}
+function updateEnergy(){
+  if(!analyser) return 0;
+  var td=new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(td);
+  var e=0; for(var i=0;i<td.length;i++){ var d=(td[i]-128)/128; e+=d*d; }
+  e=Math.sqrt(e/td.length);
+  window.__mlAudioEnergy=e;
+  return e;
+}
+function schedulerTick(){
   if(!playing||!audioCtx) return;
-  gapMs=Math.round(560/mood.speed);
-  if(delayWet) delayWet.gain.value=mood.echo||0;
-  if(delayNode) delayNode.delayTime=gapMs/1000*.75;
-  (function playStep(){
-    stepStart=performance.now();
-    pluck(mood.notes[step]);
-    var dur=gapMs*((mood.pattern&&mood.pattern[step])||1);
-    timer=setTimeout(function(){
-      if(step+1>=mood.notes.length && autoNext){
-        setMood(MOODS[(MOODS.indexOf(mood)+1)%MOODS.length]); /* playing: setMood restarts the song in the next mood */
+  if(audioCtx.state!=="running"){ try{ var p=audioCtx.resume(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
+  while(nextNoteTime < audioCtx.currentTime+0.18){
+    scheduleStep(step,nextNoteTime);
+    nextNoteTime += (gapMs/1000)*(songPattern()[step]||1);
+    step++;
+    if(step>=mood.notes.length){
+      step=0; loopStartAt=nextNoteTime;
+      if(autoNext){
+        setMood(MOODS[(MOODS.indexOf(mood)+1)%MOODS.length]);
         toast("Next track: "+mood.title);
         return;
       }
-      step=(step+1)%mood.notes.length; playStep();
-    },dur);
-  })();
+    }
+  }
+  stepStart=performance.now();
+  updateEnergy();
+  syncProgress();
+}
+function restartMusic(){
+  stopSources();
+  if(schedTimer){ clearInterval(schedTimer); schedTimer=null; }
+  if(!playing) return;
+  if(!ensureAudio()){ toast("Sound is not available in this browser"); return; }
+  unlockAudio();
+  gapMs=Math.round(560/mood.speed);
+  var vr=document.getElementById("volRange");
+  var vv=vr?parseInt(vr.value,10):57;
+  if(vv>0){ volLevel=(vv/100)*0.9; master.gain.value=Math.max(volLevel,.35); }
+  step=0;
+  nextNoteTime=audioCtx.currentTime+0.08;
+  loopStartAt=nextNoteTime;
+  schedulerTick();
+  schedTimer=setInterval(schedulerTick,25);
+}
+function stopMusic(){
+  if(schedTimer){ clearInterval(schedTimer); schedTimer=null; }
+  stopSources();
 }
 function fmtTime(ms){ var sec=Math.round(ms/1000); return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2); }
 function syncProgress(){
-  var pat=mood.pattern||mood.notes.map(function(){return 1});
-  var total=gapMs*pat.reduce(function(a,b){return a+b},0), done=0;
-  if(playing){
-    var before=0; for(var i=0;i<step;i++) before+=pat[i]||1;
-    done=gapMs*before+Math.min(gapMs*(pat[step]||1),performance.now()-stepStart);
+  var total=loopDurSec()*1000, done=0;
+  if(playing&&audioCtx&&total>0){
+    var el=(audioCtx.currentTime-loopStartAt)%(total/1000);
+    if(el<0) el=0;
+    done=el*1000;
   }
-  document.getElementById("progFill").style.width=(total?done/total*100:0)+"%";
-  document.getElementById("progNow").textContent=fmtTime(done);
-  document.getElementById("progTotal").textContent=fmtTime(total);
+  var pf=document.getElementById("progFill");
+  if(pf) pf.style.width=(total?done/total*100:0)+"%";
+  var pn=document.getElementById("progNow");
+  if(pn) pn.textContent=fmtTime(done);
+  var pt=document.getElementById("progTotal");
+  if(pt) pt.textContent=fmtTime(total);
 }
 function setPlaying(on){
   playing=on;
@@ -1977,35 +2002,18 @@ function setPlaying(on){
   playBtn.setAttribute("aria-label",on?"Pause mood music":"Play mood music");
   document.getElementById("barPlayLabel").textContent=on?"Pause":"Play";
   document.getElementById("nowSub").textContent=on?("♪ "+(mood.song||mood.title)+" — playing, tap a mood and the song changes"):"Tap play — every mood has its own song";
-  lastWaveMode=-1; /* wave hint refreshes for the live/idle state */
+  lastWaveMode=-1;
   if(on){
-    unlockAudio().then(function(ok){
-      if(!playing) return;
-      if(master&&audioCtx){ var vr=document.getElementById("volRange");
-        var vv=vr?parseInt(vr.value,10):57; if(!(vv>0)) vv=57;
-        volLevel=(vv/100)*0.9;
-        master.gain.setTargetAtTime(Math.max(volLevel,.45),audioCtx.currentTime,.02); }
-      if(!ok){ toast("Tap play once more — your browser needs a tap to start sound"); }
-      restartMusic(); if(reduced) draw();
-      /* analyser-energy proof: if no signal, rescue gain + restart */
-      setTimeout(function(){
-        if(!playing||!analyser) return;
-        var td=new Uint8Array(analyser.fftSize);
-        analyser.getByteTimeDomainData(td);
-        var energy=0; for(var i=0;i<td.length;i++){ var d=(td[i]-128)/128; energy+=d*d; }
-        energy=Math.sqrt(energy/td.length);
-        window.__mlAudioEnergy=energy;
-        if(energy<0.005&&master){
-          master.gain.setTargetAtTime(Math.max(volLevel,.6),audioCtx.currentTime,.03);
-          if(audioCtx.state!=="running") audioCtx.resume();
-          restartMusic();
-        }
-      },900);
-    });
+    ensureAudio();          /* inside the tap: create + resume */
+    unlockAudio();          /* fire-and-forget, never gates scheduling */
+    restartMusic();         /* scheduler starts now, notes ahead of clock */
     startNotes();
+    if(reduced) draw();
+  }else{
+    stopMusic(); stopNotes(); syncProgress();
   }
-  else{ clearTimeout(timer); timer=null; stopNotes(); syncProgress(); }
 }
+/*ML9-ENGINE-END*/
 var noteTimer=null;
 function spawnNote(){
   if(reduced) return;
