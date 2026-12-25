@@ -1626,7 +1626,9 @@ MOODS.forEach(function(m){
 function setMood(m){
   mood=m;
   if(typeof CARDS!=="undefined"){ var repCard=CARDS.filter(function(c){return c.mood===m.id})[0];
-    if(repCard) selectedCard=repCard; }
+    if(repCard){ var prevSelId=(typeof selectedCard!=="undefined"&&selectedCard)?selectedCard.id:null;
+      selectedCard=repCard; window.__mlSelectedCard=repCard;
+      if(prevSelId&&prevSelId!==repCard.id&&window.__mlClearGif) window.__mlClearGif(); } }
   document.documentElement.style.setProperty("--mood",m.c1);
   document.documentElement.style.setProperty("--mood-2",m.c2);
   document.getElementById("record").style.setProperty("--spin",m.spin);
@@ -2074,10 +2076,32 @@ var CARDS=[
   add("free",0,7,0); add("signature",2,24,3); add("premium",1,573,7);
 })();
 var selectedCard=null;
-function setSelectedCard(c){ if(!c) return; selectedCard=c;
-  var pi=document.getElementById("previewImg"); if(pi&&c.img) pi.src=c.img;
+function setSelectedCard(c){ if(!c) return;
+  var prevId=selectedCard?selectedCard.id:null;
+  selectedCard=c; window.__mlSelectedCard=c;
+  var pi=document.getElementById("previewImg");
+  if(pi&&c.img){ pi.src=c.img; pi.alt=c.name+" greeting card artwork"; }
   var pb=document.getElementById("previewBadge"); if(pb) pb.textContent=c.name;
-  window.__mlSelectedCard=c; }
+  /* a GIF made for the previous card must not stay saveable as this one */
+  if(prevId&&prevId!==c.id&&window.__mlClearGif) window.__mlClearGif();
+  /* untouched message follows the card's feeling, typed words stay */
+  if(!msgDirty&&SUGGEST[c.mood]){
+    var mi=document.getElementById("msgInput");
+    if(mi&&mi.value!==SUGGEST[c.mood]){ mi.value=SUGGEST[c.mood];
+      if(typeof msg!=="undefined"&&msg&&typeof syncPreview==="function") syncPreview(); }
+  }
+  if(typeof msg!=="undefined"&&msg&&typeof queueCardBlob==="function") queueCardBlob();
+}
+/* maker outputs (GIF/Download/Send) use THIS card, never mood.img:
+   adding a card does not change the playing mood, so mood.img can be a
+   different card's artwork (Birthday cake on a Sorry GIF, fresh-v9). */
+function currentCard(){ return selectedCard
+  ||CARDS.filter(function(c){return c.mood===mood.id})[0]||CARDS[0]; }
+function cardSnapshot(){
+  var c=currentCard();
+  return {card:c,src:c.img,msg:msg.value,from:from.value,
+    to:document.getElementById("toInput").value.trim(),style:previewStyle};
+}
 var cart=[], currentFilter="all", gridLimit=24, currentQuery="", currentSort="featured", favs=[], messageMode="each";
 var grid=document.getElementById("cardGrid");
 function tierLabel(c){return c.tier==="free"?"Free":c.tier==="premium"?"Premium HD":"Signature"}
@@ -2508,7 +2532,8 @@ document.getElementById("copyBtn").addEventListener("click",function(){
 var cardBlob=null, blobTimer=null, blobSeq=0;
 function buildCardBlob(cb){
   var mySeq=++blobSeq;
-  buildCardBlobFor(mood.img,msg.value,from.value,document.getElementById("toInput").value.trim(),previewStyle,function(blob){
+  var snap=cardSnapshot();
+  buildCardBlobFor(snap.src,snap.msg,snap.from,snap.to,snap.style,function(blob){
     if(mySeq===blobSeq) cardBlob=blob;
     cb(blob);
   });
@@ -2620,10 +2645,12 @@ function queueCardBlob(){
   clearTimeout(blobTimer);
   blobTimer=setTimeout(function(){ buildCardBlob(function(){}); },450);
 }
-function downloadBlob(blob,sizeKey){ if(!mlSpend(mlCard())){toast("Not enough credits — paste your license key first.");return;}
+function downloadBlob(blob,sizeKey,snapCard){
+  if(!mlSpend(snapCard||mlCard())){toast("Not enough credits — paste your license key first.");return;}
   var s=sizeOf(sizeKey), a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download="moodloop-card-"+s.w+"x"+s.h+".png"; a.click();
+  a.download="moodloop-"+(snapCard?snapCard.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""):"card")
+    +"-"+s.w+"x"+s.h+".png"; a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
 }
 /* ask the size first, show the exact auto-fitted preview, then hand over the card */
@@ -2690,39 +2717,36 @@ document.getElementById("sizeClose").addEventListener("click",closeSizePicker);
 sizeScrim.addEventListener("click",function(e){ if(e.target===sizeScrim) closeSizePicker(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSizePicker(); });
 document.getElementById("downloadBtn").addEventListener("click",function(){
-  askSize({src:mood.img,msg:msg.value,from:from.value,
-    to:document.getElementById("toInput").value.trim(),style:previewStyle,verb:"Download",
+  var snap=cardSnapshot();
+  askSize({src:snap.src,msg:snap.msg,from:snap.from,to:snap.to,style:snap.style,verb:"Download",
     onConfirm:function(sizeKey){
-      buildCardBlobFor(mood.img,msg.value,from.value,
-        document.getElementById("toInput").value.trim(),previewStyle,function(blob){
+      buildCardBlobFor(snap.src,snap.msg,snap.from,snap.to,snap.style,function(blob){
           if(!blob){ toast("Could not build the card image"); return; }
-          downloadBlob(blob,sizeKey);
+          downloadBlob(blob,sizeKey,snap.card);
           toast("Card downloaded in "+sizeLabel(sizeKey)+" — auto-fitted, send it anywhere");
         },sizeKey);
     }});
 });
 function shareCard(){
-  askSize({src:mood.img,msg:msg.value,from:from.value,
-    to:document.getElementById("toInput").value.trim(),style:previewStyle,verb:"Send this size",
+  var snap=cardSnapshot();
+  askSize({src:snap.src,msg:snap.msg,from:snap.from,to:snap.to,style:snap.style,verb:"Send this size",
     sub:"Which size should we send? The card auto-fits to it, then you pick WhatsApp, Messages or email.",
     onConfirm:function(sizeKey){
-      buildCardBlobFor(mood.img,msg.value,from.value,
-        document.getElementById("toInput").value.trim(),previewStyle,function(blob){
+      buildCardBlobFor(snap.src,snap.msg,snap.from,snap.to,snap.style,function(blob){
           if(!blob){ toast("Could not build the card image"); return; }
           var s=sizeOf(sizeKey), file=null;
           try{ file=new File([blob],"moodloop-card-"+s.w+"x"+s.h+".png",{type:"image/png"}); }catch(e){}
-          var toS=document.getElementById("toInput").value.trim();
-          var text=(toS?("For "+toS+",\n"):"")+(msg.value||"A card for you")+(from.value?"\n— "+from.value:"");
+          var text=(snap.to?("For "+snap.to+",\n"):"")+(snap.msg||"A card for you")+(snap.from?"\n— "+snap.from:"");
           if(file && navigator.canShare && navigator.canShare({files:[file]})){
             navigator.share({files:[file],title:"MoodLoop Card",text:text}).then(function(){
               toast("Card sent in "+sizeLabel(sizeKey)+" — nice one");
             },function(err){
               if(err && err.name==="AbortError") return;
-              downloadBlob(blob,sizeKey);
+              downloadBlob(blob,sizeKey,snap.card);
               toast("Sharing was blocked — card downloaded in "+sizeLabel(sizeKey)+", attach it anywhere");
             });
           }else{
-            downloadBlob(blob,sizeKey);
+            downloadBlob(blob,sizeKey,snap.card);
             toast("Card downloaded in "+sizeLabel(sizeKey)+" — attach it in WhatsApp, Messages or email");
           }
         },sizeKey);
@@ -2825,7 +2849,8 @@ document.getElementById("mPlay").addEventListener("click",function(){
   if(!quickCard) return;
   var m=MOODS.filter(function(x){return x.id===quickCard.mood})[0];
   closeQuick();
-  if(m){ setMood(m); window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}); if(!playing) setPlaying(true); }
+  if(m){ setMood(m); setSelectedCard(quickCard);
+    window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}); if(!playing) setPlaying(true); }
 });
 document.getElementById("mSend").addEventListener("click",function(){
   if(!quickCard) return;
@@ -3340,12 +3365,18 @@ document.getElementById("mWrite").addEventListener("click",function(){
   }
   var gifBtn=document.getElementById("gifBtn");
   var gifBlob=null,gifBlobUrl=null,gifFileName="moodloop-card-animated.gif";
+  var gifSnap=null; /* card+words the current GIF was actually made from */
+  window.__mlClearGif=function(){
+    if(gifBlobUrl) URL.revokeObjectURL(gifBlobUrl);
+    gifBlob=null; gifBlobUrl=null; gifSnap=null; window.__mlGifCardId=null;
+    var r=document.getElementById("gifResult"); if(r) r.hidden=true;
+  };
   document.getElementById("gifShareBtn").addEventListener("click",function(){
     if(!gifBlob){ toast("Make the GIF first — it takes a few seconds"); return; }
     var file=null;
     try{ file=new File([gifBlob],gifFileName,{type:"image/gif"}); }catch(e){}
-    var toS=document.getElementById("toInput").value.trim();
-    var text=(toS?("For "+toS+",\n"):"")+(msg.value||"A card for you")+(from.value?"\n— "+from.value:"");
+    var gs=gifSnap||cardSnapshot();
+    var text=(gs.to?("For "+gs.to+",\n"):"")+(gs.msg||"A card for you")+(gs.from?"\n— "+gs.from:"");
     if(file && navigator.canShare && navigator.canShare({files:[file]})){
       navigator.share({files:[file],title:"MoodLoop Animated Card",text:text}).then(function(){
         toast("Animated GIF sent — nice one");
@@ -3359,6 +3390,8 @@ document.getElementById("mWrite").addEventListener("click",function(){
   });
   gifBtn.addEventListener("click",function(){
     if(gifBtn.disabled) return;
+    var snap=cardSnapshot(); /* selected card, not mood — see currentCard */
+    window.__mlGifCardId=snap.card.id; window.__mlGifCardName=snap.card.name;
     gifBtn.disabled=true; gifBtn.textContent="Making your GIF… 5%";
     var gifWatchdog=setTimeout(function(){
       if(gifBtn.disabled){ gifBtn.disabled=false;
@@ -3370,8 +3403,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
     setTimeout(function(){
       var key=lastSizeKey,sz=sizeOf(key);
       var gw=key==="wide"?320:(key==="square"?240:200);
-      buildCardCanvas(mood.img,msg.value,from.value,
-        document.getElementById("toInput").value.trim(),previewStyle,key,gw/sz.w,
+      buildCardCanvas(snap.src,snap.msg,snap.from,snap.to,snap.style,key,gw/sz.w,
         function(base){
           function done(ok){
             clearTimeout(window.__mlGifWatchdog);
@@ -3426,7 +3458,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
               gifBtn.textContent="Making your GIF… "+Math.round(f/N*80)+"%";
               setTimeout(buildFrames,0); return;
             }
-            if(typeof mlSpend==="function"&&!mlSpend(mlCard())){
+            if(typeof mlSpend==="function"&&!mlSpend(snap.card)){
               done(false); toast("Locked — pay on Gumroad and paste your license key first.");
               return;
             }
@@ -3453,14 +3485,15 @@ document.getElementById("mWrite").addEventListener("click",function(){
             /* show the real .gif playing right here — proof it moves,
                even where downloads are blocked; share/save from here */
             if(gifBlobUrl) URL.revokeObjectURL(gifBlobUrl);
-            gifBlob=blob; gifBlobUrl=URL.createObjectURL(blob);
-            gifFileName="moodloop-card-animated-"+w+"x"+h+".gif";
+            gifBlob=blob; gifBlobUrl=URL.createObjectURL(blob); gifSnap=snap;
+            gifFileName="moodloop-"+snap.card.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")
+              +"-animated-"+w+"x"+h+".gif";
             var result=document.getElementById("gifResult");
             document.getElementById("gifResultImg").src=gifBlobUrl;
             var save=document.getElementById("gifSaveLink");
             save.href=gifBlobUrl; save.setAttribute("download",gifFileName);
             document.getElementById("gifMeta").textContent=
-              "Looping GIF · "+w+" × "+h+" · "+Math.max(1,Math.round(blob.size/1024))+
+              snap.card.name+" · Looping GIF · "+w+" × "+h+" · "+Math.max(1,Math.round(blob.size/1024))+
               " KB · "+N+" frames — share it, save it, or long-press the GIF";
             result.hidden=false;
             result.scrollIntoView({behavior:"smooth",block:"nearest"});
