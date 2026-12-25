@@ -1096,9 +1096,41 @@ img{-webkit-user-drag:none;user-drag:none}
   .record-wrap::after{inset:-28px -8px auto;letter-spacing:14px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.record-wrap::after,.fan-left,.fan-right{animation:none}}
 /* fresh-v13: premium grid watermark clearly visible */
-.card .art.ml-locked-art>img{filter:blur(3.5px) saturate(.75) brightness(.9)!important;transform:scale(1.06)}
-.card .art .ml-wm{background:repeating-linear-gradient(-18deg,rgba(12,14,21,.28) 0 26px,transparent 26px 52px)}
-.card .art .ml-wm span{font-size:13px;padding:14px 8px;color:rgba(255,247,230,1)}
+.card .art.ml-locked-art>img{filter:blur(1.6px) saturate(.88) brightness(.95)!important}
+.card .art .ml-wm{background:repeating-linear-gradient(-18deg,rgba(12,14,21,.10) 0 26px,transparent 26px 52px)}
+.card .art .ml-wm span{font-size:11px;padding:12px 8px;color:rgba(255,247,230,.85)}
+
+/* fresh-v15 audit fixes */
+.nav{flex-wrap:wrap;gap:8px 10px}
+.logo{flex:0 1 auto;min-width:0;white-space:nowrap}
+#langSel{flex:0 1 132px;min-width:0;max-width:132px;margin-left:0!important;padding:8px 10px;min-height:44px}
+.cart-btn{flex:none}
+@media(max-width:640px){
+  .nav{padding:8px 0;gap:6px}
+  .logo{font-size:21px;gap:7px}.logo-disc{width:26px;height:26px}
+  #langSel{flex-basis:104px;max-width:104px;font-size:13px;padding:7px 6px}
+  .cart-btn{padding:0 6px 0 12px;font-size:14px;margin-left:auto}
+  .hero-grid{padding:28px 0 36px;gap:24px}
+  .hero h1{font-size:clamp(42px,13vw,56px)}
+  .stats{margin-top:22px}
+  .player{padding:20px 14px 16px}
+  .record-wrap{width:min(292px,74vw);margin-top:26px}
+  .fan-left{left:-12%}.fan-right{right:-12%}.fan-card{width:46%}
+  .badge-words{top:-14px;left:0}.badge-instant{bottom:6px;left:0}
+  .tonearm{top:8px;right:8px;width:34%}
+  .play-btn{width:60px;height:60px;right:0;bottom:0}
+  .mood-pill{padding:8px 13px;font-size:14px}
+}
+@media(min-width:641px) and (max-width:919px){.hero-grid{padding:36px 0 44px;gap:28px}}
+.badge-words{top:-12px;left:2px}.badge-instant{bottom:10px;left:2px}
+.tonearm{top:10px;right:12px;width:36%}
+.di-thumb{position:relative;display:block;width:56px;height:56px;flex:none;border-radius:10px;overflow:hidden}
+.di-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.di-thumb .ml-wm span{font-size:7px;padding:6px 3px;letter-spacing:.06em}
+.preview .msg{overflow:hidden}
+.preview .msg .serif{overflow-wrap:anywhere;word-break:break-word;max-height:100%}
+.gif-result p,.gif-meta,.send-note{overflow-wrap:anywhere}
+.card .art img{will-change:filter}
 </style>
 <link rel="canonical" href="https://moodloopcards.github.io/">
 <meta name="msvalidate.01" content="2F18F79BF565E0B32C34AC03430271DE">
@@ -1191,7 +1223,7 @@ img{-webkit-user-drag:none;user-drag:none}
       <div class="wave-box">
         <div class="pulse-head"><span><span class="live-dot"></span>Live mood wave</span><span class="bpm"><b id="bpmNum">92</b><small>beats / min</small></span></div>
         <canvas id="graph" aria-label="Live mood wave — tap to change the wave style" role="button" tabindex="0" title="Tap the wave to change its style"></canvas>
-        <p class="graph-hint" id="graphHint">The wave keeps changing on its own — tap it to change style, press play and it dances with the real music</p>
+        <p class="graph-hint" id="graphHint">Press play — the wave dances with the real music. Tap it to change style.</p>
       </div>
       <div class="controls">
         <button class="ctl-btn" id="prevMood" aria-label="Previous mood">⏮</button>
@@ -1337,7 +1369,7 @@ img{-webkit-user-drag:none;user-drag:none}
           <button class="btn btn-send" id="gifBtn" type="button">✦ Make my animated GIF</button>
           <button class="btn btn-line" id="copyBtn" type="button">Copy message</button>
         </div>
-        <p class="send-note"><b>Yes, it really sends.</b> Tap <b>Send</b> or <b>Download</b> and we first ask <b>which size</b> you want — Story, Post, Square, Wide or 5×7 paper — and the card <b>auto-fits</b> to that size, words and picture together. Then pick WhatsApp, Messages or email; if your browser cannot share files, it downloads instead, ready to attach anywhere. <b>Want motion?</b> This card is already moving like a GIF — floating, shining, hearts rising, music bars dancing. Tap <b>Make my animated GIF</b> and the real looping .gif appears right under the card, playing, ready to share or save (320px wide; 360 square, 480 wide).</p>
+        <p class="send-note"><b>Yes, it really sends.</b> Tap <b>Send</b> or <b>Download</b> and we first ask <b>which size</b> you want — Story, Post, Square, Wide or 5×7 paper — and the card <b>auto-fits</b> to that size, words and picture together. Then pick WhatsApp, Messages or email; if your browser cannot share files, it downloads instead, ready to attach anywhere. <b>Want motion?</b> This card is already moving like a GIF — floating, shining, hearts rising, music bars dancing. Tap <b>Make my animated GIF</b> and the real looping .gif appears right under the card, playing, ready to share or save (200px wide; 240 square, 320 wide — small file, easy to send).</p>
       </div>
       <div class="preview-col">
         <div class="pv-size-row" role="group" aria-label="Preview size">
@@ -1386,19 +1418,19 @@ img{-webkit-user-drag:none;user-drag:none}
     <div class="plans">
       <div class="panel plan">
         <span class="tag">Starter</span>
-        <b class="amt">$2.99</b><span class="per">1 credit · try one card</span>
+        <b class="amt">$2.99 USD</b><span class="per">1 credit · try one card</span>
         <ul><li>1 Premium HD card</li><li>Instant license-key unlock</li><li>Send anywhere, forever yours</li></ul>
         <a class="btn btn-line" href="https://moodloopcards.gumroad.com/l/wuweeq" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-bag"/></svg>Get 1 credit</a>
       </div>
       <div class="panel plan hot">
         <span class="tag">Most loved</span>
-        <b class="amt">$14.99</b><span class="per">10 credits · $1.50 a card</span>
+        <b class="amt">$14.99 USD</b><span class="per">10 credits · $1.50 USD per credit</span>
         <ul><li>10 Premium HD or 5 Signature</li><li>Instant license-key unlock</li><li>Mix and match every mood</li></ul>
         <a class="btn btn-gold" href="https://moodloopcards.gumroad.com/l/xejcryr" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-bag"/></svg>Get 10 credits</a>
       </div>
       <div class="panel plan">
         <span class="tag">Best value</span>
-        <b class="amt">$19.99</b><span class="per">15 credits · $1.33 a card</span>
+        <b class="amt">$19.99 USD</b><span class="per">15 credits · $1.33 USD per credit</span>
         <ul><li>15 Premium HD or 7 Signature + 1</li><li>Instant license-key unlock</li><li>Cover the whole year of occasions</li></ul>
         <a class="btn btn-line" href="https://moodloopcards.gumroad.com/l/adbyw" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ic-bag"/></svg>Get 15 credits</a>
       </div>
@@ -1406,7 +1438,7 @@ img{-webkit-user-drag:none;user-drag:none}
     <div class="panel calc">
       <div>
         <h3>How many cards <span class="serif">this year?</span></h3>
-        <p>Slide to your number — we will work out the cheapest credit packs for it.</p>
+        <p>Slide to your number — we will work out the cheapest credits for it.</p>
         <input type="range" id="calcRange" min="1" max="30" value="10" aria-label="Cards per year">
         <p><b id="calcCards" style="color:var(--gold-soft)">10 cards</b> a year</p>
         <div class="calc-toggle" role="group" aria-label="Card type">
@@ -1415,8 +1447,8 @@ img{-webkit-user-drag:none;user-drag:none}
         </div>
       </div>
       <div class="calc-out">
-        <div class="big" id="calcPrice">$14.99</div>
-        <p id="calcDetail">One 10-credit pack covers it.</p>
+        <div class="big" id="calcPrice">$14.99 USD</div>
+        <p id="calcDetail">10 credits cover it.</p>
         <a class="btn btn-gold" href="https://moodloopcards.gumroad.com/l/xejcryr" target="_blank" rel="noopener" style="margin-top:14px"><svg aria-hidden="true"><use href="#ic-bag"/></svg>Get these credits</a>
       </div>
     </div>
@@ -1461,7 +1493,7 @@ img{-webkit-user-drag:none;user-drag:none}
     </div>
     <div class="rows">
       <a class="row-item" href="https://moodloopcards.github.io/" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#ff5d73"><svg aria-hidden="true"><use href="#ic-heart"/></svg></span><div class="grow"><h3>MoodLoop Cards</h3><p>The main card store — all 612 designs.</p></div><span class="go">Open store →</span></a>
-      <a class="row-item" href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#ffb020"><svg aria-hidden="true"><use href="#ic-bag"/></svg></span><div class="grow"><h3>Gumroad</h3><p>Credit packs with instant license-key unlock.</p></div><span class="go">Buy credits →</span></a>
+      <a class="row-item" href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#ffb020"><svg aria-hidden="true"><use href="#ic-bag"/></svg></span><div class="grow"><h3>Gumroad</h3><p>Credits with instant license-key unlock.</p></div><span class="go">Buy credits →</span></a>
       <a class="row-item" href="https://moodloop.myspreadshop.com/" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#19c2a6"><svg aria-hidden="true"><use href="#ic-shirt"/></svg></span><div class="grow"><h3>Spreadshop</h3><p>Tees, hoodies and gifts with MoodLoop art.</p></div><span class="go">Shop merch →</span></a>
       <a class="row-item" href="https://www.redbubble.com/people/MoodLoopCo/shop" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#7ab8ff"><svg aria-hidden="true"><use href="#ic-sticker"/></svg></span><div class="grow"><h3>Redbubble</h3><p>Stickers, prints, cases and more.</p></div><span class="go">Browse art →</span></a>
       <a class="row-item" href="https://www.zazzle.com/store/moodloopco" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#b388ff"><svg aria-hidden="true"><use href="#ic-mug"/></svg></span><div class="grow"><h3>Zazzle</h3><p>Invitations, mugs and custom gifts.</p></div><span class="go">Make it yours →</span></a>
@@ -1491,7 +1523,7 @@ img{-webkit-user-drag:none;user-drag:none}
       <span class="sec-rule"></span>
     </div>
     <details><summary>Are the 10 free cards really free?</summary><p>Yes — 10 different designs are free to send, no card details needed. Premium HD (576 designs) unlocks for 1 credit and Signature (26 designs) for 2 credits.</p></details>
-    <details><summary>How do credits work?</summary><p>Buy a credit pack on Gumroad and you get a license key instantly. Enter the key on MoodLoop Cards to unlock your cards — no waiting, no manual approval.</p></details>
+    <details><summary>How do credits work?</summary><p>Buy a credits on Gumroad and you get a license key instantly. Enter the key on MoodLoop Cards to unlock your cards — no waiting, no manual approval.</p></details>
     <details><summary>Does it work on iPhone and Android?</summary><p>Yes. Cards open in the browser on any phone, tablet or computer — nothing to install, for you or the person receiving it.</p></details>
     <details><summary>Which size will my card download in?</summary><p>Your choice — every time you download or send, we ask first: Phone/Story (1080×1920), Post (1080×1350), Square (1080×1080), Wide (1920×1080), 5×7 paper (1500×2100) or Light &amp; fast (720×900). The card auto-fits to the size you pick, picture and words together, so nothing stretches or gets cut.</p></details>
     <details><summary>Do credits expire?</summary><p>No. Buy once, use them whenever an occasion shows up — birthdays have a habit of arriving all year.</p></details>
@@ -1673,7 +1705,7 @@ var moodsEl = document.getElementById("moods");
 MOODS.forEach(function(m){
   var b=document.createElement("button");
   b.className="mood-pill"; b.textContent=m.label; b.title=m.label+" — "+(m.song||"its own tune"); b.setAttribute("aria-pressed", m===mood?"true":"false");
-  b.addEventListener("click",function(){ setMood(m); });
+  b.addEventListener("click",function(){ setMood(m); if(!playing) setPlaying(true); });
   m.btn=b; moodsEl.appendChild(b);
 });
 function setMood(m){
@@ -1694,7 +1726,7 @@ function setMood(m){
   if(ns) ns.innerHTML="Now showing <b>"+m.label+"</b> · ♪ "+(m.song||"")+" — tap the CD for the next mood";
   if(playing) document.getElementById("nowSub").textContent="♪ "+(m.song||m.title)+" — playing, tap a mood and the song changes";
   var pb=document.getElementById("previewBadge");
-  if(pb) pb.textContent=m.label;
+  if(pb) pb.textContent=(typeof selectedCard!=="undefined"&&selectedCard)?selectedCard.name:m.label;
   document.querySelectorAll(".road-word").forEach(function(b){
     b.classList.toggle("active", b.getAttribute("data-road-key")===m.id);
   });
@@ -1726,6 +1758,7 @@ var freqData=null, waveData=null, beatLevel=0, peakHold=[];
 var waveMode=0, animPhase=0, lastWaveMode=-1;
 var WAVE_NAMES=["dancing bars","flowing ribbon","big glowing wave","mirror wave"];
 function simLevel(i,n){
+  if(!playing) return .04;
   var p=i/n;
   var v=.44+.30*Math.sin(t*2.1+p*9)+.22*Math.sin(t*3.7-p*15)+.15*Math.sin(t*6.3+p*27);
   return Math.max(.05,Math.min(1,v))*(0.55+mood.amp*.55);
@@ -1747,7 +1780,7 @@ function draw(){
     var gh=document.getElementById("graphHint");
     if(gh) gh.textContent=live
       ? "♪ Live "+WAVE_NAMES[waveMode]+" — this is the real music · tap the wave to change style"
-      : "Wave: "+WAVE_NAMES[waveMode]+" — changes on its own, tap it to change now, press play for the real music";
+      : "Wave: "+WAVE_NAMES[waveMode]+" — press play and it dances with the real music";
   }
   ctx.beginPath(); ctx.moveTo(0,H/2); ctx.lineTo(W,H/2);
   ctx.strokeStyle="rgba(242,236,221,.14)"; ctx.lineWidth=1; ctx.stroke();
@@ -2176,6 +2209,7 @@ document.getElementById("barPlay").addEventListener("click",function(){ setPlayi
 function stepMood(dir){
   var i=MOODS.indexOf(mood);
   setMood(MOODS[(i+dir+MOODS.length)%MOODS.length]);
+  if(!playing) setPlaying(true);
   toast(mood.title);
 }
 document.getElementById("prevMood").addEventListener("click",function(){ stepMood(-1); });
@@ -2198,28 +2232,64 @@ var CARDS=[
  {name:"Get Well Soon",      mood:"getwell",   tier:"signature", credits:2, img:IMG.i7,   line:"A hug that travels by phone",     shape:"classic",  size:"Classic portrait"}
 ];
 
-/* real catalog: demo 8 first (same cards), expanded to 612 total
-   10 free / 576 Premium HD / 26 Signature, demo shapes + artwork */
+/* real catalog: demo 8 first (same cards), expanded to 612 UNIQUE designs
+   10 free / 576 Premium HD / 26 Signature. Every generated design gets its
+   own name, line, shape, colour grade, crop, pattern and frame — no two
+   designs share a design key, and free/Signature never duplicate each
+   other (fresh-v15 dedupe; count is the real unique count). */
+function variantStyle(c){
+  if(!c||c.variant==null) return "";
+  return "filter:hue-rotate("+c.hue+"deg) saturate("+c.sat+") brightness("+c.bri+");"
+    +"object-position:"+c.cropX+"% "+c.cropY+"%;transform:scale("+c.zoom+")";
+}
+function applyVariant(img,c){ if(img) img.style.cssText=variantStyle(c); }
 (function(){
   var shapes=[["tall","Tall card"],["classic","Classic portrait"],["square","Square card"],["portrait","Portrait card"],["wide","Wide celebration card"],["slim","Slim card"]];
-  var styles=["Golden Hour","Paper Garden","Midnight","Confetti","Sunrise","Velvet","Handmade","Starlight","Blossom","Aurora","Candlelight","Meadow","Seaside","Festival","Cozy","Dreamy","Vintage","Modern","Watercolor","Collage"];
-  var lines={love:"For the one who makes days glow",birthday:"Cake, confetti, zero small talk",sorry:"A gentle way back in",thanks:"Gratitude with a golden edge",congrats:"For wins worth shouting about",morning:"Sunrise in an envelope",night:"Stars, moon, sweet dreams",getwell:"A hug that travels by phone"};
-  function add(tier,credits,count,start){
+  var styles=["Golden Hour","Paper Garden","Midnight","Confetti","Sunrise","Velvet","Handmade","Starlight","Blossom","Aurora","Candlelight","Meadow","Seaside","Festival","Cozy","Dreamy","Vintage","Modern","Watercolor","Collage","Ribbon","Lantern","Meadowlight","Keepsake"];
+  var motifs=["Cat","Raccoon","Frog","Reading Nook","Sparkler","Reindeer","Elf","Moon","Sun","Heart","Cake","Bouquet","Rainbow","Tea Cup","Window","Garden","Pond","Letter","Balloon","Star","Cloud","Picnic","Workshop","Sleigh"];
+  var palettes=["Rose","Gold","Teal","Violet","Peach","Mint","Coral","Lavender","Honey","Sky","Berry","Cream","Amber","Jade","Blush","Indigo"];
+  var lines={love:["For the one who makes days glow","Love, in your own words","A little heart, sent your way","For your favorite person"],
+    birthday:["Cake, confetti, zero small talk","Another year, another reason to smile","Birthday wishes, handmade style","For a day worth celebrating"],
+    sorry:["A gentle way back in","Sorry, said softly","For making things right","A hug in card form"],
+    thanks:["Gratitude with a golden edge","Thank you, from the heart","For everything you do","Thanks that feels handmade"],
+    congrats:["For wins worth shouting about","You did it — celebrate loud","A big win, a bright card","Proud of you, always"],
+    morning:["Sunrise in an envelope","Good morning, gently","A bright start for someone","Morning light, sent with love"],
+    night:["Stars, moon, sweet dreams","Goodnight, dreamy and calm","Sleep well, loved one","A lullaby in a card"],
+    getwell:["A hug that travels by phone","Get well, gently","Brighter days are coming","Rest up — we are thinking of you"]};
+  var usedNames={}, usedKeys={};
+  CARDS.forEach(function(c,i){ c.id="demo-"+i; c.variant=null; c.designKey="demo-"+i; usedNames[c.name]=1;
+    usedKeys[c.mood+"|demo"+i]=1; });
+  var seq=0;
+  function add(tier,credits,count){
     for(var i=0;i<count;i++){
-      var m=MOODS[(start+i)%MOODS.length], sh=shapes[(start+i)%shapes.length];
-      CARDS.push({id:tier+"-"+(start+i),name:m.label+" · "+styles[(start+i)%styles.length]+" "+(Math.floor((start+i)/styles.length)+1),
-        mood:m.id,tier:tier,credits:credits,img:m.img,line:lines[m.id]||"",shape:sh[0],size:sh[1]});
+      var n=seq++;
+      var m=MOODS[n%MOODS.length], sh=shapes[(n*5+((n/8)|0))%shapes.length];
+      var style=styles[n%styles.length], motif=motifs[((n/24)|0)%motifs.length],
+          pal=palettes[((n/7)|0)%palettes.length];
+      var name=m.label+" "+motif+" · "+style+" "+pal;
+      var guard=0;
+      while(usedNames[name]){ guard++; name=m.label+" "+motif+" · "+style+" "+pal+" "+(guard+1); }
+      usedNames[name]=1;
+      var hue=((n*37)%121)-60, cropX=18+(n*29)%65, cropY=15+(n*41)%70;
+      var key=m.id+"|"+hue+"|"+cropX+"|"+cropY+"|"+sh[0]+"|"+(n%6);
+      var card={id:tier+"-"+n,name:name,mood:m.id,tier:tier,credits:credits,img:m.img,
+        line:lines[m.id][((n/8)|0)%lines[m.id].length],shape:sh[0],size:sh[1],
+        variant:n,hue:hue,sat:(0.92+(n%9)*0.045).toFixed(2),bri:(0.94+(n%7)*0.02).toFixed(2),
+        cropX:cropX,cropY:cropY,zoom:(1.04+(n%8)*0.035).toFixed(2),pattern:n%6,designKey:key};
+      if(usedKeys[key]){ card.hue+=3; card.designKey=key+"b"; }
+      usedKeys[card.designKey]=1;
+      CARDS.push(card);
     }
   }
-  CARDS.forEach(function(c,i){c.id="demo-"+i});
-  add("free",0,7,0); add("signature",2,24,3); add("premium",1,573,7);
+  add("free",0,7); add("signature",2,24); add("premium",1,573);
+  window.__mlDesignCount=CARDS.length;
 })();
 var selectedCard=null;
 function setSelectedCard(c){ if(!c) return;
   var prevId=selectedCard?selectedCard.id:null;
   selectedCard=c; window.__mlSelectedCard=c;
   var pi=document.getElementById("previewImg");
-  if(pi&&c.img){ pi.src=c.img; pi.alt=c.name+" greeting card artwork"; }
+  if(pi&&c.img){ pi.src=c.img; pi.alt=c.name+" greeting card artwork"; applyVariant(pi,c); }
   var pb=document.getElementById("previewBadge"); if(pb) pb.textContent=c.name;
   /* a GIF made for the previous card must not stay saveable as this one */
   if(prevId&&prevId!==c.id&&window.__mlClearGif) window.__mlClearGif();
@@ -2272,7 +2342,7 @@ function renderCards(filter){
     var cm=MOODS.filter(function(x){return x.id===c.mood})[0];
     if(cm){ el.style.setProperty("--c1",cm.c1); el.style.setProperty("--c2",cm.c2); }
     el.style.animationDelay=(idx*60)+"ms";
-    el.innerHTML='<div class="art" title="Quick view"><img src="'+c.img+'" alt="'+c.name+' greeting card artwork" loading="lazy"><button type="button" class="fav-btn'+(favs.indexOf(c)>-1?" on":"")+'" aria-label="'+(favs.indexOf(c)>-1?"Remove ":"Save ")+c.name+' as favourite" aria-pressed="'+(favs.indexOf(c)>-1)+'">♥</button></div>'
+    el.innerHTML='<div class="art" title="Quick view"><img style="'+variantStyle(c)+'" src="'+c.img+'" alt="'+c.name+' greeting card artwork" loading="lazy"><button type="button" class="fav-btn'+(favs.indexOf(c)>-1?" on":"")+'" aria-label="'+(favs.indexOf(c)>-1?"Remove ":"Save ")+c.name+' as favourite" aria-pressed="'+(favs.indexOf(c)>-1)+'">♥</button></div>'
       +'<div class="body"><span class="tier '+c.tier+'">'+tierLabel(c)+'</span><h3>'+c.name+'</h3><p class="for">'+c.line+'</p><p class="size-tag">'+(c.size||"")+'</p>'
       +'<div class="row"><span class="price">'+(c.credits===0?"Free":c.credits+(c.credits===1?" credit":" credits"))
       +'<small>'+(c.credits===0?"send it now":"instant unlock")+'</small></span>'
@@ -2340,7 +2410,7 @@ function paintEntry(idx){
   var empty=!entry.msg.trim();
   pill.className="status-pill"+(entry.verified?" ok":"");
   pill.textContent=entry.verified?"✓ Verified — ready to send"
-    :empty?"○ Message missing — write one first"
+    :empty?"○ Message missing — write this card’s message first"
     :"○ Not verified yet — preview it once";
   var vb=item.querySelector(".di-verify");
   vb.className="di-verify"+(entry.verified?" done":"");
@@ -2397,7 +2467,7 @@ function syncCart(){
     cart.forEach(function(entry,idx){
       var c=entry.card, locked=messageMode==="same";
       var d=document.createElement("div"); d.className="drawer-item"; d.setAttribute("data-idx",idx);
-      d.innerHTML='<div class="di-head"><img src="'+c.img+'" alt="">'
+      d.innerHTML='<div class="di-head"><span class="di-thumb" data-card-name="'+c.name+'"><img style="'+variantStyle(c)+'" src="'+c.img+'" alt=""></span>'
         +'<span class="di-name">'+c.name+'<small>'+tierLabel(c)+' · '+(c.credits===0?"Free":c.credits+" credit"+(c.credits>1?"s":""))+'</small></span>'
         +'<button type="button" class="di-remove" aria-label="Remove '+c.name+'">Remove</button></div>'
         +'<span class="status-pill"></span>'
@@ -2405,7 +2475,7 @@ function syncCart(){
         +'<div class="field-row"><div><label class="field-lbl">For</label><input class="cart-field di-to" maxlength="30" placeholder="Who is it for?"'+(locked?" disabled":"")+'></div>'
         +'<div><label class="field-lbl">From</label><input class="cart-field di-from" maxlength="30" placeholder="Your name"'+(locked?" disabled":"")+'></div></div>'
         +'<label class="field-lbl">Message on this card</label>'
-        +'<textarea class="cart-field di-msg" maxlength="140" placeholder="Write this card’s message…"'+(locked?" disabled":"")+'></textarea>'
+        +'<textarea class="cart-field di-msg" maxlength="140" placeholder="Write this card’s own message…"'+(locked?" disabled":"")+'></textarea>'
         +'<div class="di-count"><span>0</span> / 140'+(locked?" · same for all — edit it at the top":"")+'</div></div>'
         +'<div class="di-actions"><button type="button" class="di-verify">Preview &amp; verify</button>'
         +'<button type="button" class="di-send">Send</button>'
@@ -2445,10 +2515,10 @@ function syncCart(){
   var reco=document.getElementById("drawerReco");
   if(!cart.length) reco.innerHTML="Tip: the <b>10 free designs</b> need no credits at all.";
   else if(total===0) reco.innerHTML="All free — <b>no credits needed</b>. Verify each one, then send.";
-  else if(total===1) reco.innerHTML="Best fit: <b>Starter — $2.99</b> for 1 credit.";
-  else if(total<=10) reco.innerHTML="Best fit: <b>Most loved — $14.99</b> for 10 credits"+(total<10?", with "+(10-total)+" left for later.":".");
-  else if(total<=15) reco.innerHTML="Best fit: <b>Best value — $19.99</b> for 15 credits"+(total<15?", with "+(15-total)+" left for later.":".");
-  else reco.innerHTML="That is a lot of love — combine <b>15 + 10 credit packs</b> for the best rate.";
+  else if(total===1) reco.innerHTML="Best fit: <b>Starter — $2.99 USD</b> for 1 credit.";
+  else if(total<=10) reco.innerHTML="Best fit: <b>Most loved — $14.99 USD</b> for 10 credits"+(total<10?", with "+(10-total)+" left for later.":".");
+  else if(total<=15) reco.innerHTML="Best fit: <b>Best value — $19.99 USD</b> for 15 credits"+(total<15?", with "+(15-total)+" left for later.":".");
+  else reco.innerHTML="That is a lot of love — combine <b>15 + 10 creditss</b> for the best rate.";
   var haveCr2=(typeof mlCredits!=="undefined")?mlCredits:0;
   if(total>haveCr2) reco.innerHTML+=" <b>Locked:</b> you have "+haveCr2+
     (haveCr2===1?" credit":" credits")+" — download opens only after payment/license.";
@@ -2510,7 +2580,7 @@ function openVerify(idx){
     focusEntryField(verifyIdx);
     return;
   }
-  document.getElementById("vmImg").src=entry.card.img;
+  document.getElementById("vmImg").src=entry.card.img; applyVariant(document.getElementById("vmImg"),entry.card);
   document.getElementById("vmImg").alt=entry.card.name+" greeting card artwork";
   document.getElementById("vmTo").textContent=entry.to.trim()?("For "+entry.to.trim()):"";
   var vm=document.getElementById("vmMsg");
@@ -2565,7 +2635,7 @@ function entryFileName(entry,sizeKey){
 }
 function downloadEntry(entry,done,sizeKey){ if(!mlGuard(entry.card)) return;
   if(!sizeKey){
-    askSize({src:entry.card.img,msg:entry.msg,from:entry.from,to:entry.to.trim(),
+    askSize({card:entry.card,src:entry.card.img,msg:entry.msg,from:entry.from,to:entry.to.trim(),
       style:entry.style,verb:"Download",
       sub:"Which size for "+entry.card.name+"? The card auto-fits to it — picture and words together.",
       onConfirm:function(key){ downloadEntry(entry,done,key); }});
@@ -2581,11 +2651,11 @@ function downloadEntry(entry,done,sizeKey){ if(!mlGuard(entry.card)) return;
     a.href=URL.createObjectURL(blob); a.download=entryFileName(entry,sizeKey); a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
     if(done) done();
-  },sizeKey);
+  },sizeKey,typeof entry!=="undefined"?entry.card:(typeof snap!=="undefined"?snap.card:null));
 }
 function sendEntry(entry){ if(!mlGuard(entry.card)) return;
   if(!entry.verified){ toast("Verify "+entry.card.name+" first — one quick preview"); return; }
-  askSize({src:entry.card.img,msg:entry.msg,from:entry.from,to:entry.to.trim(),
+  askSize({card:entry.card,src:entry.card.img,msg:entry.msg,from:entry.from,to:entry.to.trim(),
     style:entry.style,verb:"Send this size",
     sub:"Which size should we send "+entry.card.name+" in? The card auto-fits to it first.",
     onConfirm:function(sizeKey){
@@ -2610,13 +2680,13 @@ function sendEntry(entry){ if(!mlGuard(entry.card)) return;
           var a3=document.createElement("a");a3.href=URL.createObjectURL(blob);a3.download=entryFileName(entry,sizeKey);a3.click();
           toast(entry.card.name+" downloaded in "+sizeLabel(sizeKey)+" — attach it in WhatsApp, Messages or email");
         }
-      },sizeKey);
+      },sizeKey,typeof entry!=="undefined"?entry.card:(typeof snap!=="undefined"?snap.card:null));
     }});
 }
 document.getElementById("downloadAllBtn").addEventListener("click",function(){
   if(!cart.length) return;
   var first=cart[0];
-  askSize({src:first.card.img,msg:first.msg,from:first.from,to:first.to.trim(),
+  askSize({card:first.card,src:first.card.img,msg:first.msg,from:first.from,to:first.to.trim(),
     style:first.style,verb:"Download all "+cart.length,
     sub:"One size for all "+cart.length+" verified cards — every card auto-fits to it. Preview shows the first card.",
     onConfirm:function(sizeKey){
@@ -2624,7 +2694,7 @@ document.getElementById("downloadAllBtn").addEventListener("click",function(){
       toast("Downloading "+queue.length+" verified cards in "+sizeLabel(sizeKey)+"…");
       (function next(){
         if(!queue.length){ toast(done+" verified cards downloaded in "+sizeLabel(sizeKey)+" ✓"); return; }
-        downloadEntry(queue.shift(),function(){ done++; setTimeout(next,650); },sizeKey);
+        downloadEntry(queue.shift(),function(){ done++; setTimeout(next,650); },sizeKey,typeof entry!=="undefined"?entry.card:(typeof snap!=="undefined"?snap.card:null));
       })();
     }});
 });
@@ -2689,7 +2759,7 @@ var CARD_SIZES={
 var SIZE_ORDER=["story","post","square","wide","print","light"];
 function sizeOf(key){ return CARD_SIZES[key]||CARD_SIZES.post; }
 function sizeLabel(key){ var s=sizeOf(key); return s.label+" ("+s.w+" × "+s.h+")"; }
-function buildCardCanvas(snapSrc,snapMsg,snapFrom,snapTo,snapStyle,sizeKey,scale,cb){
+function buildCardCanvas(snapSrc,snapMsg,snapFrom,snapTo,snapStyle,sizeKey,scale,cb,snapCard){
   var img=new Image();
   img.onload=function(){
     /* AUTO-FIT: artwork + paper panel + words re-layout for the chosen size.
@@ -2707,7 +2777,11 @@ function buildCardCanvas(snapSrc,snapMsg,snapFrom,snapTo,snapStyle,sizeKey,scale
     cx.fillStyle=paper; cx.fillRect(paperX,paperY,paperW,paperH);
     var iscale=Math.max(artW/img.width,artH/img.height);
     cx.save(); cx.beginPath(); cx.rect(0,0,artW,artH); cx.clip();
-    cx.drawImage(img,(artW-img.width*iscale)/2,(artH-img.height*iscale)/2,img.width*iscale,img.height*iscale);
+    if(snapCard&&snapCard.variant!=null){ try{cx.filter="hue-rotate("+snapCard.hue+"deg) saturate("+snapCard.sat+") brightness("+snapCard.bri+")";}catch(e){} }
+    var zoomF=(snapCard&&snapCard.zoom)?+snapCard.zoom:1;
+    var offX=snapCard?((snapCard.cropX-50)/100)*artW*.18:0, offY=snapCard?((snapCard.cropY-50)/100)*artH*.18:0;
+    cx.drawImage(img,(artW-img.width*iscale*zoomF)/2+offX,(artH-img.height*iscale*zoomF)/2+offY,img.width*iscale*zoomF,img.height*iscale*zoomF);
+    try{cx.filter="none";}catch(e){}
     cx.restore();
     cx.fillStyle="rgba(201,154,58,.92)";
     if(wide) cx.fillRect(artW-Math.max(2,3*u),0,Math.max(3,5*u),H);
@@ -2773,11 +2847,11 @@ function buildCardCanvas(snapSrc,snapMsg,snapFrom,snapTo,snapStyle,sizeKey,scale
   img.onerror=function(){ cb(null); };
   img.src=snapSrc;
 }
-function buildCardBlobFor(snapSrc,snapMsg,snapFrom,snapTo,snapStyle,cb,sizeKey){
+function buildCardBlobFor(snapSrc,snapMsg,snapFrom,snapTo,snapStyle,cb,sizeKey,snapCard){
   buildCardCanvas(snapSrc,snapMsg,snapFrom,snapTo,snapStyle,sizeKey||"post",1,function(cv){
     if(!cv){ cb(null); return; }
     cv.toBlob(function(blob){ cb(blob); },"image/png");
-  });
+  },snapCard);
 }
 function queueCardBlob(){
   cardBlob=null; blobSeq++;
@@ -2830,7 +2904,7 @@ function renderSizePreview(){
       document.getElementById("sizePreviewImg").src=cv.toDataURL("image/png");
       document.getElementById("sizePreviewCap").textContent=
         s.label+" · "+s.w+" × "+s.h+" px — auto-fitted preview";
-    });
+    },pendingSize.card);
 }
 function askSize(opts){
   pendingSize=opts;
@@ -2857,18 +2931,18 @@ sizeScrim.addEventListener("click",function(e){ if(e.target===sizeScrim) closeSi
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeSizePicker(); });
 document.getElementById("downloadBtn").addEventListener("click",function(){
   var snap=cardSnapshot();
-  askSize({src:snap.src,msg:snap.msg,from:snap.from,to:snap.to,style:snap.style,verb:"Download",
+  askSize({card:snap.card,src:snap.src,msg:snap.msg,from:snap.from,to:snap.to,style:snap.style,verb:"Download",
     onConfirm:function(sizeKey){
       buildCardBlobFor(snap.src,snap.msg,snap.from,snap.to,snap.style,function(blob){
           if(!blob){ toast("Could not build the card image"); return; }
           downloadBlob(blob,sizeKey,snap.card);
           toast("Card downloaded in "+sizeLabel(sizeKey)+" — auto-fitted, send it anywhere");
-        },sizeKey);
+        },sizeKey,typeof entry!=="undefined"?entry.card:(typeof snap!=="undefined"?snap.card:null));
     }});
 });
 function shareCard(){
   var snap=cardSnapshot();
-  askSize({src:snap.src,msg:snap.msg,from:snap.from,to:snap.to,style:snap.style,verb:"Send this size",
+  askSize({card:snap.card,src:snap.src,msg:snap.msg,from:snap.from,to:snap.to,style:snap.style,verb:"Send this size",
     sub:"Which size should we send? The card auto-fits to it, then you pick WhatsApp, Messages or email.",
     onConfirm:function(sizeKey){
       buildCardBlobFor(snap.src,snap.msg,snap.from,snap.to,snap.style,function(blob){
@@ -2888,7 +2962,7 @@ function shareCard(){
             downloadBlob(blob,sizeKey,snap.card);
             toast("Card downloaded in "+sizeLabel(sizeKey)+" — attach it in WhatsApp, Messages or email");
           }
-        },sizeKey);
+        },sizeKey,typeof entry!=="undefined"?entry.card:(typeof snap!=="undefined"?snap.card:null));
     }});
 }
 document.getElementById("sendBtn").addEventListener("click",shareCard);
@@ -2961,7 +3035,7 @@ function toast(text){
 var modalScrim=document.getElementById("modalScrim"), quickCard=null;
 function openQuick(c){
   quickCard=c; setSelectedCard(c);
-  document.getElementById("mImg").src=c.img;
+  document.getElementById("mImg").src=c.img; applyVariant(document.getElementById("mImg"),c);
   document.getElementById("mImg").alt=c.name+" greeting card artwork";
   document.getElementById("mTier").textContent=tierLabel(c);
   document.getElementById("mTier").style.color=c.tier==="free"?"#3ecfae":"var(--gold)";
@@ -3051,7 +3125,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
 /* ---- credit calculator ---- */
 (function(){
   var range=document.getElementById("calcRange"), creditsPer=1;
-  var packs=[{c:15,p:19.99,name:"15-credit"},{c:10,p:14.99,name:"10-credit"},{c:1,p:2.99,name:"1-credit"}];
+  var credits=[{c:15,p:19.99,name:"15-credit"},{c:10,p:14.99,name:"10-credit"},{c:1,p:2.99,name:"1-credit"}];
   function calc(){
     var cards=parseInt(range.value,10), need=cards*creditsPer, best=null;
     for(var a=0;a<=3;a++)for(var b=0;b<=3;b++)for(var d=0;d<=16;d++){
@@ -3061,15 +3135,15 @@ document.getElementById("mWrite").addEventListener("click",function(){
         best={a:a,b:b,d:d,credits:credits,cost:cost};
     }
     var parts=[];
-    if(best.a)parts.push(best.a+" × 15-credit pack"+(best.a>1?"s":""));
-    if(best.b)parts.push(best.b+" × 10-credit pack"+(best.b>1?"s":""));
-    if(best.d)parts.push(best.d+" × 1-credit pack"+(best.d>1?"s":""));
+    if(best.a)parts.push(best.a+" × 15 credits");
+    if(best.b)parts.push(best.b+" × 10 credits");
+    if(best.d)parts.push(best.d+" × 1 credit");
     document.getElementById("calcCards").textContent=cards+(cards===1?" card":" cards")+(creditsPer===2?" · Signature":" · Premium HD");
-    document.getElementById("calcPrice").textContent="$"+best.cost.toFixed(2);
+    document.getElementById("calcPrice").textContent="$"+best.cost.toFixed(2)+" USD";
     document.getElementById("calcDetail").textContent=
       parts.join(" + ")+" = "+best.credits+" credits"+
       (best.credits>need?", "+(best.credits-need)+" spare for later.":".")+
-      " That is $"+(best.cost/cards).toFixed(2)+" a card.";
+      " That is $"+(best.cost/cards).toFixed(2)+" USD a card.";
   }
   document.querySelectorAll("[data-credits-per]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -3304,7 +3378,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
     if(!found) return;
     found={card:found,to:who.to,msg:f.msg(who.call)}; setSelectedCard(found.card);
     hint.hidden=true; box.hidden=false;
-    document.getElementById("frImg").src=found.card.img;
+    document.getElementById("frImg").src=found.card.img; applyVariant(document.getElementById("frImg"),found.card);
     document.getElementById("frImg").alt=found.card.name+" greeting card artwork";
     document.getElementById("frTag").textContent="For "+who.to+" · "+tierLabel(found.card)
       +" · "+(found.card.credits===0?"Free":found.card.credits+(found.card.credits===1?" credit":" credits"));
@@ -3642,7 +3716,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
             }
             })();
           }catch(err){ done(false); }
-        });
+        },snap.card);
     },60);
   });
 })();
@@ -3680,12 +3754,12 @@ var mlWmStyle=document.createElement("style");
 mlWmStyle.textContent=
  ".ml-locked-art{position:relative}"+
  ".ml-locked-art{overflow:hidden;position:relative}"+
- ".ml-locked-art>img{filter:blur(7px) saturate(.65) brightness(.88)!important;transform:scale(1.08)}"+
+ ".ml-locked-art>img{filter:blur(2.2px) saturate(.88) brightness(.96)!important}"+
  ".ml-wm{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;"+
  "display:flex;flex-wrap:wrap;align-content:space-around;justify-content:center;"+
- "background:repeating-linear-gradient(-18deg,rgba(12,14,21,.16) 0 34px,transparent 34px 68px)}"+
+ "background:repeating-linear-gradient(-18deg,rgba(12,14,21,.07) 0 34px,transparent 34px 68px)}"+
  ".ml-wm span{transform:rotate(-18deg);font-weight:900;letter-spacing:.14em;"+
- "font-size:21px;color:rgba(255,247,230,.95);text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.95);"+
+ "font-size:16px;color:rgba(255,247,230,.82);text-shadow:0 1px 6px rgba(0,0,0,.75);"+
  "padding:20px 14px;white-space:nowrap}";
 document.head.appendChild(mlWmStyle);
 function mlProtect(el,card){
@@ -3696,7 +3770,7 @@ function mlProtect(el,card){
   if(locked&&!wm){
     wm=document.createElement("div"); wm.className="ml-wm"; wm.setAttribute("aria-hidden","true");
     var txt="MOODLOOP PREVIEW · "+(card.tier==="signature"?"SIGNATURE":"PREMIUM HD");
-    for(var i=0;i<14;i++){ var sp=document.createElement("span"); sp.textContent=txt; wm.appendChild(sp); }
+    for(var i=0;i<8;i++){ var sp=document.createElement("span"); sp.textContent=txt; wm.appendChild(sp); }
     el.appendChild(wm);
   }else if(!locked&&wm){ wm.remove(); }
 }
@@ -3713,6 +3787,10 @@ function mlProtectAll(){
   document.querySelectorAll(".card[data-card-name] .art").forEach(function(art){
     var tile=art.closest(".card");
     var c=ML.CARDS.filter(function(x){return x.name===tile.getAttribute("data-card-name")})[0];
+    if(c) mlProtect(art,c);
+  });
+  document.querySelectorAll(".di-thumb[data-card-name]").forEach(function(art){
+    var c=ML.CARDS.filter(function(x){return x.name===art.getAttribute("data-card-name")})[0];
     if(c) mlProtect(art,c);
   });
   document.querySelectorAll("#stickerGrid .card .art").forEach(function(art){
@@ -3813,9 +3891,9 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
   },true);
 })();
 var I18N={
-en:{navDesigns:'Designs',navMaker:'Make a card',navGif:'GIF card',navStickers:'Sticker designs',navPricing:'Pricing',navCart:'Cart',navStores:'Stores',heroA:'Press play on a',heroB:'feeling',heroC:', send it anywhere.',heroSub:'Handmade-style personalized eCards with music. Pick a design, write your line, see it live, and send it in about 30 seconds. No sign-up.',stDesigns:'designs',stFree:'free',stLang:'languages',stNoSignup:'No sign-up',designsH:'Fresh designs, different styles',designsSub:'612 fresh handmade paper-collage designs. 10 are free, Premium HD is 1 credit, Signature is 2 credits.',more:'Show more designs',makerH:'Write your line, see it live',forL:'For',msgL:'Your message',fromL:'From',sizeL:'Download size (auto-fit)',download:'Download card',share:'Share / send',addCart:'Add to cart with this message',gifH:'Animated GIF card',gifSub:'A truly animated card. The free sample is free; Premium and Signature GIF cards unlock after payment.',makeGif:'Make my animated GIF',saveGif:'Save GIF',shareGif:'Share GIF',stickersH:'Digital sticker designs',stickerWarn:'Digital download only. No physical sticker will be shipped.',stickersSub:' You receive the design file to print or use digitally yourself.',pricingH:'Simple pricing',pricingSub:'Pay securely on Gumroad, paste your license key here, and your card unlocks instantly.',plan1:'Unlocks 1 Premium HD design.',plan10:'10 Premium HD, or 5 Signature, or a mix. $1.50 per credit.',plan15:'15 Premium HD, or 7 Signature + 1 Premium HD, or a mix. $1.33 per credit.',buy:'Buy on Gumroad',pricesBtn:'See Free vs Premium & packs',licenseL:'Already paid? Paste your Gumroad license key',unlock:'Unlock instantly',cartH:'Your cart',cartSub:'Give every card its own message, or use the same message for all. Then verify your cards one by one.',modeDiff:'Different message for each',modeSame:'Same message for all',sameL:'Message for every card',verify:'Verify cards one by one',downloadAll:'Download all verified cards',storesH:'MoodLoop, everywhere',faqH:'Questions',q1:'How do I send a card?',a1:'Pick a design, write your message, download or share it to any app you like.',q2:'How does payment unlock work?',a2:'Pay on Gumroad, paste the license key from your receipt here, and credits unlock instantly. Premium and Signature designs cannot be downloaded before payment.',q3:'Are sticker designs physical?',a3:'No. Digital download only. No physical sticker will be shipped.',q4:'Which languages are supported?',a4:'English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Korean, Japanese, and Russian.',footNote:'Payments are processed securely by Gumroad. Digital products only; nothing is shipped.',dlgH:'Free vs Premium & card packs',dlgFree:'download and share right away, small MoodLoop mark.',dlgPrem:'full HD, no watermark, unlocks after payment.',dlgSig:'our finest designs, unlocks after payment.',dlgNote:'A 1-credit pack cannot unlock a 2-credit Signature design. Leftover credits stay on your license.',close:'Close',unlockPay:"Unlock with payment",credit1:"1 credit",creditsN:"{n} credits",credits10:"10 credits",credits15:"15 credits",tierAll:"All 612",tierFree:"Free · 10",badgeFree:"FREE",noMatch:"No designs match. Try another search.",selFree:"Free design. Download right away.",selPrem:"Premium HD · 1 credit. Locked until payment/license.",selSig:"Signature · 2 credits. Locked until payment/license.",gifLocked:"Premium/Signature GIF card is locked. Pay on Gumroad and paste your license key first.",forSomeone:"For someone special",forPrefix:"For ",pvMsgDefault:"Your message appears here as you type.",gifMsgDefault:"You make every day brighter.",lockedNote:"This design is locked. Pay on Gumroad and paste your license key below — no download before payment.",downloadedNote:"Downloaded {size}. Credits left: {n}.",downloadFail:"Download failed in this browser. Try Share instead.",lockedShort:"Locked until payment/license.",savedNote:"Saved — now send the file in any app you like.",cartTotal:"Cards: {cards} · Credits needed: {need} · Your credits: {have}",cartEmpty:"Your cart is empty. Add a card from the maker above.",cartAllFree:" · All free",cartBuyPack:" · Buy a pack below to unlock.",verifiedWord:"✓ verified",remove:"Remove",addFirst:"Add a card first.",allVerified:"All {n} cards verified. You can download them now.",cardOf:"Card {i} of {n}",looksGood:"Looks good",noMsg:"(no message yet)",verifyFirst:"Verify every card one by one first.",licensePasteFirst:"Paste your Gumroad license key first.",checkingLicense:"Checking your license…",unlockedCredits:"Unlocked. You have {n} credits. Pick your card and download.",keyFail:"That key did not unlock credits. Check the key from your Gumroad receipt and try again.",licenseServerFail:"Could not reach the license server. Your card stays locked; please try again.",stickerDesign:"Digital sticker design",stickerLocked:"Premium sticker design — pay on Gumroad and paste your license key first.",dlgFreeHead:"Free (10 designs):",dlgPremHead:"Premium HD (576 designs, 1 credit):",dlgSigHead:"Signature (26 designs, 2 credits):",dlgPackLine:"1 credit $2.99 · 10 credits $14.99 · 15 credits $19.99",searchPh:"Search designs…",namePh:"Name",msgPh:"Write something from the heart…",yourNamePh:"Your name",storeCardShop:"Card Shop",storeBlog:"Blog",sizeStory:"Story",sizePost:"Post",sizeSquare:"Square",sizeWide:"Wide",sizePaper:"5×7 paper",sizeLight:"Light",moodSorry:"Sorry",moodThank:"Thank You",moodCongrats:"Congrats",moodLove:"Love",moodBirthday:"Birthday",moodMorning:"Good Morning",moodJoyful:"Joyful",moodCalm:"Calm",occNewYear:"New Year",occChristmas:"Christmas",occCozy:"Cozy",occBirthday:"Birthday",occLove:"Love",occThank:"Thank You",occSorry:"Sorry",occCongrats:"Congrats",occMorning:"Good Morning",occGoals:"Goals",langAria:"Language",playAria:"Play music",waveTitle:"Tap to change the wave",feelingsAria:"Feelings",pickAria:"Pick a feeling",gifAlt:"Your animated GIF card",madeWith:"Made with MoodLoop Cards",notEnough:"Not enough credits.",makingGif:"Making your animated GIF…",gifReady:"Your animated GIF is playing below. Save or share it."},
-es:{"navDesigns": "Diseños", "navMaker": "Crear tarjeta", "navGif": "Tarjeta GIF", "navStickers": "Pegatinas digitales", "navPricing": "Precios", "navCart": "Carrito", "navStores": "Tiendas", "heroA": "Pulsa play en un", "heroB": "sentimiento", "heroC": ", envíalo a cualquier lugar.", "heroSub": "Tarjetas personalizadas con música y estilo artesanal. Elige un diseño, escribe tu mensaje, míralo en vivo y envíalo en unos 30 segundos. Sin registro.", "stDesigns": "diseños", "stFree": "gratis", "stLang": "idiomas", "stNoSignup": "Sin registro", "designsH": "Diseños nuevos, estilos diferentes", "designsSub": "612 diseños nuevos estilo collage de papel artesanal. 10 son gratis, Premium HD cuesta 1 crédito y Signature 2 créditos.", "more": "Mostrar más diseños", "makerH": "Escribe tu mensaje y míralo en vivo", "forL": "Para", "msgL": "Tu mensaje", "fromL": "De", "sizeL": "Tamaño de descarga (ajuste automático)", "download": "Descargar tarjeta", "share": "Compartir / enviar", "addCart": "Añadir al carrito con este mensaje", "gifH": "Tarjeta GIF animada", "gifSub": "Una tarjeta realmente animada. La muestra gratis es gratuita; las GIF Premium y Signature se desbloquean tras el pago.", "makeGif": "Crear mi GIF animado", "saveGif": "Guardar GIF", "shareGif": "Compartir GIF", "stickersH": "Diseños de pegatinas digitales", "stickerWarn": "Solo descarga digital. No se enviará ninguna pegatina física.", "stickersSub": " Recibes el archivo del diseño para imprimirlo o usarlo digitalmente.", "pricingH": "Precios simples", "pricingSub": "Paga de forma segura en Gumroad, pega tu clave de licencia aquí y tu tarjeta se desbloquea al instante.", "plan1": "Desbloquea 1 diseño Premium HD.", "plan10": "10 Premium HD, o 5 Signature, o una mezcla. 1,50 $ por crédito.", "plan15": "15 Premium HD, o 7 Signature + 1 Premium HD, o una mezcla. 1,33 $ por crédito.", "buy": "Comprar en Gumroad", "pricesBtn": "Ver Gratis vs Premium y packs", "licenseL": "¿Ya pagaste? Pega tu clave de licencia de Gumroad", "unlock": "Desbloquear al instante", "cartH": "Tu carrito", "cartSub": "Da a cada tarjeta su propio mensaje o usa el mismo para todas. Luego verifica tus tarjetas una por una.", "modeDiff": "Mensaje diferente para cada una", "modeSame": "Mismo mensaje para todas", "sameL": "Mensaje para cada tarjeta", "verify": "Verificar tarjetas una por una", "downloadAll": "Descargar todas las tarjetas verificadas", "storesH": "MoodLoop, en todas partes", "faqH": "Preguntas", "q1": "¿Cómo envío una tarjeta?", "a1": "Elige un diseño, escribe tu mensaje y descárgala o compártela en la app que quieras.", "q2": "¿Cómo funciona el desbloqueo con pago?", "a2": "Paga en Gumroad, pega aquí la clave de licencia de tu recibo y los créditos se desbloquean al instante. Los diseños Premium y Signature no se pueden descargar antes del pago.", "q3": "¿Las pegatinas son físicas?", "a3": "No. Solo descarga digital. No se enviará ninguna pegatina física.", "q4": "¿Qué idiomas están disponibles?", "a4": "Inglés, español, francés, alemán, italiano, portugués, neerlandés, polaco, coreano, japonés y ruso.", "footNote": "Los pagos se procesan de forma segura con Gumroad. Solo productos digitales; no se envía nada.", "dlgH": "Gratis vs Premium y packs", "dlgFree": "descarga y comparte al instante, con una pequeña marca MoodLoop.", "dlgPrem": "HD completo, sin marca de agua, se desbloquea tras el pago.", "dlgSig": "nuestros mejores diseños, se desbloquean tras el pago.", "dlgNote": "Un pack de 1 crédito no puede desbloquear un diseño Signature de 2 créditos. Los créditos restantes quedan en tu licencia.", "close": "Cerrar",unlockPay:"Desbloquear con pago",credit1:"1 crédito",creditsN:"{n} créditos",credits10:"10 créditos",credits15:"15 créditos",tierAll:"Todos 612",tierFree:"Gratis · 10",badgeFree:"GRATIS",noMatch:"Ningún diseño coincide. Prueba otra búsqueda.",selFree:"Diseño gratis. Descárgalo ahora.",selPrem:"Premium HD · 1 crédito. Bloqueado hasta el pago/la licencia.",selSig:"Signature · 2 créditos. Bloqueado hasta el pago/la licencia.",gifLocked:"La tarjeta GIF Premium/Signature está bloqueada. Paga en Gumroad y pega primero tu clave de licencia.",forSomeone:"Para alguien especial",forPrefix:"Para ",pvMsgDefault:"Tu mensaje aparece aquí mientras escribes.",gifMsgDefault:"Haces que cada día sea más brillante.",lockedNote:"Este diseño está bloqueado. Paga en Gumroad y pega tu clave de licencia abajo: no se puede descargar antes de pagar.",downloadedNote:"Descargado {size}. Créditos restantes: {n}.",downloadFail:"La descarga falló en este navegador. Prueba Compartir.",lockedShort:"Bloqueado hasta el pago/la licencia.",savedNote:"Guardado: ahora envía el archivo en la app que quieras.",cartTotal:"Tarjetas: {cards} · Créditos necesarios: {need} · Tus créditos: {have}",cartEmpty:"Tu carrito está vacío. Añade una tarjeta desde el creador de arriba.",cartAllFree:" · Todo gratis",cartBuyPack:" · Compra un paquete abajo para desbloquear.",verifiedWord:"✓ verificado",remove:"Quitar",addFirst:"Añade primero una tarjeta.",allVerified:"Las {n} tarjetas están verificadas. Ya puedes descargarlas.",cardOf:"Tarjeta {i} de {n}",looksGood:"Se ve bien",noMsg:"(sin mensaje todavía)",verifyFirst:"Verifica primero cada tarjeta una por una.",licensePasteFirst:"Pega primero tu clave de licencia de Gumroad.",checkingLicense:"Comprobando tu licencia…",unlockedCredits:"Desbloqueado. Tienes {n} créditos. Elige tu tarjeta y descárgala.",keyFail:"Esa clave no desbloqueó créditos. Revisa la clave de tu recibo de Gumroad e inténtalo de nuevo.",licenseServerFail:"No se pudo contactar el servidor de licencias. Tu tarjeta sigue bloqueada; inténtalo de nuevo.",stickerDesign:"Diseño de pegatina digital",stickerLocked:"Diseño de pegatina Premium: paga en Gumroad y pega primero tu clave de licencia.",dlgFreeHead:"Gratis (10 diseños):",dlgPremHead:"Premium HD (576 diseños, 1 crédito):",dlgSigHead:"Signature (26 diseños, 2 créditos):",dlgPackLine:"1 crédito $2.99 · 10 créditos $14.99 · 15 créditos $19.99",searchPh:"Buscar diseños…",namePh:"Nombre",msgPh:"Escribe algo desde el corazón…",yourNamePh:"Tu nombre",storeCardShop:"Tienda de tarjetas",storeBlog:"Blog",sizeStory:"Historia",sizePost:"Publicación",sizeSquare:"Cuadrado",sizeWide:"Ancho",sizePaper:"Papel 5×7",sizeLight:"Ligero",moodSorry:"Lo siento",moodThank:"Gracias",moodCongrats:"Felicidades",moodLove:"Amor",moodBirthday:"Cumpleaños",moodMorning:"Buenos días",moodJoyful:"Alegre",moodCalm:"Calma",occNewYear:"Año Nuevo",occChristmas:"Navidad",occCozy:"Acogedor",occBirthday:"Cumpleaños",occLove:"Amor",occThank:"Gracias",occSorry:"Lo siento",occCongrats:"Felicidades",occMorning:"Buenos días",occGoals:"Metas",langAria:"Idioma",playAria:"Reproducir música",waveTitle:"Toca para cambiar la onda",feelingsAria:"Sentimientos",pickAria:"Elige un sentimiento",gifAlt:"Tu tarjeta GIF animada",madeWith:"Hecho con MoodLoop Cards",notEnough:"Créditos insuficientes.",makingGif:"Creando tu GIF animado…",gifReady:"Tu GIF animado se reproduce abajo. Guárdalo o compártelo."},
-fr:{"navDesigns": "Designs", "navMaker": "Créer une carte", "navGif": "Carte GIF", "navStickers": "Autocollants numériques", "navPricing": "Tarifs", "navCart": "Panier", "navStores": "Boutiques", "heroA": "Appuyez sur play pour une", "heroB": "émotion", "heroC": ", envoyez-la partout.", "heroSub": "Cartes personnalisées en musique, style fait main. Choisissez un design, écrivez votre message, voyez-le en direct et envoyez-le en environ 30 secondes. Sans inscription.", "stDesigns": "designs", "stFree": "gratuits", "stLang": "langues", "stNoSignup": "Sans inscription", "designsH": "Designs frais, styles différents", "designsSub": "612 designs frais en collage de papier fait main. 10 sont gratuits, Premium HD coûte 1 crédit, Signature 2 crédits.", "more": "Afficher plus de designs", "makerH": "Écrivez votre message, voyez-le en direct", "forL": "Pour", "msgL": "Votre message", "fromL": "De la part de", "sizeL": "Taille de téléchargement (ajustement automatique)", "download": "Télécharger la carte", "share": "Partager / envoyer", "addCart": "Ajouter au panier avec ce message", "gifH": "Carte GIF animée", "gifSub": "Une carte vraiment animée. L'exemple gratuit est gratuit ; les GIF Premium et Signature se débloquent après paiement.", "makeGif": "Créer mon GIF animé", "saveGif": "Enregistrer le GIF", "shareGif": "Partager le GIF", "stickersH": "Designs d'autocollants numériques", "stickerWarn": "Téléchargement numérique uniquement. Aucun autocollant physique ne sera expédié.", "stickersSub": " Vous recevez le fichier du design à imprimer ou utiliser en numérique.", "pricingH": "Tarifs simples", "pricingSub": "Payez en sécurité sur Gumroad, collez votre clé de licence ici et votre carte se débloque instantanément.", "plan1": "Débloque 1 design Premium HD.", "plan10": "10 Premium HD, ou 5 Signature, ou un mélange. 1,50 $ par crédit.", "plan15": "15 Premium HD, ou 7 Signature + 1 Premium HD, ou un mélange. 1,33 $ par crédit.", "buy": "Acheter sur Gumroad", "pricesBtn": "Voir Gratuit vs Premium et packs", "licenseL": "Déjà payé ? Collez votre clé de licence Gumroad", "unlock": "Débloquer instantanément", "cartH": "Votre panier", "cartSub": "Donnez à chaque carte son propre message, ou le même pour toutes. Puis vérifiez vos cartes une par une.", "modeDiff": "Message différent pour chacune", "modeSame": "Même message pour toutes", "sameL": "Message pour chaque carte", "verify": "Vérifier les cartes une par une", "downloadAll": "Télécharger toutes les cartes vérifiées", "storesH": "MoodLoop, partout", "faqH": "Questions", "q1": "Comment envoyer une carte ?", "a1": "Choisissez un design, écrivez votre message, téléchargez-la ou partagez-la dans l'application de votre choix.", "q2": "Comment fonctionne le déblocage après paiement ?", "a2": "Payez sur Gumroad, collez ici la clé de licence de votre reçu et les crédits se débloquent instantanément. Les designs Premium et Signature ne peuvent pas être téléchargés avant paiement.", "q3": "Les autocollants sont-ils physiques ?", "a3": "Non. Téléchargement numérique uniquement. Aucun autocollant physique ne sera expédié.", "q4": "Quelles langues sont disponibles ?", "a4": "Anglais, espagnol, français, allemand, italien, portugais, néerlandais, polonais, coréen, japonais et russe.", "footNote": "Les paiements sont traités en sécurité par Gumroad. Produits numériques uniquement ; rien n'est expédié.", "dlgH": "Gratuit vs Premium et packs", "dlgFree": "téléchargez et partagez tout de suite, petite marque MoodLoop.", "dlgPrem": "HD complet, sans filigrane, débloqué après paiement.", "dlgSig": "nos plus beaux designs, débloqués après paiement.", "dlgNote": "Un pack de 1 crédit ne peut pas débloquer un design Signature de 2 crédits. Les crédits restants restent sur votre licence.", "close": "Fermer",unlockPay:"Débloquer avec paiement",credit1:"1 crédit",creditsN:"{n} crédits",credits10:"10 crédits",credits15:"15 crédits",tierAll:"Tous 612",tierFree:"Gratuit · 10",badgeFree:"GRATUIT",noMatch:"Aucun design ne correspond. Essayez une autre recherche.",selFree:"Design gratuit. Téléchargez-le tout de suite.",selPrem:"Premium HD · 1 crédit. Bloqué jusqu’au paiement/à la licence.",selSig:"Signature · 2 crédits. Bloqué jusqu’au paiement/à la licence.",gifLocked:"La carte GIF Premium/Signature est bloquée. Payez sur Gumroad et collez d’abord votre clé de licence.",forSomeone:"Pour une personne spéciale",forPrefix:"Pour ",pvMsgDefault:"Votre message apparaît ici pendant que vous écrivez.",gifMsgDefault:"Tu rends chaque jour plus lumineux.",lockedNote:"Ce design est bloqué. Payez sur Gumroad et collez votre clé de licence ci-dessous — aucun téléchargement avant paiement.",downloadedNote:"Téléchargé {size}. Crédits restants : {n}.",downloadFail:"Le téléchargement a échoué dans ce navigateur. Essayez Partager.",lockedShort:"Bloqué jusqu’au paiement/à la licence.",savedNote:"Enregistré — envoyez maintenant le fichier dans l’application de votre choix.",cartTotal:"Cartes : {cards} · Crédits nécessaires : {need} · Vos crédits : {have}",cartEmpty:"Votre panier est vide. Ajoutez une carte depuis le créateur ci-dessus.",cartAllFree:" · Tout gratuit",cartBuyPack:" · Achetez un pack ci-dessous pour débloquer.",verifiedWord:"✓ vérifié",remove:"Retirer",addFirst:"Ajoutez d’abord une carte.",allVerified:"Les {n} cartes sont vérifiées. Vous pouvez les télécharger.",cardOf:"Carte {i} sur {n}",looksGood:"C’est parfait",noMsg:"(pas encore de message)",verifyFirst:"Vérifiez d’abord chaque carte une par une.",licensePasteFirst:"Collez d’abord votre clé de licence Gumroad.",checkingLicense:"Vérification de votre licence…",unlockedCredits:"Débloqué. Vous avez {n} crédits. Choisissez votre carte et téléchargez-la.",keyFail:"Cette clé n’a pas débloqué de crédits. Vérifiez la clé de votre reçu Gumroad et réessayez.",licenseServerFail:"Impossible de joindre le serveur de licences. Votre carte reste bloquée ; réessayez.",stickerDesign:"Design d’autocollant numérique",stickerLocked:"Design d’autocollant Premium — payez sur Gumroad et collez d’abord votre clé de licence.",dlgFreeHead:"Gratuit (10 designs) :",dlgPremHead:"Premium HD (576 designs, 1 crédit) :",dlgSigHead:"Signature (26 designs, 2 crédits) :",dlgPackLine:"1 crédit $2.99 · 10 crédits $14.99 · 15 crédits $19.99",searchPh:"Rechercher des designs…",namePh:"Nom",msgPh:"Écrivez quelque chose du cœur…",yourNamePh:"Votre nom",storeCardShop:"Boutique de cartes",storeBlog:"Blog",sizeStory:"Story",sizePost:"Publication",sizeSquare:"Carré",sizeWide:"Large",sizePaper:"Papier 5×7",sizeLight:"Léger",moodSorry:"Désolé",moodThank:"Merci",moodCongrats:"Félicitations",moodLove:"Amour",moodBirthday:"Anniversaire",moodMorning:"Bonjour",moodJoyful:"Joyeux",moodCalm:"Calme",occNewYear:"Nouvel An",occChristmas:"Noël",occCozy:"Douillet",occBirthday:"Anniversaire",occLove:"Amour",occThank:"Merci",occSorry:"Désolé",occCongrats:"Félicitations",occMorning:"Bonjour",occGoals:"Objectifs",langAria:"Langue",playAria:"Lire la musique",waveTitle:"Touchez pour changer l’onde",feelingsAria:"Sentiments",pickAria:"Choisissez un sentiment",gifAlt:"Votre carte GIF animée",madeWith:"Fait avec MoodLoop Cards",notEnough:"Crédits insuffisants.",makingGif:"Création de votre GIF animé…",gifReady:"Votre GIF animé joue ci-dessous. Enregistrez-le ou partagez-le."},
+en:{navDesigns:'Designs',navMaker:'Make a card',navGif:'GIF card',navStickers:'Sticker designs',navPricing:'Pricing',navCart:'Cart',navStores:'Stores',heroA:'Press play on a',heroB:'feeling',heroC:', send it anywhere.',heroSub:'Handmade-style personalized eCards with music. Pick a design, write your line, see it live, and send it in about 30 seconds. No sign-up.',stDesigns:'designs',stFree:'free',stLang:'languages',stNoSignup:'No sign-up',designsH:'Fresh designs, different styles',designsSub:'612 fresh handmade paper-collage designs. 10 are free, Premium HD is 1 credit, Signature is 2 credits.',more:'Show more designs',makerH:'Write your line, see it live',forL:'For',msgL:'Your message',fromL:'From',sizeL:'Download size (auto-fit)',download:'Download card',share:'Share / send',addCart:'Add to cart with this message',gifH:'Animated GIF card',gifSub:'A truly animated card. The free sample is free; Premium and Signature GIF cards unlock after payment.',makeGif:'Make my animated GIF',saveGif:'Save GIF',shareGif:'Share GIF',stickersH:'Digital sticker designs',stickerWarn:'Digital download only. No physical sticker will be shipped.',stickersSub:' You receive the design file to print or use digitally yourself.',pricingH:'Simple pricing',pricingSub:'Pay securely on Gumroad, paste your license key here, and your card unlocks instantly.',plan1:'Unlocks 1 Premium HD design.',plan10:'10 Premium HD, or 5 Signature, or a mix. $1.50 per credit.',plan15:'15 Premium HD, or 7 Signature + 1 Premium HD, or a mix. $1.33 per credit.',buy:'Buy on Gumroad',pricesBtn:'See Free vs Premium & credits',licenseL:'Already paid? Paste your Gumroad license key',unlock:'Unlock instantly',cartH:'Your cart',cartSub:'Give every card its own message, or use the same message for all. Then verify your cards one by one.',modeDiff:'Different message for each',modeSame:'Same message for all',sameL:'Message for every card',verify:'Verify cards one by one',downloadAll:'Download all verified cards',storesH:'MoodLoop, everywhere',faqH:'Questions',q1:'How do I send a card?',a1:'Pick a design, write your message, download or share it to any app you like.',q2:'How does payment unlock work?',a2:'Pay on Gumroad, paste the license key from your receipt here, and credits unlock instantly. Premium and Signature designs cannot be downloaded before payment.',q3:'Are sticker designs physical?',a3:'No. Digital download only. No physical sticker will be shipped.',q4:'Which languages are supported?',a4:'English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Korean, Japanese, and Russian.',footNote:'Payments are processed securely by Gumroad. Digital products only; nothing is shipped.',dlgH:'Free vs Premium & credits',dlgFree:'download and share right away, small MoodLoop mark.',dlgPrem:'full HD, no watermark, unlocks after payment.',dlgSig:'our finest designs, unlocks after payment.',dlgNote:'A 1-credits cannot unlock a 2-credit Signature design. Leftover credits stay on your license.',close:'Close',unlockPay:"Unlock with payment",credit1:"1 credit",creditsN:"{n} credits",credits10:"10 credits",credits15:"15 credits",tierAll:"All 612",tierFree:"Free · 10",badgeFree:"FREE",noMatch:"No designs match. Try another search.",selFree:"Free design. Download right away.",selPrem:"Premium HD · 1 credit. Locked until payment/license.",selSig:"Signature · 2 credits. Locked until payment/license.",gifLocked:"Premium/Signature GIF card is locked. Pay on Gumroad and paste your license key first.",forSomeone:"For someone special",forPrefix:"For ",pvMsgDefault:"Your message appears here as you type.",gifMsgDefault:"You make every day brighter.",lockedNote:"This design is locked. Pay on Gumroad and paste your license key below — no download before payment.",downloadedNote:"Downloaded {size}. Credits left: {n}.",downloadFail:"Download failed in this browser. Try Share instead.",lockedShort:"Locked until payment/license.",savedNote:"Saved — now send the file in any app you like.",cartTotal:"Cards: {cards} · Credits needed: {need} · Your credits: {have}",cartEmpty:"Your cart is empty. Add a card from the maker above.",cartAllFree:" · All free",cartBuyPack:" · Buy credits below to unlock.",verifiedWord:"✓ verified",remove:"Remove",addFirst:"Add a card first.",allVerified:"All {n} cards verified. You can download them now.",cardOf:"Card {i} of {n}",looksGood:"Looks good",noMsg:"(no message yet)",verifyFirst:"Verify every card one by one first.",licensePasteFirst:"Paste your Gumroad license key first.",checkingLicense:"Checking your license…",unlockedCredits:"Unlocked. You have {n} credits. Pick your card and download.",keyFail:"That key did not unlock credits. Check the key from your Gumroad receipt and try again.",licenseServerFail:"Could not reach the license server. Your card stays locked; please try again.",stickerDesign:"Digital sticker design",stickerLocked:"Premium sticker design — pay on Gumroad and paste your license key first.",dlgFreeHead:"Free (10 designs):",dlgPremHead:"Premium HD (576 designs, 1 credit):",dlgSigHead:"Signature (26 designs, 2 credits):",dlgPackLine:"1 credit $2.99 · 10 credits $14.99 · 15 credits $19.99",searchPh:"Search designs…",namePh:"Name",msgPh:"Write something from the heart…",yourNamePh:"Your name",storeCardShop:"Card Shop",storeBlog:"Blog",sizeStory:"Story",sizePost:"Post",sizeSquare:"Square",sizeWide:"Wide",sizePaper:"5×7 paper",sizeLight:"Light",moodSorry:"Sorry",moodThank:"Thank You",moodCongrats:"Congrats",moodLove:"Love",moodBirthday:"Birthday",moodMorning:"Good Morning",moodJoyful:"Joyful",moodCalm:"Calm",occNewYear:"New Year",occChristmas:"Christmas",occCozy:"Cozy",occBirthday:"Birthday",occLove:"Love",occThank:"Thank You",occSorry:"Sorry",occCongrats:"Congrats",occMorning:"Good Morning",occGoals:"Goals",langAria:"Language",playAria:"Play music",waveTitle:"Tap to change the wave",feelingsAria:"Feelings",pickAria:"Pick a feeling",gifAlt:"Your animated GIF card",madeWith:"Made with MoodLoop Cards",notEnough:"Not enough credits.",makingGif:"Making your animated GIF…",gifReady:"Your animated GIF is playing below. Save or share it."},
+es:{"navDesigns": "Diseños", "navMaker": "Crear tarjeta", "navGif": "Tarjeta GIF", "navStickers": "Pegatinas digitales", "navPricing": "Precios", "navCart": "Carrito", "navStores": "Tiendas", "heroA": "Pulsa play en un", "heroB": "sentimiento", "heroC": ", envíalo a cualquier lugar.", "heroSub": "Tarjetas personalizadas con música y estilo artesanal. Elige un diseño, escribe tu mensaje, míralo en vivo y envíalo en unos 30 segundos. Sin registro.", "stDesigns": "diseños", "stFree": "gratis", "stLang": "idiomas", "stNoSignup": "Sin registro", "designsH": "Diseños nuevos, estilos diferentes", "designsSub": "612 diseños nuevos estilo collage de papel artesanal. 10 son gratis, Premium HD cuesta 1 crédito y Signature 2 créditos.", "more": "Mostrar más diseños", "makerH": "Escribe tu mensaje y míralo en vivo", "forL": "Para", "msgL": "Tu mensaje", "fromL": "De", "sizeL": "Tamaño de descarga (ajuste automático)", "download": "Descargar tarjeta", "share": "Compartir / enviar", "addCart": "Añadir al carrito con este mensaje", "gifH": "Tarjeta GIF animada", "gifSub": "Una tarjeta realmente animada. La muestra gratis es gratuita; las GIF Premium y Signature se desbloquean tras el pago.", "makeGif": "Crear mi GIF animado", "saveGif": "Guardar GIF", "shareGif": "Compartir GIF", "stickersH": "Diseños de pegatinas digitales", "stickerWarn": "Solo descarga digital. No se enviará ninguna pegatina física.", "stickersSub": " Recibes el archivo del diseño para imprimirlo o usarlo digitalmente.", "pricingH": "Precios simples", "pricingSub": "Paga de forma segura en Gumroad, pega tu clave de licencia aquí y tu tarjeta se desbloquea al instante.", "plan1": "Desbloquea 1 diseño Premium HD.", "plan10": "10 Premium HD, o 5 Signature, o una mezcla. 1,50 $ por crédito.", "plan15": "15 Premium HD, o 7 Signature + 1 Premium HD, o una mezcla. 1,33 $ por crédito.", "buy": "Comprar en Gumroad", "pricesBtn": "Ver Gratis vs Premium y credits", "licenseL": "¿Ya pagaste? Pega tu clave de licencia de Gumroad", "unlock": "Desbloquear al instante", "cartH": "Tu carrito", "cartSub": "Da a cada tarjeta su propio mensaje o usa el mismo para todas. Luego verifica tus tarjetas una por una.", "modeDiff": "Mensaje diferente para cada una", "modeSame": "Mismo mensaje para todas", "sameL": "Mensaje para cada tarjeta", "verify": "Verificar tarjetas una por una", "downloadAll": "Descargar todas las tarjetas verificadas", "storesH": "MoodLoop, en todas partes", "faqH": "Preguntas", "q1": "¿Cómo envío una tarjeta?", "a1": "Elige un diseño, escribe tu mensaje y descárgala o compártela en la app que quieras.", "q2": "¿Cómo funciona el desbloqueo con pago?", "a2": "Paga en Gumroad, pega aquí la clave de licencia de tu recibo y los créditos se desbloquean al instante. Los diseños Premium y Signature no se pueden descargar antes del pago.", "q3": "¿Las pegatinas son físicas?", "a3": "No. Solo descarga digital. No se enviará ninguna pegatina física.", "q4": "¿Qué idiomas están disponibles?", "a4": "Inglés, español, francés, alemán, italiano, portugués, neerlandés, polaco, coreano, japonés y ruso.", "footNote": "Los pagos se procesan de forma segura con Gumroad. Solo productos digitales; no se envía nada.", "dlgH": "Gratis vs Premium y credits", "dlgFree": "descarga y comparte al instante, con una pequeña marca MoodLoop.", "dlgPrem": "HD completo, sin marca de agua, se desbloquea tras el pago.", "dlgSig": "nuestros mejores diseños, se desbloquean tras el pago.", "dlgNote": "Un credits de 1 crédito no puede desbloquear un diseño Signature de 2 créditos. Los créditos restantes quedan en tu licencia.", "close": "Cerrar",unlockPay:"Desbloquear con pago",credit1:"1 crédito",creditsN:"{n} créditos",credits10:"10 créditos",credits15:"15 créditos",tierAll:"Todos 612",tierFree:"Gratis · 10",badgeFree:"GRATIS",noMatch:"Ningún diseño coincide. Prueba otra búsqueda.",selFree:"Diseño gratis. Descárgalo ahora.",selPrem:"Premium HD · 1 crédito. Bloqueado hasta el pago/la licencia.",selSig:"Signature · 2 créditos. Bloqueado hasta el pago/la licencia.",gifLocked:"La tarjeta GIF Premium/Signature está bloqueada. Paga en Gumroad y pega primero tu clave de licencia.",forSomeone:"Para alguien especial",forPrefix:"Para ",pvMsgDefault:"Tu mensaje aparece aquí mientras escribes.",gifMsgDefault:"Haces que cada día sea más brillante.",lockedNote:"Este diseño está bloqueado. Paga en Gumroad y pega tu clave de licencia abajo: no se puede descargar antes de pagar.",downloadedNote:"Descargado {size}. Créditos restantes: {n}.",downloadFail:"La descarga falló en este navegador. Prueba Compartir.",lockedShort:"Bloqueado hasta el pago/la licencia.",savedNote:"Guardado: ahora envía el archivo en la app que quieras.",cartTotal:"Tarjetas: {cards} · Créditos necesarios: {need} · Tus créditos: {have}",cartEmpty:"Tu carrito está vacío. Añade una tarjeta desde el creador de arriba.",cartAllFree:" · Todo gratis",cartBuyPack:" · Compra un paquete abajo para desbloquear.",verifiedWord:"✓ verificado",remove:"Quitar",addFirst:"Añade primero una tarjeta.",allVerified:"Las {n} tarjetas están verificadas. Ya puedes descargarlas.",cardOf:"Tarjeta {i} de {n}",looksGood:"Se ve bien",noMsg:"(sin mensaje todavía)",verifyFirst:"Verifica primero cada tarjeta una por una.",licensePasteFirst:"Pega primero tu clave de licencia de Gumroad.",checkingLicense:"Comprobando tu licencia…",unlockedCredits:"Desbloqueado. Tienes {n} créditos. Elige tu tarjeta y descárgala.",keyFail:"Esa clave no desbloqueó créditos. Revisa la clave de tu recibo de Gumroad e inténtalo de nuevo.",licenseServerFail:"No se pudo contactar el servidor de licencias. Tu tarjeta sigue bloqueada; inténtalo de nuevo.",stickerDesign:"Diseño de pegatina digital",stickerLocked:"Diseño de pegatina Premium: paga en Gumroad y pega primero tu clave de licencia.",dlgFreeHead:"Gratis (10 diseños):",dlgPremHead:"Premium HD (576 diseños, 1 crédito):",dlgSigHead:"Signature (26 diseños, 2 créditos):",dlgPackLine:"1 crédito $2.99 · 10 créditos $14.99 · 15 créditos $19.99",searchPh:"Buscar diseños…",namePh:"Nombre",msgPh:"Escribe algo desde el corazón…",yourNamePh:"Tu nombre",storeCardShop:"Tienda de tarjetas",storeBlog:"Blog",sizeStory:"Historia",sizePost:"Publicación",sizeSquare:"Cuadrado",sizeWide:"Ancho",sizePaper:"Papel 5×7",sizeLight:"Ligero",moodSorry:"Lo siento",moodThank:"Gracias",moodCongrats:"Felicidades",moodLove:"Amor",moodBirthday:"Cumpleaños",moodMorning:"Buenos días",moodJoyful:"Alegre",moodCalm:"Calma",occNewYear:"Año Nuevo",occChristmas:"Navidad",occCozy:"Acogedor",occBirthday:"Cumpleaños",occLove:"Amor",occThank:"Gracias",occSorry:"Lo siento",occCongrats:"Felicidades",occMorning:"Buenos días",occGoals:"Metas",langAria:"Idioma",playAria:"Reproducir música",waveTitle:"Toca para cambiar la onda",feelingsAria:"Sentimientos",pickAria:"Elige un sentimiento",gifAlt:"Tu tarjeta GIF animada",madeWith:"Hecho con MoodLoop Cards",notEnough:"Créditos insuficientes.",makingGif:"Creando tu GIF animado…",gifReady:"Tu GIF animado se reproduce abajo. Guárdalo o compártelo."},
+fr:{"navDesigns": "Designs", "navMaker": "Créer une carte", "navGif": "Carte GIF", "navStickers": "Autocollants numériques", "navPricing": "Tarifs", "navCart": "Panier", "navStores": "Boutiques", "heroA": "Appuyez sur play pour une", "heroB": "émotion", "heroC": ", envoyez-la partout.", "heroSub": "Cartes personnalisées en musique, style fait main. Choisissez un design, écrivez votre message, voyez-le en direct et envoyez-le en environ 30 secondes. Sans inscription.", "stDesigns": "designs", "stFree": "gratuits", "stLang": "langues", "stNoSignup": "Sans inscription", "designsH": "Designs frais, styles différents", "designsSub": "612 designs frais en collage de papier fait main. 10 sont gratuits, Premium HD coûte 1 crédit, Signature 2 crédits.", "more": "Afficher plus de designs", "makerH": "Écrivez votre message, voyez-le en direct", "forL": "Pour", "msgL": "Votre message", "fromL": "De la part de", "sizeL": "Taille de téléchargement (ajustement automatique)", "download": "Télécharger la carte", "share": "Partager / envoyer", "addCart": "Ajouter au panier avec ce message", "gifH": "Carte GIF animée", "gifSub": "Une carte vraiment animée. L'exemple gratuit est gratuit ; les GIF Premium et Signature se débloquent après paiement.", "makeGif": "Créer mon GIF animé", "saveGif": "Enregistrer le GIF", "shareGif": "Partager le GIF", "stickersH": "Designs d'autocollants numériques", "stickerWarn": "Téléchargement numérique uniquement. Aucun autocollant physique ne sera expédié.", "stickersSub": " Vous recevez le fichier du design à imprimer ou utiliser en numérique.", "pricingH": "Tarifs simples", "pricingSub": "Payez en sécurité sur Gumroad, collez votre clé de licence ici et votre carte se débloque instantanément.", "plan1": "Débloque 1 design Premium HD.", "plan10": "10 Premium HD, ou 5 Signature, ou un mélange. 1,50 $ par crédit.", "plan15": "15 Premium HD, ou 7 Signature + 1 Premium HD, ou un mélange. 1,33 $ par crédit.", "buy": "Acheter sur Gumroad", "pricesBtn": "Voir Gratuit vs Premium et credits", "licenseL": "Déjà payé ? Collez votre clé de licence Gumroad", "unlock": "Débloquer instantanément", "cartH": "Votre panier", "cartSub": "Donnez à chaque carte son propre message, ou le même pour toutes. Puis vérifiez vos cartes une par une.", "modeDiff": "Message différent pour chacune", "modeSame": "Même message pour toutes", "sameL": "Message pour chaque carte", "verify": "Vérifier les cartes une par une", "downloadAll": "Télécharger toutes les cartes vérifiées", "storesH": "MoodLoop, partout", "faqH": "Questions", "q1": "Comment envoyer une carte ?", "a1": "Choisissez un design, écrivez votre message, téléchargez-la ou partagez-la dans l'application de votre choix.", "q2": "Comment fonctionne le déblocage après paiement ?", "a2": "Payez sur Gumroad, collez ici la clé de licence de votre reçu et les crédits se débloquent instantanément. Les designs Premium et Signature ne peuvent pas être téléchargés avant paiement.", "q3": "Les autocollants sont-ils physiques ?", "a3": "Non. Téléchargement numérique uniquement. Aucun autocollant physique ne sera expédié.", "q4": "Quelles langues sont disponibles ?", "a4": "Anglais, espagnol, français, allemand, italien, portugais, néerlandais, polonais, coréen, japonais et russe.", "footNote": "Les paiements sont traités en sécurité par Gumroad. Produits numériques uniquement ; rien n'est expédié.", "dlgH": "Gratuit vs Premium et credits", "dlgFree": "téléchargez et partagez tout de suite, petite marque MoodLoop.", "dlgPrem": "HD complet, sans filigrane, débloqué après paiement.", "dlgSig": "nos plus beaux designs, débloqués après paiement.", "dlgNote": "Un credits de 1 crédit ne peut pas débloquer un design Signature de 2 crédits. Les crédits restants restent sur votre licence.", "close": "Fermer",unlockPay:"Débloquer avec paiement",credit1:"1 crédit",creditsN:"{n} crédits",credits10:"10 crédits",credits15:"15 crédits",tierAll:"Tous 612",tierFree:"Gratuit · 10",badgeFree:"GRATUIT",noMatch:"Aucun design ne correspond. Essayez une autre recherche.",selFree:"Design gratuit. Téléchargez-le tout de suite.",selPrem:"Premium HD · 1 crédit. Bloqué jusqu’au paiement/à la licence.",selSig:"Signature · 2 crédits. Bloqué jusqu’au paiement/à la licence.",gifLocked:"La carte GIF Premium/Signature est bloquée. Payez sur Gumroad et collez d’abord votre clé de licence.",forSomeone:"Pour une personne spéciale",forPrefix:"Pour ",pvMsgDefault:"Votre message apparaît ici pendant que vous écrivez.",gifMsgDefault:"Tu rends chaque jour plus lumineux.",lockedNote:"Ce design est bloqué. Payez sur Gumroad et collez votre clé de licence ci-dessous — aucun téléchargement avant paiement.",downloadedNote:"Téléchargé {size}. Crédits restants : {n}.",downloadFail:"Le téléchargement a échoué dans ce navigateur. Essayez Partager.",lockedShort:"Bloqué jusqu’au paiement/à la licence.",savedNote:"Enregistré — envoyez maintenant le fichier dans l’application de votre choix.",cartTotal:"Cartes : {cards} · Crédits nécessaires : {need} · Vos crédits : {have}",cartEmpty:"Votre panier est vide. Ajoutez une carte depuis le créateur ci-dessus.",cartAllFree:" · Tout gratuit",cartBuyPack:" · Achetez un credits ci-dessous pour débloquer.",verifiedWord:"✓ vérifié",remove:"Retirer",addFirst:"Ajoutez d’abord une carte.",allVerified:"Les {n} cartes sont vérifiées. Vous pouvez les télécharger.",cardOf:"Carte {i} sur {n}",looksGood:"C’est parfait",noMsg:"(pas encore de message)",verifyFirst:"Vérifiez d’abord chaque carte une par une.",licensePasteFirst:"Collez d’abord votre clé de licence Gumroad.",checkingLicense:"Vérification de votre licence…",unlockedCredits:"Débloqué. Vous avez {n} crédits. Choisissez votre carte et téléchargez-la.",keyFail:"Cette clé n’a pas débloqué de crédits. Vérifiez la clé de votre reçu Gumroad et réessayez.",licenseServerFail:"Impossible de joindre le serveur de licences. Votre carte reste bloquée ; réessayez.",stickerDesign:"Design d’autocollant numérique",stickerLocked:"Design d’autocollant Premium — payez sur Gumroad et collez d’abord votre clé de licence.",dlgFreeHead:"Gratuit (10 designs) :",dlgPremHead:"Premium HD (576 designs, 1 crédit) :",dlgSigHead:"Signature (26 designs, 2 crédits) :",dlgPackLine:"1 crédit $2.99 · 10 crédits $14.99 · 15 crédits $19.99",searchPh:"Rechercher des designs…",namePh:"Nom",msgPh:"Écrivez quelque chose du cœur…",yourNamePh:"Votre nom",storeCardShop:"Boutique de cartes",storeBlog:"Blog",sizeStory:"Story",sizePost:"Publication",sizeSquare:"Carré",sizeWide:"Large",sizePaper:"Papier 5×7",sizeLight:"Léger",moodSorry:"Désolé",moodThank:"Merci",moodCongrats:"Félicitations",moodLove:"Amour",moodBirthday:"Anniversaire",moodMorning:"Bonjour",moodJoyful:"Joyeux",moodCalm:"Calme",occNewYear:"Nouvel An",occChristmas:"Noël",occCozy:"Douillet",occBirthday:"Anniversaire",occLove:"Amour",occThank:"Merci",occSorry:"Désolé",occCongrats:"Félicitations",occMorning:"Bonjour",occGoals:"Objectifs",langAria:"Langue",playAria:"Lire la musique",waveTitle:"Touchez pour changer l’onde",feelingsAria:"Sentiments",pickAria:"Choisissez un sentiment",gifAlt:"Votre carte GIF animée",madeWith:"Fait avec MoodLoop Cards",notEnough:"Crédits insuffisants.",makingGif:"Création de votre GIF animé…",gifReady:"Votre GIF animé joue ci-dessous. Enregistrez-le ou partagez-le."},
 de:{"navDesigns": "Designs", "navMaker": "Karte erstellen", "navGif": "GIF-Karte", "navStickers": "Digitale Sticker", "navPricing": "Preise", "navCart": "Warenkorb", "navStores": "Shops", "heroA": "Drücke Play für ein", "heroB": "Gefühl", "heroC": ", sende es überallhin.", "heroSub": "Personalisierte Karten mit Musik im Handmade-Stil. Design wählen, Nachricht schreiben, live sehen und in etwa 30 Sekunden senden. Ohne Anmeldung.", "stDesigns": "Designs", "stFree": "kostenlos", "stLang": "Sprachen", "stNoSignup": "Ohne Anmeldung", "designsH": "Frische Designs, verschiedene Stile", "designsSub": "612 frische Papier-Collage-Designs im Handmade-Stil. 10 sind kostenlos, Premium HD kostet 1 Credit, Signature 2 Credits.", "more": "Mehr Designs zeigen", "makerH": "Schreibe deine Nachricht, sieh sie live", "forL": "Für", "msgL": "Deine Nachricht", "fromL": "Von", "sizeL": "Downloadgröße (automatisch angepasst)", "download": "Karte herunterladen", "share": "Teilen / senden", "addCart": "Mit dieser Nachricht in den Warenkorb", "gifH": "Animierte GIF-Karte", "gifSub": "Eine wirklich animierte Karte. Das kostenlose Beispiel ist gratis; Premium- und Signature-GIFs werden nach Zahlung freigeschaltet.", "makeGif": "Mein animiertes GIF erstellen", "saveGif": "GIF speichern", "shareGif": "GIF teilen", "stickersH": "Digitale Sticker-Designs", "stickerWarn": "Nur digitaler Download. Es wird kein physischer Aufkleber versendet.", "stickersSub": " Du erhältst die Designdatei zum Ausdrucken oder digitalen Nutzen.", "pricingH": "Einfache Preise", "pricingSub": "Sicher auf Gumroad zahlen, Lizenzschlüssel hier einfügen und die Karte wird sofort freigeschaltet.", "plan1": "Schaltet 1 Premium-HD-Design frei.", "plan10": "10 Premium HD oder 5 Signature oder gemischt. 1,50 $ pro Credit.", "plan15": "15 Premium HD oder 7 Signature + 1 Premium HD oder gemischt. 1,33 $ pro Credit.", "buy": "Bei Gumroad kaufen", "pricesBtn": "Kostenlos vs. Premium & Pakete ansehen", "licenseL": "Schon bezahlt? Gumroad-Lizenzschlüssel einfügen", "unlock": "Sofort freischalten", "cartH": "Dein Warenkorb", "cartSub": "Gib jeder Karte eine eigene Nachricht oder dieselbe für alle. Prüfe deine Karten dann einzeln.", "modeDiff": "Verschiedene Nachricht für jede", "modeSame": "Gleiche Nachricht für alle", "sameL": "Nachricht für jede Karte", "verify": "Karten einzeln prüfen", "downloadAll": "Alle geprüften Karten herunterladen", "storesH": "MoodLoop, überall", "faqH": "Fragen", "q1": "Wie sende ich eine Karte?", "a1": "Design wählen, Nachricht schreiben, herunterladen oder in einer beliebigen App teilen.", "q2": "Wie funktioniert die Freischaltung nach Zahlung?", "a2": "Auf Gumroad zahlen, Lizenzschlüssel aus der Quittung hier einfügen, Credits werden sofort freigeschaltet. Premium- und Signature-Designs können vor Zahlung nicht heruntergeladen werden.", "q3": "Sind Sticker physisch?", "a3": "Nein. Nur digitaler Download. Es wird kein physischer Aufkleber versendet.", "q4": "Welche Sprachen gibt es?", "a4": "Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Koreanisch, Japanisch und Russisch.", "footNote": "Zahlungen werden sicher über Gumroad abgewickelt. Nur digitale Produkte; es wird nichts versendet.", "dlgH": "Kostenlos vs. Premium & Pakete", "dlgFree": "sofort herunterladen und teilen, kleines MoodLoop-Zeichen.", "dlgPrem": "volles HD, kein Wasserzeichen, Freischaltung nach Zahlung.", "dlgSig": "unsere schönsten Designs, Freischaltung nach Zahlung.", "dlgNote": "Ein 1-Credit-Paket kann kein Signature-Design für 2 Credits freischalten. Übrige Credits bleiben auf deiner Lizenz.", "close": "Schließen",unlockPay:"Mit Zahlung freischalten",credit1:"1 Credit",creditsN:"{n} Credits",credits10:"10 Credits",credits15:"15 Credits",tierAll:"Alle 612",tierFree:"Kostenlos · 10",badgeFree:"KOSTENLOS",noMatch:"Keine Designs gefunden. Versuche eine andere Suche.",selFree:"Kostenloses Design. Sofort herunterladen.",selPrem:"Premium HD · 1 Credit. Gesperrt bis Zahlung/Lizenz.",selSig:"Signature · 2 Credits. Gesperrt bis Zahlung/Lizenz.",gifLocked:"Die Premium/Signature-GIF-Karte ist gesperrt. Bezahle bei Gumroad und füge zuerst deinen Lizenzschlüssel ein.",forSomeone:"Für einen besonderen Menschen",forPrefix:"Für ",pvMsgDefault:"Deine Nachricht erscheint hier beim Tippen.",gifMsgDefault:"Du machst jeden Tag heller.",lockedNote:"Dieses Design ist gesperrt. Bezahle bei Gumroad und füge unten deinen Lizenzschlüssel ein — kein Download vor Zahlung.",downloadedNote:"Heruntergeladen {size}. Verbleibende Credits: {n}.",downloadFail:"Download in diesem Browser fehlgeschlagen. Versuche Teilen.",lockedShort:"Gesperrt bis Zahlung/Lizenz.",savedNote:"Gespeichert — sende die Datei jetzt in einer beliebigen App.",cartTotal:"Karten: {cards} · Benötigte Credits: {need} · Deine Credits: {have}",cartEmpty:"Dein Warenkorb ist leer. Füge oben eine Karte hinzu.",cartAllFree:" · Alles kostenlos",cartBuyPack:" · Kaufe unten ein Paket zum Freischalten.",verifiedWord:"✓ geprüft",remove:"Entfernen",addFirst:"Füge zuerst eine Karte hinzu.",allVerified:"Alle {n} Karten geprüft. Du kannst sie jetzt herunterladen.",cardOf:"Karte {i} von {n}",looksGood:"Sieht gut aus",noMsg:"(noch keine Nachricht)",verifyFirst:"Prüfe zuerst jede Karte einzeln.",licensePasteFirst:"Füge zuerst deinen Gumroad-Lizenzschlüssel ein.",checkingLicense:"Lizenz wird geprüft…",unlockedCredits:"Freigeschaltet. Du hast {n} Credits. Wähle deine Karte und lade sie herunter.",keyFail:"Dieser Schlüssel hat keine Credits freigeschaltet. Prüfe den Schlüssel auf deiner Gumroad-Quittung und versuche es erneut.",licenseServerFail:"Lizenzserver nicht erreichbar. Deine Karte bleibt gesperrt; bitte erneut versuchen.",stickerDesign:"Digitales Sticker-Design",stickerLocked:"Premium-Sticker-Design — bezahle bei Gumroad und füge zuerst deinen Lizenzschlüssel ein.",dlgFreeHead:"Kostenlos (10 Designs):",dlgPremHead:"Premium HD (576 Designs, 1 Credit):",dlgSigHead:"Signature (26 Designs, 2 Credits):",dlgPackLine:"1 Credit $2.99 · 10 Credits $14.99 · 15 Credits $19.99",searchPh:"Designs suchen…",namePh:"Name",msgPh:"Schreib etwas von Herzen…",yourNamePh:"Dein Name",storeCardShop:"Karten-Shop",storeBlog:"Blog",sizeStory:"Story",sizePost:"Beitrag",sizeSquare:"Quadrat",sizeWide:"Breit",sizePaper:"Papier 5×7",sizeLight:"Leicht",moodSorry:"Es tut mir leid",moodThank:"Danke",moodCongrats:"Glückwunsch",moodLove:"Liebe",moodBirthday:"Geburtstag",moodMorning:"Guten Morgen",moodJoyful:"Fröhlich",moodCalm:"Ruhe",occNewYear:"Neujahr",occChristmas:"Weihnachten",occCozy:"Gemütlich",occBirthday:"Geburtstag",occLove:"Liebe",occThank:"Danke",occSorry:"Es tut mir leid",occCongrats:"Glückwunsch",occMorning:"Guten Morgen",occGoals:"Ziele",langAria:"Sprache",playAria:"Musik abspielen",waveTitle:"Tippen, um die Welle zu ändern",feelingsAria:"Gefühle",pickAria:"Wähle ein Gefühl",gifAlt:"Deine animierte GIF-Karte",madeWith:"Erstellt mit MoodLoop Cards",notEnough:"Nicht genug Credits.",makingGif:"Dein animiertes GIF wird erstellt…",gifReady:"Dein animiertes GIF läuft unten. Speichere oder teile es."},
 it:{"navDesigns": "Design", "navMaker": "Crea una carta", "navGif": "Carta GIF", "navStickers": "Adesivi digitali", "navPricing": "Prezzi", "navCart": "Carrello", "navStores": "Negozi", "heroA": "Premi play su una", "heroB": "emozione", "heroC": ", inviala ovunque.", "heroSub": "Biglietti personalizzati con musica in stile artigianale. Scegli un design, scrivi il messaggio, guardalo in diretta e invialo in circa 30 secondi. Senza registrazione.", "stDesigns": "design", "stFree": "gratuiti", "stLang": "lingue", "stNoSignup": "Senza registrazione", "designsH": "Design nuovi, stili diversi", "designsSub": "612 design nuovi in collage di carta artigianale. 10 sono gratuiti, Premium HD costa 1 credito, Signature 2 crediti.", "more": "Mostra altri design", "makerH": "Scrivi il messaggio, guardalo in diretta", "forL": "Per", "msgL": "Il tuo messaggio", "fromL": "Da", "sizeL": "Dimensione download (adattamento automatico)", "download": "Scarica la carta", "share": "Condividi / invia", "addCart": "Aggiungi al carrello con questo messaggio", "gifH": "Carta GIF animata", "gifSub": "Una carta davvero animata. L'esempio gratuito è gratis; le GIF Premium e Signature si sbloccano dopo il pagamento.", "makeGif": "Crea il mio GIF animato", "saveGif": "Salva GIF", "shareGif": "Condividi GIF", "stickersH": "Design di adesivi digitali", "stickerWarn": "Solo download digitale. Nessun adesivo fisico verrà spedito.", "stickersSub": " Ricevi il file del design da stampare o usare in digitale.", "pricingH": "Prezzi semplici", "pricingSub": "Paga in sicurezza su Gumroad, incolla qui la chiave di licenza e la carta si sblocca subito.", "plan1": "Sblocca 1 design Premium HD.", "plan10": "10 Premium HD, o 5 Signature, o un mix. 1,50 $ a credito.", "plan15": "15 Premium HD, o 7 Signature + 1 Premium HD, o un mix. 1,33 $ a credito.", "buy": "Acquista su Gumroad", "pricesBtn": "Vedi Gratis vs Premium e pacchetti", "licenseL": "Hai già pagato? Incolla la chiave di licenza Gumroad", "unlock": "Sblocca subito", "cartH": "Il tuo carrello", "cartSub": "Dai a ogni carta un messaggio diverso, o lo stesso per tutte. Poi verifica le carte una per una.", "modeDiff": "Messaggio diverso per ognuna", "modeSame": "Stesso messaggio per tutte", "sameL": "Messaggio per ogni carta", "verify": "Verifica le carte una per una", "downloadAll": "Scarica tutte le carte verificate", "storesH": "MoodLoop, ovunque", "faqH": "Domande", "q1": "Come invio una carta?", "a1": "Scegli un design, scrivi il messaggio, scaricala o condividila in qualsiasi app.", "q2": "Come funziona lo sblocco dopo il pagamento?", "a2": "Paga su Gumroad, incolla qui la chiave di licenza della ricevuta e i crediti si sbloccano subito. I design Premium e Signature non si possono scaricare prima del pagamento.", "q3": "Gli adesivi sono fisici?", "a3": "No. Solo download digitale. Nessun adesivo fisico verrà spedito.", "q4": "Quali lingue sono disponibili?", "a4": "Inglese, spagnolo, francese, tedesco, italiano, portoghese, olandese, polacco, coreano, giapponese e russo.", "footNote": "I pagamenti sono gestiti in sicurezza da Gumroad. Solo prodotti digitali; non viene spedito nulla.", "dlgH": "Gratis vs Premium e pacchetti", "dlgFree": "scarica e condividi subito, piccolo marchio MoodLoop.", "dlgPrem": "HD completo, senza filigrana, sblocco dopo il pagamento.", "dlgSig": "i nostri design migliori, sblocco dopo il pagamento.", "dlgNote": "Un pacchetto da 1 credito non può sbloccare un design Signature da 2 crediti. I crediti restanti rimangono sulla licenza.", "close": "Chiudi",unlockPay:"Sblocca con il pagamento",credit1:"1 credito",creditsN:"{n} crediti",credits10:"10 crediti",credits15:"15 crediti",tierAll:"Tutti 612",tierFree:"Gratis · 10",badgeFree:"GRATIS",noMatch:"Nessun design corrisponde. Prova un’altra ricerca.",selFree:"Design gratuito. Scaricalo subito.",selPrem:"Premium HD · 1 credito. Bloccato fino a pagamento/licenza.",selSig:"Signature · 2 crediti. Bloccato fino a pagamento/licenza.",gifLocked:"La carta GIF Premium/Signature è bloccata. Paga su Gumroad e incolla prima la chiave di licenza.",forSomeone:"Per una persona speciale",forPrefix:"Per ",pvMsgDefault:"Il tuo messaggio appare qui mentre scrivi.",gifMsgDefault:"Rendi ogni giorno più luminoso.",lockedNote:"Questo design è bloccato. Paga su Gumroad e incolla la chiave di licenza qui sotto — nessun download prima del pagamento.",downloadedNote:"Scaricato {size}. Crediti rimasti: {n}.",downloadFail:"Download non riuscito in questo browser. Prova Condividi.",lockedShort:"Bloccato fino a pagamento/licenza.",savedNote:"Salvato — ora invia il file in qualsiasi app.",cartTotal:"Carte: {cards} · Crediti necessari: {need} · I tuoi crediti: {have}",cartEmpty:"Il carrello è vuoto. Aggiungi una carta dal creatore qui sopra.",cartAllFree:" · Tutto gratis",cartBuyPack:" · Acquista un pacchetto qui sotto per sbloccare.",verifiedWord:"✓ verificato",remove:"Rimuovi",addFirst:"Aggiungi prima una carta.",allVerified:"Tutte le {n} carte sono verificate. Ora puoi scaricarle.",cardOf:"Carta {i} di {n}",looksGood:"Va bene",noMsg:"(nessun messaggio ancora)",verifyFirst:"Verifica prima ogni carta una per una.",licensePasteFirst:"Incolla prima la chiave di licenza Gumroad.",checkingLicense:"Verifica della licenza…",unlockedCredits:"Sbloccato. Hai {n} crediti. Scegli la carta e scaricala.",keyFail:"Questa chiave non ha sbloccato crediti. Controlla la chiave sulla ricevuta Gumroad e riprova.",licenseServerFail:"Impossibile raggiungere il server licenze. La carta resta bloccata; riprova.",stickerDesign:"Design adesivo digitale",stickerLocked:"Design adesivo Premium — paga su Gumroad e incolla prima la chiave di licenza.",dlgFreeHead:"Gratis (10 design):",dlgPremHead:"Premium HD (576 design, 1 credito):",dlgSigHead:"Signature (26 design, 2 crediti):",dlgPackLine:"1 credito $2.99 · 10 crediti $14.99 · 15 crediti $19.99",searchPh:"Cerca design…",namePh:"Nome",msgPh:"Scrivi qualcosa dal cuore…",yourNamePh:"Il tuo nome",storeCardShop:"Negozio carte",storeBlog:"Blog",sizeStory:"Storia",sizePost:"Post",sizeSquare:"Quadrato",sizeWide:"Largo",sizePaper:"Carta 5×7",sizeLight:"Leggero",moodSorry:"Mi dispiace",moodThank:"Grazie",moodCongrats:"Congratulazioni",moodLove:"Amore",moodBirthday:"Compleanno",moodMorning:"Buongiorno",moodJoyful:"Gioioso",moodCalm:"Calma",occNewYear:"Capodanno",occChristmas:"Natale",occCozy:"Accogliente",occBirthday:"Compleanno",occLove:"Amore",occThank:"Grazie",occSorry:"Mi dispiace",occCongrats:"Congratulazioni",occMorning:"Buongiorno",occGoals:"Obiettivi",langAria:"Lingua",playAria:"Riproduci musica",waveTitle:"Tocca per cambiare l’onda",feelingsAria:"Sentimenti",pickAria:"Scegli un sentimento",gifAlt:"La tua carta GIF animata",madeWith:"Creato con MoodLoop Cards",notEnough:"Crediti insufficienti.",makingGif:"Creazione del GIF animato…",gifReady:"Il tuo GIF animato è qui sotto. Salvalo o condividilo."},
 pt:{"navDesigns": "Designs", "navMaker": "Criar cartão", "navGif": "Cartão GIF", "navStickers": "Adesivos digitais", "navPricing": "Preços", "navCart": "Carrinho", "navStores": "Lojas", "heroA": "Carrega no play de um", "heroB": "sentimento", "heroC": ", envia para qualquer lugar.", "heroSub": "Cartões personalizados com música em estilo artesanal. Escolhe um design, escreve a mensagem, vê ao vivo e envia em cerca de 30 segundos. Sem registo.", "stDesigns": "designs", "stFree": "grátis", "stLang": "línguas", "stNoSignup": "Sem registo", "designsH": "Designs novos, estilos diferentes", "designsSub": "612 designs novos em colagem de papel artesanal. 10 são grátis, Premium HD custa 1 crédito, Signature 2 créditos.", "more": "Mostrar mais designs", "makerH": "Escreve a mensagem, vê ao vivo", "forL": "Para", "msgL": "A tua mensagem", "fromL": "De", "sizeL": "Tamanho do download (ajuste automático)", "download": "Baixar cartão", "share": "Partilhar / enviar", "addCart": "Adicionar ao carrinho com esta mensagem", "gifH": "Cartão GIF animado", "gifSub": "Um cartão verdadeiramente animado. O exemplo grátis é gratuito; GIF Premium e Signature desbloqueiam após pagamento.", "makeGif": "Criar meu GIF animado", "saveGif": "Guardar GIF", "shareGif": "Partilhar GIF", "stickersH": "Designs de adesivos digitais", "stickerWarn": "Apenas download digital. Nenhum adesivo físico será enviado.", "stickersSub": " Recebes o ficheiro do design para imprimir ou usar digitalmente.", "pricingH": "Preços simples", "pricingSub": "Paga com segurança no Gumroad, cola aqui a chave de licença e o cartão desbloqueia instantaneamente.", "plan1": "Desbloqueia 1 design Premium HD.", "plan10": "10 Premium HD, ou 5 Signature, ou uma mistura. 1,50 $ por crédito.", "plan15": "15 Premium HD, ou 7 Signature + 1 Premium HD, ou uma mistura. 1,33 $ por crédito.", "buy": "Comprar no Gumroad", "pricesBtn": "Ver Grátis vs Premium e pacotes", "licenseL": "Já pagaste? Cola a chave de licença do Gumroad", "unlock": "Desbloquear instantaneamente", "cartH": "O teu carrinho", "cartSub": "Dá a cada cartão a sua mensagem, ou a mesma para todos. Depois verifica os cartões um a um.", "modeDiff": "Mensagem diferente para cada um", "modeSame": "Mesma mensagem para todos", "sameL": "Mensagem para cada cartão", "verify": "Verificar cartões um a um", "downloadAll": "Baixar todos os cartões verificados", "storesH": "MoodLoop, em todo o lado", "faqH": "Perguntas", "q1": "Como envio um cartão?", "a1": "Escolhe um design, escreve a mensagem, baixa ou partilha em qualquer app.", "q2": "Como funciona o desbloqueio após pagamento?", "a2": "Paga no Gumroad, cola aqui a chave de licença do recibo e os créditos desbloqueiam instantaneamente. Designs Premium e Signature não podem ser baixados antes do pagamento.", "q3": "Os adesivos são físicos?", "a3": "Não. Apenas download digital. Nenhum adesivo físico será enviado.", "q4": "Que línguas estão disponíveis?", "a4": "Inglês, espanhol, francês, alemão, italiano, português, neerlandês, polaco, coreano, japonês e russo.", "footNote": "Pagamentos processados com segurança pelo Gumroad. Apenas produtos digitais; nada é enviado.", "dlgH": "Grátis vs Premium e pacotes", "dlgFree": "baixa e partilha já, pequena marca MoodLoop.", "dlgPrem": "HD completo, sem marca de água, desbloqueia após pagamento.", "dlgSig": "os nossos melhores designs, desbloqueiam após pagamento.", "dlgNote": "Um pacote de 1 crédito não desbloqueia um design Signature de 2 créditos. Créditos restantes ficam na licença.", "close": "Fechar",unlockPay:"Desbloquear com pagamento",credit1:"1 crédito",creditsN:"{n} créditos",credits10:"10 créditos",credits15:"15 créditos",tierAll:"Todos 612",tierFree:"Grátis · 10",badgeFree:"GRÁTIS",noMatch:"Nenhum design corresponde. Tente outra pesquisa.",selFree:"Design grátis. Baixe agora.",selPrem:"Premium HD · 1 crédito. Bloqueado até pagamento/licença.",selSig:"Signature · 2 créditos. Bloqueado até pagamento/licença.",gifLocked:"O cartão GIF Premium/Signature está bloqueado. Pague no Gumroad e cole primeiro a chave de licença.",forSomeone:"Para alguém especial",forPrefix:"Para ",pvMsgDefault:"A sua mensagem aparece aqui enquanto escreve.",gifMsgDefault:"Você torna cada dia mais brilhante.",lockedNote:"Este design está bloqueado. Pague no Gumroad e cole a chave de licença abaixo — sem download antes do pagamento.",downloadedNote:"Baixado {size}. Créditos restantes: {n}.",downloadFail:"O download falhou neste navegador. Tente Partilhar.",lockedShort:"Bloqueado até pagamento/licença.",savedNote:"Guardado — agora envie o ficheiro em qualquer app.",cartTotal:"Cartões: {cards} · Créditos necessários: {need} · Os seus créditos: {have}",cartEmpty:"O carrinho está vazio. Adicione um cartão no criador acima.",cartAllFree:" · Tudo grátis",cartBuyPack:" · Compre um pacote abaixo para desbloquear.",verifiedWord:"✓ verificado",remove:"Remover",addFirst:"Adicione primeiro um cartão.",allVerified:"Todos os {n} cartões verificados. Já pode baixá-los.",cardOf:"Cartão {i} de {n}",looksGood:"Está bom",noMsg:"(sem mensagem ainda)",verifyFirst:"Verifique primeiro cada cartão um a um.",licensePasteFirst:"Cole primeiro a chave de licença Gumroad.",checkingLicense:"A verificar a licença…",unlockedCredits:"Desbloqueado. Tem {n} créditos. Escolha o cartão e baixe-o.",keyFail:"Essa chave não desbloqueou créditos. Verifique a chave do recibo Gumroad e tente novamente.",licenseServerFail:"Não foi possível contactar o servidor de licenças. O cartão continua bloqueado; tente novamente.",stickerDesign:"Design de autocolante digital",stickerLocked:"Design de autocolante Premium — pague no Gumroad e cole primeiro a chave de licença.",dlgFreeHead:"Grátis (10 designs):",dlgPremHead:"Premium HD (576 designs, 1 crédito):",dlgSigHead:"Signature (26 designs, 2 créditos):",dlgPackLine:"1 crédito $2.99 · 10 créditos $14.99 · 15 créditos $19.99",searchPh:"Pesquisar designs…",namePh:"Nome",msgPh:"Escreva algo do coração…",yourNamePh:"O seu nome",storeCardShop:"Loja de cartões",storeBlog:"Blog",sizeStory:"Story",sizePost:"Publicação",sizeSquare:"Quadrado",sizeWide:"Largo",sizePaper:"Papel 5×7",sizeLight:"Leve",moodSorry:"Desculpa",moodThank:"Obrigado",moodCongrats:"Parabéns",moodLove:"Amor",moodBirthday:"Aniversário",moodMorning:"Bom dia",moodJoyful:"Alegre",moodCalm:"Calma",occNewYear:"Ano Novo",occChristmas:"Natal",occCozy:"Aconchegante",occBirthday:"Aniversário",occLove:"Amor",occThank:"Obrigado",occSorry:"Desculpa",occCongrats:"Parabéns",occMorning:"Bom dia",occGoals:"Objetivos",langAria:"Idioma",playAria:"Tocar música",waveTitle:"Toque para mudar a onda",feelingsAria:"Sentimentos",pickAria:"Escolha um sentimento",gifAlt:"O seu cartão GIF animado",madeWith:"Feito com MoodLoop Cards",notEnough:"Créditos insuficientes.",makingGif:"A criar o GIF animado…",gifReady:"O GIF animado está abaixo. Guarde ou partilhe."},
