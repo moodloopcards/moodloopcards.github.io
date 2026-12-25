@@ -1070,6 +1070,10 @@ main.wrap>section>h2,main.wrap>section>.eyebrow{text-align:left}
 /* image save protection: no long-press callout / drag / select */
 img,.card,.fan-card,.preview-box,.m-art,.vm-art{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 img{-webkit-user-drag:none;user-drag:none}
+/* fresh-v12: paid thumbnails watermarked too */
+.card .art{position:relative;overflow:hidden}
+.card .art.ml-locked-art>img{filter:blur(2.5px) saturate(.8) brightness(.92)!important;transform:scale(1.04)}
+.card .art .ml-wm span{font-size:11px;padding:12px 8px}
 </style>
 <link rel="canonical" href="https://moodloopcards.github.io/">
 <meta name="msvalidate.01" content="2F18F79BF565E0B32C34AC03430271DE">
@@ -1142,10 +1146,10 @@ img{-webkit-user-drag:none;user-drag:none}
     <div class="panel player" id="player" data-anim="0" aria-label="Mood player">
       <div class="cd-backdrop" aria-hidden="true"></div>
       <div class="record-wrap">
-        <div class="fan-card fan-left" aria-hidden="true"><img src=IMG.i0 alt=""></div>
-        <div class="fan-card fan-right" aria-hidden="true"><img src=IMG.i1 alt=""></div>
+        <div class="fan-card fan-left" aria-hidden="true"><img data-img="i0" alt=""></div>
+        <div class="fan-card fan-right" aria-hidden="true"><img data-img="i1" alt=""></div>
         <div class="record" id="record" role="button" tabindex="0" title="Tap the CD for the next mood" aria-label="CD — tap for the next mood">
-          <div class="record-label"><img id="recordImg" src=IMG.i2 alt="Selected mood card artwork on the record label"><span class="label-aurora"></span></div>
+          <div class="record-label"><img id="recordImg" data-img="i2" alt="Selected mood card artwork on the record label"><span class="label-aurora"></span></div>
           <span class="record-rainbow" aria-hidden="true"></span>
           <div class="record-hole"></div>
           <span class="record-sheen" aria-hidden="true"></span>
@@ -1219,7 +1223,7 @@ img{-webkit-user-drag:none;user-drag:none}
       </div>
       <p class="finder-hint" id="finderHint">Pick <b>one from each row</b> — your card appears here.</p>
       <div class="finder-result" id="finderResult" hidden>
-        <img id="frImg" src=IMG.i2 alt="Recommended card artwork">
+        <img id="frImg" data-img="i2" alt="Recommended card artwork">
         <div class="fr-body">
           <span class="fr-tag" id="frTag"></span>
           <h4 id="frTitle"></h4>
@@ -1320,7 +1324,7 @@ img{-webkit-user-drag:none;user-drag:none}
           <button type="button" class="chip" id="gifToggle" aria-pressed="true">✦ GIF animation: on</button>
         </div>
         <div class="preview" id="previewBox">
-          <img id="previewImg" src=IMG.i2 alt="Card preview with your message">
+          <img id="previewImg" data-img="i2" alt="Card preview with your message">
           <span class="preview-badge" id="previewBadge">Love</span>
           <span class="live-badge"><i></i>LIVE</span>
           <div class="gif-overlay" id="gifOverlay" aria-hidden="true"></div>
@@ -1534,7 +1538,7 @@ img{-webkit-user-drag:none;user-drag:none}
 </aside>
 <div class="modal-scrim" id="verifyScrim" aria-hidden="true">
   <div class="modal verify-modal" role="dialog" aria-modal="true" aria-labelledby="vmTitle" style="grid-template-columns:1fr">
-    <div class="vm-art"><img id="vmImg" src=IMG.i2 alt=""><button class="m-close" id="vmClose" aria-label="Close verification">✕</button>
+    <div class="vm-art"><img id="vmImg" data-img="i2" alt=""><button class="m-close" id="vmClose" aria-label="Close verification">✕</button>
       <div class="vm-msg"><small class="to-line" id="vmTo"></small><div class="serif" id="vmMsg"></div><small id="vmFrom"></small></div>
     </div>
     <div class="m-body">
@@ -1553,7 +1557,7 @@ img{-webkit-user-drag:none;user-drag:none}
 </div>
 <div class="modal-scrim" id="modalScrim" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="m-art"><img id="mImg" src=IMG.i2 alt=""><button class="m-close" id="mClose" aria-label="Close quick view">✕</button></div>
+    <div class="m-art"><img id="mImg" data-img="i2" alt=""><button class="m-close" id="mClose" aria-label="Close quick view">✕</button></div>
     <div class="m-body">
       <span class="tier" id="mTier" style="font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)"></span>
       <h3 id="mTitle"></h3>
@@ -1606,25 +1610,25 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* moods: one accent pair drives record, graph, music and headline together */
 var MOODS = [
- {id:"love",     label:"Love",      word:"feeling",  title:"Love, on loop",        img:IMG.i2,      c1:"#ff5d73", c2:"#ffb020", amp:.62, speed:1.0, spin:"16s", notes:[261.63,329.63,392,493.88,440,392]},
- {id:"birthday", label:"Birthday",  word:"birthday", title:"Birthday, turned up",  img:IMG.i0,  c1:"#ffb020", c2:"#ff5d73", amp:.95, speed:1.7, spin:"8s",  notes:[523.25,523.25,587.33,523.25,698.46,659.25]},
- {id:"sorry",    label:"Sorry",     word:"sorry",    title:"Sorry, softly",        img:IMG.i3,     c1:"#7ab8ff", c2:"#6c3df4", amp:.38, speed:.55, spin:"24s", notes:[440,392,349.23,329.63,293.66,329.63]},
- {id:"thanks",   label:"Thanks",    word:"thank-you",title:"Thanks, warmly",       img:IMG.i4,    c1:"#19c2a6", c2:"#ffb020", amp:.7,  speed:1.15,spin:"13s", notes:[329.63,392,493.88,392,440,493.88]},
- {id:"congrats", label:"Congrats",  word:"big win",  title:"Congrats, loudly",     img:IMG.i1,  c1:"#6c3df4", c2:"#ff5d73", amp:.9,  speed:1.5, spin:"9s",  notes:[392,523.25,659.25,783.99,659.25,1046.5]},
- {id:"morning",  label:"Morning",   word:"morning",  title:"Good morning, gently", img:IMG.i5,   c1:"#ffb84d", c2:"#19c2a6", amp:.55, speed:.8,  spin:"18s", notes:[587.33,659.25,783.99,880,783.99,659.25]},
- {id:"night",    label:"Goodnight", word:"goodnight",title:"Goodnight, dreamy",    img:IMG.i6, c1:"#6c3df4", c2:"#7ab8ff", amp:.3,  speed:.42, spin:"30s", notes:[1046.5,880,783.99,659.25,783.99,880]},
- {id:"getwell",  label:"Get Well",  word:"get well", title:"Get well, gently",     img:IMG.i7, c1:"#19c2a6", c2:"#7ab8ff", amp:.45, speed:.7,  spin:"20s", notes:[523.25,587.33,659.25,783.99,659.25,587.33]}
+ {id:"love",     label:"Love",      word:"feeling",  title:"Love, on loop",        img:IMG.i2,      c1:"#ff5d73", c2:"#ffb020", amp:.62, speed:1.0, spin:"16s", notes:[261.63,329.63,392,440,392,329.63,293.66,329.63,392,493.88,440,392]},
+ {id:"birthday", label:"Birthday",  word:"birthday", title:"Birthday, turned up",  img:IMG.i0,  c1:"#ffb020", c2:"#ff5d73", amp:.85, speed:1.0, spin:"8s",  notes:[392,523.25,587.33,523.25,659.25,587.33,523.25,440,523.25,587.33,659.25,523.25]},
+ {id:"sorry",    label:"Sorry",     word:"sorry",    title:"Sorry, softly",        img:IMG.i3,     c1:"#7ab8ff", c2:"#6c3df4", amp:.38, speed:.55, spin:"24s", notes:[440,392,349.23,329.63,293.66,329.63,349.23,329.63,293.66,261.63,293.66,329.63]},
+ {id:"thanks",   label:"Thanks",    word:"thank-you",title:"Thanks, warmly",       img:IMG.i4,    c1:"#19c2a6", c2:"#ffb020", amp:.6,  speed:.82,spin:"13s", notes:[329.63,392,440,392,329.63,293.66,329.63,392,493.88,440,392,329.63]},
+ {id:"congrats", label:"Congrats",  word:"big win",  title:"Congrats, loudly",     img:IMG.i1,  c1:"#6c3df4", c2:"#ff5d73", amp:.8,  speed:1.05, spin:"9s",  notes:[392,523.25,659.25,587.33,523.25,659.25,783.99,659.25,587.33,523.25,587.33,659.25]},
+ {id:"morning",  label:"Morning",   word:"morning",  title:"Good morning, gently", img:IMG.i5,   c1:"#ffb84d", c2:"#19c2a6", amp:.55, speed:.8,  spin:"18s", notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,659.25,880,783.99,659.25]},
+ {id:"night",    label:"Goodnight", word:"goodnight",title:"Goodnight, dreamy",    img:IMG.i6, c1:"#6c3df4", c2:"#7ab8ff", amp:.3,  speed:.42, spin:"30s", notes:[783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25]},
+ {id:"getwell",  label:"Get Well",  word:"get well", title:"Get well, gently",     img:IMG.i7, c1:"#19c2a6", c2:"#7ab8ff", amp:.45, speed:.7,  spin:"20s", notes:[523.25,587.33,659.25,587.33,523.25,440,493.88,523.25,587.33,659.25,587.33,523.25]}
 ];
 /* every mood has its OWN song: different tune, rhythm, instrument and bassline */
 var SONGS = {
- love:    {song:"Strings & piano romance", inst:"strings",  pattern:[1.4,1.2,1.8,1.2,1.6,2.2], bass:[130.81,98,110,87.31,98,130.81], kick:0,   harmony:1.5, harmonyGain:.14},
- birthday:{song:"Brass fanfare & drums",   inst:"brass",    pattern:[.55,.55,.55,1.1,.55,1.6],  bass:[130.81,130.81,174.61,196,174.61,130.81], kick:.8, harmony:2, harmonyGain:.10},
- sorry:   {song:"Solo soft piano",         inst:"piano",    pattern:[1.9,1.5,2.1,1.7,2.0,2.8],  bass:[0,0,0,0,0,0], kick:0, harmony:0, harmonyGain:0},
- thanks:  {song:"Warm guitar pluck",       inst:"guitar",   pattern:[.8,.8,.8,.8,1.1,1.5],      bass:[146.83,110,123.47,98,110,146.83], kick:.15, harmony:1.5, harmonyGain:.10},
- congrats:{song:"Victory trumpet",         inst:"trumpet",  pattern:[.5,.5,.5,1.0,.7,2.0],      bass:[164.81,130.81,146.83,196,164.81,130.81], kick:.6, harmony:2, harmonyGain:.08},
- morning: {song:"Sunrise flute & birds",   inst:"flute",    pattern:[1.0,.8,1.1,1.3,1.0,1.6],   bass:[123.47,98,110,146.83,110,123.47], kick:0, harmony:2, harmonyGain:.07},
- night:   {song:"Music box lullaby",       inst:"musicbox", pattern:[1.7,1.3,1.7,1.3,1.7,2.6],  bass:[0,0,0,0,0,0], kick:0, harmony:2, harmonyGain:.06},
- getwell: {song:"Gentle harp",             inst:"harp",     pattern:[1.2,1.0,1.2,1.4,1.2,1.9],  bass:[98,110,123.47,98,110,98], kick:0, harmony:1.5, harmonyGain:.10}
+ love:    {song:"Strings & piano romance", inst:"strings",  pattern:[1.9,1.6,2.1,1.6,1.9,2.3,1.6,1.6,2.1,1.9,2.1,2.9], bass:[130.81,98,110,87.31,98,130.81,110,98,87.31,98,110,130.81], kick:0,   harmony:1.5, harmonyGain:.08},
+ birthday:{song:"Brass fanfare & drums",   inst:"brass",    pattern:[1.7,1.7,1.7,2.2,1.7,2.2,1.7,1.7,1.7,1.7,2.2,3.2], bass:[130.81,130.81,174.61,196,174.61,130.81,146.83,130.81,174.61,196,174.61,130.81], kick:.35, harmony:1.5, harmonyGain:.06},
+ sorry:   {song:"Solo soft piano",         inst:"piano",    pattern:[1.0,.9,1.1,1.0,1.1,1.3,1.0,.9,1.1,1.3,1.1,1.8], bass:[0,0,0,0,0,0,0,0,0,0,0,0], kick:0, harmony:0, harmonyGain:0},
+ thanks:  {song:"Warm guitar pluck",       inst:"guitar",   pattern:[1.5,1.5,1.5,1.5,1.8,2.0,1.5,1.5,1.8,1.5,1.8,2.6], bass:[146.83,110,123.47,98,110,146.83,123.47,110,98,110,123.47,146.83], kick:0, harmony:1.5, harmonyGain:.06},
+ congrats:{song:"Victory trumpet",         inst:"trumpet",  pattern:[1.7,1.7,2.1,1.7,2.1,2.4,2.6,2.1,1.7,1.7,2.1,3.4], bass:[164.81,130.81,146.83,196,164.81,130.81,196,164.81,146.83,130.81,146.83,164.81], kick:.3, harmony:1.5, harmonyGain:.05},
+ morning: {song:"Sunrise flute & birds",   inst:"flute",    pattern:[1.4,1.2,1.4,1.8,1.4,1.2,1.4,1.2,1.4,1.8,1.6,2.4], bass:[123.47,98,110,146.83,110,123.47,98,110,123.47,146.83,110,123.47], kick:0, harmony:2, harmonyGain:.04},
+ night:   {song:"Music box lullaby",       inst:"musicbox", pattern:[.8,.7,.8,.9,.8,.7,.9,.8,.7,.9,.8,1.4], bass:[0,0,0,0,0,0,0,0,0,0,0,0], kick:0, harmony:2, harmonyGain:.04},
+ getwell: {song:"Gentle harp",             inst:"harp",     pattern:[1.3,1.2,1.3,1.2,1.5,1.7,1.3,1.2,1.3,1.5,1.3,2.2], bass:[98,110,123.47,98,110,98,110,123.47,98,110,98,98], kick:0, harmony:1.5, harmonyGain:.06}
 };
 MOODS.forEach(function(m){ var s=SONGS[m.id]; if(s) for(var k in s) m[k]=s[k]; });
 var SUGGEST = {
@@ -1648,7 +1652,7 @@ MOODS.forEach(function(m){
   m.btn=b; moodsEl.appendChild(b);
 });
 function setMood(m){
-  mood=m;
+  mood=m; window.__mlMoodId=m.id; window.__mlSong=m.song||"";
   if(typeof CARDS!=="undefined"){ var repCard=CARDS.filter(function(c){return c.mood===m.id})[0];
     if(repCard){ var prevSelId=(typeof selectedCard!=="undefined"&&selectedCard)?selectedCard.id:null;
       selectedCard=repCard; window.__mlSelectedCard=repCard;
@@ -1902,6 +1906,12 @@ function ensureAudio(){
   analyser.smoothingTimeConstant=.55;
   analyser.minDecibels=-82; analyser.maxDecibels=-18;
   master.connect(analyser); analyser.connect(audioCtx.destination);
+  var echo=audioCtx.createDelay(1); echo.delayTime.value=.34;
+  var echoFb=audioCtx.createGain(); echoFb.gain.value=.28;
+  var echoWet=audioCtx.createGain(); echoWet.gain.value=.16;
+  var echoLp=audioCtx.createBiquadFilter(); echoLp.type="lowpass"; echoLp.frequency.value=1600;
+  master.connect(echo); echo.connect(echoLp); echoLp.connect(echoFb); echoFb.connect(echo);
+  echoLp.connect(echoWet); echoWet.connect(analyser);
   return audioCtx;
 }
 function unlockAudio(){
@@ -1953,8 +1963,8 @@ function instTone(inst,freq,t,dur,peak){
     o2.connect(g2); g2.connect(g); o2.start(t); o2.stop(t+decay+.1); activeSrc.push(o2);
   } else if(inst==="brass"||inst==="trumpet"){ o.type="sawtooth"; attack=.05; sustain=.8; decay=Math.max(dur,0.9);
     var bf=audioCtx.createBiquadFilter(); bf.type="lowpass";
-    bf.frequency.setValueAtTime(inst==="trumpet"?3200:2200,t);
-    bf.frequency.exponentialRampToValueAtTime(900,t+decay);
+    bf.frequency.setValueAtTime(inst==="trumpet"?1700:1300,t);
+    bf.frequency.exponentialRampToValueAtTime(650,t+decay);
     g.connect(bf); out=bf;
   } else if(inst==="piano"){ o.type="triangle"; attack=.008; sustain=.12; decay=Math.max(dur*1.8,2.4);
   } else if(inst==="guitar"){ o.type="triangle"; attack=.004; sustain=.05; decay=.85;
@@ -1983,7 +1993,7 @@ function birdChirp(t,base){
   o.frequency.exponentialRampToValueAtTime(base*1.35,t+.07);
   o.frequency.exponentialRampToValueAtTime(base*1.1,t+.14);
   g.gain.setValueAtTime(0.0001,t);
-  g.gain.linearRampToValueAtTime(.10,t+.02);
+  g.gain.linearRampToValueAtTime(.045,t+.02);
   g.gain.exponentialRampToValueAtTime(.001,t+.18);
   o.connect(g); g.connect(master);
   o.start(t); o.stop(t+.22); activeSrc.push(o);
@@ -1991,40 +2001,42 @@ function birdChirp(t,base){
 function scheduleStep(i,t){
   var dur=(gapMs/1000)*(songPattern()[i]||1);
   var freq=mood.notes[i], inst=mood.inst||"strings";
-  window.__mlLastInst=inst;
+  window.__mlLastInst=inst; window.__mlLastMood=mood.id;
   if(inst==="harp"){ /* glissando arpeggio up the chord */
-    [1,1.25,1.5,2].forEach(function(m,k){ instTone("harp",freq*m,t+k*.09,dur,.34); });
+    [1,1.25,1.5,2].forEach(function(m,k){ instTone("harp",freq*m,t+k*.11,dur,.22); });
   } else if(inst==="guitar"){ /* fingerpicked pattern */
-    instTone("guitar",freq,t,dur,.52);
+    instTone("guitar",freq,t,dur,.34);
     instTone("guitar",freq*1.5,t+dur*.34,dur,.30);
     instTone("guitar",freq*2,t+dur*.62,dur,.22);
   } else if(inst==="musicbox"){
-    instTone("musicbox",freq,t,dur,.5);
+    instTone("musicbox",freq,t,dur,.32);
     instTone("musicbox",freq*3,t,dur,.10); /* music-box tine overtone */
   } else if(inst==="piano"){ /* solo: melody + soft octave only */
-    instTone("piano",freq,t,dur,.55);
+    instTone("piano",freq,t,dur,.38);
     instTone("piano",freq*2,t,dur,.14);
   } else {
-    instTone(inst,freq,t,dur,.55);
+    instTone(inst,freq,t,dur,.36);
     if(mood.harmony) instTone(inst,freq*mood.harmony,t,dur,mood.harmonyGain||.12);
   }
   if(inst==="flute"&&(i%2===0)){ birdChirp(t+dur*.55,2400+((i*317)%700)); birdChirp(t+dur*.78,2900+((i*211)%500)); }
+  if(i%4===0&&inst!=="piano"&&inst!=="musicbox"){ var root=(mood.bass&&mood.bass[i])||130.81;
+    instTone("strings",root*2,t,dur*4,.07); instTone("strings",root*3,t,dur*4,.045); }
   var bassFreq=(mood.bass&&mood.bass[i])||0;
-  if(bassFreq>0) tone(bassFreq,t,dur,"sine",inst==="guitar"?.30:.40);
+  if(bassFreq>0) tone(bassFreq,t,dur,"sine",.20);
   if(mood.kick>0){
     var kick=audioCtx.createOscillator(), kg=audioCtx.createGain();
     kick.type="sine";
     kick.frequency.setValueAtTime(118,t);
     kick.frequency.exponentialRampToValueAtTime(48,t+.16);
     kg.gain.setValueAtTime(0.0001,t);
-    kg.gain.linearRampToValueAtTime(.5*mood.kick+.06,t+.012);
+    kg.gain.linearRampToValueAtTime(.32*mood.kick+.03,t+.012);
     kg.gain.exponentialRampToValueAtTime(.001,t+.24);
     kick.connect(kg); kg.connect(master);
     kick.start(t); kick.stop(t+.28); activeSrc.push(kick);
     if(inst==="brass"||inst==="trumpet"){
-      noiseHit(t+dur*.5,.12,.28,1800);      /* snare on off-beat */
-      noiseHit(t,.05,.12,7000);             /* hat */
-      noiseHit(t+dur*.5,.05,.12,7000);
+      noiseHit(t+dur*.5,.12,.10,1500);      /* snare on off-beat */
+      noiseHit(t,.05,.04,6000);             /* hat */
+      noiseHit(t+dur*.5,.05,.04,6000);
     }
   }
 }
@@ -2989,14 +3001,15 @@ document.getElementById("mWrite").addEventListener("click",function(){
       var m=MOODS.filter(function(x){return x.id===r.mood})[0];
       var b=document.createElement("button");
       b.type="button"; b.className="road-word"+(r.key===mood.id?" active":"");
-      b.setAttribute("data-road-key",r.key);
+      b.setAttribute("data-road-key",r.key); b.setAttribute("data-road-mood",r.mood);
       b.style.setProperty("--c1",m.c1);
       b.style.setProperty("--c2",m.c2);
       b.setAttribute("aria-label","Play the "+r.text+" feeling");
       if(dup){ b.setAttribute("aria-hidden","true"); b.tabIndex=-1; }
       b.innerHTML='<span class="rw-ic" aria-hidden="true">'+r.icon+'</span><span class="rw-txt" style="animation-delay:'+(-idx*0.7)+'s">'+r.text+'</span>';
       b.addEventListener("click",function(){
-        setMood(m);
+        var mm=MOODS.filter(function(x){return x.id===b.getAttribute("data-road-mood")})[0]||m;
+        setMood(mm);
         if(!playing) setPlaying(true);
         window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
         toast(r.text+" — playing. Your line is ready below, tap Send.");
@@ -3671,6 +3684,16 @@ function mlProtectAll(){
   if(sp) mlProtect(sp,mlCard());
   var fr=document.getElementById("finderResult");
   if(fr&&!fr.hidden) mlProtect(fr,mlCard());
+  document.querySelectorAll(".card[data-card-name] .art").forEach(function(art){
+    var tile=art.closest(".card");
+    var c=ML.CARDS.filter(function(x){return x.name===tile.getAttribute("data-card-name")})[0];
+    if(c) mlProtect(art,c);
+  });
+  document.querySelectorAll("#stickerGrid .card .art").forEach(function(art){
+    var h=art.closest(".card").querySelector("h3");
+    var c=h&&ML.CARDS.filter(function(x){return x.name===h.textContent})[0];
+    if(c) mlProtect(art,c);
+  });
 }
 setInterval(mlProtectAll,350);
 /* no save-image: right-click, drag and long-press blocked on card art
