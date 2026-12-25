@@ -1625,6 +1625,8 @@ MOODS.forEach(function(m){
 });
 function setMood(m){
   mood=m;
+  if(typeof CARDS!=="undefined"){ var repCard=CARDS.filter(function(c){return c.mood===m.id})[0];
+    if(repCard) selectedCard=repCard; }
   document.documentElement.style.setProperty("--mood",m.c1);
   document.documentElement.style.setProperty("--mood-2",m.c2);
   document.getElementById("record").style.setProperty("--spin",m.spin);
@@ -1857,7 +1859,7 @@ setInterval(function(){
 document.addEventListener("visibilitychange",function(){ if(!document.hidden) draw(); });
 
 /* music: gentle arpeggio, only after a tap; tonearm drops while playing */
-var audioCtx=null, analyser=null, master=null, compNode=null, delayNode=null, delayWet=null, timer=null, volLevel=.51, lastSwipe=0;
+var audioCtx=null, analyser=null, master=null, compNode=null, delayNode=null, delayWet=null, timer=null, volLevel=.72, lastSwipe=0;
 var playBtn=document.getElementById("playBtn"), player=document.getElementById("player");
 function ensureAudio(){
   if(audioCtx) return audioCtx;
@@ -1979,6 +1981,10 @@ function setPlaying(on){
   if(on){
     unlockAudio().then(function(ok){
       if(!playing) return;
+      if(master&&audioCtx){ var vr=document.getElementById("volRange");
+        var vv=vr?parseInt(vr.value,10):57; if(!(vv>0)) vv=57;
+        volLevel=(vv/100)*0.9;
+        master.gain.setTargetAtTime(Math.max(volLevel,.45),audioCtx.currentTime,.02); }
       if(!ok){ toast("Tap play once more — your browser needs a tap to start sound"); }
       restartMusic(); if(reduced) draw();
       /* analyser-energy proof: if no signal, rescue gain + restart */
@@ -2059,6 +2065,11 @@ var CARDS=[
   CARDS.forEach(function(c,i){c.id="demo-"+i});
   add("free",0,7,0); add("signature",2,24,3); add("premium",1,573,7);
 })();
+var selectedCard=null;
+function setSelectedCard(c){ if(!c) return; selectedCard=c;
+  var pi=document.getElementById("previewImg"); if(pi&&c.img) pi.src=c.img;
+  var pb=document.getElementById("previewBadge"); if(pb) pb.textContent=c.name;
+  window.__mlSelectedCard=c; }
 var cart=[], currentFilter="all", gridLimit=24, currentQuery="", currentSort="featured", favs=[], messageMode="each";
 var grid=document.getElementById("cardGrid");
 function tierLabel(c){return c.tier==="free"?"Free":c.tier==="premium"?"Premium HD":"Signature"}
@@ -2085,6 +2096,8 @@ function renderCards(filter){
   list.slice(0,gridLimit).forEach(function(c,idx){
     var inCart=!!cartEntry(c);
     var el=document.createElement("article"); el.className="card shape-"+(c.shape||"classic");
+    el.setAttribute("data-card-id",c.id||""); el.setAttribute("data-card-name",c.name);
+    el.setAttribute("data-card-tier",c.tier);
     var cm=MOODS.filter(function(x){return x.id===c.mood})[0];
     if(cm){ el.style.setProperty("--c1",cm.c1); el.style.setProperty("--c2",cm.c2); }
     el.style.animationDelay=(idx*60)+"ms";
@@ -2093,7 +2106,7 @@ function renderCards(filter){
       +'<div class="row"><span class="price">'+(c.credits===0?"Free":c.credits+(c.credits===1?" credit":" credits"))
       +'<small>'+(c.credits===0?"send it now":"instant unlock")+'</small></span>'
       +'<button class="add-btn'+(inCart?" added":"")+'">'+(inCart?"Added ✓":"Add")+'</button></div></div>';
-    el.querySelector(".art").addEventListener("click",function(){ openQuick(c); });
+    el.querySelector(".art").addEventListener("click",function(){ setSelectedCard(c); openQuick(c); });
     el.querySelector(".fav-btn").addEventListener("click",function(e){
       e.stopPropagation();
       var i=favs.indexOf(c);
@@ -2103,7 +2116,7 @@ function renderCards(filter){
     });
     el.querySelector(".add-btn").addEventListener("click",function(){
       if(cartEntry(c)){ openCart(); return; }
-      addToCart(c); syncCart(); renderCards(currentFilter);
+      setSelectedCard(c); addToCart(c); syncCart(); renderCards(currentFilter);
       toast(c.name+" added — write its message in the cart");
     });
     grid.appendChild(el);
@@ -2120,6 +2133,7 @@ document.getElementById("cardSearch").addEventListener("input",function(){
 });
 document.getElementById("showMoreBtn").addEventListener("click",function(){gridLimit+=24;renderCards(currentFilter)});
 renderCards("all");
+if(!selectedCard) setSelectedCard(CARDS[0]);
 
 var drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
 /* each cart entry carries its OWN message; "same" mode mirrors one message onto all */
@@ -2708,7 +2722,7 @@ function shareCard(){
 }
 document.getElementById("sendBtn").addEventListener("click",shareCard);
 document.getElementById("addWrittenBtn").addEventListener("click",function(){
-  var card=CARDS.filter(function(c){return c.mood===mood.id})[0];
+  var card=selectedCard||CARDS.filter(function(c){return c.mood===mood.id})[0];
   if(!card){ toast("Pick a card from the collection first"); return; }
   var preset={to:document.getElementById("toInput").value.trim(),msg:msg.value,from:from.value,style:previewStyle};
   var existing=cartEntry(card);
@@ -2775,7 +2789,7 @@ function toast(text){
 /* ---- quick view modal ---- */
 var modalScrim=document.getElementById("modalScrim"), quickCard=null;
 function openQuick(c){
-  quickCard=c;
+  quickCard=c; setSelectedCard(c);
   document.getElementById("mImg").src=c.img;
   document.getElementById("mImg").alt=c.name+" greeting card artwork";
   document.getElementById("mTier").textContent=tierLabel(c);
@@ -2795,7 +2809,7 @@ document.getElementById("mClose").addEventListener("click",closeQuick);
 modalScrim.addEventListener("click",function(e){ if(e.target===modalScrim) closeQuick(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeQuick(); });
 document.getElementById("mAdd").addEventListener("click",function(){
-  if(!quickCard) return;
+  if(!quickCard) return; setSelectedCard(quickCard);
   if(!cartEntry(quickCard)){ addToCart(quickCard); syncCart(); renderCards(currentFilter); }
   closeQuick(); openCart();
 });
@@ -2809,14 +2823,14 @@ document.getElementById("mSend").addEventListener("click",function(){
   if(!quickCard) return;
   var m=MOODS.filter(function(x){return x.id===quickCard.mood})[0];
   closeQuick();
-  if(m) setMood(m);
+  if(m) setMood(m); setSelectedCard(quickCard);
   setTimeout(shareCard,60);
 });
 document.getElementById("mWrite").addEventListener("click",function(){
   if(!quickCard) return;
   var m=MOODS.filter(function(x){return x.id===quickCard.mood})[0];
   closeQuick();
-  if(m) setMood(m);
+  if(m) setMood(m); setSelectedCard(quickCard);
   document.getElementById("write").scrollIntoView({behavior:reduced?"auto":"smooth"});
   setTimeout(function(){ document.getElementById("msgInput").focus({preventScroll:true}); },reduced?50:650);
 });
@@ -3115,7 +3129,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
     var f=FIND[selMoment], who=WHO[selWho];
     found=CARDS.filter(function(c){return c.name===f.card})[0];
     if(!found) return;
-    found={card:found,to:who.to,msg:f.msg(who.call)};
+    found={card:found,to:who.to,msg:f.msg(who.call)}; setSelectedCard(found.card);
     hint.hidden=true; box.hidden=false;
     document.getElementById("frImg").src=found.card.img;
     document.getElementById("frImg").alt=found.card.name+" greeting card artwork";
@@ -3139,7 +3153,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
   document.getElementById("frPlayWrite").addEventListener("click",function(){
     if(!found) return;
     var m=MOODS.filter(function(x){return x.id===found.card.mood})[0];
-    if(m) setMood(m);
+    if(m) setMood(m); setSelectedCard(found.card);
     document.getElementById("toInput").value=found.to;
     msg.value=found.msg; msgDirty=true;
     openEnvelope(); syncPreview(); queueCardBlob();
@@ -3148,7 +3162,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
     toast(found.card.name+" is playing — your line is written, make it yours");
   });
   document.getElementById("frAdd").addEventListener("click",function(){
-    if(!found) return;
+    if(!found) return; setSelectedCard(found.card);
     var preset={to:found.to,msg:found.msg,from:from.value,style:previewStyle};
     if(cartEntry(found.card)){
       cart.push({card:found.card,to:preset.to,msg:preset.msg,from:preset.from,style:preset.style,verified:false});
@@ -3240,61 +3254,15 @@ document.getElementById("mWrite").addEventListener("click",function(){
 
   /*GIF-ENCODER-START*/
   function gifPalette(data,w,h){
-    var pix=[],i;
-    var stride=Math.max(1,Math.floor(w*h/6000));
-    for(i=0;i<w*h;i+=stride){ var o=i*4; pix.push((data[o]<<16)|(data[o+1]<<8)|data[o+2]); }
-    var boxes=[pix];
-    function rangeOf(box){
-      var mn=[255,255,255],mx=[0,0,0];
-      for(var k=0;k<box.length;k++){ var c=box[k];
-        var r=(c>>16)&255,g=(c>>8)&255,b=c&255;
-        if(r<mn[0])mn[0]=r; if(r>mx[0])mx[0]=r;
-        if(g<mn[1])mn[1]=g; if(g>mx[1])mx[1]=g;
-        if(b<mn[2])mn[2]=b; if(b>mx[2])mx[2]=b; }
-      var ranges=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]];
-      var ch=ranges[0]>=ranges[1]&&ranges[0]>=ranges[2]?0:(ranges[1]>=ranges[2]?1:2);
-      return {ch:ch,range:ranges[ch]};
-    }
-    while(boxes.length<160){
-      var best=-1,bestRange=-1,bestInfo=null;
-      for(i=0;i<boxes.length;i++){
-        if(boxes[i].length<2) continue;
-        var info=rangeOf(boxes[i]);
-        if(info.range>bestRange){ bestRange=info.range; best=i; bestInfo=info; }
-      }
-      if(best<0||bestRange<=0) break;
-      var box=boxes.splice(best,1)[0], shift=16-bestInfo.ch*8;
-      box.sort(function(a,b){ return ((a>>shift)&255)-((b>>shift)&255); });
-      var mid=box.length>>1;
-      boxes.push(box.slice(0,mid)); boxes.push(box.slice(mid));
-    }
+    /* fixed 3-3-2 palette: no median-cut, no nearest-colour search */
     var pal=[];
-    boxes.forEach(function(box){
-      var r=0,g=0,b=0;
-      box.forEach(function(c){ r+=(c>>16)&255; g+=(c>>8)&255; b+=c&255; });
-      var n=Math.max(1,box.length);
-      pal.push([Math.round(r/n),Math.round(g/n),Math.round(b/n)]);
-    });
-    while(pal.length<256) pal.push(pal[pal.length-1]||[0,0,0]);
+    for(var i=0;i<256;i++) pal.push([((i>>5)&7)*36,((i>>2)&7)*36,(i&3)*85]);
     return pal;
   }
   function gifIndexFrame(data,w,h,pal,cache){
     var out=new Uint8Array(w*h);
-    for(var i=0;i<w*h;i++){
-      var o=i*4,r=data[o],g=data[o+1],b=data[o+2];
-      var key=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
-      var idx=cache[key];
-      if(idx<0){
-        var bd=1e12; idx=0;
-        for(var k=0;k<256;k++){
-          var dr=r-pal[k][0],dg=g-pal[k][1],db=b-pal[k][2];
-          var d=dr*dr+dg*dg+db*db;
-          if(d<bd){ bd=d; idx=k; if(d===0) break; }
-        }
-        cache[key]=idx;
-      }
-      out[i]=idx;
-    }
+    for(var i=0;i<w*h;i++){ var o=i*4;
+      out[i]=((data[o]>>5)<<5)|((data[o+1]>>5)<<2)|(data[o+2]>>6); }
     return out;
   }
   function gifLzw(indexed){
@@ -3382,35 +3350,32 @@ document.getElementById("mWrite").addEventListener("click",function(){
     }
   });
   gifBtn.addEventListener("click",function(){
-    gifBtn.disabled=true; gifBtn.textContent="Making your GIF…";
+    if(gifBtn.disabled) return;
+    gifBtn.disabled=true; gifBtn.textContent="Making your GIF… 5%";
+    var gifWatchdog=setTimeout(function(){
+      if(gifBtn.disabled){ gifBtn.disabled=false;
+        gifBtn.textContent="✦ Make my animated GIF";
+        toast("GIF took too long — tap Make again, it will use a smaller size"); }
+    },15000);
+    window.__mlGifWatchdog=gifWatchdog;
     toast("Making your animated GIF — a few seconds…");
     setTimeout(function(){
       var key=lastSizeKey,sz=sizeOf(key);
-      var gw=key==="wide"?400:(key==="square"?300:240);
+      var gw=key==="wide"?320:(key==="square"?240:200);
       buildCardCanvas(mood.img,msg.value,from.value,
         document.getElementById("toInput").value.trim(),previewStyle,key,gw/sz.w,
         function(base){
           function done(ok){
+            clearTimeout(window.__mlGifWatchdog);
             gifBtn.disabled=false; gifBtn.textContent="✦ Make my animated GIF";
             if(!ok) toast("Could not build the GIF — try Download card instead");
           }
           if(!base){ done(false); return; }
           try{
-            var w=base.width,h=base.height,N=8,frames=[];
+            var w=base.width,h=base.height,N=6,frames=[];
             var bctx=base.getContext("2d");
             var baseData=bctx.getImageData(0,0,w,h).data;
             var pal=gifPalette(baseData,w,h);
-            /* reserve palette slots for the animation colours so hearts,
-               bars and the cycling border stay bright, not washed out */
-            var accents=[[255,93,115],[255,143,160],[255,176,32],[25,194,166],
-              [122,184,255],[179,136,255],[240,210,138],[255,255,255]];
-            for(var hue=0;hue<360;hue+=30){
-              var rad=hue*Math.PI/180;
-              accents.push([Math.round(127+127*Math.cos(rad)),
-                Math.round(127+127*Math.cos(rad-2.09)),
-                Math.round(127+127*Math.cos(rad+2.09))]);
-            }
-            accents.forEach(function(c,ai){ pal[255-ai]=c; });
             var cache=new Int16Array(32768); cache.fill(-1);
             var s2=11; function rnd2(){ s2=(s2*16807)%2147483647; return s2/2147483647; }
             var sparks=[],hearts=[],i;
@@ -3420,7 +3385,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
             var artH=key==="wide"?h:Math.round(h*sz.art);
             var f=0;
             (function buildFrames(){
-            for(var chunk=0;chunk<2&&f<N;chunk++,f++){
+            for(var chunk=0;chunk<1&&f<N;chunk++,f++){
               var phase=f/N;
               var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
               var cx=cv.getContext("2d");
@@ -3502,15 +3467,15 @@ document.getElementById("mWrite").addEventListener("click",function(){
 })();
 
 /* bridge: store wiring script needs closure state */
-window.ML={CARDS:CARDS,MOODS:MOODS,toast:toast,reduced:reduced,tierLabel:tierLabel,syncCart:syncCart,getMood:function(){return mood},getCart:function(){return cart},getVerifyIdx:function(){return verifyIdx},getQuick:function(){return quickCard}};
+window.ML={CARDS:CARDS,MOODS:MOODS,toast:toast,reduced:reduced,tierLabel:tierLabel,syncCart:syncCart,getMood:function(){return mood},getCart:function(){return cart},getVerifyIdx:function(){return verifyIdx},getQuick:function(){return quickCard},getSelected:function(){return selectedCard},setSelected:setSelectedCard};
 })();
 </script>
 <script>
 
 /* ===== real store wiring (demo design unchanged) ===== */
 var mlCredits=+(localStorage.getItem("ml_credits")||0);
-var selectedCard=null;
-function mlCard(){ return selectedCard||ML.CARDS.filter(function(c){return c.mood===ML.getMood().id})[0]||ML.CARDS[0]; }
+function mlCard(){ return ML.getSelected()||ML.getQuick()||ML.CARDS.filter(function(c){return c.mood===ML.getMood().id})[0]||ML.CARDS[0]; }
+window.mlCard=mlCard;
 function mlUnlocked(c){ return !c||c.tier==="free"||mlCredits>=c.credits; }
 function mlBalance(){ var el=document.getElementById("creditBalance");
   if(el) el.textContent=mlCredits>0?("Your credits: "+mlCredits):"No credits yet — free designs are ready to send."; }
@@ -3533,7 +3498,7 @@ mlBalance();
 var mlWmStyle=document.createElement("style");
 mlWmStyle.textContent=
  ".ml-locked-art{position:relative}"+
- ".ml-locked-art{overflow:hidden}"+
+ ".ml-locked-art{overflow:hidden;position:relative}"+
  ".ml-locked-art>img{filter:blur(4px) saturate(.8) brightness(.92)!important;transform:scale(1.05)}"+
  ".ml-wm{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;"+
  "display:flex;flex-wrap:wrap;align-content:space-around;justify-content:center}"+
@@ -3561,6 +3526,8 @@ function mlProtectAll(){
   if(ma&&ML.getQuick()) mlProtect(ma,ML.getQuick());
   var sp=document.querySelector(".size-preview figure");
   if(sp) mlProtect(sp,mlCard());
+  var fr=document.getElementById("finderResult");
+  if(fr&&!fr.hidden) mlProtect(fr,mlCard());
 }
 setInterval(mlProtectAll,350);
 document.addEventListener("click",function(){ setTimeout(mlProtectAll,60); },true);
@@ -3621,11 +3588,15 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
    capture listeners registered later ran AFTER the demo handlers. */
 (function(){
   document.addEventListener("click",function(e){
+    var tile=e.target.closest?e.target.closest("[data-card-id]"):null;
+    if(tile){ var tc=ML.CARDS.filter(function(c){return c.id===tile.getAttribute("data-card-id")||c.name===tile.getAttribute("data-card-name")})[0];
+      if(tc){ ML.setSelected(tc); setTimeout(mlProtectAll,30); } }
     var t=e.target.closest?e.target.closest("button,a"):null; if(!t) return;
-    if(t.id==="mWrite"||t.id==="mSend"){ if(ML.getQuick()) selectedCard=ML.getQuick(); }
+    if(t.id==="mWrite"||t.id==="mSend"||t.id==="mAdd"||t.id==="mPlay"){ if(ML.getQuick()) ML.setSelected(ML.getQuick()); }
     var card=null;
     if(t.id==="downloadBtn"||t.id==="sendBtn"||t.id==="gifBtn"||t.id==="gifShareBtn") card=mlCard();
     else if(t.id==="mSend") card=ML.getQuick();
+    else if(t.id==="sizeConfirm") card=mlCard();
     else if(t.id==="downloadAllBtn"){
       var locked=ML.getCart().filter(function(en){return !mlUnlocked(en.card)});
       if(locked.length){ e.stopPropagation(); e.preventDefault(); mlGuard(locked[0].card); }
