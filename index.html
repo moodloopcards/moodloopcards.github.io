@@ -16842,5 +16842,342 @@ document.addEventListener('click',function(e){
 });
 })();
 </script>
+
+<style id="ml-v57">
+/* MoodLoop v57 — Mix concept: one midnight black-gold design over the real store */
+:root{--ml57-bg:#0a0d1c;--ml57-panel:#141a33;--ml57-panel2:#1a2142;--ml57-gold:#e8c268;--ml57-cream:#f7ecd2;--ml57-soft:#cfc4a6}
+body{background:radial-gradient(1100px 600px at 80% -10%,#2a2350 0,transparent 60%),radial-gradient(900px 500px at 0 20%,#12303a 0,transparent 55%),var(--ml57-bg)!important;color:var(--ml57-cream)!important}
+header,footer{background:rgba(10,13,28,.94)!important;color:var(--ml57-cream)!important;border-color:rgba(232,194,104,.35)!important}
+header a,footer a,header button{color:var(--ml57-cream)!important}
+section,main,.maker,.hero,.faq,.guide,.support,.pricing,.how,.trending,.design-band,.gap-fill,#explore,#about,#popular{background:transparent!important;color:var(--ml57-cream)!important}
+h1,h2,h3{color:var(--ml57-cream)!important}
+h1 .grad{background:linear-gradient(90deg,#e8c268,#ff9ecb,#8be3ff,#e8c268);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:ml57hue 7s linear infinite}
+@keyframes ml57hue{to{background-position:300% 0}}
+p,li,small,label,dd,dt,summary{color:inherit}
+input,textarea,select{background:#0f1430!important;color:var(--ml57-cream)!important;border:1px solid rgba(232,194,104,.45)!important;border-radius:10px}
+input::placeholder,textarea::placeholder{color:#9d9478!important}
+.btn.primary,.go,#download{background:linear-gradient(135deg,#e8c268,#c99a35)!important;color:#191204!important;border:0!important;font-weight:900}
+.alt,.badge-btn,.quick-tile{background:var(--ml57-panel)!important;color:var(--ml57-cream)!important;border:1px solid rgba(232,194,104,.4)!important}
+details.ml-more{background:var(--ml57-panel)!important;border:1px solid rgba(232,194,104,.3);border-radius:14px}
+details.ml-more>summary{color:var(--ml57-gold)!important;font-weight:800}
+/* card tiles: art on top, words on a paper panel — never pasted on the art */
+.design{background:#f7ecd2!important;border:2px solid rgba(232,194,104,.55)!important;border-radius:16px!important;overflow:hidden;padding:0 0 10px!important;text-align:left}
+.design canvas{border-radius:0!important}
+.design>b,.design>small{display:block;background:#f7ecd2;color:#241a08!important;padding:2px 10px;margin:0!important}
+.design>b{padding-top:8px;font-size:.95rem}
+.design .ml-tile-price{color:#7a5410!important}
+.design[data-segment="christmas"]{border-color:#3fae7a!important}.design[data-segment="newyear"]{border-color:#e8c268!important}
+.design[data-segment="birthday"]{border-color:#ff8fb3!important}.design[data-segment="love"]{border-color:#e5484d!important}
+.design[data-segment="thankyou"]{border-color:#b388ff!important}.design[data-segment="cute"]{border-color:#5ec8d8!important}
+.design[aria-pressed="true"]{outline:3px solid var(--ml57-gold);outline-offset:2px}
+.ml-cart{background:var(--ml57-panel)!important;color:var(--ml57-cream)!important;border:1px solid rgba(232,194,104,.45)!important;border-radius:16px}
+.ml-cart-row{background:var(--ml57-panel2)!important;color:var(--ml57-cream)!important}
+/* Mix hero */
+.ml57{max-width:1180px;margin:18px auto;padding:26px 18px;border:1px solid rgba(232,194,104,.45);border-radius:24px;background:linear-gradient(160deg,#121736,#0a0d1c 60%,#1c1430);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+.ml57 h2{font-size:clamp(1.6rem,4vw,2.6rem);margin:.2em 0}
+.ml57-feeling{background:linear-gradient(90deg,#e8c268,#ff7eb6,#7ee0ff,#9dff9d,#e8c268);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ml57hue 5s linear infinite}
+.ml57-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+@media(max-width:820px){.ml57-grid{grid-template-columns:1fr}}
+.ml57-cdwrap{position:relative;display:grid;place-items:center;padding:18px}
+.ml57-aurora{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#e8c26833,#ff7eb633,#7ee0ff33,#9dff9d33,#e8c26833);filter:blur(28px);animation:ml57spin 14s linear infinite}
+.ml57-cd{position:relative;width:min(320px,78vw);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#11142a 0 3px,#1b2044 3px 5px),conic-gradient(from 20deg,#2b2f55,#0d1026,#3a2f5e,#0d1026,#2b2f55);border:3px solid rgba(232,194,104,.7);box-shadow:0 18px 44px rgba(0,0,0,.65),inset 0 0 0 26px rgba(232,194,104,.08);animation:ml57spin 9s linear infinite;display:grid;place-items:center}
+.ml57-cd::before{content:"";position:absolute;inset:12%;border-radius:50%;background:conic-gradient(from 0deg,transparent,#ffffff2e,transparent 30%,#ffd7f22e,transparent 55%,#b7f0ff2e,transparent 80%);animation:ml57spin 5s linear infinite reverse}
+.ml57-hub{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9b0,#e8c268 55%,#9a742a);display:grid;place-items:center;color:#241a08;font-weight:900;text-align:center;font-size:.8rem;padding:8px;z-index:1}
+@keyframes ml57spin{to{transform:rotate(360deg)}}
+#ml57Wave{width:100%;height:150px;display:block;background:#0d1128;border:1px solid rgba(232,194,104,.5);border-radius:16px;cursor:pointer}
+.ml57-moods{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ml57-moods button,.ml57-play{background:var(--ml57-panel2);color:var(--ml57-cream);border:1px solid rgba(232,194,104,.55);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}
+.ml57-moods button[aria-pressed="true"]{background:linear-gradient(135deg,#e8c268,#c99a35);color:#191204}
+.ml57-play{background:linear-gradient(135deg,#e8c268,#c99a35);color:#191204;font-size:1.05rem;padding:12px 26px}
+.ml57-road{overflow:hidden;border-top:1px solid rgba(232,194,104,.4);border-bottom:1px solid rgba(232,194,104,.4);margin-top:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ml57-road-track{display:flex;gap:10px;width:max-content;padding:10px 0;animation:ml57road 22s linear infinite}
+@keyframes ml57road{to{transform:translateX(-50%)}}
+.ml57-road button{white-space:nowrap;background:transparent;border:1px solid currentColor;border-radius:999px;padding:8px 16px;font-weight:900;cursor:pointer;animation:ml57roadcolor 6s linear infinite}
+@keyframes ml57roadcolor{0%{color:#e8c268}25%{color:#ff7eb6}50%{color:#7ee0ff}75%{color:#9dff9d}100%{color:#e8c268}}
+.ml57-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ml57-stats span{background:var(--ml57-panel2);border:1px solid rgba(232,194,104,.4);border-radius:12px;padding:8px 14px;font-weight:800}
+.ml57-stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.ml57-stores a{display:flex;gap:10px;align-items:center;background:var(--ml57-panel2);border:1px solid rgba(232,194,104,.4);border-radius:14px;padding:14px;color:var(--ml57-cream)!important;text-decoration:none;font-weight:800}
+.ml57-stores svg{width:26px;height:26px;flex:none;color:var(--ml57-gold)}
+.ml57-gifcard{position:relative;max-width:340px;margin:14px auto;background:#f7ecd2;color:#241a08;border-radius:18px;overflow:hidden;border:2px solid var(--ml57-gold);animation:ml57float 3.2s ease-in-out infinite}
+@keyframes ml57float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.ml57-gifart{height:170px;background:linear-gradient(135deg,#2a2350,#7a2d5e 55%,#c99a35);position:relative;overflow:hidden}
+.ml57-gifart i{position:absolute;font-style:normal;animation:ml57rise 2.6s linear infinite}
+@keyframes ml57rise{from{transform:translateY(180px);opacity:0}20%{opacity:1}to{transform:translateY(-30px);opacity:0}}
+.ml57-paper{background:#f7ecd2;padding:14px 16px}
+.ml57-paper b{color:#241a08}.ml57-paper p{color:#4a3a18;margin:.3em 0}
+.ml57-sizes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ml57-sizes button{background:var(--ml57-panel2);color:var(--ml57-cream);border:1px solid rgba(232,194,104,.55);border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;min-height:44px}
+.ml57-sizes button[aria-pressed="true"]{background:linear-gradient(135deg,#e8c268,#c99a35);color:#191204}
+.ml57-cartmsg{margin-top:14px;border-top:1px solid rgba(232,194,104,.4);padding-top:12px}
+.ml57-cartmsg textarea{width:100%;min-height:56px;margin:6px 0}
+.ml57-verify{background:var(--ml57-panel2);border:1px solid rgba(232,194,104,.5);border-radius:14px;padding:14px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.ml57-cd,.ml57-aurora,.ml57-road-track,.ml57-gifcard{animation:none!important}}
+</style>
+<section class="ml57" id="ml57Hero" aria-label="MoodLoop feeling player">
+ <p style="letter-spacing:.18em;font-weight:900;color:var(--ml57-gold)">MOODLOOP · PRESS PLAY ON A FEELING</p>
+ <h2>Send a <span class="ml57-feeling">feeling</span>, not just a text.</h2>
+ <p>612 designs · 10 free · 576 Premium HD (1 credit) · 26 Signature (2 credits). Premium is $2.99, the 10-Card Pack is $14.99 and the 15-Card Pack is $19.99 — pay on Gumroad, paste your license key, and your card unlocks here instantly. No payment, no Premium download.</p>
+ <div class="ml57-grid">
+  <div>
+   <div class="ml57-cdwrap"><div class="ml57-aurora" aria-hidden="true"></div>
+    <div class="ml57-cd" aria-hidden="true"><div class="ml57-hub" id="ml57Hub">MoodLoop<br>Love</div></div>
+   </div>
+   <canvas id="ml57Wave" width="900" height="300" title="Tap to change the wave style" aria-label="Animated sound wave. Tap to change style."></canvas>
+   <p><small id="ml57WaveNote">Wave style changes on its own — tap the wave to change it now.</small></p>
+  </div>
+  <div>
+   <div class="ml57-moods" id="ml57Moods" role="group" aria-label="Choose a mood"></div>
+   <button type="button" class="ml57-play" id="ml57Play">▶ Play the feeling</button>
+   <p id="ml57Now" aria-live="polite">Now: Love — romantic piano. Pick a mood and the song, colors and wave change with it.</p>
+   <div class="ml57-stats"><span>612 designs</span><span>10 free</span><span>576 Premium HD · 1 credit</span><span>26 Signature · 2 credits</span></div>
+   <p><a href="#card-maker" style="color:var(--ml57-gold);font-weight:900">Make your card ↓</a> · <a href="#ml57Gif" style="color:var(--ml57-gold);font-weight:900">Animated GIF card ↓</a></p>
+  </div>
+ </div>
+ <nav class="ml57-road" aria-label="Feelings road"><div class="ml57-road-track" id="ml57Road"></div></nav>
+</section>
+<section class="ml57" id="ml57Gif" aria-label="Animated GIF cards and download sizes">
+ <h2>Animated <span class="ml57-feeling">GIF</span> card</h2>
+ <p>This is a real animated card preview — it floats, hearts rise and the message colors change. Write your line in the card maker and watch it here live. Free designs can download a free GIF sample. Premium and Signature GIF downloads stay locked until payment and license unlock.</p>
+ <div class="ml57-gifcard" id="ml57GifCard">
+  <div class="ml57-gifart" id="ml57GifArt" aria-hidden="true"></div>
+  <div class="ml57-paper"><b id="ml57GifTitle">Your card</b><p id="ml57GifMsg">Your line will appear here live.</p><p><small id="ml57GifMeta">GIF · ANIMATED</small></p></div>
+ </div>
+ <h3>Download size — pick one, the card auto-fits</h3>
+ <div class="ml57-sizes" id="ml57Sizes" role="group" aria-label="Download size">
+  <button type="button" data-ml57-format="story" aria-pressed="false">Phone / Story<br>1080 × 1920</button>
+  <button type="button" data-ml57-format="portrait" aria-pressed="true">Post<br>1080 × 1350</button>
+  <button type="button" data-ml57-format="square" aria-pressed="false">Square<br>1080 × 1080</button>
+ </div>
+ <p>
+  <button type="button" class="ml57-play" id="ml57GifBtn">Make my animated GIF</button>
+  <button type="button" class="ml57-play" id="ml57DlBtn">Download card in this size</button>
+ </p>
+ <p id="ml57GifNote" aria-live="polite">Premium card? Pay on Gumroad first, paste the license key, then download unlocks here.</p>
+</section>
+<section class="ml57" id="ml57Stores" aria-label="MoodLoop stores">
+ <h2>MoodLoop, everywhere</h2>
+ <div class="ml57-stores">
+  <a href="https://moodloopcards.github.io/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Card Shop</a>
+  <a href="https://amishawave7.gumroad.com/l/wuweeq" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12h10L20 7H6"/></svg>Gumroad</a>
+  <a href="https://moodloop.myspreadshop.com/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l2 5H4z"/><path d="M5 8v12h14V8"/></svg>Spreadshop</a>
+  <a href="https://www.redbubble.com/people/MoodLoopCo/shop" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Redbubble</a>
+  <a href="https://www.zazzle.com/store/moodloopco" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>Zazzle</a>
+  <a href="https://ca.pinterest.com/moodloopco/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10c0-1.7 1.3-3 3-3s3 1.3 3 3-1.3 3-3 3H9"/></svg>Pinterest</a>
+  <a href="https://moodloopco.blogspot.com/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Blog</a>
+ </div>
+</section>
+<script>
+(function(){
+"use strict";
+var MOODS=[
+ {id:"love",label:"Love",song:"romantic piano",notes:[523.25,659.25,783.99,659.25],tempo:420,color:"#ff7eb6"},
+ {id:"birthday",label:"Birthday",song:"birthday fanfare",notes:[392,523.25,659.25,783.99],tempo:300,color:"#e8c268"},
+ {id:"thankyou",label:"Thank You",song:"warm tune",notes:[440,554.37,659.25,554.37],tempo:380,color:"#9dff9d"},
+ {id:"sorry",label:"Sorry",song:"soft piano",notes:[329.63,392,493.88,392],tempo:520,color:"#7ee0ff"},
+ {id:"congrats",label:"Congrats",song:"victory tune",notes:[523.25,659.25,783.99,1046.5],tempo:260,color:"#ffd166"},
+ {id:"joyful",label:"Joyful",song:"bright tune",notes:[587.33,739.99,880,739.99],tempo:320,color:"#ffb26b"},
+ {id:"calm",label:"Calm",song:"slow wave tune",notes:[261.63,329.63,392,329.63],tempo:620,color:"#8be3ff"}
+];
+var mood=MOODS[0],playing=false,actx=null,analyser=null,timer=null,step=0;
+var moodsEl=document.getElementById("ml57Moods"),roadEl=document.getElementById("ml57Road");
+function moodBtn(m){var b=document.createElement("button");b.type="button";b.textContent=m.label;b.dataset.mood=m.id;
+ b.setAttribute("aria-pressed",m===mood?"true":"false");
+ b.addEventListener("click",function(){setMood(m,true);});return b;}
+MOODS.forEach(function(m){moodsEl.appendChild(moodBtn(m));});
+for(var r=0;r<2;r++)MOODS.forEach(function(m){var b=moodBtn(m);b.textContent="✦ "+m.label+" ✦";roadEl.appendChild(b);});
+function setMood(m,play){
+ mood=m;
+ document.querySelectorAll("#ml57Moods button,#ml57Road button").forEach(function(b){
+  b.setAttribute("aria-pressed",b.dataset.mood===m.id?"true":"false");});
+ document.getElementById("ml57Hub").innerHTML="MoodLoop<br>"+m.label;
+ document.getElementById("ml57Now").textContent="Now: "+m.label+" — "+m.song+". Pick a mood and the song, colors and wave change with it.";
+ var art=document.getElementById("ml57GifArt");
+ if(art)art.style.background="linear-gradient(135deg,#141a33,"+m.color+" 130%)";
+ if(play)startSong();
+}
+function ensureAudio(){
+ if(actx)return true;
+ try{actx=new (window.AudioContext||window.webkitAudioContext)();
+  analyser=actx.createAnalyser();analyser.fftSize=128;analyser.connect(actx.destination);return true;}
+ catch(e){return false;}
+}
+function note(freq){
+ var o=actx.createOscillator(),g=actx.createGain();
+ o.type="sine";o.frequency.value=freq;
+ g.gain.setValueAtTime(0.0001,actx.currentTime);
+ g.gain.exponentialRampToValueAtTime(0.16,actx.currentTime+0.04);
+ g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+0.55);
+ o.connect(g);g.connect(analyser);o.start();o.stop(actx.currentTime+0.6);
+}
+function startSong(){
+ if(!ensureAudio())return;
+ if(actx.state==="suspended")actx.resume();
+ stopTimer();playing=true;step=0;
+ document.getElementById("ml57Play").textContent="⏸ Pause the feeling";
+ timer=setInterval(function(){note(mood.notes[step%mood.notes.length]);step++;},mood.tempo);
+ note(mood.notes[0]);step=1;
+}
+function stopTimer(){if(timer){clearInterval(timer);timer=null;}}
+function stopSong(){stopTimer();playing=false;
+ document.getElementById("ml57Play").textContent="▶ Play the feeling";}
+document.getElementById("ml57Play").addEventListener("click",function(){
+ if(playing)stopSong();else startSong();});
+/* big wave under the CD: styles change with or without a click */
+var wave=document.getElementById("ml57Wave"),wctx=wave.getContext("2d");
+var waveStyle=0,WAVE_NAMES=["dancing bars","flowing ribbon","big glowing wave","mirror wave"];
+function nextWave(){waveStyle=(waveStyle+1)%4;
+ document.getElementById("ml57WaveNote").textContent="Wave: "+WAVE_NAMES[waveStyle]+" — it changes on its own, tap to change now.";}
+wave.addEventListener("click",nextWave);
+setInterval(nextWave,4200);
+var freqData=new Uint8Array(64);
+function drawWave(t){
+ var W=wave.width,H=wave.height;wctx.clearRect(0,0,W,H);
+ var amp=[];
+ if(playing&&analyser){analyser.getByteFrequencyData(freqData);
+  for(var i=0;i<48;i++)amp.push(freqData[Math.floor(i*1.2)]/255);}
+ else for(var j=0;j<48;j++)amp.push(0.35+0.3*Math.sin(t/600+j*0.55)+0.18*Math.sin(t/310+j*1.3));
+ wctx.lineWidth=5;wctx.strokeStyle=mood.color;wctx.fillStyle=mood.color;
+ wctx.shadowColor=mood.color;wctx.shadowBlur=16;
+ var bw=W/48;
+ if(waveStyle===0){for(var a=0;a<48;a++){var h=Math.max(8,amp[a]*H*0.9);
+   wctx.fillRect(a*bw+3,H-h,bw-6,h);}}
+ else if(waveStyle===3){for(var b=0;b<48;b++){var h2=Math.max(8,amp[b]*H*0.45);
+   wctx.fillRect(b*bw+3,H/2-h2,bw-6,h2*2);}}
+ else{wctx.beginPath();
+  for(var c=0;c<48;c++){var x=c*bw+bw/2,y=H/2-Math.sin(t/420+c*0.5)*(30+amp[c]*80);
+   c?wctx.lineTo(x,y):wctx.moveTo(x,y);}
+  wctx.stroke();
+  if(waveStyle===2){wctx.lineTo(W,H);wctx.lineTo(0,H);wctx.closePath();
+   wctx.globalAlpha=0.28;wctx.fill();wctx.globalAlpha=1;}}
+ requestAnimationFrame(drawWave);
+}
+requestAnimationFrame(drawWave);
+/* place hero right after the existing hero, GIF + stores before footer */
+var hero=document.querySelector(".hero"),mix=document.getElementById("ml57Hero");
+if(hero&&mix&&hero.parentNode)hero.parentNode.insertBefore(mix,hero.nextSibling);
+var footer=document.querySelector("footer");
+["ml57Gif","ml57Stores"].forEach(function(id){var el=document.getElementById(id);
+ if(el&&footer&&footer.parentNode)footer.parentNode.insertBefore(el,footer);});
+/* GIF art hearts + live line preview */
+var art=document.getElementById("ml57GifArt");
+for(var hi=0;hi<12;hi++){var hEl=document.createElement("i");hEl.textContent=hi%3?"♥":"✦";
+ hEl.style.left=(4+hi*8)+"%";hEl.style.color=["#ffd7f2","#ffe9b0","#b7f0ff"][hi%3];
+ hEl.style.fontSize=(16+(hi%4)*7)+"px";hEl.style.animationDelay=(hi*0.22)+"s";art.appendChild(hEl);}
+function syncLive(){
+ var msg=document.getElementById("msg"),to=document.getElementById("to");
+ var title="Your card";
+ try{if(window.state&&state.design)title=state.design.title||title;}catch(e){}
+ document.getElementById("ml57GifTitle").textContent=title+(to&&to.value.trim()?" — for "+to.value.trim():"");
+ document.getElementById("ml57GifMsg").textContent=(msg&&msg.value.trim())||"Your line will appear here live.";
+}
+document.addEventListener("input",function(e){
+ if(e.target&&(e.target.id==="msg"||e.target.id==="to"))syncLive();});
+document.addEventListener("click",function(e){
+ if(e.target.closest&&e.target.closest(".design"))setTimeout(syncLive,60);});
+syncLive();
+/* download size picker auto-fits via the real format buttons */
+document.getElementById("ml57Sizes").addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-ml57-format]");if(!b)return;
+ document.querySelectorAll("#ml57Sizes button").forEach(function(x){
+  x.setAttribute("aria-pressed",x===b?"true":"false");});
+ var real=document.querySelector('[data-format="'+b.dataset.ml57Format+'"]');
+ if(real)real.click();
+ document.getElementById("ml57GifNote").textContent="Size set: "+b.textContent.replace(/\s+/g," ")+" — the card auto-fits this size.";
+});
+document.getElementById("ml57DlBtn").addEventListener("click",function(){
+ var dl=document.getElementById("download");if(dl)dl.click();});
+/* GIF download: free sample allowed, Premium locked without payment/license */
+document.getElementById("ml57GifBtn").addEventListener("click",function(){
+ var note=document.getElementById("ml57GifNote");
+ var locked=false;
+ try{locked=(typeof premiumLocked==="function")?premiumLocked():false;}catch(e){}
+ if(locked){note.textContent="This is a Premium card — pay on Gumroad and paste your license key first. The GIF download unlocks after payment.";
+  if(typeof openPremium==="function")openPremium();return;}
+ var cardEl=document.getElementById("card");
+ if(!cardEl||typeof encodeGIF!=="function"||typeof renderFrame!=="function"){
+  note.textContent="GIF is not available in this browser — download the PNG card instead.";return;}
+ note.textContent="Making your animated GIF…";
+ var w=360,h=Math.round(360*cardEl.height/cardEl.width);
+ var off=document.createElement("canvas");off.width=w;off.height=h;
+ var octx=off.getContext("2d"),frames=[],count=14,taken=0;
+ (function grab(){
+  renderFrame(performance.now());
+  octx.drawImage(cardEl,0,0,w,h);
+  frames.push(octx.getImageData(0,0,w,h).data);
+  if(++taken<count)setTimeout(grab,110);
+  else{try{saveBlob(encodeGIF(frames,w,h,11),"moodloop-animated-card.gif");
+    note.textContent="Animated GIF downloaded — attach it in WhatsApp, Messages or email.";}
+   catch(e){note.textContent="GIF did not work here — download the PNG card instead.";}}
+ })();
+});
+/* cart messages: different for each card, or the same for all + verify one by one */
+function cartItems(){try{var c=JSON.parse(localStorage.getItem("ml-cart-v2")||"null");
+ return c&&Array.isArray(c.items)?c.items:[];}catch(e){return[];}}
+function cartMsgs(){try{return JSON.parse(localStorage.getItem("ml-cart-msgs")||"{}");}catch(e){return{};}}
+function saveMsgs(m){try{localStorage.setItem("ml-cart-msgs",JSON.stringify(m));}catch(e){}}
+var verifyAt=-1,verified={};
+function buildCartMsg(){
+ var cart=document.getElementById("mlCart");
+ if(!cart||document.getElementById("ml57CartMsg"))return;
+ var box=document.createElement("div");box.className="ml57-cartmsg";box.id="ml57CartMsg";
+ box.innerHTML='<h4>Card messages</h4>'+
+  '<label><input type="radio" name="ml57MsgMode" value="different" checked> Different message for each card</label> '+
+  '<label><input type="radio" name="ml57MsgMode" value="same"> Same message for all cards</label>'+
+  '<div id="ml57MsgFields"></div>'+
+  '<button type="button" class="ml57-play" id="ml57VerifyBtn">Verify cards one by one</button>'+
+  '<div class="ml57-verify" id="ml57VerifyBox" hidden></div>';
+ cart.appendChild(box);
+ box.addEventListener("change",function(e){
+  if(e.target.name==="ml57MsgMode")paintMsgFields();});
+ box.addEventListener("input",function(e){
+  var m=cartMsgs(),items=cartItems();
+  if(e.target.id==="ml57SameMsg"){items.forEach(function(it){m[it.id]=e.target.value;verified[it.id]=false;});}
+  else if(e.target.dataset&&e.target.dataset.msgFor){m[e.target.dataset.msgFor]=e.target.value;verified[e.target.dataset.msgFor]=false;}
+  saveMsgs(m);});
+ document.getElementById("ml57VerifyBtn").addEventListener("click",function(){
+  verifyAt=0;showVerify();});
+ paintMsgFields();
+}
+function paintMsgFields(){
+ var wrap=document.getElementById("ml57MsgFields");if(!wrap)return;
+ var mode=(document.querySelector('input[name="ml57MsgMode"]:checked')||{}).value||"different";
+ var items=cartItems(),m=cartMsgs();wrap.innerHTML="";
+ if(!items.length){wrap.innerHTML="<p>Add a card to the cart, then write its message here.</p>";return;}
+ if(mode==="same"){
+  var ta=document.createElement("textarea");ta.id="ml57SameMsg";
+  ta.placeholder="One message for every card in the cart";
+  ta.value=m[items[0].id]||"";wrap.appendChild(ta);return;}
+ items.forEach(function(it){
+  var lab=document.createElement("label");lab.textContent=it.name+" — message";
+  var ta=document.createElement("textarea");ta.dataset.msgFor=it.id;
+  ta.placeholder="Message for "+it.name;ta.value=m[it.id]||"";
+  wrap.appendChild(lab);wrap.appendChild(ta);});
+}
+function showVerify(){
+ var box=document.getElementById("ml57VerifyBox"),items=cartItems(),m=cartMsgs();
+ if(!box)return;box.hidden=false;
+ if(!items.length){box.innerHTML="<p>Cart is empty — add a card first.</p>";return;}
+ if(verifyAt>=items.length){
+  var done=items.filter(function(it){return verified[it.id];}).length;
+  box.innerHTML="<p><strong>"+done+" of "+items.length+" cards verified.</strong> "+
+   (done===items.length?"All cards look good — checkout on Gumroad, paste your license key, and Premium downloads unlock here. Free cards download free.":"Tap Verify to check the rest.")+"</p>";
+  return;}
+ var it=items[verifyAt];
+ box.innerHTML="<p><strong>Card "+(verifyAt+1)+" of "+items.length+": "+it.name+"</strong> ("+
+  (it.tier==="free"?"Free":it.tier==="signature"?"Signature · 2 credits":"Premium HD · 1 credit")+")</p>"+
+  "<p>"+((m[it.id]||"").trim()||"<em>No message written yet for this card.</em>")+"</p>"+
+  '<button type="button" class="ml57-play" id="ml57LooksGood">Looks good — next card</button>';
+ document.getElementById("ml57LooksGood").addEventListener("click",function(){
+  verified[it.id]=true;verifyAt++;showVerify();});
+}
+buildCartMsg();
+document.addEventListener("click",function(e){
+ if(e.target.closest&&e.target.closest("#mlAddCart,[data-cart-act],#mlRemoveCart"))
+  setTimeout(function(){buildCartMsg();paintMsgFields();},80);});
+setMood(MOODS[0],false);
+})();
+</script>
+
 </body>
 </html>
