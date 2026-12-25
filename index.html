@@ -1206,6 +1206,15 @@ footer{padding:18px 0 76px!important}
 .ml-tabpane{display:none}
 .ml-tabpane.ml-open{display:block}
 .send-note{font-size:13px}
+/* fresh-v20 demo videos: compact, click-to-load, inside How tab */
+.ml-demo-videos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}
+.ml-demo-videos figure{margin:0}
+.ml-demo-videos video{width:100%;aspect-ratio:16/9;display:block;border-radius:14px;
+ background:#120d06;border:1px solid rgba(255,215,130,.35);object-fit:cover}
+.ml-demo-videos figcaption{font-size:13px;margin-top:6px;line-height:1.35}
+.ml-demo-videos figcaption b{display:block;font-size:14px}
+.ml-demo-head{margin:6px 0 2px;font-size:18px}
+@media(max-width:760px){.ml-demo-videos{grid-template-columns:1fr;gap:10px}}
 @media(max-width:760px){
  header nav{display:none!important}
  .hero-grid{grid-template-columns:1fr!important}
@@ -1576,6 +1585,25 @@ footer{padding:18px 0 76px!important}
       <div><h2>Three taps, <span class="serif">one smile</span></h2></div>
       <span class="sec-rule"></span>
     </div>
+    <h3 class="ml-demo-head">Watch: <span class="serif">how to use MoodLoop</span></h3>
+    <div class="ml-demo-videos">
+      <figure>
+        <video controls playsinline preload="none" poster="videos/moodloop-demo.jpg"
+               aria-label="Demo video: how to use MoodLoop Cards">
+          <source src="videos/moodloop-demo.mp4" type="video/mp4">
+          Your browser cannot play this video.
+        </video>
+        <figcaption><b>Demo video</b>Pick a mood, write your line, pay on Gumroad, paste your license key and download.</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="none" poster="videos/moodloop-step-by-step.jpg"
+               aria-label="Step-by-step video: search, write, verify, pay or use a coupon, then download">
+          <source src="videos/moodloop-step-by-step.mp4" type="video/mp4">
+          Your browser cannot play this video.
+        </video>
+        <figcaption><b>Step by step</b>Search a card, write live, verify in the cart, pay or apply a coupon code, then pick a size and download.</figcaption>
+      </figure>
+    </div>
     <div class="rows">
       <div class="row-item"><span class="row-num">1</span><div class="grow"><h3>Pick a mood</h3><p>Love, birthday, sorry, thanks — choose the feeling and the design that matches it.</p></div></div>
       <div class="row-item"><span class="row-num">2</span><div class="grow"><h3>Write your line — or lines</h3><p>One card or a whole cart: give every card its own message, or use the same message for all of them.</p></div></div>
@@ -1642,7 +1670,7 @@ footer{padding:18px 0 76px!important}
       <p class="tagline">612 cards, every mood, one tap away.<br><span class="serif">made to make someone smile</span></p>
     </div>
     <div class="links">
-      <a href="#cards">Cards</a><a href="#pricing">Pricing</a><a href="#stores">Stores</a><a href="#faq">FAQ</a>
+      <a href="#cards">Cards</a><a href="#how">Watch demo</a><a href="#pricing">Pricing</a><a href="#stores">Stores</a><a href="#faq">FAQ</a>
       <a href="https://moodloopcards.github.io/" target="_blank" rel="noopener">Main site</a>
       <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
       <a href="https://ca.pinterest.com/moodloopco/" target="_blank" rel="noopener">Pinterest</a>
@@ -4147,6 +4175,19 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
   faqs.forEach(function(d){d.addEventListener("toggle",function(){
     if(d.open)faqs.forEach(function(o){if(o!==d)o.open=false;});
   });});
+})();
+</script>
+<script>
+/* fresh-v20: demo videos pause each other and the mood player */
+(function(){
+  var vids=document.querySelectorAll(".ml-demo-videos video");
+  vids.forEach(function(v){
+    v.addEventListener("play",function(){
+      vids.forEach(function(o){if(o!==v&&!o.paused)o.pause();});
+      var p=document.getElementById("playBtn");
+      if(p&&/pause/i.test(p.textContent||""))p.click();
+    });
+  });
 })();
 </script>
 </body>
