@@ -1255,7 +1255,28 @@ footer{padding:18px 0 76px!important}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WD5D3HVDLK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD5D3HVDLK');</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MoodLoop Cards","url":"https://moodloopcards.github.io/","inLanguage":["en","es","fr","de","it","pt","nl","pl","ko","ja","ru"],"offers":{"@type":"Offer","price":"2.99","priceCurrency":"USD"}}</script>
-</head>
+<style>
+/* v21 coupon popup + exact size auto-fit */
+.preview.sz-story{aspect-ratio:9/16}.preview.sz-post{aspect-ratio:4/5}.preview.sz-square{aspect-ratio:1/1}
+.preview.sz-wide{aspect-ratio:16/9}.preview.sz-print{aspect-ratio:5/7;max-width:360px;margin-inline:auto;width:100%}
+.preview.sz-light{aspect-ratio:4/5;max-width:340px;margin-inline:auto;width:100%}
+.preview.sz-print img{height:58%}.preview.sz-light img{height:57%}
+.preview .msg{overflow:hidden}.preview .msg .serif{overflow-wrap:anywhere}
+.size-preview figure{transition:aspect-ratio .35s ease,width .35s ease;margin-inline:auto}
+.size-preview img{width:100%;height:100%;object-fit:contain}
+.ml-coupon-pop{position:fixed;inset:0;z-index:9999;display:none;place-items:center;padding:18px;background:rgba(5,6,12,.72);backdrop-filter:blur(6px)}
+.ml-coupon-pop.open{display:grid}
+.ml-coupon-card{position:relative;overflow:hidden;width:min(430px,100%);border-radius:24px;padding:24px;text-align:center;color:#fff7e6;background:linear-gradient(160deg,#241a3d,#120d06 70%);border:1px solid rgba(255,215,130,.55);box-shadow:0 30px 80px rgba(0,0,0,.65);animation:mlPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes mlPop{from{transform:scale(.82) translateY(24px);opacity:0}}
+.ml-coupon-card h3{font-family:"Cormorant Garamond",serif;font-size:38px;line-height:1.05;margin:6px 0}
+.ml-coupon-card img{width:min(230px,70%);aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:2px solid rgba(255,215,130,.7);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.ml-coupon-bal{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.ml-coupon-bal div{background:rgba(255,255,255,.08);border:1px solid rgba(255,215,130,.35);border-radius:14px;padding:10px 16px}
+.ml-coupon-bal b{display:block;font-size:24px;color:#ffd782}
+.ml-confetti{position:absolute;width:9px;height:14px;top:-16px;border-radius:2px;animation:mlFall 1.8s ease-in forwards}
+@keyframes mlFall{to{transform:translateY(560px) rotate(640deg);opacity:.15}}
+@media(prefers-reduced-motion:reduce){.ml-coupon-card,.ml-confetti{animation:none}}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 16.6s-4.4-2.7-4.4-5.5c0-1.5 1.1-2.6 2.5-2.6.8 0 1.5.4 1.9 1 .4-.6 1.1-1 1.9-1 1.4 0 2.5 1.1 2.5 2.6 0 2.8-4.4 5.5-4.4 5.5z" fill="currentColor" stroke="none"/></symbol>
@@ -1478,6 +1499,8 @@ footer{padding:18px 0 76px!important}
           <button type="button" class="chip" data-pvsize="post" aria-pressed="true">Post</button>
           <button type="button" class="chip" data-pvsize="square" aria-pressed="false">Square</button>
           <button type="button" class="chip" data-pvsize="wide" aria-pressed="false">Wide</button>
+          <button type="button" class="chip" data-pvsize="print" aria-pressed="false">5×7 paper</button>
+          <button type="button" class="chip" data-pvsize="light" aria-pressed="false">Light</button>
           <button type="button" class="chip" id="gifToggle" aria-pressed="true">✦ GIF animation: on</button>
         </div>
         <div class="preview" id="previewBox">
@@ -2796,14 +2819,12 @@ function downloadEntry(entry,done,sizeKey){ if(!mlGuard(entry.card)) return;
   }
   buildCardBlobFor(entry.card.img,entry.msg,entry.from,entry.to.trim(),entry.style,function(blob){
     if(!blob){ toast("Could not build "+entry.card.name); if(done)done(); return; }
-    if(typeof mlSpend==="function"&&!mlSpend(entry.card)){
-      toast("Locked — not enough credits. Pay on Gumroad and paste your license key first.");
-      if(done)done(); return;
-    }
+    var _go=function(ok){ if(!ok){toast("Locked — coupon/credits could not be deducted. Nothing was charged.");if(done)done();return;}
     var a=document.createElement("a");
     a.href=URL.createObjectURL(blob); a.download=entryFileName(entry,sizeKey); a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-    if(done) done();
+    if(done) done(); };
+    if(window.mlSpendAsync) mlSpendAsync(entry.card,_go); else _go(typeof mlSpend!=="function"||mlSpend(entry.card));
   },sizeKey,typeof entry!=="undefined"?entry.card:(typeof snap!=="undefined"?snap.card:null));
 }
 function sendEntry(entry){ if(!mlGuard(entry.card)) return;
@@ -2814,10 +2835,7 @@ function sendEntry(entry){ if(!mlGuard(entry.card)) return;
     onConfirm:function(sizeKey){
       buildCardBlobFor(entry.card.img,entry.msg,entry.from,entry.to.trim(),entry.style,function(blob){
         if(!blob){ toast("Could not build "+entry.card.name); return; }
-        if(typeof mlSpend==="function"&&!mlSpend(entry.card)){
-          toast("Locked — not enough credits. Pay on Gumroad and paste your license key first.");
-          return;
-        }
+        var _send=function(ok){ if(!ok){toast("Locked — coupon/credits could not be deducted. Nothing was charged.");return;}
         var file=null;
         try{ file=new File([blob],entryFileName(entry,sizeKey),{type:"image/png"}); }catch(e){}
         var text=(entry.to.trim()?("For "+entry.to.trim()+",\n"):"")+entry.msg+(entry.from?"\n— "+entry.from:"");
@@ -2833,6 +2851,7 @@ function sendEntry(entry){ if(!mlGuard(entry.card)) return;
           var a3=document.createElement("a");a3.href=URL.createObjectURL(blob);a3.download=entryFileName(entry,sizeKey);a3.click();
           toast(entry.card.name+" downloaded in "+sizeLabel(sizeKey)+" — attach it in WhatsApp, Messages or email");
         }
+      }; if(window.mlSpendAsync) mlSpendAsync(entry.card,_send); else _send(typeof mlSpend!=="function"||mlSpend(entry.card));
       },sizeKey,typeof entry!=="undefined"?entry.card:(typeof snap!=="undefined"?snap.card:null));
     }});
 }
@@ -3012,12 +3031,15 @@ function queueCardBlob(){
   blobTimer=setTimeout(function(){ buildCardBlob(function(){}); },450);
 }
 function downloadBlob(blob,sizeKey,snapCard){
-  if(!mlSpend(snapCard||mlCard())){toast("Not enough credits — paste your license key first.");return;}
+  var _card=snapCard||mlCard();
+  var _dl=function(ok){ if(!ok){toast("Not enough credits — paste your license key or coupon first.");return;}
   var s=sizeOf(sizeKey), a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
   a.download="moodloop-"+(snapCard?snapCard.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""):"card")
     +"-"+s.w+"x"+s.h+".png"; a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  };
+  if(window.mlSpendAsync) mlSpendAsync(_card,_dl); else _dl(mlSpend(_card));
 }
 /* ask the size first, show the exact auto-fitted preview, then hand over the card */
 var sizeScrim=document.getElementById("sizeScrim"), sizeGrid=document.getElementById("sizeGrid");
@@ -3054,7 +3076,8 @@ function renderSizePreview(){
   buildCardCanvas(pendingSize.src,pendingSize.msg,pendingSize.from,pendingSize.to,
     pendingSize.style,selectedSize,scale,function(cv){
       if(mySeq!==sizePreviewSeq||!cv) return;
-      document.getElementById("sizePreviewImg").src=cv.toDataURL("image/png");
+      var _im=document.getElementById("sizePreviewImg");_im.src=cv.toDataURL("image/png");
+       var _fig=_im.closest("figure"); if(_fig){_fig.style.aspectRatio=s.w+" / "+s.h;_fig.style.width=s.w>s.h?"100%":"min(100%,"+Math.round(420*s.w/s.h)+"px)";}
       document.getElementById("sizePreviewCap").textContent=
         s.label+" · "+s.w+" × "+s.h+" px — auto-fitted preview";
     },pendingSize.card);
@@ -3596,13 +3619,13 @@ document.getElementById("mWrite").addEventListener("click",function(){
 
   /* preview size morphs live, and pre-picks the download size */
   var PV={story:"Story 9:16 · 1080 × 1920",post:"Post 4:5 · 1080 × 1350",
-          square:"Square 1:1 · 1080 × 1080",wide:"Wide 16:9 · 1920 × 1080"};
+          square:"Square 1:1 · 1080 × 1080",wide:"Wide 16:9 · 1920 × 1080",print:"5×7 paper · 1500 × 2100",light:"Light & fast · 720 × 900"};
   document.querySelectorAll("[data-pvsize]").forEach(function(b){
     b.addEventListener("click",function(){
       var key=b.getAttribute("data-pvsize");
       document.querySelectorAll("[data-pvsize]").forEach(function(x){
         x.setAttribute("aria-pressed",x===b?"true":"false")});
-      previewBox.classList.remove("sz-story","sz-square","sz-wide");
+      previewBox.classList.remove("sz-story","sz-square","sz-wide","sz-print","sz-light");
       if(key!=="post") previewBox.classList.add("sz-"+key);
       lastSizeKey=key;
       document.getElementById("previewSizeCap").textContent=
@@ -3825,10 +3848,8 @@ document.getElementById("mWrite").addEventListener("click",function(){
               gifBtn.textContent="Making your GIF… "+Math.round(f/N*80)+"%";
               setTimeout(buildFrames,0); return;
             }
-            if(typeof mlSpend==="function"&&!mlSpend(snap.card)){
-              done(false); toast("Locked — pay on Gumroad and paste your license key first.");
-              return;
-            }
+            /* GIF spend happens async below via mlSpendAsync gate */
+            var _gifGate=function(ok){ if(!ok){done(false);toast("Locked — coupon/credits could not be deducted.");return;}
             /* encode one frame per tick so progress reaches 100% and the
                page never freezes; watchdog falls back to fewer frames */
             var encBytes=null, encDone=false;
@@ -3848,6 +3869,9 @@ document.getElementById("mWrite").addEventListener("click",function(){
               gifBtn.textContent="Making your GIF… "+(80+Math.round((fi+1)/frames.length*20))+"%";
               setTimeout(function(){ encStep(fi+1); },0);
             })(0);
+            };
+            if(window.mlSpendAsync) mlSpendAsync(snap.card,_gifGate);
+            else _gifGate(typeof mlSpend!=="function"||mlSpend(snap.card));
             function showGif(blob){
             /* show the real .gif playing right here — proof it moves,
                even where downloads are blocked; share/save from here */
@@ -3900,6 +3924,55 @@ function mlSpend(c){
   mlCredits-=c.credits; localStorage.setItem("ml_credits",mlCredits); mlBalance(); return true;
 }
 mlBalance();
+
+window.mlCouponPopup=function(balanceCents,credits){
+  var pop=document.getElementById("mlCouponPop"); if(!pop) return;
+  var pv=document.getElementById("previewImg");
+  if(pv&&pv.src) document.getElementById("mlCouponImg").src=pv.src;
+  document.getElementById("mlCouponBalance").textContent="$"+((balanceCents||0)/100).toFixed(2);
+  document.getElementById("mlCouponCredits").textContent=credits;
+  pop.querySelectorAll(".ml-confetti").forEach(function(e){e.remove()});
+  var cols=["#ff5d73","#ffb020","#19c2a6","#7ab8ff","#b388ff","#f0d28a"];
+  for(var i=0;i<36;i++){var b=document.createElement("span");b.className="ml-confetti";
+    b.style.left=(Math.random()*100)+"%";b.style.background=cols[i%cols.length];
+    b.style.animationDelay=(Math.random()*.5)+"s";pop.querySelector(".ml-coupon-card").appendChild(b);}
+  pop.classList.add("open");
+  document.getElementById("mlCouponGo").focus();
+};
+document.getElementById("mlCouponClose").addEventListener("click",function(){
+  document.getElementById("mlCouponPop").classList.remove("open");});
+document.getElementById("mlCouponGo").addEventListener("click",function(){
+  document.getElementById("mlCouponPop").classList.remove("open");
+  mlProtectAll();
+  var w=document.getElementById("write")||document.getElementById("previewBox");
+  if(w) w.scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("mlCouponPop").addEventListener("click",function(e){
+  if(e.target===this) this.classList.remove("open");});
+/* Coupon deduction is server-side: download/send only proceeds after
+   /api/coupon/consume succeeds. License credits stay local fallback. */
+window.mlSpendAsync=function(c,cb){
+  if(!c||c.tier==="free"){cb(true);return;}
+  var token=localStorage.getItem("ml_coupon_token");
+  if(!token){cb(mlSpend(c));return;}
+  if(mlCredits<c.credits){cb(false);return;}
+  fetch("https://moodloop-dashboard.pages.dev/api/coupon/consume",{method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({coupon_token:token,credits:c.credits})})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
+  .then(function(x){
+    if(x.ok&&x.d&&x.d.ok){
+      if(typeof x.d.credits==="number") mlCredits=x.d.credits;
+      else mlCredits=Math.max(0,mlCredits-c.credits);
+      if(typeof x.d.balance_cents==="number")
+        localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+      localStorage.setItem("ml_credits",mlCredits); mlBalance(); mlProtectAll();
+      if(ML.syncCart)ML.syncCart();
+      ML.toast("Coupon balance updated: $"+(((x.d.balance_cents||0))/100).toFixed(2)+" USD · "+mlCredits+" credits left");
+      cb(true);
+    }else cb(false);
+  }).catch(function(){cb(false);});
+};
 /* paid preview screenshot protection: watermark + slight blur/lower-res
    on Premium/Signature preview + cart verify until license unlock;
    free designs never blocked. Removed as soon as credits cover it. */
@@ -4001,7 +4074,7 @@ document.getElementById("couponBtn").addEventListener("click",function(){
       if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
       if(typeof x.d.balance_cents==="number")localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
       note.textContent="Coupon applied. Balance $"+((x.d.balance_cents||0)/100).toFixed(2)+" USD — "+mlCredits+" credits. Pick your card and download.";
-      mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();ML.toast("Coupon applied ✓ "+mlCredits+" credits");
+      mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();ML.toast("Coupon applied ✓ "+mlCredits+" credits");if(window.mlCouponPopup)mlCouponPopup(x.d.balance_cents,mlCredits);
     }else note.textContent=(x.d&&x.d.error)||"This coupon did not unlock. Check the code and try again.";
   }).catch(function(){note.textContent="Could not reach the coupon server. Your card stays locked; please try again.";});
 });
@@ -4028,9 +4101,10 @@ document.getElementById("couponBtn").addEventListener("click",function(){
         x.fillStyle="#1a1408"; x.font="600 44px Georgia"; x.textAlign="center";
         x.fillText(c.name,540,1010);
         cv.toBlob(function(b){
-          if(b&&mlSpend(c)){var a=document.createElement("a");a.href=URL.createObjectURL(b);
+          if(b){var _stk=function(ok){if(!ok){ML.toast("Locked — coupon/credits could not be deducted.");return;}var a=document.createElement("a");a.href=URL.createObjectURL(b);
             a.download="moodloop-sticker-design.png";a.click();
-            ML.toast("Sticker design downloaded — digital file only");}
+            ML.toast("Sticker design downloaded — digital file only");};
+            if(window.mlSpendAsync) mlSpendAsync(c,_stk); else _stk(mlSpend(c));}
         },"image/png");
       };
       img.src=c.img;
@@ -4190,5 +4264,19 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
   });
 })();
 </script>
+
+<div class="ml-coupon-pop" id="mlCouponPop" role="dialog" aria-modal="true" aria-labelledby="mlCouponTitle">
+ <div class="ml-coupon-card">
+  <div aria-hidden="true" style="font-size:34px">🎉</div>
+  <h3 id="mlCouponTitle">Coupon applied!</h3>
+  <p>Your card is unlocked. Here is a clean preview — no watermark.</p>
+  <img id="mlCouponImg" alt="Your unlocked card preview">
+  <div class="ml-coupon-bal"><div><b id="mlCouponBalance">$0.00</b><span>USD balance</span></div>
+  <div><b id="mlCouponCredits">0</b><span>credits</span></div></div>
+  <p id="mlCouponNote">Balance is deducted only when you download or send a paid card.</p>
+  <button type="button" class="btn" id="mlCouponGo">Pick my card &amp; download</button>
+  <button type="button" class="btn btn-line" id="mlCouponClose">Close</button>
+ </div>
+</div>
 </body>
 </html>
