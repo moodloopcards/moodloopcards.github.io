@@ -1287,7 +1287,7 @@ textarea.cart-field{min-height:64px;line-height:1.45}
           <button class="btn btn-send" id="gifBtn" type="button">✦ Make my animated GIF</button>
           <button class="btn btn-line" id="copyBtn" type="button">Copy message</button>
         </div>
-        <p class="send-note"><b>Yes, it really sends.</b> Tap <b>Send</b> or <b>Download</b> and we first ask <b>which size</b> you want — Story, Post, Square, Wide or 5×7 paper — and the card <b>auto-fits</b> to that size, words and picture together. Then pick WhatsApp, Messages or email; if your browser cannot share files, it downloads instead, ready to attach anywhere. <b>Want motion?</b> This card is already moving like a GIF — floating, shining, hearts rising, music bars dancing. Tap <b>Make my animated GIF</b> and the real looping .gif appears right under the card, playing, ready to share or save (360px wide; 420 square, 560 wide).</p>
+        <p class="send-note"><b>Yes, it really sends.</b> Tap <b>Send</b> or <b>Download</b> and we first ask <b>which size</b> you want — Story, Post, Square, Wide or 5×7 paper — and the card <b>auto-fits</b> to that size, words and picture together. Then pick WhatsApp, Messages or email; if your browser cannot share files, it downloads instead, ready to attach anywhere. <b>Want motion?</b> This card is already moving like a GIF — floating, shining, hearts rising, music bars dancing. Tap <b>Make my animated GIF</b> and the real looping .gif appears right under the card, playing, ready to share or save (320px wide; 360 square, 480 wide).</p>
       </div>
       <div class="preview-col">
         <div class="pv-size-row" role="group" aria-label="Preview size">
@@ -1857,30 +1857,58 @@ setInterval(function(){
 document.addEventListener("visibilitychange",function(){ if(!document.hidden) draw(); });
 
 /* music: gentle arpeggio, only after a tap; tonearm drops while playing */
-var audioCtx=null, analyser=null, master=null, delayNode=null, delayWet=null, timer=null, volLevel=.16, lastSwipe=0;
+var audioCtx=null, analyser=null, master=null, compNode=null, delayNode=null, delayWet=null, timer=null, volLevel=.34, lastSwipe=0;
 var playBtn=document.getElementById("playBtn"), player=document.getElementById("player");
 function ensureAudio(){
-  if(audioCtx) return;
+  if(audioCtx) return audioCtx;
   var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return null;
   audioCtx=new AC();
   master=audioCtx.createGain(); master.gain.value=volLevel;
-  analyser=audioCtx.createAnalyser(); analyser.fftSize=512; analyser.smoothingTimeConstant=.82;
-  master.connect(analyser); analyser.connect(audioCtx.destination);
+  compNode=audioCtx.createDynamicsCompressor();
+  compNode.threshold.value=-18; compNode.knee.value=24; compNode.ratio.value=6;
+  compNode.attack.value=.004; compNode.release.value=.24;
+  analyser=audioCtx.createAnalyser(); analyser.fftSize=1024; analyser.smoothingTimeConstant=.72;
+  analyser.minDecibels=-82; analyser.maxDecibels=-18;
+  master.connect(compNode); compNode.connect(analyser); analyser.connect(audioCtx.destination);
   /* gentle echo send — only dreamy moods (sorry, goodnight) turn it up */
   delayNode=audioCtx.createDelay(1); delayNode.delayTime=.3;
   var fb=audioCtx.createGain(); fb.gain.value=.34;
   delayWet=audioCtx.createGain(); delayWet.gain.value=0;
   master.connect(delayNode); delayNode.connect(fb); fb.connect(delayNode);
-  delayNode.connect(delayWet); delayWet.connect(analyser);
+  delayNode.connect(delayWet); delayWet.connect(compNode);
+  return audioCtx;
+}
+function unlockAudio(){
+  /* iOS/Safari: create + resume + a silent buffer INSIDE the tap handler */
+  var ac=ensureAudio(); if(!ac) return Promise.resolve(false);
+  try{
+    var buf=ac.createBuffer(1,1,ac.sampleRate), srcNode=ac.createBufferSource();
+    srcNode.buffer=buf; srcNode.connect(ac.destination); srcNode.start(0);
+  }catch(e){}
+  if(ac.state==="running") return Promise.resolve(true);
+  return ac.resume().then(function(){ return ac.state==="running"; },
+                          function(){ return false; });
 }
 function pluck(freq){
   var now=audioCtx.currentTime;
-  var peak=mood.wave==="square"?.34:mood.wave==="sawtooth"?.26:.9;
+  var peak=mood.wave==="square"?.42:mood.wave==="sawtooth"?.34:1.0;
   var o=audioCtx.createOscillator(), g=audioCtx.createGain();
   o.type=mood.wave||"triangle"; o.frequency.value=freq;
-  g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(peak,now+.03);
-  g.gain.exponentialRampToValueAtTime(.001,now+1.15);
-  o.connect(g); g.connect(master); o.start(now); o.stop(now+1.2);
+  g.gain.setValueAtTime(0,now); g.gain.linearRampToValueAtTime(peak,now+.025);
+  g.gain.setTargetAtTime(peak*.42,now+.03,.34);
+  g.gain.exponentialRampToValueAtTime(.001,now+2.1);
+  o.connect(g); g.connect(master); o.start(now); o.stop(now+2.2);
+  /* sustained pad chord so the song never sounds like single beeps */
+  [1,1.5,2].forEach(function(mult,pi){
+    var po=audioCtx.createOscillator(), pg=audioCtx.createGain();
+    po.type="sine"; po.frequency.value=freq*mult/2;
+    pg.gain.setValueAtTime(0,now);
+    pg.gain.linearRampToValueAtTime(.11/(pi+1),now+.18);
+    pg.gain.setTargetAtTime(.045/(pi+1),now+.2,.7);
+    pg.gain.exponentialRampToValueAtTime(.001,now+2.6);
+    po.connect(pg); pg.connect(master); po.start(now); po.stop(now+2.7);
+  });
   if(mood.harmony){
     var oh=audioCtx.createOscillator(), gh=audioCtx.createGain();
     oh.type="sine"; oh.frequency.value=freq*mood.harmony;
@@ -1891,9 +1919,10 @@ function pluck(freq){
   var bassFreq=(mood.bass&&mood.bass[step])||freq/2;
   var o2=audioCtx.createOscillator(), g2=audioCtx.createGain();
   o2.type="sine"; o2.frequency.value=bassFreq;
-  g2.gain.setValueAtTime(0,now); g2.gain.linearRampToValueAtTime(.38,now+.05);
-  g2.gain.exponentialRampToValueAtTime(.001,now+1.4);
-  o2.connect(g2); g2.connect(master); o2.start(now); o2.stop(now+1.5);
+  g2.gain.setValueAtTime(0,now); g2.gain.linearRampToValueAtTime(.52,now+.05);
+  g2.gain.setTargetAtTime(.2,now+.06,.5);
+  g2.gain.exponentialRampToValueAtTime(.001,now+2.2);
+  o2.connect(g2); g2.connect(master); o2.start(now); o2.stop(now+2.3);
   if(mood.kick>0){
     var kick=audioCtx.createOscillator(), kg=audioCtx.createGain();
     kick.type="sine";
@@ -1907,7 +1936,8 @@ function pluck(freq){
 }
 function restartMusic(){
   /* the song restarts in the NEW mood the moment the mood changes */
-  clearTimeout(timer); step=0;
+  clearTimeout(timer); timer=null; step=0;
+  if(!playing||!audioCtx) return;
   gapMs=Math.round(560/mood.speed);
   if(delayWet) delayWet.gain.value=mood.echo||0;
   if(delayNode) delayNode.delayTime=gapMs/1000*.75;
@@ -1946,7 +1976,14 @@ function setPlaying(on){
   document.getElementById("barPlayLabel").textContent=on?"Pause":"Play";
   document.getElementById("nowSub").textContent=on?("♪ "+(mood.song||mood.title)+" — playing, tap a mood and the song changes"):"Tap play — every mood has its own song";
   lastWaveMode=-1; /* wave hint refreshes for the live/idle state */
-  if(on){ ensureAudio(); audioCtx.resume(); restartMusic(); if(reduced) draw(); startNotes(); }
+  if(on){
+    unlockAudio().then(function(ok){
+      if(!playing) return;
+      if(!ok){ toast("Tap play once more — your browser needs a tap to start sound"); }
+      restartMusic(); if(reduced) draw();
+    });
+    startNotes();
+  }
   else{ clearTimeout(timer); timer=null; stopNotes(); syncProgress(); }
 }
 var noteTimer=null;
@@ -2111,6 +2148,9 @@ function paintEntry(idx){
   vb.textContent=entry.verified?"✓ Verified — preview again":"Preview & verify";
   item.querySelector(".di-send").disabled=!entry.verified;
   item.querySelector(".di-download").disabled=!entry.verified;
+  var shortCr=entry.card.credits>0&&(typeof mlCredits==="undefined"||mlCredits<entry.card.credits);
+  item.querySelector(".di-download").textContent=shortCr?"Unlock to download":"Download";
+  item.querySelector(".di-send").textContent=shortCr?"Unlock to send":"Send";
   var cnt=item.querySelector(".di-count span");
   if(cnt) cnt.textContent=entry.msg.length;
 }
@@ -2133,7 +2173,21 @@ function refreshVerifyUI(){
   var vb=document.getElementById("verifyAllBtn");
   vb.hidden=!n||v===n;
   vb.textContent=v?"Verify the remaining "+(n-v)+" one by one":"Verify cards one by one";
-  document.getElementById("downloadAllBtn").hidden=!(n&&v===n);
+  var dlBtn=document.getElementById("downloadAllBtn");
+  dlBtn.hidden=!(n&&v===n);
+  var needCr=cart.reduce(function(s2,e){return s2+e.card.credits},0);
+  var haveCr=(typeof mlCredits!=="undefined")?mlCredits:0;
+  if(n&&v===n){
+    dlBtn.textContent=needCr>haveCr
+      ?"Unlock "+needCr+(needCr===1?" credit":" credits")+" to download — pay first"
+      :"Download all verified cards";
+  }
+  if(n&&needCr>haveCr){
+    document.getElementById("vpNote").textContent=
+      "Verified ✓ — but download is locked: this cart needs "+needCr+
+      (needCr===1?" credit":" credits")+", you have "+haveCr+
+      ". Pay on Gumroad and paste your license key to unlock. No download before payment.";
+  }
 }
 function syncCart(){
   document.getElementById("cartCount").textContent=cart.length;
@@ -2196,6 +2250,9 @@ function syncCart(){
   else if(total<=10) reco.innerHTML="Best fit: <b>Most loved — $14.99</b> for 10 credits"+(total<10?", with "+(10-total)+" left for later.":".");
   else if(total<=15) reco.innerHTML="Best fit: <b>Best value — $19.99</b> for 15 credits"+(total<15?", with "+(15-total)+" left for later.":".");
   else reco.innerHTML="That is a lot of love — combine <b>15 + 10 credit packs</b> for the best rate.";
+  var haveCr2=(typeof mlCredits!=="undefined")?mlCredits:0;
+  if(total>haveCr2) reco.innerHTML+=" <b>Locked:</b> you have "+haveCr2+
+    (haveCr2===1?" credit":" credits")+" — download opens only after payment/license.";
   refreshVerifyUI();
 }
 /* same-for-all: one set of fields mirrors onto every entry */
@@ -2317,6 +2374,10 @@ function downloadEntry(entry,done,sizeKey){ if(!mlGuard(entry.card)) return;
   }
   buildCardBlobFor(entry.card.img,entry.msg,entry.from,entry.to.trim(),entry.style,function(blob){
     if(!blob){ toast("Could not build "+entry.card.name); if(done)done(); return; }
+    if(typeof mlSpend==="function"&&!mlSpend(entry.card)){
+      toast("Locked — not enough credits. Pay on Gumroad and paste your license key first.");
+      if(done)done(); return;
+    }
     var a=document.createElement("a");
     a.href=URL.createObjectURL(blob); a.download=entryFileName(entry,sizeKey); a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
@@ -2331,6 +2392,10 @@ function sendEntry(entry){ if(!mlGuard(entry.card)) return;
     onConfirm:function(sizeKey){
       buildCardBlobFor(entry.card.img,entry.msg,entry.from,entry.to.trim(),entry.style,function(blob){
         if(!blob){ toast("Could not build "+entry.card.name); return; }
+        if(typeof mlSpend==="function"&&!mlSpend(entry.card)){
+          toast("Locked — not enough credits. Pay on Gumroad and paste your license key first.");
+          return;
+        }
         var file=null;
         try{ file=new File([blob],entryFileName(entry,sizeKey),{type:"image/png"}); }catch(e){}
         var text=(entry.to.trim()?("For "+entry.to.trim()+",\n"):"")+entry.msg+(entry.from?"\n— "+entry.from:"");
@@ -2339,11 +2404,11 @@ function sendEntry(entry){ if(!mlGuard(entry.card)) return;
             toast(entry.card.name+" sent in "+sizeLabel(sizeKey)+" — nice one");
           },function(err){
             if(err&&err.name==="AbortError") return;
-            downloadEntry(entry,null,sizeKey);
+            var a2=document.createElement("a");a2.href=URL.createObjectURL(blob);a2.download=entryFileName(entry,sizeKey);a2.click();
             toast("Sharing was blocked — card downloaded, attach it anywhere");
           });
         }else{
-          downloadEntry(entry,null,sizeKey);
+          var a3=document.createElement("a");a3.href=URL.createObjectURL(blob);a3.download=entryFileName(entry,sizeKey);a3.click();
           toast(entry.card.name+" downloaded in "+sizeLabel(sizeKey)+" — attach it in WhatsApp, Messages or email");
         }
       },sizeKey);
@@ -2885,8 +2950,9 @@ document.getElementById("mWrite").addEventListener("click",function(){
   function applyVol(){
     var v=parseInt(vol.value,10);
     volVal.textContent=v+"%";
-    volLevel=(v/100)*0.28;
-    if(master) master.gain.value=volLevel;
+    volLevel=(v/100)*0.6;
+    if(master&&audioCtx) master.gain.setTargetAtTime(volLevel,audioCtx.currentTime,.03);
+    else if(master) master.gain.value=volLevel;
     var muted=v===0;
     mute.textContent=muted?"Unmute":"Mute";
     mute.setAttribute("aria-pressed",muted?"true":"false");
@@ -3161,7 +3227,8 @@ document.getElementById("mWrite").addEventListener("click",function(){
   /*GIF-ENCODER-START*/
   function gifPalette(data,w,h){
     var pix=[],i;
-    for(i=0;i<w*h;i+=3){ var o=i*4; pix.push((data[o]<<16)|(data[o+1]<<8)|data[o+2]); }
+    var stride=Math.max(1,Math.floor(w*h/6000));
+    for(i=0;i<w*h;i+=stride){ var o=i*4; pix.push((data[o]<<16)|(data[o+1]<<8)|data[o+2]); }
     var boxes=[pix];
     function rangeOf(box){
       var mn=[255,255,255],mx=[0,0,0];
@@ -3174,7 +3241,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
       var ch=ranges[0]>=ranges[1]&&ranges[0]>=ranges[2]?0:(ranges[1]>=ranges[2]?1:2);
       return {ch:ch,range:ranges[ch]};
     }
-    while(boxes.length<256){
+    while(boxes.length<160){
       var best=-1,bestRange=-1,bestInfo=null;
       for(i=0;i<boxes.length;i++){
         if(boxes[i].length<2) continue;
@@ -3305,7 +3372,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
     toast("Making your animated GIF — a few seconds…");
     setTimeout(function(){
       var key=lastSizeKey,sz=sizeOf(key);
-      var gw=key==="wide"?560:(key==="square"?420:360);
+      var gw=key==="wide"?480:(key==="square"?360:320);
       buildCardCanvas(mood.img,msg.value,from.value,
         document.getElementById("toInput").value.trim(),previewStyle,key,gw/sz.w,
         function(base){
@@ -3315,7 +3382,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
           }
           if(!base){ done(false); return; }
           try{
-            var w=base.width,h=base.height,N=18,frames=[];
+            var w=base.width,h=base.height,N=12,frames=[];
             var bctx=base.getContext("2d");
             var baseData=bctx.getImageData(0,0,w,h).data;
             var pal=gifPalette(baseData,w,h);
@@ -3337,7 +3404,9 @@ document.getElementById("mWrite").addEventListener("click",function(){
             for(i=0;i<9;i++) hearts.push({x:.08+rnd2()*.84,off:rnd2(),s:9+rnd2()*10});
             var artW=key==="wide"?Math.round(w*sz.art):w;
             var artH=key==="wide"?h:Math.round(h*sz.art);
-            for(var f=0;f<N;f++){
+            var f=0;
+            (function buildFrames(){
+            for(var chunk=0;chunk<3&&f<N;chunk++,f++){
               var phase=f/N;
               var cv=document.createElement("canvas"); cv.width=w; cv.height=h;
               var cx=cv.getContext("2d");
@@ -3366,7 +3435,15 @@ document.getElementById("mWrite").addEventListener("click",function(){
               cx.strokeRect(cx.lineWidth/2,cx.lineWidth/2,w-cx.lineWidth,h-cx.lineWidth);
               frames.push(gifIndexFrame(cx.getImageData(0,0,w,h).data,w,h,pal,cache));
             }
-            var bytes=gifEncode(frames,w,h,pal,9);
+            if(f<N){
+              gifBtn.textContent="Making your GIF… "+Math.round(f/N*100)+"%";
+              setTimeout(buildFrames,0); return;
+            }
+            if(typeof mlSpend==="function"&&!mlSpend(mlCard())){
+              done(false); toast("Locked — pay on Gumroad and paste your license key first.");
+              return;
+            }
+            var bytes=gifEncode(frames,w,h,pal,11);
             var blob=new Blob([bytes],{type:"image/gif"});
             /* show the real .gif playing right here — proof it moves,
                even where downloads are blocked; share/save from here */
@@ -3384,6 +3461,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
             result.scrollIntoView({behavior:"smooth",block:"nearest"});
             done(true);
             toast("Your animated GIF is ready — watch it loop under the card");
+            })();
           }catch(err){ done(false); }
         });
     },60);
@@ -3414,6 +3492,43 @@ function mlSpend(c){
   mlCredits-=c.credits; localStorage.setItem("ml_credits",mlCredits); mlBalance(); return true;
 }
 mlBalance();
+/* paid preview screenshot protection: watermark + slight blur/lower-res
+   on Premium/Signature preview + cart verify until license unlock;
+   free designs never blocked. Removed as soon as credits cover it. */
+var mlWmStyle=document.createElement("style");
+mlWmStyle.textContent=
+ ".ml-locked-art{position:relative}"+
+ ".ml-locked-art>img{filter:blur(3px) saturate(.85) brightness(.96);transform:scale(1.04)}"+
+ ".ml-wm{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;"+
+ "display:flex;flex-wrap:wrap;align-content:space-around;justify-content:center}"+
+ ".ml-wm span{transform:rotate(-18deg);font-weight:800;letter-spacing:.14em;"+
+ "font-size:15px;color:rgba(255,247,230,.62);text-shadow:0 1px 6px rgba(0,0,0,.65);"+
+ "padding:26px 18px;white-space:nowrap}";
+document.head.appendChild(mlWmStyle);
+function mlProtect(el,card){
+  if(!el) return;
+  var locked=card&&!mlUnlocked(card);
+  el.classList.toggle("ml-locked-art",!!locked);
+  var wm=el.querySelector(":scope > .ml-wm");
+  if(locked&&!wm){
+    wm=document.createElement("div"); wm.className="ml-wm"; wm.setAttribute("aria-hidden","true");
+    var txt="MOODLOOP PREVIEW · "+(card.tier==="signature"?"SIGNATURE":"PREMIUM HD");
+    for(var i=0;i<8;i++){ var sp=document.createElement("span"); sp.textContent=txt; wm.appendChild(sp); }
+    el.appendChild(wm);
+  }else if(!locked&&wm){ wm.remove(); }
+}
+function mlProtectAll(){
+  mlProtect(document.getElementById("previewBox"),mlCard());
+  var vm=document.querySelector(".vm-art");
+  if(vm&&typeof cart!=="undefined"&&cart[verifyIdx]) mlProtect(vm,cart[verifyIdx].card);
+  var ma=document.querySelector(".modal .m-art");
+  if(ma&&typeof quickCard!=="undefined"&&quickCard) mlProtect(ma,quickCard);
+  var sp=document.querySelector(".size-preview figure");
+  if(sp) mlProtect(sp,mlCard());
+}
+setInterval(mlProtectAll,600);
+document.addEventListener("click",function(){ setTimeout(mlProtectAll,60); },true);
+mlProtectAll();
 document.getElementById("licenseBtn").addEventListener("click",function(){
   var key=document.getElementById("licenseIn").value.trim(), note=document.getElementById("licenseNote");
   if(!key){ note.textContent="Paste your Gumroad license key first."; return; }
@@ -3427,7 +3542,7 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
       mlCredits=got; localStorage.setItem("ml_credits",mlCredits);
       if(x.d.token) localStorage.setItem("ml_token",x.d.token);
       note.textContent="Unlocked. You have "+mlCredits+" credits. Pick your card and download.";
-      mlBalance(); toast("Unlocked ✓ "+mlCredits+" credits");
+      mlBalance(); mlProtectAll(); if(typeof syncCart==="function") syncCart(); toast("Unlocked ✓ "+mlCredits+" credits");
     }else note.textContent="That key did not unlock credits. Check the key from your Gumroad receipt and try again.";
   }).catch(function(){ note.textContent="Could not reach the license server. Your card stays locked; please try again."; });
 });
