@@ -53,8 +53,8 @@ nav{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto}nav a{color:#fff7e6;te
 .moods button,.pill{background:#1a1a38;color:#ffe9a8;border:1px solid #d4af3788;border-radius:22px;padding:9px 16px;cursor:pointer}
 .moods button.on{background:#d4af37;color:#14142b;font-weight:bold}
 .road{overflow:hidden;background:#0d0d20;border-block:1px solid #d4af3755;padding:12px 0}
-.road-track{display:flex;gap:14px;width:max-content;animation:road 22s linear infinite}
-.road button{border:0;border-radius:24px;padding:11px 24px;font-size:1.1rem;font-weight:bold;cursor:pointer;color:#14142b;white-space:nowrap;animation:hue 5s linear infinite}
+.road-track{display:flex;gap:30px;width:max-content;animation:road 48s linear infinite;padding-inline:15px}
+.road button{border:0;border-radius:30px;padding:16px 38px;font-size:1.3rem;min-height:58px;font-weight:bold;cursor:pointer;color:#14142b;white-space:nowrap;animation:hue 5s linear infinite}
 @keyframes road{to{transform:translateX(-50%)}}
 section{max-width:1180px;margin:0 auto;padding:44px 18px}
 h2{font-size:clamp(1.6rem,4vw,2.4rem);color:#ffe9a8;margin:.2em 0}
@@ -127,6 +127,7 @@ footer{text-align:center;padding:36px 18px;border-top:1px solid #d4af3744;color:
 </div>
 
 <div class="road" aria-label="Feelings"><div class="road-track" id="road"></div></div>
+<div class="moods" id="moodChips" aria-label="Pick a feeling"></div>
 
 <section id="designs">
 <h2 data-i="designsH">Fresh designs, different styles</h2>
@@ -253,7 +254,7 @@ footer{text-align:center;padding:36px 18px;border-top:1px solid #d4af3744;color:
 </dialog>
 <script>
 'use strict';
-/* MoodLoop Cards — fresh build v2 (2026-12-25). Written from scratch. */
+/* MoodLoop Cards — fresh build v3 (2026-12-25). Written from scratch. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LICENSE_API='https://moodloop-dashboard.pages.dev/api/gumroad/license';
 
@@ -284,9 +285,33 @@ const FREE_NAMES=['Sparkler Cat Says Hello 2027','Cat Tangled in Christmas Light
 const OCC=['New Year','Christmas','Cozy','Birthday','Love','Thank You','Sorry','Congrats','Good Morning','Goals'];
 const catalog=[];
 const FREE_KINDS=['sparklerCat','tangledCat','readingNook','paperBirthday','boyfriendHeart','thankYouBouquet','sorryUmbrella','bingoCard','goodMorningSun','visionBoard'];
-FREE_NAMES.forEach((name,i)=>catalog.push({id:'free-'+i,name,kind:FREE_KINDS[i],pal:i%18,tier:'free',credits:0,occ:OCC[i]}));
-for(let i=0;i<26;i++)catalog.push({id:'sig-'+i,name:'Signature '+KINDS[i%38].replace(/([A-Z])/g,' $1')+' '+(i+1),kind:KINDS[i%38],pal:(i*7)%18,tier:'signature',credits:2,occ:OCC[i%10]});
-for(let m=0;m<32;m++)for(let p=0;p<18;p++)catalog.push({id:'prem-'+m+'-'+p,name:KINDS[m].replace(/([A-Z])/g,' $1').trim()+' · Style '+(p+1),kind:KINDS[m],pal:p,tier:'premium',credits:1,occ:OCC[(m+p)%10]});
+/* KIND_META: kind -> [category, title] — title, category and art branch always agree */
+const KIND_META={
+sparklerCat:['New Year','Sparkler Cat Hello 2027'],tangledCat:['Christmas','Cat Tangled in Christmas Lights'],
+readingNook:['Cozy','Booked All Weekend Reading Nook'],raccoonToast:['New Year','Raccoon Midnight Toast'],
+elfWorkshop:['Christmas','Elf Gift Workshop'],reindeerSleigh:['Christmas','Reindeer Sleigh Ride'],
+hangOnFrog:['Cozy','Hang On Frog'],boyfriendHeart:['Love','Boyfriend Heart'],
+merryLetter:['Christmas','Merry Christmas Letter'],visionBoard:['Goals','2027 Vision Board'],
+bingoCard:['Congrats','2027 Bingo Card'],paperBirthday:['Birthday','Handmade Paper Birthday'],
+loveBalloons:['Love','Love Balloons'],thankYouBouquet:['Thank You','Thank-You Bouquet'],
+sorryUmbrella:['Sorry','Sorry Frog Umbrella'],congratsConfetti:['Congrats','Congrats Confetti Star'],
+goodMorningSun:['Good Morning','Good Morning Sun Cat'],catWindow:['Cozy','Cat at the Window'],
+frogPond:['Cozy','Frog at the Pond'],raccoonPicnic:['Cozy','Raccoon Picnic'],
+elfGift:['Christmas','Elf with a Gift'],reindeerSnow:['Christmas','Reindeer in the Snow'],
+readingCat:['Cozy','Reading Cat'],visionDesk:['Goals','2027 Vision Desk'],
+bingoParty:['Congrats','Bingo Party'],collageHeart:['Love','Paper Collage Heart'],
+birthdayCake:['Birthday','Birthday Cake'],loveMoon:['Love','Love Under the Moon'],
+thankYouTea:['Thank You','Thank-You Tea'],sorryRain:['Sorry','Sorry in the Rain'],
+congratsStar:['Congrats','Congrats Star'],morningCoffee:['Good Morning','Good Morning Coffee'],
+catGarden:['Cozy','Cat in the Garden'],frogBirthday:['Birthday','Frog Birthday Cake'],
+raccoonStars:['New Year','Raccoon Under the Stars'],elfLights:['Christmas','Elf with Christmas Lights'],
+paperRainbow:['Cozy','Paper Rainbow'],heartBalloon:['Love','Heart Balloon']};
+const FREE_OCC=['New Year','Christmas','Cozy','Birthday','Christmas','Thank You','Sorry','Congrats','Good Morning','Goals'];
+FREE_NAMES.forEach((name,i)=>catalog.push({id:'free-'+i,name,kind:FREE_KINDS[i],pal:i%18,tier:'free',credits:0,occ:FREE_OCC[i]}));
+const SIG_KINDS=['sparklerCat','tangledCat','readingNook','raccoonToast','elfWorkshop','reindeerSleigh','hangOnFrog','boyfriendHeart','merryLetter','visionBoard','bingoCard','paperBirthday','loveBalloons','thankYouBouquet','sorryUmbrella','congratsConfetti','goodMorningSun','elfGift','readingCat','collageHeart','birthdayCake','loveMoon','thankYouTea','morningCoffee','frogBirthday','heartBalloon'];
+SIG_KINDS.forEach((kind,i)=>catalog.push({id:'sig-'+i,name:'Signature '+KIND_META[kind][1],kind,pal:(i*7)%18,tier:'signature',credits:2,occ:KIND_META[kind][0]}));
+for(let i=0;i<576;i++){const kind=KINDS[i%38],p=Math.floor(i/38)%18;
+ catalog.push({id:'prem-'+i,name:KIND_META[kind][1]+' · Style '+(p+1),kind,pal:p,tier:'premium',credits:1,occ:KIND_META[kind][0]});}
 
 /* ---------- handmade paper-collage art (canvas, original procedural) ---------- */
 function rng(seed){let s=seed*9973+17;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
@@ -318,7 +343,33 @@ function drawArt(cv,design,t){
  const heart=(hx,hy,s,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(hx,hy+s*.9);
   x.bezierCurveTo(hx-s*1.4,hy, hx-s*.7,hy-s*1.2, hx,hy-s*.4);
   x.bezierCurveTo(hx+s*.7,hy-s*1.2, hx+s*1.4,hy, hx,hy+s*.9);x.fill();};
- if(kind.includes('Cat')||kind==='catWindow'||kind==='catGarden'||kind==='readingCat')face(cx,cy+bob,86,'#f4a259','cat');
+ if(kind==='loveBalloons'||kind==='heartBalloon'){
+  [[-110,-70,ac],[0,-130,ac2],[110,-70,ac]].forEach(([dx,dy,c],i)=>{
+   x.strokeStyle='#26233d';x.lineWidth=3;x.beginPath();x.moveTo(cx+dx,cy+dy+bob+78);
+   x.bezierCurveTo(cx+dx-24,cy+dy+bob+140,cx+dx+24,cy+bob+150,cx,cy+bob+190);x.stroke();
+   x.fillStyle=c;x.beginPath();x.ellipse(cx+dx,cy+dy+bob,62,78,0,0,7);x.fill();
+   heart(cx+dx,cy+dy+bob+6,30,'#fdf6e3');});}
+ else if(kind==='thankYouTea'||kind==='morningCoffee'){
+  x.fillStyle='#fdf6e3';x.fillRect(cx-96,cy-40+bob,192,110);
+  x.beginPath();x.arc(cx,cy+70+bob,96,0,Math.PI);x.fill();
+  x.strokeStyle='#fdf6e3';x.lineWidth=14;x.beginPath();x.arc(cx+118,cy+16+bob,42,-1.2,1.2);x.stroke();
+  x.fillStyle=kind==='morningCoffee'?'#6f4e37':'#c98a2d';x.fillRect(cx-84,cy-30+bob,168,26);
+  x.strokeStyle=ac2;x.lineWidth=6;for(let i=-1;i<2;i++){x.beginPath();
+   x.moveTo(cx+i*44,cy-70+bob);x.bezierCurveTo(cx+i*44-18,cy-114+bob,cx+i*44+18,cy-134+bob,cx+i*44,cy-170+bob);x.stroke();}
+  heart(cx,cy+34+bob,38,ac2);}
+ else if(kind==='loveMoon'){x.fillStyle=ac;x.beginPath();x.arc(cx+50,cy-60+bob,96,0,7);x.fill();
+  x.fillStyle=bg;x.beginPath();x.arc(cx+98,cy-88+bob,84,0,7);x.fill();
+  heart(cx-80,cy+40+bob,84,ac2);heart(cx+40,cy+110+bob,40,ac);}
+ else if(kind==='paperRainbow'){x.fillStyle='#fdf6e3';x.fillRect(cx-170,cy-150+bob,340,300);
+  ['#e63950','#ffb703','#2a9d8f','#4361ee'].forEach((c,i)=>{
+   x.strokeStyle=c;x.lineWidth=22;x.beginPath();x.arc(cx,cy+90+bob,140-i*24,Math.PI,0);x.stroke();});
+  face(cx,cy+82+bob,48,'#ffd6a5');}
+ else if(kind==='frogBirthday'){face(cx,cy+bob-40,74,'#7ac74f');
+  x.fillStyle='#7ac74f';x.beginPath();x.arc(cx-44,cy+bob-112,22,0,7);x.arc(cx+44,cy+bob-112,22,0,7);x.fill();
+  x.fillStyle=ac2;x.fillRect(cx-110,cy+70+bob,220,96);x.fillStyle=ac;x.fillRect(cx-84,cy+8+bob,168,66);
+  for(let i=-1;i<2;i++){x.fillStyle='#fff';x.fillRect(cx+i*50-5,cy-44+bob,10,48);
+   x.fillStyle='#ffb703';x.beginPath();x.ellipse(cx+i*50,cy-56+bob+Math.sin(t/180+i)*3,9,15,0,0,7);x.fill();}}
+ else if(kind.includes('Cat')||kind==='catWindow'||kind==='catGarden'||kind==='readingCat')face(cx,cy+bob,86,'#f4a259','cat');
  else if(kind.includes('raccoon')){face(cx,cy+bob,86,'#9aa5b1');x.fillStyle='#26233d';
   x.beginPath();x.ellipse(cx,cy+bob-8,72,26,0,0,7);x.fill();
   x.fillStyle='#fff';x.beginPath();x.arc(cx-30,cy+bob-10,8,0,7);x.arc(cx+30,cy+bob-10,8,0,7);x.fill();}
@@ -395,6 +446,59 @@ function drawArt(cv,design,t){
   for(let i=0;i<=40;i++){const px=cx-120+i*6,py=cy+bob+Math.sin(i/3+t/500)*70;i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();
   for(let i=0;i<12;i++){x.fillStyle=[ac,ac2,'#7ae0c3'][i%3];x.beginPath();
    x.arc(cx-120+i*22,cy+bob+Math.sin(i*10/3+t/500)*70,8,0,7);x.fill();}}
+ if(kind==='elfWorkshop'){x.fillStyle='#8a5a33';x.fillRect(cx-170,cy+96+bob,340,26);
+  x.fillRect(cx-150,cy+122+bob,22,80);x.fillRect(cx+128,cy+122+bob,22,80);
+  [[-140,ac2],[-70,ac],[70,ac],[132,ac2]].forEach(([dx,c])=>{x.fillStyle=c;
+   x.fillRect(cx+dx-30,cy+40+bob,60,56);x.fillStyle='#fdf6e3';x.fillRect(cx+dx-5,cy+40+bob,10,56);});
+  x.strokeStyle='#fdf6e3';x.lineWidth=7;x.beginPath();x.moveTo(cx+150,cy-120+bob);x.lineTo(cx+150,cy-60+bob);x.stroke();
+  x.fillStyle='#ffd97a';x.beginPath();x.arc(cx+150,cy-46+bob,20,0,7);x.fill();}
+ if(kind==='reindeerSleigh'){x.fillStyle='#b02334';x.beginPath();
+  x.moveTo(cx-180,cy+110+bob);x.lineTo(cx+150,cy+110+bob);x.lineTo(cx+110,cy+170+bob);x.lineTo(cx-120,cy+170+bob);x.closePath();x.fill();
+  x.strokeStyle='#d4af37';x.lineWidth=8;x.beginPath();x.moveTo(cx-200,cy+196+bob);
+  x.quadraticCurveTo(cx,cy+226+bob,cx+190,cy+196+bob);x.stroke();
+  x.fillStyle=ac2;x.fillRect(cx-150,cy+58+bob,64,54);x.fillStyle=ac;x.fillRect(cx+96,cy+58+bob,64,54);}
+ if(kind==='hangOnFrog'){x.strokeStyle='#8a5a33';x.lineWidth=10;x.beginPath();
+  x.moveTo(cx-170,cy-150+bob);x.lineTo(cx+170,cy-150+bob);x.stroke();
+  x.fillStyle='#fdf6e3';x.fillRect(cx-110,cy-150+bob,220,74);
+  x.fillStyle='#26233d';x.font='bold 40px Georgia';x.textAlign='center';
+  x.fillText('Hang on!',cx,cy-100+bob);}
+ if(kind==='catWindow'){x.strokeStyle='#fdf6e3';x.lineWidth=16;x.strokeRect(cx-170,cy-180+bob,340,360);
+  x.lineWidth=10;x.beginPath();x.moveTo(cx,cy-180+bob);x.lineTo(cx,cy+180+bob);
+  x.moveTo(cx-170,cy+bob);x.lineTo(cx+170,cy+bob);x.stroke();}
+ if(kind==='frogPond'){x.fillStyle='#3a86c8';x.beginPath();x.ellipse(cx,cy+150+bob,200,62,0,0,7);x.fill();
+  x.fillStyle='#2a9d8f';[[-140,140],[130,162],[40,182]].forEach(([dx,dy])=>{
+   x.beginPath();x.ellipse(cx+dx,cy+dy+bob,52,18,0,0,7);x.fill();});
+  x.fillStyle='#ff8fb2';x.beginPath();x.arc(cx+130,cy+140+bob,16,0,7);x.fill();}
+ if(kind==='raccoonPicnic'){for(let i=0;i<6;i++)for(let j=0;j<3;j++){
+   x.fillStyle=(i+j)%2?'#e63950':'#fdf6e3';x.fillRect(cx-180+i*60,cy+110+j*34+bob,60,34);}
+  x.fillStyle='#c98a2d';x.fillRect(cx+96,cy+44+bob,86,66);
+  x.strokeStyle='#8a5a33';x.lineWidth=7;x.beginPath();x.arc(cx+139,cy+44+bob,40,Math.PI,0);x.stroke();}
+ if(kind==='catGarden'){x.fillStyle='#2a9d8f';x.fillRect(cx-220,cy+140+bob,440,80);
+  for(let i=0;i<9;i++){const fx=cx-190+i*48;x.strokeStyle='#2a9d8f';x.lineWidth=5;
+   x.beginPath();x.moveTo(fx,cy+190+bob);x.lineTo(fx,cy+130+bob);x.stroke();
+   x.fillStyle=[ac,ac2,'#ff8fb2'][i%3];x.beginPath();x.arc(fx,cy+118+bob,18,0,7);x.fill();}}
+ if(kind==='visionDesk'){x.fillStyle='#8a5a33';x.fillRect(cx-200,cy+150+bob,400,24);
+  x.fillRect(cx-180,cy+174+bob,20,60);x.fillRect(cx+160,cy+174+bob,20,60);
+  x.strokeStyle='#26233d';x.lineWidth=8;x.beginPath();x.moveTo(cx+170,cy+150+bob);x.lineTo(cx+140,cy+60+bob);x.stroke();
+  x.fillStyle='#ffd97a';x.beginPath();x.moveTo(cx+104,cy+66+bob);x.lineTo(cx+176,cy+66+bob);x.lineTo(cx+156,cy+18+bob);x.lineTo(cx+124,cy+18+bob);x.closePath();x.fill();}
+ if(kind==='merryLetter'){x.strokeStyle='#26233d';x.lineWidth=4;
+  for(let i=0;i<3;i++){x.beginPath();x.moveTo(cx-120,cy+30+i*34+bob);x.lineTo(cx+40,cy+30+i*34+bob);x.stroke();}
+  x.fillStyle='#2a9d8f';x.beginPath();x.moveTo(cx+118,cy-86+bob);x.lineTo(cx+82,cy-16+bob);x.lineTo(cx+154,cy-16+bob);x.closePath();x.fill();
+  x.fillStyle='#e63950';x.fillRect(cx+104,cy-108+bob,28,24);}
+ if(kind==='boyfriendHeart'){x.fillStyle='#e63950';x.beginPath();
+  x.moveTo(cx-78,cy-96+bob);x.quadraticCurveTo(cx,cy-190+bob,cx+96,cy-120+bob);
+  x.quadraticCurveTo(cx+40,cy-88+bob,cx-78,cy-96+bob);x.fill();
+  x.fillStyle='#fdf6e3';x.fillRect(cx-84,cy-104+bob,176,24);
+  x.beginPath();x.arc(cx+96,cy-118+bob,20,0,7);x.fill();}
+ if(kind==='sorryRain'){x.strokeStyle='#8ecae6';x.lineWidth=5;
+  for(let i=0;i<16;i++){const rx=cx-200+i*26;x.beginPath();
+   x.moveTo(rx,cy-190+bob+((i*37)%60));x.lineTo(rx-14,cy-130+bob+((i*37)%60));x.stroke();}}
+ if(kind==='elfLights'){x.strokeStyle=ac2;x.lineWidth=4;x.beginPath();
+  for(let i=0;i<=40;i++){const px=cx-170+i*8.5,py=cy-120+bob+Math.sin(i/3+t/500)*44;i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();
+  for(let i=0;i<14;i++){x.fillStyle=[ac,ac2,'#ffd97a'][i%3];x.beginPath();
+   x.arc(cx-170+i*26,cy-120+bob+Math.sin(i*8.5/3+t/500)*44,9,0,7);x.fill();}}
+ if(kind==='reindeerSnow'){x.fillStyle='#ffffff';
+  for(let i=0;i<40;i++){x.beginPath();x.arc(cx-210+((i*53)%420),cy-190+((i*71)%380)+bob,3+(i%4),0,7);x.fill();}}
 }
 </script>
 <script>
@@ -433,6 +537,7 @@ function selectDesign(d,scroll){selected=d;renderGrid();updatePreview();
  $('#selInfo').textContent=d.name+' — '+(d.tier==='free'?'Free design. Download right away.':
   d.tier==='premium'?'Premium HD · 1 credit. Locked until payment/license.':'Signature · 2 credits. Locked until payment/license.');
  $('#downloadBtn').textContent=unlocked(d)?'Download card':'Unlock with payment';
+ const sh=$('#shareBtn');if(sh){sh.style.display=unlocked(d)?'':'none';sh.disabled=!unlocked(d);}
  if(typeof gifBlob!=='undefined'&&!unlocked(d)){gifBlob=null;const gi=$('#gifImg');gi.style.display='none';gi.removeAttribute('src');
   $('#saveGifBtn').style.display='none';$('#shareGifBtn').style.display='none';}
  const gn=$('#gifNote');if(gn)gn.innerHTML=unlocked(d)?'':'<span class="err">Premium/Signature GIF card is locked until payment/license.</span>';
@@ -600,6 +705,10 @@ let roadPressAt=0;
 function roadGo(b){if(!b)return;roadPressAt=Date.now();setMood(+b.dataset.r);$('#maker').scrollIntoView({behavior:'smooth'});}
 $('#road').addEventListener('pointerdown',e=>roadGo(e.target.closest('[data-r]')));
 $('#road').addEventListener('click',e=>{if(Date.now()-roadPressAt<600)return;roadGo(e.target.closest('[data-r]'));});
+$('#moodChips').innerHTML=roadItems.map((m,i)=>
+ `<button data-r="${i}" style="background:linear-gradient(90deg,${m[1]},#ffe9a8);color:#14142b;font-weight:bold;border:0;padding:13px 26px;font-size:1.1rem">${m[0]}</button>`).join('');
+$('#moodChips').addEventListener('pointerdown',e=>roadGo(e.target.closest('[data-r]')));
+$('#moodChips').addEventListener('click',e=>{if(Date.now()-roadPressAt<600)return;roadGo(e.target.closest('[data-r]'));});
 function playSong(){
  if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
  clearInterval(noteTimer);let step=0;
