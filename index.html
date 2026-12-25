@@ -1556,6 +1556,11 @@ footer{padding:18px 0 76px!important}
         <input id="licenseIn" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" style="width:100%;margin:8px 0">
         <button type="button" class="btn btn-gold" id="licenseBtn">Unlock instantly</button>
         <p id="licenseNote" style="margin-top:10px"></p>
+        <hr style="margin:16px 0;opacity:.25">
+        <label for="couponIn">Coupon code</label>
+        <input id="couponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" style="width:100%;margin:8px 0">
+        <button type="button" class="btn" id="couponBtn">Apply coupon</button>
+        <p id="couponNote" style="margin-top:10px"></p>
       </div>
     </div>
 <div class="ml-tabs" role="tablist" aria-label="More">
@@ -3953,6 +3958,24 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
       mlBalance(); mlProtectAll(); if(ML.syncCart) ML.syncCart(); ML.toast("Unlocked ✓ "+mlCredits+" credits");
     }else note.textContent="That key did not unlock credits. Check the key from your Gumroad receipt and try again.";
   }).catch(function(){ note.textContent="Could not reach the license server. Your card stays locked; please try again."; });
+});
+
+document.getElementById("couponBtn").addEventListener("click",function(){
+  var code=document.getElementById("couponIn").value.trim(), note=document.getElementById("couponNote");
+  if(!code){note.textContent="Enter your coupon code first.";return;}
+  note.textContent="Checking your coupon…";
+  fetch("https://moodloop-dashboard.pages.dev/api/coupon/redeem",{method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify({coupon_code:code})})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
+  .then(function(x){
+    if(x.ok&&x.d.unlocked&&typeof x.d.credits==="number"){
+      mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);
+      if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
+      if(typeof x.d.balance_cents==="number")localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+      note.textContent="Coupon applied. Balance $"+((x.d.balance_cents||0)/100).toFixed(2)+" USD — "+mlCredits+" credits. Pick your card and download.";
+      mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();ML.toast("Coupon applied ✓ "+mlCredits+" credits");
+    }else note.textContent=(x.d&&x.d.error)||"This coupon did not unlock. Check the code and try again.";
+  }).catch(function(){note.textContent="Could not reach the coupon server. Your card stays locked; please try again.";});
 });
 /* digital sticker designs: same demo card style */
 (function(){
