@@ -1276,6 +1276,34 @@ footer{padding:18px 0 76px!important}
 .ml-confetti{position:absolute;width:9px;height:14px;top:-16px;border-radius:2px;animation:mlFall 1.8s ease-in forwards}
 @keyframes mlFall{to{transform:translateY(560px) rotate(640deg);opacity:.15}}
 @media(prefers-reduced-motion:reduce){.ml-coupon-card,.ml-confetti{animation:none}}
+<style>/* v22 new designs + category */
+#new-designs .nd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+#new-designs .nd-empty{border:1px dashed rgba(255,215,130,.5);border-radius:18px;padding:22px;text-align:center}
+.cat-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+</style><style>/* v22 mobile iOS/Android 390px */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,video,canvas{max-width:100%}
+input,select,textarea{font-size:16px}/* iOS no auto-zoom */
+button,.chip,.btn{min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@supports(height:100dvh){.ml-coupon-pop{height:100dvh}}
+.ml-coupon-pop{padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.ml-coupon-card{max-height:92dvh;overflow:auto}
+@media(max-width:430px){
+ .wrap{padding-left:16px;padding-right:16px}
+ header .nav{flex-wrap:wrap;gap:8px}
+ #langSel{max-width:118px}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ #new-designs .nd-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .cat-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .cat-row .chip{flex:0 0 auto}
+ .search-row{flex-wrap:wrap}
+ .hero h1{font-size:clamp(38px,11vw,54px)}
+ .ml-coupon-card{padding:18px}.ml-coupon-card h3{font-size:30px}
+ .ml-coupon-bal{flex-wrap:wrap}
+ video{width:100%;height:auto}
+ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1417,6 +1445,23 @@ footer{padding:18px 0 76px!important}
   </section>
 
 
+
+  <!-- NEW DESIGNS: every future upload goes here only, category-wise; front shows max 6 -->
+  <section id="new-designs">
+    <div class="sec-head"><span class="sec-num">✦</span><div>
+      <h2>New <span class="serif">designs</span></h2>
+      <p>Fresh uploads live here only, category by category — the front page stays short. Tap a category to see its new designs.</p>
+    </div><span class="sec-rule"></span></div>
+    <div class="panel">
+      <div class="cat-row" id="ndCats" role="group" aria-label="New design categories">
+        <button type="button" class="chip" data-ndcat="all" aria-pressed="true">All new</button><button type="button" class="chip" data-ndcat="birthday" aria-pressed="false">Birthday</button><button type="button" class="chip" data-ndcat="love" aria-pressed="false">Love</button><button type="button" class="chip" data-ndcat="sorry" aria-pressed="false">Sorry</button><button type="button" class="chip" data-ndcat="thanks" aria-pressed="false">Thanks</button><button type="button" class="chip" data-ndcat="congrats" aria-pressed="false">Congrats</button><button type="button" class="chip" data-ndcat="good-morning" aria-pressed="false">Good Morning</button><button type="button" class="chip" data-ndcat="good-night" aria-pressed="false">Good Night</button><button type="button" class="chip" data-ndcat="get-well" aria-pressed="false">Get Well</button><button type="button" class="chip" data-ndcat="christmas" aria-pressed="false">Christmas</button><button type="button" class="chip" data-ndcat="new-year" aria-pressed="false">New Year</button><button type="button" class="chip" data-ndcat="wedding" aria-pressed="false">Wedding</button><button type="button" class="chip" data-ndcat="baby-shower" aria-pressed="false">Baby Shower</button><button type="button" class="chip" data-ndcat="graduation" aria-pressed="false">Graduation</button><button type="button" class="chip" data-ndcat="sympathy" aria-pressed="false">Sympathy</button><button type="button" class="chip" data-ndcat="friendship" aria-pressed="false">Friendship</button>
+      </div>
+      <div class="nd-grid" id="ndGrid"></div>
+      <div class="nd-empty" id="ndEmpty">New category-wise designs will appear here first. Nothing new in this category yet — check the collection below.</div>
+      <div style="text-align:center;margin-top:14px"><button type="button" class="btn btn-line" id="ndMore" hidden>Show all new designs</button></div>
+    </div>
+  </section>
+
   <!-- COLLECTION -->
   <section id="cards">
     <div class="sec-head">
@@ -1455,6 +1500,7 @@ footer{padding:18px 0 76px!important}
       <button class="chip" data-filter="signature" aria-pressed="false">Signature · 3 credits</button>
       <button class="chip" data-filter="fav" aria-pressed="false">♥ Favourites</button>
     </div>
+    <div class="cat-row" id="catFilters" role="group" aria-label="Card categories"><button type="button" class="chip" data-cat="all" aria-pressed="true">All categories</button><button type="button" class="chip" data-cat="birthday" aria-pressed="false">Birthday</button><button type="button" class="chip" data-cat="love" aria-pressed="false">Love</button><button type="button" class="chip" data-cat="sorry" aria-pressed="false">Sorry</button><button type="button" class="chip" data-cat="thanks" aria-pressed="false">Thanks</button><button type="button" class="chip" data-cat="congrats" aria-pressed="false">Congrats</button><button type="button" class="chip" data-cat="morning" aria-pressed="false">Good Morning</button><button type="button" class="chip" data-cat="night" aria-pressed="false">Good Night</button><button type="button" class="chip" data-cat="getwell" aria-pressed="false">Get Well</button></div>
     <div class="grid" id="cardGrid"></div>
     <div style="text-align:center;margin-top:18px"><button type="button" class="btn btn-line" id="showMoreBtn">Load more designs</button></div>
   </section>
@@ -2465,13 +2511,14 @@ function cardSnapshot(){
   return {card:c,src:c.img,msg:msg.value,from:from.value,
     to:document.getElementById("toInput").value.trim(),style:previewStyle};
 }
-var cart=[], currentFilter="all", gridLimit=12, currentQuery="", currentSort="featured", favs=[], messageMode="each";
+var cart=[], currentFilter="all", currentCat="all", gridLimit=12, currentQuery="", currentSort="featured", favs=[], messageMode="each";
 var grid=document.getElementById("cardGrid");
 function tierLabel(c){return c.tier==="free"?"Free":c.tier==="premium"?"Premium HD":"Signature"}
-function renderCards(filter){
-  grid.innerHTML="";
+function renderCards(filter,appendFrom){
+  var appending=(typeof appendFrom==="number"&&appendFrom>0);
+  if(!appending) grid.innerHTML="";
   var list=CARDS.filter(function(c){
-    var tierOk=filter==="all"||c.tier===filter||(filter==="fav"&&favs.indexOf(c)>-1);
+    var tierOk=(filter==="all"||c.tier===filter||(filter==="fav"&&favs.indexOf(c)>-1))&&(currentCat==="all"||c.mood===currentCat);
     var q=currentQuery.trim().toLowerCase();
     var qOk=!q||(c.name+" "+c.line+" "+tierLabel(c)).toLowerCase().indexOf(q)>-1;
     return tierOk&&qOk;
@@ -2488,16 +2535,17 @@ function renderCards(filter){
   else if(currentSort==="free") list=list.slice().sort(function(a,b){return a.credits-b.credits});
   else if(currentSort==="credits") list=list.slice().sort(function(a,b){return a.credits-b.credits||a.name.localeCompare(b.name)});
   else if(currentSort==="name") list=list.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+  {var _sn={},_sv={};list=list.filter(function(c){var v=c.img+"|"+(c.hue||0)+"|"+(c.cropX||0)+"|"+(c.pattern||0)+"|"+c.shape;if(_sn[c.name]||_sv[v])return false;_sn[c.name]=1;_sv[v]=1;return true;});}
   document.getElementById("resultCount").textContent=
     Math.min(gridLimit,list.length)+" of "+list.length+(list.length===1?" design":" designs")+" shown · 612 in the full collection";
-  var smb=document.getElementById("showMoreBtn"); if(smb) smb.style.display=list.length>gridLimit?"":"none";
-  if(!list.length){
+  var smb=document.getElementById("showMoreBtn"); if(smb){smb.style.display=list.length>gridLimit?"":"none";smb.textContent="Load more designs ("+(list.length-gridLimit)+" more)";}
+  if(!list.length&&!appending){
     grid.innerHTML=filter==="fav"
       ? '<div class="grid-empty"><span class="serif">No favourites yet</span>Tap the ♥ on any card and it will wait for you here.</div>'
       : '<div class="grid-empty"><span class="serif">No card matches that yet</span>Try “love”, “birthday” or clear the search.</div>';
     return;
   }
-  list.slice(0,gridLimit).forEach(function(c,idx){
+  list.slice(appending?appendFrom:0,gridLimit).forEach(function(c,idx){
     var inCart=!!cartEntry(c);
     var el=document.createElement("article"); el.className="card shape-"+(c.shape||"classic");
     el.setAttribute("data-card-id",c.id||""); el.setAttribute("data-card-name",c.name);
@@ -2528,14 +2576,15 @@ function renderCards(filter){
 }
 document.getElementById("filters").addEventListener("click",function(e){
   var b=e.target.closest(".chip"); if(!b) return;
-  currentFilter=b.getAttribute("data-filter");
+  currentFilter=b.getAttribute("data-filter");gridLimit=12;
   Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
   renderCards(currentFilter);
 });
 document.getElementById("cardSearch").addEventListener("input",function(){
-  currentQuery=this.value; renderCards(currentFilter);
+  currentQuery=this.value; gridLimit=12; renderCards(currentFilter);
 });
-document.getElementById("showMoreBtn").addEventListener("click",function(){gridLimit+=12;renderCards(currentFilter)});
+document.getElementById("showMoreBtn").addEventListener("click",function(){var prev=gridLimit;gridLimit+=12;renderCards(currentFilter,prev);var firstNew=grid.children[prev];if(firstNew){firstNew.scrollIntoView({behavior:"smooth",block:"start"});firstNew.setAttribute("tabindex","-1");firstNew.focus({preventScroll:true});}toast("More designs loaded — new ones are right here, no repeats");});
+var _cf=document.getElementById("catFilters");if(_cf)_cf.addEventListener("click",function(e){var b=e.target.closest("[data-cat]");if(!b)return;currentCat=b.getAttribute("data-cat");gridLimit=12;Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});renderCards(currentFilter);});
 renderCards("all");
 if(!selectedCard) setSelectedCard(CARDS[0]);
 
@@ -3902,7 +3951,15 @@ document.getElementById("mWrite").addEventListener("click",function(){
 window.ML={CARDS:CARDS,MOODS:MOODS,toast:toast,reduced:reduced,tierLabel:tierLabel,syncCart:syncCart,getMood:function(){return mood},getCart:function(){return cart},getVerifyIdx:function(){return verifyIdx},getQuick:function(){return quickCard},getSelected:function(){return selectedCard},setSelected:setSelectedCard};
 })();
 </script>
-<script>
+<div class="ml-coupon-pop" id="mlCouponPop" role="dialog" aria-modal="true" aria-labelledby="mlCouponTitle">
+ <div class="ml-coupon-card">
+  <div aria-hidden="true" style="font-size:34px">🎉</div>
+  <h3 id="mlCouponTitle">✓ Successfully applied!</h3>
+  <p>Your card is unlocked. Here is a clean preview — no watermark.</p>
+  <img id="mlCouponImg" alt="Your unlocked card preview">
+  <div class="ml-coupon-bal"><div><b id="mlCouponBalance">$0.00</b><span>USD balance</span></div>
+  <div><b id="mlCouponCredits">0</b><span>credits</span></div></div>
+  <script>
 
 /* ===== real store wiring (demo design unchanged) ===== */
 var mlCredits=+(localStorage.getItem("ml_credits")||0);
@@ -3926,7 +3983,7 @@ function mlSpend(c){
 mlBalance();
 
 window.mlCouponPopup=function(balanceCents,credits){
-  var pop=document.getElementById("mlCouponPop"); if(!pop) return;
+  var pop=document.getElementById("mlCouponPop"); if(!pop){pop=document.createElement("div");pop.id="mlCouponPop";pop.className="ml-coupon-pop";pop.setAttribute("role","alertdialog");pop.innerHTML='<div class="ml-coupon-card"><h3 id="mlCouponTitle">✓ Successfully applied!</h3><img id="mlCouponImg" alt="Your unlocked card preview"><div class="ml-coupon-bal"><div><b id="mlCouponBalance">$0.00</b><span>USD balance</span></div><div><b id="mlCouponCredits">0</b><span>credits</span></div></div><p>Coupon successfully applied.</p><button type="button" class="btn" id="mlCouponGo">Pick my card &amp; download</button> <button type="button" class="btn btn-line" id="mlCouponClose">Close</button></div>';document.body.appendChild(pop);}
   var pv=document.getElementById("previewImg");
   if(pv&&pv.src) document.getElementById("mlCouponImg").src=pv.src;
   document.getElementById("mlCouponBalance").textContent="$"+((balanceCents||0)/100).toFixed(2);
@@ -4073,8 +4130,8 @@ document.getElementById("couponBtn").addEventListener("click",function(){
       mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);
       if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
       if(typeof x.d.balance_cents==="number")localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
-      note.textContent="Coupon applied. Balance $"+((x.d.balance_cents||0)/100).toFixed(2)+" USD — "+mlCredits+" credits. Pick your card and download.";
-      mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();ML.toast("Coupon applied ✓ "+mlCredits+" credits");if(window.mlCouponPopup)mlCouponPopup(x.d.balance_cents,mlCredits);
+      note.style.cssText="color:#19c2a6;font-weight:800;font-size:18px";note.textContent="✓ Successfully applied! Balance $"+((x.d.balance_cents||0)/100).toFixed(2)+" USD — "+mlCredits+" credits. Pick your card and download.";
+      mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();ML.toast("✓ Coupon successfully applied! "+mlCredits+" credits");if(window.mlCouponPopup)mlCouponPopup(x.d.balance_cents,mlCredits);
     }else note.textContent=(x.d&&x.d.error)||"This coupon did not unlock. Check the code and try again.";
   }).catch(function(){note.textContent="Could not reach the coupon server. Your card stays locked; please try again.";});
 });
@@ -4265,18 +4322,21 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
 })();
 </script>
 
-<div class="ml-coupon-pop" id="mlCouponPop" role="dialog" aria-modal="true" aria-labelledby="mlCouponTitle">
- <div class="ml-coupon-card">
-  <div aria-hidden="true" style="font-size:34px">🎉</div>
-  <h3 id="mlCouponTitle">Coupon applied!</h3>
-  <p>Your card is unlocked. Here is a clean preview — no watermark.</p>
-  <img id="mlCouponImg" alt="Your unlocked card preview">
-  <div class="ml-coupon-bal"><div><b id="mlCouponBalance">$0.00</b><span>USD balance</span></div>
-  <div><b id="mlCouponCredits">0</b><span>credits</span></div></div>
-  <p id="mlCouponNote">Balance is deducted only when you download or send a paid card.</p>
+<p id="mlCouponNote">Balance is deducted only when you download or send a paid card.</p>
   <button type="button" class="btn" id="mlCouponGo">Pick my card &amp; download</button>
   <button type="button" class="btn btn-line" id="mlCouponClose">Close</button>
  </div>
 </div>
-</body>
+<script>/* v22 new designs registry: add future approved uploads HERE only, category-wise.
+   Example: {name:"...",category:"birthday",img:"...",tier:"premium",credits:1} — front shows max 6. */
+window.ML_NEW_DESIGNS=window.ML_NEW_DESIGNS||[];
+(function(){var cat="all",expanded=false,grid=document.getElementById("ndGrid"),empty=document.getElementById("ndEmpty"),more=document.getElementById("ndMore");
+function render(){var list=window.ML_NEW_DESIGNS.filter(function(d){return cat==="all"||d.category===cat});
+ var show=expanded?list:list.slice(0,6);grid.innerHTML="";
+ show.forEach(function(d){var el=document.createElement("article");el.className="card";el.innerHTML='<div class="art"><img src="'+d.img+'" alt="'+d.name+'"></div><h3>'+d.name+'</h3><p>'+d.category+'</p>';grid.appendChild(el);});
+ empty.style.display=list.length?"none":"";more.hidden=expanded||list.length<=6;
+ more.textContent="Show all "+list.length+" new designs";}
+document.getElementById("ndCats").addEventListener("click",function(e){var b=e.target.closest("[data-ndcat]");if(!b)return;cat=b.getAttribute("data-ndcat");expanded=false;Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render();});
+more.addEventListener("click",function(){expanded=true;render();});render();})();
+</script></body>
 </html>
