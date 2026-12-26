@@ -1385,7 +1385,26 @@ html,body{overflow-x:clip;max-width:100%}
  #new-designs .nd-grid{gap:6px}
  .logo{font-size:17px}#langSel{max-width:84px}
 }
-</style></head>
+</style>
+<style>/* fresh-v26: unique coupon ticket, balance check, success/unsuccess */
+.ml-ticket{position:relative;border:2px dashed rgba(255,215,130,.65);border-radius:18px;padding:16px;margin-top:6px;background:linear-gradient(150deg,rgba(255,183,32,.14),rgba(25,194,166,.08) 55%,rgba(0,0,0,.25))}
+.ml-ticket:before,.ml-ticket:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--bg,#0b0d16);transform:translateY(-50%)}
+.ml-ticket:before{left:-13px}.ml-ticket:after{right:-13px}
+.ml-ticket .ml-ticket-head{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em}
+.ml-ticket .ml-ticket-head .disc{font-size:26px}
+.ml-bal-pill{display:none;margin-top:12px;padding:10px 14px;border-radius:999px;background:rgba(25,194,166,.16);border:1px solid rgba(25,194,166,.6);color:#7ef0d4;font-weight:900;text-align:center}
+.ml-bal-pill.show{display:block}
+.ml-coupon-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.ml-coupon-btns .btn{flex:1 1 150px}
+.ml-coupon-pop.fail .ml-coupon-card{background:linear-gradient(160deg,#3d1220,#16060c 70%);border-color:rgba(255,120,140,.65)}
+.ml-coupon-pop.fail h3{color:#ffb3c0}
+@keyframes mlShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.ml-coupon-pop.fail .ml-coupon-card{animation:mlShake .45s ease}
+.ml-cart-coupon{margin-top:14px}
+.ml-cart-coupon input{width:100%;margin:8px 0}
+@media(max-width:560px){.ml-coupon-btns .btn{flex:1 1 100%}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 16.6s-4.4-2.7-4.4-5.5c0-1.5 1.1-2.6 2.5-2.6.8 0 1.5.4 1.9 1 .4-.6 1.1-1 1.9-1 1.4 0 2.5 1.1 2.5 2.6 0 2.8-4.4 5.5-4.4 5.5z" fill="currentColor" stroke="none"/></symbol>
@@ -1716,10 +1735,18 @@ html,body{overflow-x:clip;max-width:100%}
         <button type="button" class="btn btn-gold" id="licenseBtn">Unlock instantly</button>
         <p id="licenseNote" style="margin-top:10px"></p>
         <hr style="margin:16px 0;opacity:.25">
-        <label for="couponIn">Coupon code</label>
-        <input id="couponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" aria-describedby="couponNote" style="width:100%;margin:8px 0">
-        <button type="button" class="btn" id="couponBtn">Apply coupon</button>
-        <p id="couponNote" role="status" aria-live="polite" style="margin-top:10px"></p>
+        <div class="ml-ticket" id="couponTicket">
+          <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Coupon balance</span></div>
+          <p style="margin:8px 0 0">Have a coupon? Apply it here or at payment in your cart — it keeps working until its balance finishes.</p>
+          <label for="couponIn">Coupon code</label>
+          <input id="couponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" aria-describedby="couponNote" style="width:100%;margin:8px 0">
+          <div class="ml-coupon-btns">
+            <button type="button" class="btn btn-gold" id="couponBtn">Apply coupon</button>
+            <button type="button" class="btn btn-line" id="couponCheckBtn">Check balance</button>
+          </div>
+          <div class="ml-bal-pill" id="couponBalPill" role="status"></div>
+          <p id="couponNote" role="status" aria-live="polite" style="margin-top:10px"></p>
+        </div>
       </div>
     </div>
 <div class="ml-tabs" role="tablist" aria-label="More">
@@ -1867,6 +1894,17 @@ html,body{overflow-x:clip;max-width:100%}
   <div class="drawer-items" id="drawerItems"></div>
   <div class="reco" id="drawerReco"></div>
   <div class="total"><span>Total</span><span id="drawerTotal">0 credits</span></div>
+  <div class="ml-ticket ml-cart-coupon">
+    <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Paying? Use your coupon</span></div>
+    <label for="cartCouponIn">Coupon code</label>
+    <input class="cart-field" id="cartCouponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters">
+    <div class="ml-coupon-btns">
+      <button type="button" class="btn btn-gold" id="cartCouponBtn">Apply at payment</button>
+      <button type="button" class="btn btn-line" id="cartCouponCheckBtn">Check balance</button>
+    </div>
+    <div class="ml-bal-pill" id="cartCouponBalPill" role="status"></div>
+    <p id="cartCouponNote" role="status" aria-live="polite" style="margin-top:10px"></p>
+  </div>
   <div class="drawer-cta">
     <button class="btn btn-gold" id="verifyAllBtn" type="button" hidden>Verify cards one by one</button>
     <button class="btn btn-send" id="downloadAllBtn" type="button" hidden>Download all verified cards</button>
@@ -4038,7 +4076,7 @@ window.ML={CARDS:CARDS,MOODS:MOODS,toast:toast,reduced:reduced,tierLabel:tierLab
 </script>
 <div class="ml-coupon-pop" id="mlCouponPop" role="dialog" aria-modal="true" aria-labelledby="mlCouponTitle">
  <div class="ml-coupon-card">
-  <div aria-hidden="true" style="font-size:34px">🎉</div>
+  <div aria-hidden="true" id="mlCouponIcon" style="font-size:34px">🎉</div>
   <h3 id="mlCouponTitle">✓ Successfully applied!</h3>
   <p>Your card is unlocked. Here is a clean preview — no watermark.</p>
   <img id="mlCouponImg" alt="Your unlocked card preview">
@@ -4115,6 +4153,7 @@ window.mlSpendAsync=function(c,cb){
         localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
       localStorage.setItem("ml_credits",mlCredits); mlBalance(); mlProtectAll();
       if(ML.syncCart)ML.syncCart();
+      if(typeof x.d.balance_cents==="number"&&window.mlCouponPills)mlCouponPills(x.d.balance_cents,mlCredits);
       ML.toast("Coupon balance updated: $"+(((x.d.balance_cents||0))/100).toFixed(2)+" USD · "+mlCredits+" credits left");
       cb(true);
     }else cb(false);
@@ -4208,28 +4247,100 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
   }).catch(function(){ note.textContent="Could not reach the license server. Your card stays locked; please try again."; });
 });
 
-document.getElementById("couponBtn").addEventListener("click",function(){
-  var inp=document.getElementById("couponIn"),btn=document.getElementById("couponBtn");
-  var code=inp.value.trim(), note=document.getElementById("couponNote");
-  function bad(msg){note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";note.textContent=msg;inp.focus();}
-  if(!code){bad("✕ Enter your coupon code first.");return;}
-  if(btn.disabled)return; btn.disabled=true; btn.textContent="Checking…";
-  note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking your coupon…";
-  fetch("https://moodloop-dashboard.pages.dev/api/coupon/redeem",{method:"POST",
-    headers:{"Content-Type":"application/json"},body:JSON.stringify({coupon_code:code})})
-  .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
-  .then(function(x){
-    if(x.ok&&x.d.unlocked&&typeof x.d.credits==="number"){
-      mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);
-      if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
-      if(typeof x.d.balance_cents==="number")localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
-      note.style.cssText="color:#19c2a6;font-weight:800;font-size:18px";note.textContent="✓ Successfully applied! Balance $"+((x.d.balance_cents||0)/100).toFixed(2)+" USD — "+mlCredits+" credits. Pick your card and download.";
-      mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();ML.toast("✓ Coupon successfully applied! "+mlCredits+" credits");if(window.mlCouponPopup)mlCouponPopup(x.d.balance_cents,mlCredits);
-    }else bad("✕ "+((x.d&&x.d.error)||"This coupon did not unlock. Check the code and try again."));
-  }).catch(function(){bad("✕ Could not reach the coupon server. Your card stays locked; please try again.");})
-  .finally(function(){btn.disabled=false;btn.textContent="Apply coupon";});
-});
-document.getElementById("couponIn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();document.getElementById("couponBtn").click();}});
+/* fresh-v26 coupon: apply / check balance / payment-time (cart), remaining
+   balance always shown, unique success (gold ticket + confetti) and
+   unsuccess (red shake) popups. Already-active is success, not an error. */
+function mlCouponPills(balanceCents,credits){
+  var txt="🎟️ Coupon balance remaining: $"+((balanceCents||0)/100).toFixed(2)+" USD · "+credits+" credits";
+  ["couponBalPill","cartCouponBalPill"].forEach(function(id){
+    var el=document.getElementById(id); if(el){el.textContent=txt;el.classList.add("show");}});
+}
+function mlCouponResultPopup(ok,title,msg,balanceCents,credits){
+  var pop=document.getElementById("mlCouponPop"); if(!pop)return;
+  pop.classList.toggle("fail",!ok);
+  var icon=document.getElementById("mlCouponIcon"); if(icon)icon.textContent=ok?"🎉":"✕";
+  document.getElementById("mlCouponTitle").textContent=title;
+  var note=document.getElementById("mlCouponNote"); if(note)note.textContent=msg;
+  var pv=document.getElementById("previewImg"),ci=document.getElementById("mlCouponImg");
+  if(ok&&pv&&pv.src){ci.src=pv.src;ci.style.display="";}else{ci.removeAttribute("src");ci.style.display="none";}
+  document.getElementById("mlCouponBalance").textContent="$"+((balanceCents||0)/100).toFixed(2);
+  document.getElementById("mlCouponCredits").textContent=credits||0;
+  pop.querySelectorAll(".ml-confetti").forEach(function(e){e.remove()});
+  if(ok){var cols=["#ff5d73","#ffb020","#19c2a6","#7ab8ff","#b388ff","#f0d28a"];
+    for(var i=0;i<36;i++){var b=document.createElement("span");b.className="ml-confetti";
+      b.style.left=(Math.random()*100)+"%";b.style.background=cols[i%cols.length];
+      b.style.animationDelay=(Math.random()*.5)+"s";pop.querySelector(".ml-coupon-card").appendChild(b);}}
+  var go=document.getElementById("mlCouponGo");
+  if(go)go.textContent=ok?"Pick my card & download":"Try again";
+  pop.classList.add("open");pop.style.display="grid";document.body.style.overflow="hidden";
+  if(go)go.focus();
+}
+window.mlCouponPopup=function(balanceCents,credits){
+  mlCouponResultPopup(true,"✓ Successfully applied!",
+    "Balance is deducted only when you download or send a paid card. It keeps working until the balance finishes.",
+    balanceCents,credits);};
+function mlCouponCall(path,payload){
+  return fetch("https://moodloop-dashboard.pages.dev"+path,{method:"POST",
+    headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})});
+}
+function mlCouponWire(inId,btnId,checkId,noteId){
+  var inp=document.getElementById(inId),btn=document.getElementById(btnId),
+      chk=document.getElementById(checkId),note=document.getElementById(noteId);
+  if(!inp||!btn||!note)return;
+  function bad(msg,bal,cr){note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";note.textContent="✕ "+msg;
+    mlCouponResultPopup(false,"✕ Coupon not applied",msg,bal||0,cr||0);inp.focus();}
+  function good(msg,bal,cr,title){note.style.cssText="color:#19c2a6;font-weight:800;font-size:17px";note.textContent="✓ "+msg;
+    mlCouponPills(bal,cr);mlCouponResultPopup(true,title||"✓ Successfully applied!",msg,bal,cr);}
+  btn.addEventListener("click",function(){
+    var code=inp.value.trim();
+    if(!code){bad("Enter your coupon code first.");return;}
+    if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";
+    note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking your coupon…";
+    mlCouponCall("/api/coupon/redeem",{coupon_code:code}).then(function(x){
+      if(x.ok&&x.d.unlocked&&typeof x.d.credits==="number"){
+        mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);
+        if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
+        if(typeof x.d.balance_cents==="number")localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+        mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();
+        ML.toast("✓ Coupon applied · "+mlCredits+" credits");
+        good(x.d.message||("Balance $"+((x.d.balance_cents||0)/100).toFixed(2)+" USD — "+mlCredits+" credits."),
+          x.d.balance_cents,mlCredits,x.d.already_active?"✓ Coupon already active":"✓ Successfully applied!");
+      }else bad((x.d&&x.d.error)||"This coupon did not unlock. Check the code and try again.",
+        x.d&&x.d.balance_cents,x.d&&x.d.credits);
+    }).catch(function(){bad("Could not reach the coupon server. Your card stays locked; please try again.");})
+    .finally(function(){btn.disabled=false;btn.textContent=btnId==="cartCouponBtn"?"Apply at payment":"Apply coupon";});
+  });
+  if(chk)chk.addEventListener("click",function(){
+    var code=inp.value.trim(),token=localStorage.getItem("ml_coupon_token");
+    if(!code&&!token){bad("Enter your coupon code first, then check its balance.");return;}
+    if(chk.disabled)return;chk.disabled=true;chk.textContent="Checking…";
+    note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking coupon balance…";
+    mlCouponCall("/api/coupon/balance",code?{coupon_code:code}:{coupon_token:token}).then(function(x){
+      if(x.ok&&typeof x.d.balance_cents==="number"){
+        localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+        if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
+        good(x.d.message||("Balance remaining $"+(x.d.balance_cents/100).toFixed(2)+" USD."),
+          x.d.balance_cents,x.d.credits,"🎟️ Coupon balance");
+      }else bad((x.d&&x.d.error)||"Could not check this coupon.",x.d&&x.d.balance_cents,x.d&&x.d.credits);
+    }).catch(function(){bad("Could not reach the coupon server. Please try again.");})
+    .finally(function(){chk.disabled=false;chk.textContent="Check balance";});
+  });
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();btn.click();}});
+}
+mlCouponWire("couponIn","couponBtn","couponCheckBtn","couponNote");
+mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote");
+/* on load: show remaining balance, refresh from server if a token is saved */
+(function(){
+  var bal=+(localStorage.getItem("ml_coupon_balance_cents")||0),token=localStorage.getItem("ml_coupon_token");
+  if(token&&bal>0)mlCouponPills(bal,Math.floor(bal/299));
+  if(token)mlCouponCall("/api/coupon/balance",{coupon_token:token}).then(function(x){
+    if(x.ok&&typeof x.d.balance_cents==="number"){
+      localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+      mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);mlBalance();
+      mlCouponPills(x.d.balance_cents,x.d.credits);
+    }}).catch(function(){});
+})();
 /* digital sticker designs: same demo card style */
 (function(){
   var picks=[ML.CARDS[0],ML.CARDS[2],ML.CARDS[5],ML.CARDS[1],ML.CARDS[3],ML.CARDS[6],ML.CARDS[4],ML.CARDS[7]];
