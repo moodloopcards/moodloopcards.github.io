@@ -1518,6 +1518,50 @@ html,body{overflow-x:clip;max-width:100%}
  .hero h1{font-size:29px!important}
  .stat b{font-size:17px!important}
 }
+
+/* fresh-v29 buy coupon limited offer + remove button */
+.ml-buy-coupon{margin-top:18px;padding:20px;border-radius:22px;border:2px dashed rgba(255,215,130,.7);
+ background:linear-gradient(150deg,rgba(255,183,32,.16),rgba(255,93,115,.10) 55%,rgba(0,0,0,.28));overflow:hidden}
+.ml-buy-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.ml-buy-head h3{margin:0;font-size:26px}
+.ml-offer-badge{background:linear-gradient(90deg,#ff5d73,#ffb020);color:#1a0f00;font-weight:900;
+ letter-spacing:.08em;font-size:12px;padding:6px 12px;border-radius:999px;animation:mlOfferPulse 1.6s ease-in-out infinite}
+.ml-offer-timer{margin-left:auto;font-weight:900;color:#ffd782;font-variant-numeric:tabular-nums;
+ border:1px solid rgba(255,215,130,.55);border-radius:999px;padding:7px 14px;background:rgba(0,0,0,.35)}
+@keyframes mlOfferPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.ml-buy-sub{margin:10px 0 16px;max-width:72ch}
+.ml-buy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ml-buy-card{position:relative;border:2px dashed rgba(255,215,130,.65);border-radius:18px;padding:18px 16px;
+ background:linear-gradient(160deg,rgba(255,215,130,.16),rgba(0,0,0,.32));overflow:hidden;
+ transition:transform .25s ease,box-shadow .25s ease;animation:mlTicketFloat 5s ease-in-out infinite}
+.ml-buy-card:nth-child(2){animation-delay:.7s}.ml-buy-card:nth-child(3){animation-delay:1.4s}
+.ml-buy-card:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 16px 34px rgba(0,0,0,.45)}
+.ml-buy-card:before{content:"";position:absolute;top:0;bottom:0;width:55%;left:-70%;
+ background:linear-gradient(105deg,transparent,rgba(255,255,255,.20),transparent);animation:mlTicketShine 3.6s ease-in-out infinite}
+@keyframes mlTicketShine{0%,55%{left:-70%}85%,100%{left:130%}}
+@keyframes mlTicketFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ml-buy-card.hot{border-color:#ffd782;box-shadow:0 0 0 2px rgba(255,215,130,.35),0 14px 30px rgba(0,0,0,.4)}
+.ml-buy-card .tag2{font-weight:900;letter-spacing:.06em;font-size:12px;text-transform:uppercase;color:#ffd782}
+.ml-buy-card .bal{display:block;font-size:34px;font-weight:900;margin:8px 0 2px}
+.ml-buy-card .pay{font-size:17px}.ml-buy-card .pay s{opacity:.65;margin-right:6px}
+.ml-buy-save{display:inline-block;margin:8px 0 12px;background:rgba(25,194,166,.2);color:#7ef0d4;
+ border:1px solid rgba(25,194,166,.6);font-weight:900;border-radius:999px;padding:4px 11px;font-size:13px}
+.ml-buy-card .btn{display:block;width:100%;text-align:center;position:relative;z-index:1}
+.ml-buy-note{margin:14px 0 0;font-size:14px}
+.ml-coupon-remove{width:100%;margin-top:10px;border:1.5px dashed rgba(255,143,160,.75)!important;color:#ffb3c0!important;background:rgba(255,93,115,.08)!important}
+.ml-coupon-remove[hidden],.ml-remove-hint[hidden],#mlCouponRemove[hidden]{display:none!important}
+.ml-remove-hint{margin:8px 0 0;font-size:13.5px;opacity:.9}
+#mlCouponRemove{border:1.5px dashed rgba(255,143,160,.75)!important;color:#ffb3c0!important;background:rgba(255,93,115,.08)!important}
+@media(prefers-reduced-motion:reduce){.ml-offer-badge,.ml-buy-card,.ml-buy-card:before{animation:none!important}}
+@media(max-width:640px){
+ .ml-buy-coupon{padding:16px 12px;border-radius:18px}
+ .ml-buy-head{gap:8px}.ml-buy-head h3{font-size:22px;width:100%}
+ .ml-offer-timer{margin-left:0;width:100%;text-align:center}
+ .ml-buy-grid{grid-template-columns:1fr;gap:10px}
+ .ml-buy-card{padding:14px 12px;animation:none}
+ .ml-buy-card .bal{font-size:28px}
+ .ml-coupon-remove{min-height:48px}
+}
 </style>
 </head>
 <body>
@@ -1836,6 +1880,39 @@ html,body{overflow-x:clip;max-width:100%}
         <a class="btn btn-gold" id="calcBuy" href="https://moodloopcards.gumroad.com/l/xejcryr" target="_blank" rel="noopener" style="margin-top:14px"><svg aria-hidden="true"><use href="#ic-bag"/></svg>Get these credits</a>
       </div>
     </div>
+
+    <div class="ml-buy-coupon" id="buyCoupon">
+      <div class="ml-buy-head">
+        <h3>🎟️ Buy a <span class="serif">coupon</span></h3>
+        <span class="ml-offer-badge">LIMITED-TIME OFFER</span>
+        <span class="ml-offer-timer" id="mlOfferTimer" role="timer">⏳ Offer ends soon</span>
+      </div>
+      <p class="ml-buy-sub">Pay less, get more balance. Your Gumroad license key becomes your coupon code — paste it in the coupon box below, check the remaining balance anytime, and use it until the balance finishes. Checking a balance never buys or deducts anything.</p>
+      <div class="ml-buy-grid">
+        <div class="ml-buy-card">
+          <span class="tag2">Starter coupon</span>
+          <b class="bal">$10 USD</b>
+          <span class="pay"><s>$10.00</s><b>$8.99 USD</b></span><br>
+          <span class="ml-buy-save">Save 10%</span>
+          <a class="btn btn-line" data-buy-coupon="10" href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Buy $10 coupon</a>
+        </div>
+        <div class="ml-buy-card hot">
+          <span class="tag2">Most loved coupon</span>
+          <b class="bal">$25 USD</b>
+          <span class="pay"><s>$25.00</s><b>$21.99 USD</b></span><br>
+          <span class="ml-buy-save">Save 12%</span>
+          <a class="btn btn-gold" data-buy-coupon="25" href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Buy $25 coupon</a>
+        </div>
+        <div class="ml-buy-card">
+          <span class="tag2">Best value coupon</span>
+          <b class="bal">$50 USD</b>
+          <span class="pay"><s>$50.00</s><b>$42.99 USD</b></span><br>
+          <span class="ml-buy-save">Save 14%</span>
+          <a class="btn btn-line" data-buy-coupon="50" href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Buy $50 coupon</a>
+        </div>
+      </div>
+      <p class="ml-buy-note">Already have a coupon? Only want to check it? Use <b>Check balance</b> below — nothing is bought or deducted, and you can remove it from this device anytime so nobody else can use it.</p>
+    </div>
   </section>
 
     <div class="panel calc" id="licensePanel">
@@ -1852,13 +1929,15 @@ html,body{overflow-x:clip;max-width:100%}
         <hr style="margin:16px 0;opacity:.25">
         <div class="ml-ticket" id="couponTicket">
           <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Coupon balance</span></div>
-          <p style="margin:8px 0 0">Have a coupon? Apply it here or at payment in your cart. It locks to this device, this device remembers it after refresh, and it keeps working until its balance finishes.</p>
+          <p style="margin:8px 0 0">Have a coupon? Apply it here or at payment in your cart. It locks to this device, this device remembers it after refresh, and it keeps working until its balance finishes. Only checking? Nothing is bought or deducted — remove it from this device anytime below.</p>
           <label for="couponIn">Coupon code</label>
           <input id="couponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" aria-describedby="couponNote" style="width:100%;margin:8px 0">
           <div class="ml-coupon-btns">
             <button type="button" class="btn btn-gold" id="couponBtn">Apply coupon</button>
             <button type="button" class="btn btn-line" id="couponCheckBtn">Check balance</button>
           </div>
+          <button type="button" class="btn btn-line ml-coupon-remove" id="couponRemoveBtn" hidden>✕ Remove coupon from this device</button>
+          <p class="ml-remove-hint" id="couponRemoveHint" hidden>Leaving this phone or website? Remove it so nobody else can use your balance. The balance stays on your coupon — enter the code again to use it.</p>
           <div class="ml-bal-pill" id="couponBalPill" role="status"></div>
           <p id="couponNote" role="status" aria-live="polite" style="margin-top:10px"></p>
         </div>
@@ -2017,6 +2096,8 @@ html,body{overflow-x:clip;max-width:100%}
       <button type="button" class="btn btn-gold" id="cartCouponBtn">Apply at payment</button>
       <button type="button" class="btn btn-line" id="cartCouponCheckBtn">Check balance</button>
     </div>
+    <button type="button" class="btn btn-line ml-coupon-remove" id="cartCouponRemoveBtn" hidden>✕ Remove coupon from this device</button>
+    <p class="ml-remove-hint" id="cartCouponRemoveHint" hidden>Leaving? Remove it so nobody else on this device can use your balance.</p>
     <div class="ml-bal-pill" id="cartCouponBalPill" role="status"></div>
     <p id="cartCouponNote" role="status" aria-live="polite" style="margin-top:10px"></p>
   </div>
@@ -4200,6 +4281,7 @@ window.ML={CARDS:CARDS,MOODS:MOODS,toast:toast,reduced:reduced,tierLabel:tierLab
   <p id="mlCouponNote">Balance is deducted only when you download or send a paid card.</p>
   <button type="button" class="btn" id="mlCouponGo">Pick my card &amp; download</button>
   <button type="button" class="btn btn-line" id="mlCouponClose">Close</button>
+  <button type="button" class="btn btn-line" id="mlCouponRemove" hidden>✕ Remove coupon from this device</button>
  </div>
 </div>
   <script>
@@ -4371,10 +4453,76 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
 /* fresh-v26 coupon: apply / check balance / payment-time (cart), remaining
    balance always shown, unique success (gold ticket + confetti) and
    unsuccess (red shake) popups. Already-active is success, not an error. */
+
+/* fresh-v29 coupon remove/forget: after check/apply (or on load with a
+   saved coupon) show Remove in pricing + cart + popup. Removing clears
+   the saved token, balance, typed code, pills and coupon credits from
+   THIS device, so the next person here cannot spend it. The balance
+   stays on the coupon itself; entering the code again re-applies it. */
+function mlCouponRemoveUI(show){
+  ["couponRemoveBtn","cartCouponRemoveBtn","couponRemoveHint","cartCouponRemoveHint","mlCouponRemove"]
+  .forEach(function(id){var el=document.getElementById(id); if(el)el.hidden=!show;});
+}
+function mlCouponForget(ask){
+  if(ask&&!confirm("Remove this coupon from this device?\n\nNobody else on this phone or website will be able to use it. Your balance stays safe on the coupon — enter the code again whenever you want to use it."))return false;
+  var hadToken=!!localStorage.getItem("ml_coupon_token");
+  var bal=+(localStorage.getItem("ml_coupon_balance_cents")||0);
+  localStorage.removeItem("ml_coupon_token");
+  localStorage.removeItem("ml_coupon_balance_cents");
+  ["couponIn","cartCouponIn"].forEach(function(id){var el=document.getElementById(id); if(el)el.value="";});
+  ["couponBalPill","cartCouponBalPill"].forEach(function(id){
+    var el=document.getElementById(id); if(el){el.textContent="";el.classList.remove("show");}});
+  if(hadToken){
+    mlCredits=Math.max(0,mlCredits-Math.floor(bal/299));
+    if(mlCredits>0)localStorage.setItem("ml_credits",mlCredits);
+    else localStorage.removeItem("ml_credits");
+    mlBalance(); mlProtectAll(); if(ML.syncCart)ML.syncCart();
+  }
+  ["couponNote","cartCouponNote"].forEach(function(id){
+    var n=document.getElementById(id);
+    if(n){n.style.cssText="color:#19c2a6;font-weight:800;font-size:16px";
+      n.textContent="✓ Coupon removed from this device. Nobody else here can use it.";}});
+  mlCouponRemoveUI(false);
+  ML.toast("Coupon removed from this device ✓");
+  return true;
+}
+window.mlCouponForget=mlCouponForget;
+["couponRemoveBtn","cartCouponRemoveBtn"].forEach(function(id){
+  var b=document.getElementById(id);
+  if(b)b.addEventListener("click",function(){mlCouponForget(true);});});
+(function(){
+  var b=document.getElementById("mlCouponRemove");
+  if(b)b.addEventListener("click",function(){
+    if(mlCouponForget(true)){
+      var p=document.getElementById("mlCouponPop");
+      if(p){p.classList.remove("open");p.style.display="none";document.body.style.overflow="";}
+    }});
+  if(localStorage.getItem("ml_coupon_token")||localStorage.getItem("ml_coupon_balance_cents"))
+    mlCouponRemoveUI(true);
+})();
+/* fresh-v29 limited-offer countdown: real timer to Sunday 23:59 local,
+   then the next week's offer window starts (owner rotates prices). */
+(function(){
+  var el=document.getElementById("mlOfferTimer"); if(!el)return;
+  function end(){var d=new Date(); d.setHours(23,59,59,999);
+    d.setDate(d.getDate()+((7-d.getDay())%7)); return d;}
+  var target=end();
+  function tick(){
+    var ms=target-new Date();
+    if(ms<0){target=end(); target.setDate(target.getDate()+7); ms=target-new Date();}
+    var s=Math.floor(ms/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),
+        mm=Math.floor(s%3600/60),ss=s%60;
+    function pad(n){return (n<10?"0":"")+n;}
+    el.textContent="⏳ Offer ends in "+dd+"d "+pad(hh)+":"+pad(mm)+":"+pad(ss);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
 function mlCouponPills(balanceCents,credits){
   var txt="🎟️ Coupon balance remaining: $"+((balanceCents||0)/100).toFixed(2)+" USD · "+credits+" credits";
   ["couponBalPill","cartCouponBalPill"].forEach(function(id){
     var el=document.getElementById(id); if(el){el.textContent=txt;el.classList.add("show");}});
+  mlCouponRemoveUI(true);
 }
 function mlCouponResultPopup(ok,title,msg,balanceCents,credits){
   var pop=document.getElementById("mlCouponPop"); if(!pop)return;
@@ -4416,6 +4564,7 @@ function mlCouponWire(inId,btnId,checkId,noteId){
       chk=document.getElementById(checkId),note=document.getElementById(noteId);
   if(!inp||!btn||!note)return;
   function bad(msg,bal,cr){note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";note.textContent="✕ "+msg;
+    mlCouponRemoveUI(true);
     mlCouponResultPopup(false,"✕ Coupon not applied",msg,bal||0,cr||0);inp.focus();}
   function good(msg,bal,cr,title){note.style.cssText="color:#19c2a6;font-weight:800;font-size:17px";note.textContent="✓ "+msg;
     mlCouponPills(bal,cr);mlCouponResultPopup(true,title||"✓ Successfully applied!",msg,bal,cr);}
@@ -4447,6 +4596,7 @@ function mlCouponWire(inId,btnId,checkId,noteId){
       if(x.ok&&x.d.device_locked&&typeof x.d.balance_cents==="number"){
         note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";
         note.textContent="✕ "+(x.d.message||"This coupon is already applied on another device.");
+        mlCouponRemoveUI(true);
         mlCouponResultPopup(false,"✕ Coupon on another device",
           x.d.message||"This coupon is already applied on another device, so it cannot be used here.",
           x.d.balance_cents,x.d.credits);
@@ -4470,6 +4620,7 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
   if(token)mlCouponCall("/api/coupon/balance",{coupon_token:token,device_id:mlDeviceId()}).then(function(x){
     if(x.ok&&x.d.device_locked){
       localStorage.removeItem("ml_coupon_token");localStorage.removeItem("ml_coupon_balance_cents");
+      mlCouponRemoveUI(false);
       return;}
     if(x.ok&&typeof x.d.balance_cents==="number"){
       localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
