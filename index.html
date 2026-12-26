@@ -1570,6 +1570,14 @@ html,body{overflow-x:clip;max-width:100%}
 .ml-demo-videos video{background:#171126}
 @media(max-width:760px){.ml-license-steps{gap:7px}}
 </style>
+<style>/* fresh-v32: our 6-digit coupon claim, Gumroad payment only */
+.ml-claim-steps{margin:12px 0;padding-left:20px;display:grid;gap:7px;line-height:1.45;text-align:left}
+.ml-claim{margin-top:14px;padding:16px;border:1px solid rgba(255,215,130,.55);border-radius:18px;background:rgba(255,215,130,.07);text-align:left}
+.ml-claim-result{margin-top:14px;padding:16px;border:2px dashed rgba(255,215,130,.8);border-radius:16px;text-align:center;display:grid;gap:8px;justify-items:center}
+.ml-claim-result[hidden]{display:none}
+.ml-claim-result b{font-size:42px;letter-spacing:.22em;color:var(--gold-soft,#ffd782)}
+@media(max-width:640px){.ml-claim{padding:13px}.ml-claim-result b{font-size:34px;letter-spacing:.16em}.ml-claim .btn{width:100%;min-height:48px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1894,7 +1902,24 @@ html,body{overflow-x:clip;max-width:100%}
         <span class="ml-offer-badge">LIMITED-TIME OFFER</span>
         <span class="ml-offer-timer" id="mlOfferTimer" role="timer">⏳ Offer ends soon</span>
       </div>
-      <p class="ml-buy-sub">Pay less, get more balance. Your Gumroad license key becomes your coupon code — paste it in the coupon box below, check the remaining balance anytime, and use it until the balance finishes. Checking a balance never buys or deducts anything.</p>
+      <p class="ml-buy-sub">Pay less, get more balance. <b>Gumroad is only for payment — Gumroad does not give your coupon.</b> After paying, come back to this website, paste your Gumroad receipt proof below, and <b>MoodLoop Cards will generate your own 6-digit coupon code</b> here. Use it until the balance finishes. Checking a balance never buys or deducts anything.</p>
+      <ol class="ml-claim-steps">
+        <li><b>1. Pay on Gumroad</b> — only the coupon payment, nothing else.</li>
+        <li><b>2. Come back here</b> — paste the license key from your Gumroad receipt as payment proof only.</li>
+        <li><b>3. Get your coupon</b> — our website creates your unique 6-digit MoodLoop coupon and locks it to this device.</li>
+      </ol>
+      <div class="ml-claim" id="couponClaim">
+        <label for="claimProofIn">Already paid for a coupon? Paste your Gumroad receipt proof</label>
+        <input id="claimProofIn" placeholder="Gumroad receipt / license key (payment proof only)" autocomplete="off" style="width:100%;margin:8px 0">
+        <button type="button" class="btn btn-gold" id="claimCouponBtn">Get my 6-digit coupon</button>
+        <div class="ml-claim-result" id="claimResult" hidden>
+          <span>Your MoodLoop coupon code</span>
+          <b id="claimCode"></b>
+          <button type="button" class="btn btn-line" id="claimCopyBtn">Copy coupon code</button>
+          <small>Save this code. It is shown here once, locked to this device, and this device remembers it after refresh. Balance shows only after you check or apply.</small>
+        </div>
+        <p id="claimNote" role="status" aria-live="polite" style="margin-top:10px"></p>
+      </div>
       <div class="ml-buy-grid">
         <div class="ml-buy-card">
           <span class="tag2">Starter coupon</span>
@@ -1929,7 +1954,7 @@ html,body{overflow-x:clip;max-width:100%}
         <p id="creditBalance" style="color:var(--gold-soft);font-weight:700"></p>
         <ol class="ml-license-steps">
           <li><b>Pay on Gumroad</b> — credits, or a coupon above. Only that item is in the checkout.</li>
-          <li><b>Paste your key or coupon code</b> — license key unlocks credits; coupon code goes in the coupon box.</li>
+          <li><b>Paste your key or coupon code</b> — a credits license key unlocks credits; a bought coupon is claimed above with receipt proof, then its 6-digit MoodLoop code goes in the coupon box.</li>
           <li><b>Download or send</b> — balance/credits are spent only when you actually download, send, or make a GIF/sticker.</li>
         </ol>
         <p class="ml-license-note">Only checking a coupon? <b>Check balance</b> never buys or deducts anything, and the remaining balance shows only after you check or apply. Remove the coupon from this device anytime so nobody else can use it.</p>
@@ -1944,7 +1969,7 @@ html,body{overflow-x:clip;max-width:100%}
           <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Coupon balance</span></div>
           <p style="margin:8px 0 0">Have a coupon? Apply it here or at payment in your cart. It locks to this device, this device remembers it after refresh, and it keeps working until its balance finishes. Only checking? Nothing is bought or deducted — remove it from this device anytime below.</p>
           <label for="couponIn">Coupon code</label>
-          <input id="couponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" aria-describedby="couponNote" style="width:100%;margin:8px 0">
+          <input id="couponIn" placeholder="6-digit coupon code" inputmode="numeric" maxlength="6" autocomplete="off" autocapitalize="characters" aria-describedby="couponNote" style="width:100%;margin:8px 0">
           <div class="ml-coupon-btns">
             <button type="button" class="btn btn-gold" id="couponBtn">Apply coupon</button>
             <button type="button" class="btn btn-line" id="couponCheckBtn">Check balance</button>
@@ -2104,7 +2129,7 @@ html,body{overflow-x:clip;max-width:100%}
   <div class="ml-ticket ml-cart-coupon">
     <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Paying? Use your coupon</span></div>
     <label for="cartCouponIn">Coupon code</label>
-    <input class="cart-field" id="cartCouponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters">
+    <input class="cart-field" id="cartCouponIn" placeholder="6-digit coupon code" inputmode="numeric" maxlength="6" autocomplete="off" autocapitalize="characters">
     <div class="ml-coupon-btns">
       <button type="button" class="btn btn-gold" id="cartCouponBtn">Apply at payment</button>
       <button type="button" class="btn btn-line" id="cartCouponCheckBtn">Check balance</button>
@@ -4482,7 +4507,7 @@ function mlCouponForget(ask){
   var bal=+(localStorage.getItem("ml_coupon_balance_cents")||0);
   localStorage.removeItem("ml_coupon_token");
   localStorage.removeItem("ml_coupon_balance_cents");
-  ["couponIn","cartCouponIn"].forEach(function(id){var el=document.getElementById(id); if(el)el.value="";});
+  ["couponIn","cartCouponIn","claimProofIn"].forEach(function(id){var el=document.getElementById(id); if(el)el.value="";});
   ["couponBalPill","cartCouponBalPill"].forEach(function(id){
     var el=document.getElementById(id); if(el){el.textContent="";el.classList.remove("show");}});
   if(window.mlCouponHidePills)mlCouponHidePills();
@@ -4497,6 +4522,8 @@ function mlCouponForget(ask){
     if(n){n.style.cssText="color:#19c2a6;font-weight:800;font-size:16px";
       n.textContent="✓ Coupon removed from this device. Nobody else here can use it.";}});
   mlCouponRemoveUI(false);
+  var cr=document.getElementById("claimResult"); if(cr)cr.hidden=true;
+  var cc=document.getElementById("claimCode"); if(cc)cc.textContent="";
   ML.toast("Coupon removed from this device ✓");
   return true;
 }
@@ -4639,6 +4666,51 @@ function mlCouponWire(inId,btnId,checkId,noteId){
 }
 mlCouponWire("couponIn","couponBtn","couponCheckBtn","couponNote");
 mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote");
+/* fresh-v32: Gumroad = payment only. Our backend verifies the receipt
+   proof, generates the unique 6-digit MoodLoop coupon, stores only its
+   hash + balance + device lock in our database, and returns it once. */
+(function(){
+  var btn=document.getElementById("claimCouponBtn"); if(!btn)return;
+  var inp=document.getElementById("claimProofIn"),note=document.getElementById("claimNote");
+  var box=document.getElementById("claimResult"),codeEl=document.getElementById("claimCode");
+  btn.addEventListener("click",function(){
+    var proof=inp.value.trim();
+    if(!proof){note.style.cssText="color:#ff8fa0;font-weight:800";note.textContent="✕ Paste your Gumroad receipt proof first.";inp.focus();return;}
+    if(btn.disabled)return;btn.disabled=true;btn.textContent="Creating your coupon…";
+    note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking payment and creating your 6-digit coupon…";
+    mlCouponCall("/api/coupon/claim",{payment_proof:proof,device_id:mlDeviceId()}).then(function(x){
+      if(x.ok&&x.d.ok&&typeof x.d.balance_cents==="number"){
+        mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);
+        if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
+        localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+        mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();
+        if(x.d.coupon_code){codeEl.textContent=x.d.coupon_code;box.hidden=false;
+          var ci=document.getElementById("couponIn");if(ci)ci.value=x.d.coupon_code;}
+        else box.hidden=true;
+        note.style.cssText="color:#19c2a6;font-weight:800;font-size:16px";
+        note.textContent="✓ "+(x.d.message||"Your coupon is ready on this device.");
+        mlCouponPills(x.d.balance_cents,x.d.credits,true);
+        mlCouponResultPopup(true,x.d.already_issued?"✓ Coupon already issued":"🎟️ Your coupon is ready",
+          x.d.message||"Your 6-digit MoodLoop coupon is locked to this device.",
+          x.d.balance_cents,x.d.credits);
+      }else{
+        note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";
+        note.textContent="✕ "+((x.d&&x.d.error)||"Payment could not be verified, so no coupon was created.");
+        mlCouponResultPopup(false,"✕ Coupon not created",
+          (x.d&&x.d.error)||"Payment could not be verified, so no coupon was created.",
+          (x.d&&x.d.balance_cents)||0,(x.d&&x.d.credits)||0);
+      }
+    }).catch(function(){note.style.cssText="color:#ff8fa0;font-weight:800";
+      note.textContent="✕ Could not reach the coupon server. No coupon was created; please try again.";})
+    .finally(function(){btn.disabled=false;btn.textContent="Get my 6-digit coupon";});
+  });
+  var cp=document.getElementById("claimCopyBtn");
+  if(cp)cp.addEventListener("click",function(){
+    var c=codeEl.textContent.trim(); if(!c)return;
+    if(navigator.clipboard)navigator.clipboard.writeText(c).then(function(){ML.toast("Coupon code copied ✓");});
+    else ML.toast("Your coupon code: "+c);});
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();btn.click();}});
+})();
 /* on load: refresh credits silently if a token is saved, but NEVER
    show the balance pill -- only Check balance / Apply reveals it */
 (function(){
