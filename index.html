@@ -1404,6 +1404,121 @@ html,body{overflow-x:clip;max-width:100%}
 .ml-cart-coupon input{width:100%;margin:8px 0}
 @media(max-width:560px){.ml-coupon-btns .btn{flex:1 1 100%}}
 </style>
+
+<style>/* fresh-v27 mobile browser arrangement compact — final override (iOS/Android).
+   Earlier v22/v24/v25 blocks conflicted (wrap padding, grid 1fr vs 2fr,
+   fan-card overflow, ticket notches, sec-head squeeze); this block is last
+   and wins. Desktop untouched. */
+@media(max-width:640px){
+ html,body{overflow-x:clip!important;max-width:100%}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .wrap{width:calc(100% - 24px)!important;padding-left:0!important;padding-right:0!important;margin-inline:auto}
+ /* header: one compact line, nothing squeezed/wrapped */
+ header .nav{flex-wrap:nowrap!important;gap:6px!important;padding:7px 0!important}
+ header nav{display:none!important}
+ .logo{font-size:17px!important;gap:7px;min-width:0;white-space:nowrap}
+ .logo-disc{width:26px;height:26px}
+ #langSel{flex:0 1 82px;max-width:82px!important;margin-left:auto!important;font-size:12.5px;padding:8px 6px}
+ .cart-btn{flex:none;padding:0 5px 0 11px!important;font-size:13.5px;min-height:44px}
+ /* hero compact, no fan overflow */
+ .hero{padding-top:8px!important}
+ .hero-grid{padding:14px 0 18px!important;gap:14px!important}
+ .eyebrow{font-size:11.5px;letter-spacing:.1em}
+ .hero h1{font-size:clamp(31px,9vw,39px)!important;line-height:1.04;margin:10px 0 10px}
+ .hero .sub,.lead{font-size:14.5px!important;line-height:1.45}
+ .hero-cta{gap:8px;margin-top:16px}
+ .hero-cta .btn{flex:1 1 140px;padding:11px 14px;min-height:48px}
+ .stats{grid-template-columns:repeat(4,1fr)!important;gap:4px;margin-top:14px}
+ .stat{padding:10px 2px 0!important;margin-right:0!important;text-align:left}
+ .stat b{font-size:19px!important}.stat span{font-size:8.5px!important;letter-spacing:.04em}
+ .player{padding:16px 12px 14px!important}
+ .record-wrap{max-width:min(232px,72vw)!important}
+ .fan-card{display:none!important}/* side fan cards broke mobile arrangement */
+ .now{margin-top:12px}.now .serif{font-size:24px}
+ #graph{height:72px!important;margin-top:10px}
+ .moods{gap:6px;margin-top:12px}.mood-pill{padding:8px 13px;font-size:14px}
+ .controls{gap:8px;margin-top:12px}
+ .marquee{padding:10px 0}.marquee span{font-size:19px;padding:0 12px}
+ /* sections: head stacks cleanly, short page */
+ section{padding:20px 0 4px!important;scroll-margin-top:62px}
+ .sec-head{flex-wrap:wrap;gap:4px 10px;margin-bottom:14px!important}
+ .sec-num{font-size:18px}
+ .sec-head h2{font-size:clamp(24px,7vw,30px)!important}
+ .sec-head p{flex:1 1 100%;font-size:14px;margin-top:2px}
+ .sec-rule{display:none!important}
+ .panel{padding:14px!important;border-radius:16px}
+ /* finder / search / chips: swipe rows, no wrap mess */
+ .search-row{display:grid!important;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+ .search-box{min-width:0}
+ .cat-row,.filters{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px;margin-bottom:12px}
+ .cat-row .chip,.filters .chip{flex:0 0 auto;padding:8px 14px}
+ /* collection: 2 small columns, price/button stacked inside card */
+ .grid{grid-template-columns:repeat(2,1fr)!important;gap:9px!important}
+ .card{padding:6px 6px 0;border-radius:14px}
+ .card .body{padding:9px!important;gap:2px}
+ .card h3{font-size:15px!important;line-height:1.2}
+ .card .for{font-size:12px}
+ .card .row{flex-direction:column;align-items:stretch;gap:7px;padding-top:10px}
+ .card .price{font-size:13px}.add-btn{width:100%;padding:8px 10px;font-size:13.5px}
+ .quick-hint{left:8px;bottom:8px;font-size:11px;padding:5px 9px}
+ /* new designs segment: 3 small columns */
+ #new-designs .nd-grid{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+ .nd-card{padding:5px;border-radius:12px}.nd-card h3{font-size:11.5px}.nd-meta{font-size:10px}
+ .nd-unlock{font-size:11px;padding:5px 8px}
+ /* write / preview */
+ .write{padding:16px!important;gap:16px!important}
+ .write h2{font-size:28px!important}.write p{font-size:14.5px;margin:8px 0 14px}
+ .write textarea,.write input{padding:12px}
+ .write-actions{gap:8px}.write-actions .btn{flex:1 1 140px;padding:11px 12px}
+ .preview .msg{left:10px;right:10px;bottom:10px;padding:10px 12px}
+ .preview .msg .serif{font-size:21px}
+ /* pricing / calc / coupon ticket (notches clipped inside) */
+ .plans{grid-template-columns:1fr!important;gap:9px!important}
+ .plan{padding:14px!important}.plan b.amt{font-size:40px}
+ .plan ul{margin:12px 0 16px;gap:7px;font-size:14.5px}
+ .calc{padding:14px!important;gap:12px}.calc h3{font-size:25px}
+ .calc-out{padding:14px}.calc-out .big{font-size:32px}
+ .ml-ticket{padding:14px 12px;overflow:hidden}
+ .ml-ticket:before{left:-11px}.ml-ticket:after{right:-11px}
+ .ml-coupon-btns{gap:8px}.ml-coupon-btns .btn{flex:1 1 100%;padding:11px 12px}
+ .ml-bal-pill{font-size:14px;padding:9px 10px;border-radius:14px}
+ /* rows / stores / faq / footer */
+ .row-item{gap:12px;padding:16px 2px}
+ .row-num{width:36px;height:36px;font-size:20px}
+ .row-item h3{font-size:20px}.row-item p{font-size:13.5px}
+ .row-item .go{font-size:13px}
+ summary{font-size:15.5px;padding:15px 2px}
+ details p{font-size:14.5px;padding:0 2px 16px}
+ footer{margin-top:36px;padding:28px 0 calc(84px + env(safe-area-inset-bottom))!important}
+ footer .cols{gap:18px}
+ /* drawer / modal / coupon popup / bottombar / toast fit screen */
+ .drawer,.cart-drawer{width:min(100vw,420px)!important;max-width:100vw;padding:16px!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+ .drawer h2{font-size:26px}
+ .modal-scrim{padding:10px}
+ .modal{max-height:94dvh;border-radius:18px}
+ .modal .m-body{padding:18px}.modal .m-body h3{font-size:29px}
+ .ml-coupon-pop{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))!important}
+ .ml-coupon-card{width:min(400px,100%)!important;max-height:94dvh;padding:16px 14px!important}
+ .ml-coupon-card h3{font-size:27px!important}
+ #mlCouponSub{font-size:14.5px;margin:4px 0 8px}
+ .ml-coupon-card img{width:min(150px,55%)!important;margin-inline:auto}
+ .ml-coupon-bal{margin:12px 0;gap:8px}.ml-coupon-bal b{font-size:20px}
+ .ml-coupon-card .btn{display:block;width:100%;margin:8px 0 0;padding:11px 12px}
+ .bottombar{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));padding:5px}
+ .bottombar a,.bottombar button{font-size:12px;padding:6px 9px;min-height:46px}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);font-size:14px}
+ input,select,textarea{font-size:16px;max-width:100%}
+ img,video,canvas{max-width:100%}
+ video[data-defer-video]{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+}
+@media(max-width:380px){
+ .logo{font-size:15.5px!important}#langSel{max-width:74px!important;flex-basis:74px}
+ .cart-btn{font-size:12.5px;padding-left:9px!important}
+ .grid{gap:8px!important}#new-designs .nd-grid{gap:6px!important}
+ .hero h1{font-size:29px!important}
+ .stat b{font-size:17px!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4078,7 +4193,7 @@ window.ML={CARDS:CARDS,MOODS:MOODS,toast:toast,reduced:reduced,tierLabel:tierLab
  <div class="ml-coupon-card">
   <div aria-hidden="true" id="mlCouponIcon" style="font-size:34px">🎉</div>
   <h3 id="mlCouponTitle">✓ Successfully applied!</h3>
-  <p>Your card is unlocked. Here is a clean preview — no watermark.</p>
+  <p id="mlCouponSub">Your coupon balance is ready to use on paid cards.</p>
   <img id="mlCouponImg" alt="Your unlocked card preview">
   <div class="ml-coupon-bal"><div><b id="mlCouponBalance">$0.00</b><span>USD balance</span></div>
   <div><b id="mlCouponCredits">0</b><span>credits</span></div></div>
@@ -4111,7 +4226,7 @@ function mlSpend(c){
 mlBalance();
 
 window.mlCouponPopup=function(balanceCents,credits){
-  var pop=document.getElementById("mlCouponPop"); if(!pop){pop=document.createElement("div");pop.id="mlCouponPop";pop.className="ml-coupon-pop";pop.setAttribute("role","alertdialog");pop.innerHTML='<div class="ml-coupon-card"><h3 id="mlCouponTitle">✓ Successfully applied!</h3><img id="mlCouponImg" alt="Your unlocked card preview"><div class="ml-coupon-bal"><div><b id="mlCouponBalance">$0.00</b><span>USD balance</span></div><div><b id="mlCouponCredits">0</b><span>credits</span></div></div><p>Coupon successfully applied.</p><button type="button" class="btn" id="mlCouponGo">Pick my card &amp; download</button> <button type="button" class="btn btn-line" id="mlCouponClose">Close</button></div>';document.body.appendChild(pop);}
+  var pop=document.getElementById("mlCouponPop"); if(!pop){pop=document.createElement("div");pop.id="mlCouponPop";pop.className="ml-coupon-pop";pop.setAttribute("role","alertdialog");pop.innerHTML='<div class="ml-coupon-card"><h3 id="mlCouponTitle">✓ Successfully applied!</h3><img id="mlCouponImg" alt="Your unlocked card preview"><div class="ml-coupon-bal"><div><b id="mlCouponBalance">$0.00</b><span>USD balance</span></div><div><b id="mlCouponCredits">0</b><span>credits</span></div></div><p id="mlCouponSub">Your coupon balance is ready to use on paid cards.</p><button type="button" class="btn" id="mlCouponGo">Pick my card &amp; download</button> <button type="button" class="btn btn-line" id="mlCouponClose">Close</button></div>';document.body.appendChild(pop);}
   var pv=document.getElementById("previewImg"),ci=document.getElementById("mlCouponImg");
   if(pv&&pv.src){ci.src=pv.src;ci.style.display="";}else{ci.removeAttribute("src");ci.style.display="none";}
   document.getElementById("mlCouponBalance").textContent="$"+((balanceCents||0)/100).toFixed(2);
@@ -4260,9 +4375,15 @@ function mlCouponResultPopup(ok,title,msg,balanceCents,credits){
   pop.classList.toggle("fail",!ok);
   var icon=document.getElementById("mlCouponIcon"); if(icon)icon.textContent=ok?"🎉":"✕";
   document.getElementById("mlCouponTitle").textContent=title;
+  var isBalance=/balance/i.test(title)&&!/already active/i.test(title);
+  var sub=document.getElementById("mlCouponSub");
+  if(sub)sub.textContent=!ok?"Nothing was unlocked. Check the code and try again."
+    :isBalance?"Balance check only — nothing was deducted."
+    :/already active/i.test(title)?"Your coupon is still active. Use it until the balance finishes."
+    :"Your coupon balance is ready to use on paid cards.";
   var note=document.getElementById("mlCouponNote"); if(note)note.textContent=msg;
   var pv=document.getElementById("previewImg"),ci=document.getElementById("mlCouponImg");
-  if(ok&&pv&&pv.src){ci.src=pv.src;ci.style.display="";}else{ci.removeAttribute("src");ci.style.display="none";}
+  if(ok&&!isBalance&&pv&&pv.src){ci.src=pv.src;ci.style.display="";}else{ci.removeAttribute("src");ci.style.display="none";}
   document.getElementById("mlCouponBalance").textContent="$"+((balanceCents||0)/100).toFixed(2);
   document.getElementById("mlCouponCredits").textContent=credits||0;
   pop.querySelectorAll(".ml-confetti").forEach(function(e){e.remove()});
