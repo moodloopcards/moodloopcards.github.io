@@ -4451,7 +4451,7 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
 });
 
 /* fresh-v26 coupon: apply / check balance / payment-time (cart), remaining
-   balance always shown, unique success (gold ticket + confetti) and
+   balance shown only after check/apply (fresh-v30), unique success and
    unsuccess (red shake) popups. Already-active is success, not an error. */
 
 /* fresh-v29 coupon remove/forget: after check/apply (or on load with a
@@ -4472,6 +4472,7 @@ function mlCouponForget(ask){
   ["couponIn","cartCouponIn"].forEach(function(id){var el=document.getElementById(id); if(el)el.value="";});
   ["couponBalPill","cartCouponBalPill"].forEach(function(id){
     var el=document.getElementById(id); if(el){el.textContent="";el.classList.remove("show");}});
+  if(window.mlCouponHidePills)mlCouponHidePills();
   if(hadToken){
     mlCredits=Math.max(0,mlCredits-Math.floor(bal/299));
     if(mlCredits>0)localStorage.setItem("ml_credits",mlCredits);
@@ -4518,11 +4519,23 @@ window.mlCouponForget=mlCouponForget;
   tick(); setInterval(tick,1000);
 })();
 
-function mlCouponPills(balanceCents,credits){
+/* fresh-v30: balance pill only after check/apply in THIS session.
+   Load/refresh/download never reveal it on their own. */
+var mlCouponBalanceRevealed=false;
+function mlCouponPills(balanceCents,credits,reveal){
+  if(reveal)mlCouponBalanceRevealed=true;
   var txt="🎟️ Coupon balance remaining: $"+((balanceCents||0)/100).toFixed(2)+" USD · "+credits+" credits";
   ["couponBalPill","cartCouponBalPill"].forEach(function(id){
-    var el=document.getElementById(id); if(el){el.textContent=txt;el.classList.add("show");}});
+    var el=document.getElementById(id); if(!el)return;
+    if(mlCouponBalanceRevealed){el.textContent=txt;el.classList.add("show");}
+    else{el.textContent="";el.classList.remove("show");}});
   mlCouponRemoveUI(true);
+}
+window.mlCouponHidePills=function mlCouponHidePills(){
+  mlCouponBalanceRevealed=false;
+  ["couponBalPill","cartCouponBalPill"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.textContent="";el.classList.remove("show");}});
 }
 function mlCouponResultPopup(ok,title,msg,balanceCents,credits){
   var pop=document.getElementById("mlCouponPop"); if(!pop)return;
@@ -4567,7 +4580,7 @@ function mlCouponWire(inId,btnId,checkId,noteId){
     mlCouponRemoveUI(true);
     mlCouponResultPopup(false,"✕ Coupon not applied",msg,bal||0,cr||0);inp.focus();}
   function good(msg,bal,cr,title){note.style.cssText="color:#19c2a6;font-weight:800;font-size:17px";note.textContent="✓ "+msg;
-    mlCouponPills(bal,cr);mlCouponResultPopup(true,title||"✓ Successfully applied!",msg,bal,cr);}
+    mlCouponPills(bal,cr,true);mlCouponResultPopup(true,title||"✓ Successfully applied!",msg,bal,cr);}
   btn.addEventListener("click",function(){
     var code=inp.value.trim();
     if(!code){bad("Enter your coupon code first.");return;}
@@ -4613,10 +4626,11 @@ function mlCouponWire(inId,btnId,checkId,noteId){
 }
 mlCouponWire("couponIn","couponBtn","couponCheckBtn","couponNote");
 mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote");
-/* on load: show remaining balance, refresh from server if a token is saved */
+/* on load: refresh credits silently if a token is saved, but NEVER
+   show the balance pill -- only Check balance / Apply reveals it */
 (function(){
-  var bal=+(localStorage.getItem("ml_coupon_balance_cents")||0),token=localStorage.getItem("ml_coupon_token");
-  if(token&&bal>0)mlCouponPills(bal,Math.floor(bal/299));
+  var token=localStorage.getItem("ml_coupon_token");
+  mlCouponHidePills();
   if(token)mlCouponCall("/api/coupon/balance",{coupon_token:token,device_id:mlDeviceId()}).then(function(x){
     if(x.ok&&x.d.device_locked){
       localStorage.removeItem("ml_coupon_token");localStorage.removeItem("ml_coupon_balance_cents");
@@ -4626,10 +4640,9 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
       localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
       if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
       mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);mlBalance();
-      mlCouponPills(x.d.balance_cents,x.d.credits);
       var n=document.getElementById("couponNote");
       if(n&&x.d.credits>0){n.style.cssText="color:#19c2a6;font-weight:800;font-size:16px";
-        n.textContent="✓ Coupon remembered on this device · $"+(x.d.balance_cents/100).toFixed(2)+" USD · "+x.d.credits+" credits left";}
+        n.textContent="✓ Coupon remembered on this device — tap Check balance to see the remaining balance.";}
     }}).catch(function(){});
 })();
 /* digital sticker designs: same demo card style */
