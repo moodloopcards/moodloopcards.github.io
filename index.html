@@ -1852,7 +1852,7 @@ html,body{overflow-x:clip;max-width:100%}
         <hr style="margin:16px 0;opacity:.25">
         <div class="ml-ticket" id="couponTicket">
           <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Coupon balance</span></div>
-          <p style="margin:8px 0 0">Have a coupon? Apply it here or at payment in your cart — it keeps working until its balance finishes.</p>
+          <p style="margin:8px 0 0">Have a coupon? Apply it here or at payment in your cart. It locks to this device, this device remembers it after refresh, and it keeps working until its balance finishes.</p>
           <label for="couponIn">Coupon code</label>
           <input id="couponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" aria-describedby="couponNote" style="width:100%;margin:8px 0">
           <div class="ml-coupon-btns">
@@ -4251,6 +4251,11 @@ window.mlCouponPopup=function(balanceCents,credits){
   if(e.target===this){this.classList.remove("open");this.style.display="none";document.body.style.overflow="";}});
 /* Coupon deduction is server-side: download/send only proceeds after
    /api/coupon/consume succeeds. License credits stay local fallback. */
+function mlDeviceId(){var id=localStorage.getItem("ml_device_id");
+  if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():
+    "dev-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,10);
+    try{localStorage.setItem("ml_device_id",id);}catch(e){}}
+  return id;}
 window.mlSpendAsync=function(c,cb){
   if(!c||c.tier==="free"){cb(true);return;}
   var token=localStorage.getItem("ml_coupon_token");
@@ -4258,12 +4263,13 @@ window.mlSpendAsync=function(c,cb){
   if(mlCredits<c.credits){cb(false);return;}
   fetch("https://moodloop-dashboard.pages.dev/api/coupon/consume",{method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({coupon_token:token,credits:c.credits})})
+    body:JSON.stringify({coupon_token:token,credits:c.credits,device_id:mlDeviceId()})})
   .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
   .then(function(x){
     if(x.ok&&x.d&&x.d.ok){
       if(typeof x.d.credits==="number") mlCredits=x.d.credits;
       else mlCredits=Math.max(0,mlCredits-c.credits);
+      if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
       if(typeof x.d.balance_cents==="number")
         localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
       localStorage.setItem("ml_credits",mlCredits); mlBalance(); mlProtectAll();
@@ -4418,7 +4424,7 @@ function mlCouponWire(inId,btnId,checkId,noteId){
     if(!code){bad("Enter your coupon code first.");return;}
     if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";
     note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking your coupon…";
-    mlCouponCall("/api/coupon/redeem",{coupon_code:code}).then(function(x){
+    mlCouponCall("/api/coupon/redeem",{coupon_code:code,device_id:mlDeviceId()}).then(function(x){
       if(x.ok&&x.d.unlocked&&typeof x.d.credits==="number"){
         mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);
         if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
@@ -4437,8 +4443,14 @@ function mlCouponWire(inId,btnId,checkId,noteId){
     if(!code&&!token){bad("Enter your coupon code first, then check its balance.");return;}
     if(chk.disabled)return;chk.disabled=true;chk.textContent="Checking…";
     note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking coupon balance…";
-    mlCouponCall("/api/coupon/balance",code?{coupon_code:code}:{coupon_token:token}).then(function(x){
-      if(x.ok&&typeof x.d.balance_cents==="number"){
+    mlCouponCall("/api/coupon/balance",code?{coupon_code:code,device_id:mlDeviceId()}:{coupon_token:token,device_id:mlDeviceId()}).then(function(x){
+      if(x.ok&&x.d.device_locked&&typeof x.d.balance_cents==="number"){
+        note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";
+        note.textContent="✕ "+(x.d.message||"This coupon is already applied on another device.");
+        mlCouponResultPopup(false,"✕ Coupon on another device",
+          x.d.message||"This coupon is already applied on another device, so it cannot be used here.",
+          x.d.balance_cents,x.d.credits);
+      }else if(x.ok&&typeof x.d.balance_cents==="number"){
         localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
         if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
         good(x.d.message||("Balance remaining $"+(x.d.balance_cents/100).toFixed(2)+" USD."),
@@ -4455,11 +4467,18 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
 (function(){
   var bal=+(localStorage.getItem("ml_coupon_balance_cents")||0),token=localStorage.getItem("ml_coupon_token");
   if(token&&bal>0)mlCouponPills(bal,Math.floor(bal/299));
-  if(token)mlCouponCall("/api/coupon/balance",{coupon_token:token}).then(function(x){
+  if(token)mlCouponCall("/api/coupon/balance",{coupon_token:token,device_id:mlDeviceId()}).then(function(x){
+    if(x.ok&&x.d.device_locked){
+      localStorage.removeItem("ml_coupon_token");localStorage.removeItem("ml_coupon_balance_cents");
+      return;}
     if(x.ok&&typeof x.d.balance_cents==="number"){
       localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+      if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
       mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);mlBalance();
       mlCouponPills(x.d.balance_cents,x.d.credits);
+      var n=document.getElementById("couponNote");
+      if(n&&x.d.credits>0){n.style.cssText="color:#19c2a6;font-weight:800;font-size:16px";
+        n.textContent="✓ Coupon remembered on this device · $"+(x.d.balance_cents/100).toFixed(2)+" USD · "+x.d.credits+" credits left";}
     }}).catch(function(){});
 })();
 /* digital sticker designs: same demo card style */
