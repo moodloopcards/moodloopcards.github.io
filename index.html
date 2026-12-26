@@ -1276,7 +1276,7 @@ footer{padding:18px 0 76px!important}
 .ml-confetti{position:absolute;width:9px;height:14px;top:-16px;border-radius:2px;animation:mlFall 1.8s ease-in forwards}
 @keyframes mlFall{to{transform:translateY(560px) rotate(640deg);opacity:.15}}
 @media(prefers-reduced-motion:reduce){.ml-coupon-card,.ml-confetti{animation:none}}
-<style>/* v22 new designs + category */
+</style><style>/* v22 new designs + category */
 #new-designs .nd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
 #new-designs .nd-empty{border:1px dashed rgba(255,215,130,.5);border-radius:18px;padding:22px;text-align:center}
 .cat-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -1304,6 +1304,44 @@ button,.chip,.btn{min-height:44px;-webkit-tap-highlight-color:transparent;touch-
  video{width:100%;height:auto}
  footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+</style><style>/* fresh-v24: coupon popup visible, small new-design cards, mobile iOS/Android */
+.ml-coupon-pop{z-index:2147483000}
+.ml-coupon-pop.open{display:grid!important;visibility:visible;opacity:1}
+#new-designs .nd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,136px));gap:12px;justify-content:start;margin-top:12px}
+.nd-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,215,130,.28);border-radius:14px;padding:7px;overflow:hidden}
+.nd-art{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:#171126}
+.nd-art img{width:100%;height:100%;object-fit:cover;display:block}
+.nd-wm{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.88);text-shadow:0 1px 5px #000;pointer-events:none}
+.nd-card h3{font-size:13.5px;line-height:1.2;margin:7px 2px 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nd-meta{font-size:11px;opacity:.78;margin:0 2px 6px;text-transform:capitalize}
+.nd-unlock{display:inline-block;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,215,130,.55)}
+html,body{overflow-x:clip;max-width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+@media(max-width:560px){
+ .wrap{padding-left:14px;padding-right:14px}
+ section{scroll-margin-top:76px}
+ .sec-head h2{font-size:clamp(26px,8vw,34px)}
+ .panel{padding:14px;border-radius:18px}
+ .hero{padding-top:18px}.hero h1{font-size:clamp(34px,10.5vw,46px);line-height:1.04}
+ .record-wrap,.player{max-width:min(320px,88vw);margin-inline:auto}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .card{padding:7px 7px 0;border-radius:16px}.card h3{font-size:18px}.card .body{padding:12px}
+ #new-designs .nd-grid{grid-template-columns:repeat(3,1fr);gap:9px}
+ .nd-card{padding:5px;border-radius:12px}.nd-card h3{font-size:12px}.nd-meta{font-size:10px}
+ .cat-row,.filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
+ .cat-row .chip,.filters .chip{flex:0 0 auto}
+ .search-row{display:grid;grid-template-columns:1fr;gap:8px}
+ input,select,textarea,button{max-width:100%}
+ .ml-coupon-pop{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+ .ml-coupon-card{width:min(400px,100%);max-height:92dvh;overflow:auto;padding:18px 16px}
+ .ml-coupon-card img{width:min(180px,62%)}
+ .ml-coupon-card .btn{display:block;width:100%;margin:8px 0 0}
+ .drawer,.cart-drawer{width:min(94vw,420px)!important;max-width:94vw}
+ .modal>div,[role=dialog]>div{max-width:calc(100vw - 24px)}
+ video{width:100%;height:auto}
+ footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){#new-designs .nd-grid{grid-template-columns:repeat(3,1fr);gap:7px}.grid{gap:8px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1342,7 +1380,7 @@ button,.chip,.btn{min-height:44px;-webkit-tap-highlight-color:transparent;touch-
         <a class="btn btn-send" href="#write"><svg aria-hidden="true"><use href="#ic-send"/></svg>Write &amp; send yours</a>
       </div>
       <div class="stats">
-        <button type="button" class="stat" data-jump-filter="all" title="See all cards"><b data-count="612">612</b><span>Designs</span></button>
+        <button type="button" class="stat" data-jump-filter="all" title="See all cards"><b data-count="612">612</b><span>Collection designs</span></button>
         <button type="button" class="stat" data-jump-filter="free" title="See free cards"><b data-count="10">10</b><span>Free</span></button>
         <button type="button" class="stat" data-jump-filter="premium" title="See Premium HD cards"><b data-count="576">576</b><span>Premium HD</span></button>
         <button type="button" class="stat" data-jump-filter="signature" title="See Signature cards"><b data-count="26">26</b><span>Signature</span></button>
@@ -1477,7 +1515,7 @@ button,.chip,.btn{min-height:44px;-webkit-tap-highlight-color:transparent;touch-
       <div>
         <h3>Inside the 612</h3>
         <div class="legend">
-          <span><i style="background:#ffb020"></i><b>576</b> Premium HD · 1 credit</span>
+          <span><i style="background:#ffb020"></i><b>576</b> Premium HD · 1–2 credits</span>
           <span><i style="background:#b388ff"></i><b>26</b> Signature · 3 credits</span>
           <span><i style="background:#19c2a6"></i><b>10</b> Free</span>
         </div>
@@ -1636,9 +1674,9 @@ button,.chip,.btn{min-height:44px;-webkit-tap-highlight-color:transparent;touch-
         <p id="licenseNote" style="margin-top:10px"></p>
         <hr style="margin:16px 0;opacity:.25">
         <label for="couponIn">Coupon code</label>
-        <input id="couponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" style="width:100%;margin:8px 0">
+        <input id="couponIn" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" aria-describedby="couponNote" style="width:100%;margin:8px 0">
         <button type="button" class="btn" id="couponBtn">Apply coupon</button>
-        <p id="couponNote" style="margin-top:10px"></p>
+        <p id="couponNote" role="status" aria-live="polite" style="margin-top:10px"></p>
       </div>
     </div>
 <div class="ml-tabs" role="tablist" aria-label="More">
@@ -1694,8 +1732,8 @@ button,.chip,.btn{min-height:44px;-webkit-tap-highlight-color:transparent;touch-
       <a class="row-item" href="https://moodloopcards.github.io/" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#ff5d73"><svg aria-hidden="true"><use href="#ic-heart"/></svg></span><div class="grow"><h3>MoodLoop Cards</h3><p>The main card store — all 612 designs.</p></div><span class="go">Open store →</span></a>
       <a class="row-item" href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#ffb020"><svg aria-hidden="true"><use href="#ic-bag"/></svg></span><div class="grow"><h3>Gumroad</h3><p>Credits with instant license-key unlock.</p></div><span class="go">Buy credits →</span></a>
       <a class="row-item" href="https://moodloop.myspreadshop.com/" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#19c2a6"><svg aria-hidden="true"><use href="#ic-shirt"/></svg></span><div class="grow"><h3>Spreadshop</h3><p>Tees, hoodies and gifts with MoodLoop art.</p></div><span class="go">Shop merch →</span></a>
-      <a class="row-item" href="https://www.redbubble.com/people/MoodLoopCo/shop" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#7ab8ff"><svg aria-hidden="true"><use href="#ic-sticker"/></svg></span><div class="grow"><h3>Redbubble</h3><p>Stickers, prints, cases and more.</p></div><span class="go">Browse art →</span></a>
-      <a class="row-item" href="https://www.zazzle.com/store/moodloopco" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#b388ff"><svg aria-hidden="true"><use href="#ic-mug"/></svg></span><div class="grow"><h3>Zazzle</h3><p>Invitations, mugs and custom gifts.</p></div><span class="go">Make it yours →</span></a>
+      <div class="row-item" aria-label="Redbubble coming soon"><span class="store-ic" style="--brand:#7ab8ff"><svg aria-hidden="true"><use href="#ic-sticker"/></svg></span><div class="grow"><h3>Redbubble</h3><p>Stickers, prints, cases and more.</p></div><span class="go">Coming soon</span></div>
+      <div class="row-item" aria-label="Zazzle coming soon"><span class="store-ic" style="--brand:#b388ff"><svg aria-hidden="true"><use href="#ic-mug"/></svg></span><div class="grow"><h3>Zazzle</h3><p>Invitations, mugs and custom gifts.</p></div><span class="go">Coming soon</span></div>
       <a class="row-item" href="https://moodloopco.blogspot.com/" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#ffb020"><svg aria-hidden="true"><use href="#ic-heart"/></svg></span><div class="grow"><h3>Blog</h3><p>Card ideas, wishes and fresh designs.</p></div><span class="go">Read ideas →</span></a>
       <a class="row-item" href="https://ca.pinterest.com/moodloopco/" target="_blank" rel="noopener"><span class="store-ic" style="--brand:#ff7a9c"><svg aria-hidden="true"><use href="#ic-pin"/></svg></span><div class="grow"><h3>Pinterest</h3><p>Fresh card ideas and mood boards, daily.</p></div><span class="go">Get inspired →</span></a>
     </div>
@@ -1745,7 +1783,7 @@ button,.chip,.btn{min-height:44px;-webkit-tap-highlight-color:transparent;touch-
       <a href="https://ca.pinterest.com/moodloopco/" target="_blank" rel="noopener">Pinterest</a>
     </div>
   </div>
-  <div class="visitor-count" id="visitorCount" aria-live="polite">Visitors: <b>loading…</b></div>
+  <div class="visitor-count" id="visitorCount" aria-live="polite" hidden></div>
 </footer>
 
 <nav class="bottombar" aria-label="Quick actions">
@@ -3959,6 +3997,11 @@ window.ML={CARDS:CARDS,MOODS:MOODS,toast:toast,reduced:reduced,tierLabel:tierLab
   <img id="mlCouponImg" alt="Your unlocked card preview">
   <div class="ml-coupon-bal"><div><b id="mlCouponBalance">$0.00</b><span>USD balance</span></div>
   <div><b id="mlCouponCredits">0</b><span>credits</span></div></div>
+  <p id="mlCouponNote">Balance is deducted only when you download or send a paid card.</p>
+  <button type="button" class="btn" id="mlCouponGo">Pick my card &amp; download</button>
+  <button type="button" class="btn btn-line" id="mlCouponClose">Close</button>
+ </div>
+</div>
   <script>
 
 /* ===== real store wiring (demo design unchanged) ===== */
@@ -3984,8 +4027,8 @@ mlBalance();
 
 window.mlCouponPopup=function(balanceCents,credits){
   var pop=document.getElementById("mlCouponPop"); if(!pop){pop=document.createElement("div");pop.id="mlCouponPop";pop.className="ml-coupon-pop";pop.setAttribute("role","alertdialog");pop.innerHTML='<div class="ml-coupon-card"><h3 id="mlCouponTitle">✓ Successfully applied!</h3><img id="mlCouponImg" alt="Your unlocked card preview"><div class="ml-coupon-bal"><div><b id="mlCouponBalance">$0.00</b><span>USD balance</span></div><div><b id="mlCouponCredits">0</b><span>credits</span></div></div><p>Coupon successfully applied.</p><button type="button" class="btn" id="mlCouponGo">Pick my card &amp; download</button> <button type="button" class="btn btn-line" id="mlCouponClose">Close</button></div>';document.body.appendChild(pop);}
-  var pv=document.getElementById("previewImg");
-  if(pv&&pv.src) document.getElementById("mlCouponImg").src=pv.src;
+  var pv=document.getElementById("previewImg"),ci=document.getElementById("mlCouponImg");
+  if(pv&&pv.src){ci.src=pv.src;ci.style.display="";}else{ci.removeAttribute("src");ci.style.display="none";}
   document.getElementById("mlCouponBalance").textContent="$"+((balanceCents||0)/100).toFixed(2);
   document.getElementById("mlCouponCredits").textContent=credits;
   pop.querySelectorAll(".ml-confetti").forEach(function(e){e.remove()});
@@ -3993,19 +4036,19 @@ window.mlCouponPopup=function(balanceCents,credits){
   for(var i=0;i<36;i++){var b=document.createElement("span");b.className="ml-confetti";
     b.style.left=(Math.random()*100)+"%";b.style.background=cols[i%cols.length];
     b.style.animationDelay=(Math.random()*.5)+"s";pop.querySelector(".ml-coupon-card").appendChild(b);}
-  pop.classList.add("open");
-  document.getElementById("mlCouponGo").focus();
+  pop.classList.add("open");pop.style.display="grid";document.body.style.overflow="hidden";
+  var go=document.getElementById("mlCouponGo");if(go)go.focus();
 };
-document.getElementById("mlCouponClose").addEventListener("click",function(){
-  document.getElementById("mlCouponPop").classList.remove("open");});
-document.getElementById("mlCouponGo").addEventListener("click",function(){
-  document.getElementById("mlCouponPop").classList.remove("open");
+(document.getElementById("mlCouponClose")||document.createElement("button")).addEventListener("click",function(){
+  var p=document.getElementById("mlCouponPop");p.classList.remove("open");p.style.display="none";document.body.style.overflow="";});
+(document.getElementById("mlCouponGo")||document.createElement("button")).addEventListener("click",function(){
+  var p=document.getElementById("mlCouponPop");p.classList.remove("open");p.style.display="none";document.body.style.overflow="";
   mlProtectAll();
   var w=document.getElementById("write")||document.getElementById("previewBox");
   if(w) w.scrollIntoView({behavior:"smooth",block:"center"});
 });
-document.getElementById("mlCouponPop").addEventListener("click",function(e){
-  if(e.target===this) this.classList.remove("open");});
+(document.getElementById("mlCouponPop")||document.createElement("div")).addEventListener("click",function(e){
+  if(e.target===this){this.classList.remove("open");this.style.display="none";document.body.style.overflow="";}});
 /* Coupon deduction is server-side: download/send only proceeds after
    /api/coupon/consume succeeds. License credits stay local fallback. */
 window.mlSpendAsync=function(c,cb){
@@ -4119,9 +4162,12 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
 });
 
 document.getElementById("couponBtn").addEventListener("click",function(){
-  var code=document.getElementById("couponIn").value.trim(), note=document.getElementById("couponNote");
-  if(!code){note.textContent="Enter your coupon code first.";return;}
-  note.textContent="Checking your coupon…";
+  var inp=document.getElementById("couponIn"),btn=document.getElementById("couponBtn");
+  var code=inp.value.trim(), note=document.getElementById("couponNote");
+  function bad(msg){note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";note.textContent=msg;inp.focus();}
+  if(!code){bad("✕ Enter your coupon code first.");return;}
+  if(btn.disabled)return; btn.disabled=true; btn.textContent="Checking…";
+  note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking your coupon…";
   fetch("https://moodloop-dashboard.pages.dev/api/coupon/redeem",{method:"POST",
     headers:{"Content-Type":"application/json"},body:JSON.stringify({coupon_code:code})})
   .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
@@ -4132,9 +4178,11 @@ document.getElementById("couponBtn").addEventListener("click",function(){
       if(typeof x.d.balance_cents==="number")localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
       note.style.cssText="color:#19c2a6;font-weight:800;font-size:18px";note.textContent="✓ Successfully applied! Balance $"+((x.d.balance_cents||0)/100).toFixed(2)+" USD — "+mlCredits+" credits. Pick your card and download.";
       mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();ML.toast("✓ Coupon successfully applied! "+mlCredits+" credits");if(window.mlCouponPopup)mlCouponPopup(x.d.balance_cents,mlCredits);
-    }else note.textContent=(x.d&&x.d.error)||"This coupon did not unlock. Check the code and try again.";
-  }).catch(function(){note.textContent="Could not reach the coupon server. Your card stays locked; please try again.";});
+    }else bad("✕ "+((x.d&&x.d.error)||"This coupon did not unlock. Check the code and try again."));
+  }).catch(function(){bad("✕ Could not reach the coupon server. Your card stays locked; please try again.");})
+  .finally(function(){btn.disabled=false;btn.textContent="Apply coupon";});
 });
+document.getElementById("couponIn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();document.getElementById("couponBtn").click();}});
 /* digital sticker designs: same demo card style */
 (function(){
   var picks=[ML.CARDS[0],ML.CARDS[2],ML.CARDS[5],ML.CARDS[1],ML.CARDS[3],ML.CARDS[6],ML.CARDS[4],ML.CARDS[7]];
@@ -4251,7 +4299,7 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
   var el=document.getElementById("visitorCount"); if(!el)return;
   function show(today,total){
     if(typeof total!=="number"||!isFinite(total))return false;
-    el.innerHTML=(typeof today==="number"&&isFinite(today))
+    el.hidden=false;el.innerHTML=(typeof today==="number"&&isFinite(today))
       ? "Visitors today: <b>"+today.toLocaleString()+"</b> · Total visitors: <b>"+total.toLocaleString()+"</b>"
       : "Total visitors: <b>"+total.toLocaleString()+"</b>";
     return true;
@@ -4272,7 +4320,7 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
   var urls=["https://moodloop-dashboard.pages.dev/api/public-visitors",
             "https://moodloop-dashboard.pages.dev/api/daily?range=month"];
   (function next(i){
-    if(i>=urls.length)return; /* stays "loading…" — no invented count */
+    if(i>=urls.length)return; /* stays hidden — no invented count */
     fetch(urls[i],{credentials:"omit"}).then(function(r){return r.ok?r.json():null;})
       .then(function(d){if(!handle(d))next(i+1);})
       .catch(function(){next(i+1);});
@@ -4322,21 +4370,16 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
 })();
 </script>
 
-<p id="mlCouponNote">Balance is deducted only when you download or send a paid card.</p>
-  <button type="button" class="btn" id="mlCouponGo">Pick my card &amp; download</button>
-  <button type="button" class="btn btn-line" id="mlCouponClose">Close</button>
- </div>
-</div>
 <script>/* v22 new designs registry: add future approved uploads HERE only, category-wise.
    Example: {name:"...",category:"birthday",img:"...",tier:"premium",credits:1} — front shows max 6. */
 window.ML_NEW_DESIGNS=[{"name": "Happy Birthday Cat Cake", "category": "birthday", "img": "designs/new/01-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love You More Cats", "category": "love", "img": "designs/new/02-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "I'm So Sorry Frog", "category": "sorry", "img": "designs/new/03-sorry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Raccoon Reading", "category": "thanks", "img": "designs/new/04-thanks.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Coffee Cat", "category": "good-morning", "img": "designs/new/05-good-morning.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Soon Bunny", "category": "get-well", "img": "designs/new/06-get-well.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Raccoon Balloons", "category": "congrats", "img": "designs/new/07-congrats.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Night Sleeping Cat", "category": "good-night", "img": "designs/new/08-good-night.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Merry Christmas Cat Tree", "category": "christmas", "img": "designs/new/09-christmas.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Hello 2027 Sparkler Cat", "category": "new-year", "img": "designs/new/10-new-year.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Wedding Day Cats", "category": "wedding", "img": "designs/new/11-wedding.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Baby Shower Bunny", "category": "baby-shower", "img": "designs/new/12-baby-shower.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Cat", "category": "graduation", "img": "designs/new/13-graduation.jpg", "tier": "Premium HD", "credits": 1}, {"name": "With Sympathy Bird", "category": "sympathy", "img": "designs/new/14-sympathy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Frog and Cat", "category": "friendship", "img": "designs/new/15-friendship.jpg", "tier": "Premium HD", "credits": 1}];
 (function(){var cat="all",expanded=false,grid=document.getElementById("ndGrid"),empty=document.getElementById("ndEmpty"),more=document.getElementById("ndMore");
 function render(){var list=window.ML_NEW_DESIGNS.filter(function(d){return cat==="all"||d.category===cat});
  var show=expanded?list:list.slice(0,6);grid.innerHTML="";
- show.forEach(function(d){var el=document.createElement("article");el.className="card";el.innerHTML='<div class="art" style="position:relative"><img src="'+d.img+'" alt="'+d.name+'" loading="lazy" draggable="false"><span style="position:absolute;inset:auto 0 8px 0;text-align:center;font-weight:700;color:rgba(255,255,255,.85);text-shadow:0 1px 6px #000;pointer-events:none">MoodLoop Cards preview</span></div><h3>'+d.name+'</h3><p>'+d.category.replace(/-/g," ")+' · Premium HD · '+d.credits+' credit</p><p><a href="#pricing">Unlock with credits</a></p>';grid.appendChild(el);});
- empty.style.display=list.length?"none":"";more.hidden=expanded||list.length<=6;
- more.textContent="Show all "+list.length+" new designs";}
+ show.forEach(function(d){var el=document.createElement("article");el.className="nd-card";el.innerHTML='<div class="nd-art"><img src="'+d.img+'" alt="'+d.name+'" loading="lazy" width="400" height="500" draggable="false"><span class="nd-wm">MoodLoop Cards preview</span></div><h3>'+d.name+'</h3><p class="nd-meta">'+d.category.replace(/-/g," ")+' · Premium HD · '+d.credits+' credit</p><a class="nd-unlock" href="#pricing">Unlock</a>';grid.appendChild(el);});
+ empty.style.display=list.length?"none":"";more.hidden=list.length<=6;more.setAttribute("aria-expanded",expanded?"true":"false");
+ more.textContent=expanded?"Show less":"Show all "+list.length+" new designs";}
 document.getElementById("ndCats").addEventListener("click",function(e){var b=e.target.closest("[data-ndcat]");if(!b)return;cat=b.getAttribute("data-ndcat");expanded=false;Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render();});
-more.addEventListener("click",function(){expanded=true;render();});grid.addEventListener("contextmenu",function(e){e.preventDefault()});render();})();
+more.addEventListener("click",function(){expanded=!expanded;render();if(!expanded)document.getElementById("new-designs").scrollIntoView({behavior:"smooth",block:"start"});});grid.addEventListener("contextmenu",function(e){e.preventDefault()});render();})();
 </script></body>
 </html>
