@@ -1563,6 +1563,13 @@ html,body{overflow-x:clip;max-width:100%}
  .ml-coupon-remove{min-height:48px}
 }
 </style>
+<style>/* fresh-v31: license panel filled, video poster, no empty area */
+#licensePanel{align-items:start}
+.ml-license-steps{margin:12px 0 0;padding-left:20px;display:grid;gap:9px;line-height:1.45}
+.ml-license-note{margin-top:12px;line-height:1.45;opacity:.92}
+.ml-demo-videos video{background:#171126}
+@media(max-width:760px){.ml-license-steps{gap:7px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1894,21 +1901,21 @@ html,body{overflow-x:clip;max-width:100%}
           <b class="bal">$10 USD</b>
           <span class="pay"><s>$10.00</s><b>$8.99 USD</b></span><br>
           <span class="ml-buy-save">Save 10%</span>
-          <a class="btn btn-line" data-buy-coupon="10" href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Buy $10 coupon</a>
+          <a class="btn btn-line" data-buy-coupon="10" href="https://moodloopcards.gumroad.com/l/moodloop-coupon-10?wanted=true" target="_blank" rel="noopener">Buy $10 coupon</a>
         </div>
         <div class="ml-buy-card hot">
           <span class="tag2">Most loved coupon</span>
           <b class="bal">$25 USD</b>
           <span class="pay"><s>$25.00</s><b>$21.99 USD</b></span><br>
           <span class="ml-buy-save">Save 12%</span>
-          <a class="btn btn-gold" data-buy-coupon="25" href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Buy $25 coupon</a>
+          <a class="btn btn-gold" data-buy-coupon="25" href="https://moodloopcards.gumroad.com/l/moodloop-coupon-25?wanted=true" target="_blank" rel="noopener">Buy $25 coupon</a>
         </div>
         <div class="ml-buy-card">
           <span class="tag2">Best value coupon</span>
           <b class="bal">$50 USD</b>
           <span class="pay"><s>$50.00</s><b>$42.99 USD</b></span><br>
           <span class="ml-buy-save">Save 14%</span>
-          <a class="btn btn-line" data-buy-coupon="50" href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Buy $50 coupon</a>
+          <a class="btn btn-line" data-buy-coupon="50" href="https://moodloopcards.gumroad.com/l/moodloop-coupon-50?wanted=true" target="_blank" rel="noopener">Buy $50 coupon</a>
         </div>
       </div>
       <p class="ml-buy-note">Already have a coupon? Only want to check it? Use <b>Check balance</b> below — nothing is bought or deducted, and you can remove it from this device anytime so nobody else can use it.</p>
@@ -1920,6 +1927,12 @@ html,body{overflow-x:clip;max-width:100%}
         <h3>Already paid? <span class="serif">Paste your license key</span></h3>
         <p>Pay on Gumroad, paste the license key from your receipt here, and your credits unlock instantly. Premium and Signature designs cannot be downloaded before payment.</p>
         <p id="creditBalance" style="color:var(--gold-soft);font-weight:700"></p>
+        <ol class="ml-license-steps">
+          <li><b>Pay on Gumroad</b> — credits, or a coupon above. Only that item is in the checkout.</li>
+          <li><b>Paste your key or coupon code</b> — license key unlocks credits; coupon code goes in the coupon box.</li>
+          <li><b>Download or send</b> — balance/credits are spent only when you actually download, send, or make a GIF/sticker.</li>
+        </ol>
+        <p class="ml-license-note">Only checking a coupon? <b>Check balance</b> never buys or deducts anything, and the remaining balance shows only after you check or apply. Remove the coupon from this device anytime so nobody else can use it.</p>
       </div>
       <div>
         <label for="licenseIn">Gumroad license key</label>
@@ -1959,17 +1972,17 @@ html,body{overflow-x:clip;max-width:100%}
     <h3 class="ml-demo-head">Watch: <span class="serif">how to use MoodLoop</span></h3>
     <div class="ml-demo-videos">
       <figure>
-        <video controls playsinline preload="none" data-poster="videos/moodloop-demo.jpg" data-defer-video
+        <video controls playsinline preload="metadata" poster="videos/moodloop-demo.jpg"
+               src="videos/moodloop-demo.mp4"
                aria-label="Demo video: how to use MoodLoop Cards">
-          <source data-src="videos/moodloop-demo.mp4" type="video/mp4">
           Your browser cannot play this video.
         </video>
         <figcaption><b>Demo video</b>Pick a mood, write your line, pay on Gumroad, paste your license key and download.</figcaption>
       </figure>
       <figure>
-        <video controls playsinline preload="none" data-poster="videos/moodloop-step-by-step.jpg" data-defer-video
+        <video controls playsinline preload="metadata" poster="videos/moodloop-step-by-step.jpg"
+               src="videos/moodloop-step-by-step.mp4"
                aria-label="Step-by-step video: search, write, verify, pay or use a coupon, then download">
-          <source data-src="videos/moodloop-step-by-step.mp4" type="video/mp4">
           Your browser cannot play this video.
         </video>
         <figcaption><b>Step by step</b>Search a card, write live, verify in the cart, pay or apply a coupon code, then pick a size and download.</figcaption>
@@ -4843,21 +4856,6 @@ function render(){var list=window.ML_NEW_DESIGNS.filter(function(d){return cat==
  more.textContent=expanded?"Show less":"Show all "+list.length+" new designs";}
 document.getElementById("ndCats").addEventListener("click",function(e){var b=e.target.closest("[data-ndcat]");if(!b)return;cat=b.getAttribute("data-ndcat");expanded=false;Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render();});
 more.addEventListener("click",function(){expanded=!expanded;render();if(!expanded)document.getElementById("new-designs").scrollIntoView({behavior:"smooth",block:"start"});});grid.addEventListener("contextmenu",function(e){e.preventDefault()});render();})();
-</script><script>/* fresh-v25: defer demo videos (poster near viewport, mp4 only on tap) */
-(function(){
-  var vids=document.querySelectorAll("video[data-defer-video]");
-  function poster(v){if(v.dataset.poster&&!v.poster)v.poster=v.dataset.poster;}
-  function load(v){poster(v);var src=v.querySelector("source[data-src]");
-    if(src){src.src=src.dataset.src;src.removeAttribute("data-src");v.load();}}
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){poster(e.target);io.unobserve(e.target);}})},{rootMargin:"300px"});
-    vids.forEach(function(v){io.observe(v);});
-  } else vids.forEach(poster);
-  vids.forEach(function(v){
-    v.addEventListener("pointerdown",function(){load(v);},{once:true});
-    v.addEventListener("play",function(){load(v);});
-  });
-})();</script>
+</script>
 </body>
 </html>
