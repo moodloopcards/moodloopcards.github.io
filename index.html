@@ -1578,6 +1578,75 @@ html,body{overflow-x:clip;max-width:100%}
 .ml-claim-result b{font-size:42px;letter-spacing:.22em;color:var(--gold-soft,#ffd782)}
 @media(max-width:640px){.ml-claim{padding:13px}.ml-claim-result b{font-size:34px;letter-spacing:.16em}.ml-claim .btn{width:100%;min-height:48px}}
 </style>
+
+<style>/* fresh-v33: MOBILE FIT final override (Amisha 2026-12-26: mobile me fit nahi ho raha).
+   Last style in head so it wins. Desktop look untouched above 760px. */
+html,body{max-width:100%;overflow-x:clip}
+img,video,canvas,svg{max-width:100%}
+@media(max-width:760px){
+  *,*::before,*::after{box-sizing:border-box}
+  body{width:100%;min-width:0}
+  .wrap,section,header,footer,.hero,.finder,.panel{max-width:100vw}
+  .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  /* header: one compact line, nothing cut */
+  header .wrap,header .nav{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+  .logo{min-width:0;flex:0 1 auto}
+  .logo-disc{flex:0 0 auto}
+  nav{display:none!important}
+  select,input,textarea{font-size:16px!important} /* no iOS zoom */
+  .cart-btn{flex:0 0 auto;min-height:44px}
+  /* hero: fit, centre, no side cards pushing width */
+  .hero{padding-top:18px;text-align:center;overflow:clip}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px;justify-items:center}
+  .hero h1{font-size:clamp(30px,9vw,40px)!important;line-height:1.12;overflow-wrap:break-word}
+  .hero .sub{font-size:15px;line-height:1.55;max-width:34ch;margin-inline:auto}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+  .hero-cta .btn{flex:1 1 140px;min-height:50px}
+  .fan-card,.float-badge{display:none!important}
+  .record-wrap{width:min(72vw,260px)!important;height:auto;aspect-ratio:1;margin-inline:auto}
+  .record{width:100%!important;height:100%!important}
+  .wave-box{width:100%;max-width:100%}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;width:100%}
+  .stat{min-width:0;padding:8px 2px}
+  .stat b{font-size:16px}.stat span{font-size:10px;line-height:1.25;display:block}
+  .road{max-width:100vw;overflow:clip}
+  /* sections + heads stack */
+  .sec-head{display:grid!important;grid-template-columns:minmax(0,1fr);gap:6px}
+  .sec-head h2{font-size:clamp(24px,7vw,32px);overflow-wrap:break-word}
+  /* card grids: 2 small columns, never one huge card */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .grid>*{min-width:0}
+  /* chips: swipe row, no wrap overflow */
+  .cat-row,.chips,.moods{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding-bottom:6px;max-width:100%}
+  .cat-row::-webkit-scrollbar,.chips::-webkit-scrollbar,.moods::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;min-height:44px}
+  /* pricing / buy coupon / claim / coupon: full width stack */
+  .plan,.ml-buy-card,.ml-ticket,.calc,.ml-claim{width:100%;min-width:0}
+  .ml-buy-card .btn,.plan .btn,.ml-claim .btn{width:100%;min-height:50px}
+  .ml-claim-result b{font-size:clamp(30px,10vw,38px);letter-spacing:.14em}
+  .ml-coupon-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .ml-coupon-btns button,.ml-coupon-remove{min-height:50px;width:100%}
+  .ml-bal-pill{max-width:100%;overflow-wrap:anywhere;text-align:center}
+  input[type=text],input:not([type]),input[type=email]{width:100%;min-height:50px}
+  /* cart / modal / drawer: screen fit + safe area */
+  .modal,.drawer{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;
+    max-height:calc(100dvh - 24px);overflow-y:auto;border-radius:20px;
+    margin-bottom:env(safe-area-inset-bottom)}
+  .modal .btn,.drawer .btn{min-height:50px}
+  .field-row,.cart-field{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  /* video + footer */
+  video{width:100%;height:auto;aspect-ratio:16/9}
+  footer{padding-bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;overflow-wrap:anywhere}
+  .btn,button{min-height:44px}
+  a,button{touch-action:manipulation}
+}
+@media(max-width:380px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .hero h1{font-size:29px!important}
+  .record-wrap{width:min(68vw,230px)!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
