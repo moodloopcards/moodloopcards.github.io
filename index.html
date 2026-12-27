@@ -5607,19 +5607,25 @@ render();})();
 </script>
 
 <style id="ml-cursor-css">
-/* ===== fresh-v41 cursor: bada saaf, jis button ke paas usi hisaab se ===== */
-#mlTrail{position:fixed;inset:0;z-index:9998;pointer-events:none}
-#mlCursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;
-  width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+/* ===== fresh-v42 cursor: position layer alag, animation layer alag =====
+   Outer #mlCursor = sirf mouse position (JS transform), is par koi
+   animation/transition nahi — v41 me animation transform position ko
+   overwrite karke cursor kone me atka deta tha. */
+#mlTrail{position:fixed;inset:0;width:100%;height:100%;z-index:9998;pointer-events:none}
+#mlCursor{position:fixed;left:0;top:0;width:0;height:0;z-index:9999;
+  pointer-events:none;opacity:0;will-change:transform}
+#mlCursor .ml-ring{position:absolute;left:0;top:0;width:46px;height:46px;
+  margin:-23px 0 0 -23px;border-radius:50%;box-sizing:border-box;
   border:2.5px solid rgba(240,210,138,.95);
   background:radial-gradient(circle,rgba(240,210,138,.14),transparent 70%);
   box-shadow:0 0 18px rgba(240,210,138,.45),inset 0 0 10px rgba(240,210,138,.25);
-  display:grid;place-items:center;opacity:0;will-change:transform;
+  display:grid;place-items:center;
   transition:width .2s,height .2s,margin .2s,border-radius .2s,
-    background .2s,border-color .2s,box-shadow .2s,opacity .25s}
+    background .2s,border-color .2s,box-shadow .2s}
 #mlCursor .ml-glyph{font-size:0;line-height:1;color:#f0d28a;font-weight:800;
   transition:font-size .18s;text-shadow:0 0 12px rgba(240,210,138,.95),0 2px 6px rgba(0,0,0,.6)}
-#mlCursor .ml-dot{position:absolute;width:8px;height:8px;border-radius:50%;
+#mlCursor .ml-dot{position:absolute;left:50%;top:50%;width:8px;height:8px;
+  margin:-4px 0 0 -4px;border-radius:50%;
   background:#f0d28a;box-shadow:0 0 10px rgba(240,210,138,1);
   transition:transform .18s,opacity .18s}
 html.ml-cursor-on,html.ml-cursor-on a,html.ml-cursor-on button,
@@ -5628,16 +5634,16 @@ html.ml-cursor-on summary,html.ml-cursor-on .record-wrap{cursor:none}
 html.ml-cursor-on input,html.ml-cursor-on textarea,html.ml-cursor-on select{cursor:text}
 html.ml-cursor-on input[type=range]{cursor:pointer}
 /* card: bada dhadakta dil */
-#mlCursor.ml-card{width:76px;height:76px;margin:-38px 0 0 -38px;
+#mlCursor.ml-card .ml-ring{width:76px;height:76px;margin:-38px 0 0 -38px;
   background:radial-gradient(circle,rgba(255,93,115,.38),rgba(240,210,138,.12) 72%);
   border-color:rgba(255,150,165,1);border-width:3px;
   box-shadow:0 0 34px rgba(255,93,115,.6),inset 0 0 18px rgba(255,150,165,.45);
   animation:mlHeartBeat .85s ease-in-out infinite}
 #mlCursor.ml-card .ml-glyph{font-size:36px;color:#ff8fa3}
 #mlCursor.ml-card .ml-dot{opacity:0;transform:scale(.3)}
-@keyframes mlHeartBeat{0%,100%{scale:1}30%{scale:1.12}45%{scale:.96}60%{scale:1.06}}
+@keyframes mlHeartBeat{0%,100%{transform:scale(1)}30%{transform:scale(1.12)}45%{transform:scale(.96)}60%{transform:scale(1.06)}}
 /* Buy/Pay: sunehra sikka $ ghumta */
-#mlCursor.ml-buy{width:70px;height:70px;margin:-35px 0 0 -35px;
+#mlCursor.ml-buy .ml-ring{width:70px;height:70px;margin:-35px 0 0 -35px;
   background:radial-gradient(circle at 35% 30%,#ffe9a8,#e3b34e 62%,#b9822a);
   border-color:#ffe9a8;border-width:3px;
   box-shadow:0 0 30px rgba(227,179,78,.75),inset 0 0 0 4px rgba(146,96,20,.45);
@@ -5646,7 +5652,7 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
 #mlCursor.ml-buy .ml-dot{opacity:0}
 @keyframes mlCoinFlip{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
 /* Download/Send: neeche arrow uchhalta */
-#mlCursor.ml-download{width:68px;height:68px;margin:-34px 0 0 -34px;
+#mlCursor.ml-download .ml-ring{width:68px;height:68px;margin:-34px 0 0 -34px;
   background:radial-gradient(circle,rgba(25,194,166,.35),transparent 72%);
   border-color:rgba(64,224,196,1);border-width:3px;
   box-shadow:0 0 28px rgba(25,194,166,.6)}
@@ -5655,15 +5661,14 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
 #mlCursor.ml-download .ml-dot{opacity:0}
 @keyframes mlArrowDown{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
 /* aam button: ghumti dashed pulse ring + bada dot */
-#mlCursor.ml-btn{width:60px;height:60px;margin:-30px 0 0 -30px;
+#mlCursor.ml-btn .ml-ring{width:60px;height:60px;margin:-30px 0 0 -30px;
   border-style:dashed;border-color:rgba(240,210,138,1);border-width:3px;
   box-shadow:0 0 22px rgba(240,210,138,.55);
-  animation:mlRingSpin 2.2s linear infinite,mlRingPulse 1s ease-in-out infinite}
+  animation:mlRingSpin 2.2s linear infinite}
 #mlCursor.ml-btn .ml-dot{transform:scale(1.7)}
-@keyframes mlRingSpin{to{rotate:360deg}}
-@keyframes mlRingPulse{0%,100%{scale:1}50%{scale:1.15}}
+@keyframes mlRingSpin{to{transform:rotate(360deg)}}
 /* CD/Play: bada music note nachta */
-#mlCursor.ml-music{width:70px;height:70px;margin:-35px 0 0 -35px;
+#mlCursor.ml-music .ml-ring{width:70px;height:70px;margin:-35px 0 0 -35px;
   border-color:rgba(196,160,255,1);border-width:3px;
   background:radial-gradient(circle,rgba(150,110,255,.34),transparent 72%);
   box-shadow:0 0 28px rgba(150,110,255,.6);
@@ -5672,7 +5677,7 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
 #mlCursor.ml-music .ml-dot{opacity:0}
 @keyframes mlNoteBob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
 /* segment tile: gol-chaukor + bada arrow */
-#mlCursor.ml-seg{width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:20px;
+#mlCursor.ml-seg .ml-ring{width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:20px;
   border-color:rgba(240,210,138,1);border-width:3px;
   background:rgba(240,210,138,.18);
   box-shadow:0 0 26px rgba(240,210,138,.55);
@@ -5681,7 +5686,7 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
 #mlCursor.ml-seg .ml-dot{opacity:0}
 @keyframes mlSegNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 /* coupon/input likhne ki jagah: pen, asli text cursor bhi dikhega */
-#mlCursor.ml-pen{width:56px;height:56px;margin:-28px 0 0 -28px;
+#mlCursor.ml-pen .ml-ring{width:56px;height:56px;margin:-28px 0 0 -28px;
   border-color:rgba(255,213,128,.95);border-width:2.5px;
   background:radial-gradient(circle,rgba(255,176,32,.25),transparent 72%);
   box-shadow:0 0 20px rgba(255,176,32,.5);
@@ -5690,11 +5695,11 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
 #mlCursor.ml-pen .ml-dot{opacity:0}
 @keyframes mlPenWiggle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 /* link: chhota tez safed ring */
-#mlCursor.ml-link{width:38px;height:38px;margin:-19px 0 0 -19px;
+#mlCursor.ml-link .ml-ring{width:38px;height:38px;margin:-19px 0 0 -19px;
   border-color:rgba(255,255,255,.95);border-width:2.5px;
   box-shadow:0 0 16px rgba(255,255,255,.5)}
-#mlCursor.ml-down{scale:.75}
-/* hover par card/button khud bhi glow+lift — pata chalega kaha hai cursor */
+#mlCursor.ml-down .ml-ring{scale:.75}
+/* hover par card/button khud bhi glow+lift */
 @media(hover:hover) and (pointer:fine){
   button,.btn,.seg-tile,.card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
   button:hover,.btn:hover{transform:translateY(-2px);
@@ -5793,9 +5798,9 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
   document.documentElement.classList.add("ml-cursor-on");
   var cur = document.createElement("div"); cur.id = "mlCursor";
   cur.setAttribute("aria-hidden","true");
-  cur.innerHTML = '<span class="ml-glyph"></span><span class="ml-dot"></span>';
+  cur.innerHTML = '<span class="ml-ring"><span class="ml-glyph"></span><span class="ml-dot"></span></span>';
   document.body.appendChild(cur);
-  var glyph = cur.firstChild;
+  var glyph = cur.querySelector('.ml-glyph');
   var mx = -100, my = -100, cx = -100, cy = -100, moving = false, shown = false;
   var lastTrailX = -100, lastTrailY = -100, state = "";
 
@@ -5828,8 +5833,8 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
       else if (act && /download|send|save|share|get the|get my/i.test(txt) &&
                !/gumroad|buy|pay|checkout|coupon|credit/i.test(txt)) setState("download");
       else if (act && /buy|pay|checkout|gumroad|coupon|credit|get on|unlock|\$\s?\d/i.test(txt)) setState("buy");
-      else if (near.closest("button,.btn")) setState("btn");
       else if (near.closest(".card,.nd-card")) setState("card");
+      else if (near.closest("button,.btn")) setState("btn");
       else if (near.closest("a,summary,[role=button]")) setState("link");
       else setState("");
     }
