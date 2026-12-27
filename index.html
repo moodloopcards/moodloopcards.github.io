@@ -4948,7 +4948,7 @@ window.mlCouponForget=mlCouponForget;
       var p=document.getElementById("mlCouponPop");
       if(p){p.classList.remove("open");p.style.display="none";document.body.style.overflow="";}
     }});
-  if(localStorage.getItem("ml_coupon_token")||localStorage.getItem("ml_coupon_balance_cents"))
+  if(localStorage.getItem("ml_coupon_token"))
     mlCouponRemoveUI(true);
 })();
 /* fresh-v29 limited-offer countdown: real timer to Sunday 23:59 local,
@@ -5027,7 +5027,7 @@ function mlCouponWire(inId,btnId,checkId,noteId){
       chk=document.getElementById(checkId),note=document.getElementById(noteId);
   if(!inp||!btn||!note)return;
   function bad(msg,bal,cr){note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";note.textContent="✕ "+msg;
-    mlCouponRemoveUI(true);
+     mlCouponRemoveUI(!!localStorage.getItem("ml_coupon_token"));
     mlCouponResultPopup(false,"✕ Coupon not applied",msg,bal||0,cr||0);inp.focus();}
   function good(msg,bal,cr,title){note.style.cssText="color:#19c2a6;font-weight:800;font-size:17px";note.textContent="✓ "+msg;
     mlCouponPills(bal,cr,true);mlCouponResultPopup(true,title||"✓ Successfully applied!",msg,bal,cr);}
@@ -5059,7 +5059,7 @@ function mlCouponWire(inId,btnId,checkId,noteId){
       if(x.ok&&x.d.device_locked&&typeof x.d.balance_cents==="number"){
         note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";
         note.textContent="✕ "+(x.d.message||"This coupon is already applied on another device.");
-        mlCouponRemoveUI(true);
+        mlCouponRemoveUI(!!localStorage.getItem("ml_coupon_token"));
         mlCouponResultPopup(false,"✕ Coupon on another device",
           x.d.message||"This coupon is already applied on another device, so it cannot be used here.",
           x.d.balance_cents,x.d.credits);
@@ -5423,7 +5423,7 @@ render();})();
   /* pool kam se kam 12 asli tasveer ka, taaki ek batch me same repeat na ho;
      apni category pehle, phir usse milti-julti category */
   var MAP={birthday:["birthday","congrats","new-year","christmas","graduation"],
-    love:["love","valentine","wedding","friendship","thanks"],
+    love:["love","valentine","wedding","friendship"],
     sorry:["sorry","sympathy","thanks","get-well","friendship"],
     thanks:["thanks","friendship","good-morning","love","sorry"],
     congrats:["congrats","graduation","birthday","new-year","wedding"],
@@ -5439,6 +5439,7 @@ render();})();
       window.ML_NEW_DESIGNS.forEach(function(d){ if(d.category===cat) pool.push(d.img); }); });
     var demo=byMood[mood].filter(function(c){return c.variant==null})[0];
     if(demo) pool.push(demo.img);
+    if(mood==="love") pool.push("designs/seg/wallpaper-love.jpg","designs/seg/ebook-love-messages.jpg");
     if(!pool.length) return;
     var n=0;
     byMood[mood].forEach(function(c){
@@ -5465,34 +5466,32 @@ render();})();
 (function(){
   var STORE="https://moodloopcards.gumroad.com/";
   var SEGS=[
-   {id:"cards",label:"Cards",sub:"Every card segment inside — pick a feeling, only that segment opens.",cats:["birthday","love","thanks","good-morning"],show:["new-designs","cards","write"]},
-   {id:"stickers",label:"Stickers",sub:"Digital download only. No physical sticker will be shipped.",cats:["sticker"],show:["stickers"],
-    items:[{name:"Sticker Pack 12",meta:"12 designs · $4.99 · digital download",img:"designs/new/36-planner-stickers.jpg",href:STORE,cta:"Get on Gumroad"}]},
-   {id:"ebooks",label:"Ebooks",sub:"Wishes, messages and kids books — instant PDF download on Gumroad.",cats:[],show:[],
+   {id:"cards",img:"designs/new/02-love.jpg",label:"Cards",sub:"Every card segment inside — pick a feeling, only that segment opens.",cats:["birthday","love","thanks","good-morning"],show:["new-designs","cards","write"]},
+   {id:"stickers",img:"designs/seg/sticker-pack.jpg",label:"Stickers",sub:"Digital download only. No physical sticker will be shipped.",cats:["sticker"],show:["stickers"],
+    items:[{name:"Sticker Pack 12",meta:"12 designs · $4.99 · digital download",img:"designs/seg/sticker-pack-cover.jpg",href:STORE,cta:"Get on Gumroad"}]},
+   {id:"ebooks",img:"designs/seg/ebook-365-birthday.jpg",label:"Ebooks",sub:"Wishes, messages and kids books — instant PDF download on Gumroad.",cats:[],show:[],
     items:[
-     {name:"365 Birthday Wishes",meta:"70 pages · $9.99",img:"designs/new/16-birthday-2d.jpg",href:"https://moodloopcards.gumroad.com/l/365-birthday-wishes",cta:"Get the ebook"},
-     {name:"Love Messages For Her & Him",meta:"43 pages · $6.99",img:"designs/new/17-love-3d.jpg",href:"https://moodloopcards.gumroad.com/l/love-messages-for-her-and-him",cta:"Get the ebook"},
-     {name:"Merry Christmas Wishes",meta:"43 pages · $5.99",img:"designs/new/24-christmas-merry.jpg",href:"https://moodloopcards.gumroad.com/l/merry-christmas-wishes",cta:"Get the ebook"},
-     {name:"Good Morning Quotes",meta:"43 pages · $4.99",img:"designs/new/19-good-morning-watercolor.jpg",href:"https://moodloopcards.gumroad.com/l/good-morning-quotes",cta:"Get the ebook"},
-     {name:"Thank You & Sorry Messages",meta:"43 pages · $5.99",img:"designs/new/18-thanks-paper.jpg",href:"https://moodloopcards.gumroad.com/l/thank-you-and-sorry-messages",cta:"Get the ebook"},
-     {name:"New Year 2027 Wishes & Vision Board",meta:"45 pages · $7.99",img:"designs/new/20-new-year-clay.jpg",href:"https://moodloopcards.gumroad.com/l/new-year-2027-wishes-vision-board",cta:"Get the ebook"},
-     {name:"Kids Coloring Book",meta:"43 pages · $5.99",img:"designs/new/37-kids-coloring-newyear.jpg",href:"https://moodloopcards.gumroad.com/l/kids-coloring-book",cta:"Get the ebook"},
-     {name:"ABC Animals & Bedtime Stories",meta:"44 pages · $7.99",img:"designs/new/23-get-well-anime.jpg",href:STORE,cta:"See on Gumroad"}]},
-   {id:"planner",label:"Planner",sub:"2027 planner, habit tracker and planner stickers.",cats:["planner","habit-tracker","sticker"],show:[],
-    items:[{name:"2027 Planner",meta:"69 pages · $9.99 · PDF",img:"designs/new/32-planner-2027.jpg",href:STORE,cta:"Get on Gumroad"}]},
-   {id:"journal",label:"Journal",sub:"My Feelings Journal — 60 prompt pages to write your day.",cats:[],show:[],
-    items:[{name:"My Feelings Journal",meta:"62 pages · $7.99 · PDF",img:"designs/new/40-forest-goodmorning.jpg",href:STORE,cta:"Get on Gumroad"}]},
-   {id:"wallpaper",label:"Wallpaper",sub:"Phone wallpapers for every mood, 1080×1920.",cats:["new-year","good-morning","good-night"],show:[],
-    items:[{name:"Phone Wallpaper Pack 6",meta:"6 wallpapers · $3.99",img:"designs/new/33-new-year-wallpaper.jpg",href:STORE,cta:"Get on Gumroad"}]},
-   {id:"gif",label:"GIF Cards",sub:"Pick a card, write your line, make a truly animated GIF card.",cats:["new-year","birthday","love"],show:["write"]},
-   {id:"kids-coloring",label:"Kids Coloring",sub:"Cute coloring pages for kids, print-ready.",cats:["kids-coloring"],show:[],
-    items:[{name:"Kids Coloring Book",meta:"43 pages · $5.99 · PDF",img:"designs/new/37-kids-coloring-newyear.jpg",href:"https://moodloopcards.gumroad.com/l/kids-coloring-book",cta:"Get the ebook"}]},
-   {id:"vision-board",label:"Vision Board",sub:"My 2027 Vision Board — plan the year you want.",cats:["vision-board"],show:[],
+     {name:"365 Birthday Wishes",meta:"70 pages · $9.99",img:"designs/seg/ebook-365-birthday.jpg",href:"https://moodloopcards.gumroad.com/l/365-birthday-wishes",cta:"Get the ebook"},
+     {name:"Love Messages For Her & Him",meta:"43 pages · $6.99",img:"designs/seg/ebook-love-messages.jpg",href:"https://moodloopcards.gumroad.com/l/love-messages-for-her-and-him",cta:"Get the ebook"},
+     {name:"Merry Christmas Wishes",meta:"43 pages · $5.99",img:"designs/seg/ebook-merry-christmas.jpg",href:"https://moodloopcards.gumroad.com/l/merry-christmas-wishes",cta:"Get the ebook"},
+     {name:"Good Morning Quotes",meta:"43 pages · $4.99",img:"designs/seg/ebook-good-morning.jpg",href:"https://moodloopcards.gumroad.com/l/good-morning-quotes",cta:"Get the ebook"},
+     {name:"Thank You & Sorry Messages",meta:"43 pages · $5.99",img:"designs/seg/ebook-thank-you-sorry.jpg",href:"https://moodloopcards.gumroad.com/l/thank-you-and-sorry-messages",cta:"Get the ebook"},
+     {name:"New Year 2027 Wishes & Vision Board",meta:"45 pages · $7.99",img:"designs/seg/ebook-new-year-2027.jpg",href:"https://moodloopcards.gumroad.com/l/new-year-2027-wishes-vision-board",cta:"Get the ebook"},
+     {name:"Kids Coloring Book",meta:"43 pages · $5.99",img:"designs/seg/ebook-kids-coloring.jpg",href:"https://moodloopcards.gumroad.com/l/kids-coloring-book",cta:"Get the ebook"},
+     {name:"ABC Animals & Bedtime Stories",meta:"44 pages · $7.99",img:"designs/seg/ebook-abc-animals.jpg",href:STORE,cta:"See on Gumroad"}]},
+   {id:"planner",img:"designs/seg/planner-2027.jpg",label:"Planner",sub:"2027 planner, habit tracker and planner stickers.",cats:["planner","habit-tracker","sticker"],show:[],
+    items:[{name:"2027 Planner",meta:"69 pages · $9.99 · PDF",img:"designs/seg/planner-cover.jpg",href:STORE,cta:"Get on Gumroad"}]},
+   {id:"journal",img:"designs/seg/journal.jpg",label:"Journal",sub:"My Feelings Journal — 60 prompt pages to write your day.",cats:[],show:[],
+    items:[{name:"My Feelings Journal",meta:"62 pages · $7.99 · PDF",img:"designs/seg/journal-cover.jpg",href:STORE,cta:"Get on Gumroad"}]},
+   {id:"wallpaper",img:"designs/seg/wallpaper.jpg",label:"Wallpaper",sub:"Phone wallpapers for every mood, 1080×1920.",cats:[],show:[],
+    items:[{name:"Phone Wallpaper Pack 6",meta:"6 wallpapers · $3.99",img:"designs/seg/wallpaper-pack-cover.jpg",href:STORE,cta:"Get on Gumroad"},{name:"Good Morning Wallpaper",meta:"1080×1920 · in the pack",img:"designs/seg/wallpaper-good-morning.jpg",href:STORE,cta:"Get the pack"},{name:"Good Night Wallpaper",meta:"1080×1920 · in the pack",img:"designs/seg/wallpaper-good-night.jpg",href:STORE,cta:"Get the pack"},{name:"Love Wallpaper",meta:"1080×1920 · in the pack",img:"designs/seg/wallpaper-love.jpg",href:STORE,cta:"Get the pack"},{name:"Motivation Wallpaper",meta:"1080×1920 · in the pack",img:"designs/seg/wallpaper-motivation.jpg",href:STORE,cta:"Get the pack"},{name:"Calm Wallpaper",meta:"1080×1920 · in the pack",img:"designs/seg/wallpaper-calm.jpg",href:STORE,cta:"Get the pack"},{name:"Birthday Wallpaper",meta:"1080×1920 · in the pack",img:"designs/seg/wallpaper-birthday.jpg",href:STORE,cta:"Get the pack"}]},
+   {id:"gif",img:"designs/seg/gif-frame.jpg",label:"GIF Cards",sub:"Pick a card, write your line, make a truly animated GIF card.",cats:["new-year","birthday","love"],show:["write"]},
+   {id:"kids-coloring",img:"designs/seg/kids-coloring-page.jpg",label:"Kids Coloring",sub:"Cute coloring pages for kids, print-ready.",cats:["kids-coloring"],show:[],
+    items:[{name:"Kids Coloring Book",meta:"43 pages · $5.99 · PDF",img:"designs/seg/ebook-kids-coloring.jpg",href:"https://moodloopcards.gumroad.com/l/kids-coloring-book",cta:"Get the ebook"},{name:"Kids Coloring Page",meta:"print-ready page · in the book",img:"designs/seg/kids-coloring-page.jpg",href:"https://moodloopcards.gumroad.com/l/kids-coloring-book",cta:"Get the ebook"}]},
+   {id:"vision-board",img:"designs/new/42-luxury-visionboard.jpg",label:"Vision Board",sub:"My 2027 Vision Board — plan the year you want.",cats:["vision-board"],show:[],
     items:[{name:"New Year 2027 Wishes & Vision Board",meta:"45 pages · $7.99 · ebook",img:"designs/new/31-vision-board-2027.jpg",href:"https://moodloopcards.gumroad.com/l/new-year-2027-wishes-vision-board",cta:"Get the ebook"}]}
   ];
-  function repImg(seg){ var pool=(window.ML_NEW_DESIGNS||[]).filter(function(d){return seg.cats.indexOf(d.category)>-1});
-    if(pool.length) return pool[Math.floor(Math.random()*pool.length)].img;
-    if(seg.items&&seg.items.length) return seg.items[0].img; return "designs/new/01-birthday.jpg"; }
+  function repImg(seg){ return seg.img; } /* v40: har segment tile par usi segment ki sahi alag tasveer */
   var hub=document.getElementById("segHub");
   SEGS.forEach(function(seg){
     var b=document.createElement("button"); b.type="button"; b.className="seg-tile";
@@ -5530,10 +5529,15 @@ render();})();
     document.getElementById("segPageTitle").textContent=seg.label;
     document.getElementById("segPageSub").textContent=seg.sub;
     var grid=document.getElementById("segPageGrid"); grid.innerHTML="";
-    (seg.items||[]).forEach(function(it){grid.appendChild(itemCard(it));});
+    var usedImg={}, usedName={};
+    function normName(n){ return n.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(" ").filter(Boolean).sort().join(" "); }
+    (seg.items||[]).forEach(function(it){ usedImg[it.img]=1; usedName[normName(it.name)]=1;
+      grid.appendChild(itemCard(it)); });
     if(seg.id!=="cards"&&seg.id!=="gif"){
       (window.ML_NEW_DESIGNS||[]).filter(function(d){return seg.cats.indexOf(d.category)>-1})
-        .forEach(function(d){grid.appendChild(designCard(d));});
+        .forEach(function(d){ if(usedImg[d.img]||usedName[normName(d.name)]) return;
+          usedImg[d.img]=1; usedName[normName(d.name)]=1;
+          grid.appendChild(designCard(d)); });
     }
     grid.style.display=grid.children.length?"":"none";
     if(seg.show.indexOf("stickers")>-1){ var st=document.getElementById("stickers");
