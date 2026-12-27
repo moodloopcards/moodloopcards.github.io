@@ -5217,8 +5217,8 @@ function mlCouponWire(inId,btnId,checkId,noteId){
   function mlCouponErr(m,x){ m=String(m||"");
     var code=x&&x.d&&x.d.code;
     if(code==="rate"||(x&&x.status===429))return "Too many tries just now. Wait one minute — balance safe hai.";
-    if(code==="invalid"||(x&&x.status===404))return "That coupon code was not found. Letters/numbers dobara check karo.";
-    if(code==="origin")return "Coupon is page se nahi chalega — moodloopcards.github.io khol kar try karo.";
+    if(code==="invalid"||(x&&x.status===404))return "That coupon code was not found. Please check the letters and numbers and try again.";
+    if(code==="origin")return "This coupon only works on moodloopcards.github.io. Please open that site and try again.";
     if(x&&x.status>=500)return "Coupon server problem. Balance safe hai — thodi der me tap again.";
     if(/another device|device.?lock/i.test(m)) return "This coupon could not be applied here yet. Please tap Apply again — your balance is safe.";
     if(/not found|invalid|not valid/i.test(m)) return "That coupon code was not found. Check the code and try again.";
