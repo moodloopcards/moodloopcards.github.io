@@ -2020,6 +2020,53 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 </style>
+<style id="ml-v46-overlap">
+/* fresh-v46: bacha overlap (Amisha 2026-12-27 12:02 thora abhi bhi) */
+@media(max-width:640px){
+ /* sticky header hero ke upar nahi, hero ko saans */
+ header{position:sticky!important;top:0;z-index:50}
+ .hero{padding-top:18px!important}
+ .hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+ .hero h1{font-size:clamp(28px,8.4vw,38px)!important;line-height:1.12!important}
+ .eyebrow{white-space:normal!important;overflow-wrap:break-word}
+ /* fan card/badge text par nahi chadhenge */
+ .fan-card{width:38%!important;top:2%!important;opacity:.85}
+ .fan-left{left:-4%!important}.fan-right{right:-4%!important}
+ .float-badge{position:static!important;display:inline-block;margin:6px 4px 0;transform:none!important;animation:none!important}
+ /* segment tile naam image ke andar saaf, do line tak */
+ .seg-tile{position:relative;overflow:hidden}
+ .seg-tile .seg-name{position:absolute;left:0;right:0;bottom:0;min-height:34px;
+   display:flex;align-items:flex-end;justify-content:center;text-align:center;
+   padding:20px 4px 5px!important;line-height:1.15;overflow-wrap:anywhere}
+ /* pricing slider: label/output/slider alag line, thumb kata nahi */
+ .calc{gap:14px!important}
+ .calc input[type=range]{width:calc(100% - 8px)!important;margin-inline:4px;display:block}
+ .calc-out{width:100%;box-sizing:border-box}
+ .plan .amt,.plan h3{overflow-wrap:break-word}
+ /* coupon ticket notch bahar nahi, head wrap */
+ .ml-ticket{overflow:visible;margin-inline:6px!important;padding:16px 14px!important}
+ .ml-ticket:before{left:-8px!important}.ml-ticket:after{right:-8px!important}
+ .ml-ticket-head{flex-wrap:wrap}
+ .ml-buy-card,.ml-ticket input{box-sizing:border-box;max-width:100%}
+ /* fixed stack pakka alag: bottombar < live-bar < toast < drawer < coupon pop */
+ .bottombar{z-index:60!important}
+ .live-bar{z-index:65!important;bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+ .toast{z-index:80!important;bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100dvw - 24px)!important}
+ .scrim{z-index:85!important}.drawer{z-index:86!important}
+ .modal-scrim{z-index:90!important}.ml-coupon-pop{z-index:9999!important}
+ /* drawer andar sab fit */
+ .drawer{padding:18px 16px!important;overflow-y:auto}
+ .drawer-item{min-width:0}.drawer-item b{min-width:0;overflow-wrap:break-word}
+ .cart-field{max-width:100%!important;box-sizing:border-box}
+ /* keyboard khule to coupon input bottombar ke peeche nahi */
+ #couponIn,#cartCouponIn,#licenseIn,#claimProofIn{scroll-margin-bottom:180px;scroll-margin-top:90px}
+}
+@media(max-width:380px){
+ .fan-card{display:none!important}
+ .hero h1{font-size:27px!important}
+ header .logo{font-size:15px!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2249,12 +2296,12 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
         <h2>Write your line, <span class="serif">see it live</span></h2>
         <p>Your words appear on the card as you type — exactly how they'll land when you send it.</p>
         <label for="toInput">For</label>
-        <input id="toInput" maxlength="30" placeholder="Who is it for? e.g. Mom" style="margin-bottom:16px">
+        <input type="text" inputmode="text" autocomplete="off" id="toInput" maxlength="30" placeholder="Who is it for? e.g. Mom" style="margin-bottom:16px">
         <div class="msg-label-row"><label for="msgInput">Your message</label><button type="button" class="surprise-btn" id="surpriseBtn">✦ Surprise line</button></div>
         <textarea id="msgInput" maxlength="140" placeholder="You make ordinary days feel like a celebration…">You make ordinary days feel like a celebration.</textarea>
         <div class="char-count"><span id="charCount">0</span> / 140</div>
         <label for="fromInput" style="display:block;margin-top:10px">From</label>
-        <input id="fromInput" maxlength="30" placeholder="Your name" value="With love, A.">
+        <input type="text" inputmode="text" autocomplete="off" id="fromInput" maxlength="30" placeholder="Your name" value="With love, A.">
         <div class="style-row" role="group" aria-label="Message style">
           <span class="lbl">Style</span>
           <button class="chip" data-style="" aria-pressed="true" type="button">Elegant</button>
@@ -2368,7 +2415,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
       </ol>
       <div class="ml-claim" id="couponClaim">
         <label for="claimProofIn">Already paid for a coupon? Paste your Gumroad receipt proof</label>
-        <input id="claimProofIn" type="text" placeholder="Gumroad receipt / license key (payment proof only)" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0">
+        <input enterkeyhint="done" name="claim-proof-text" id="claimProofIn" type="text" placeholder="Paste receipt proof (letters and numbers)" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0">
         <button type="button" class="btn btn-gold" id="claimCouponBtn">Get my 6-digit coupon</button>
         <div class="ml-claim-result" id="claimResult" hidden>
           <span>Your MoodLoop coupon code</span>
@@ -2419,7 +2466,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
       </div>
       <div>
         <label for="licenseIn">Gumroad license key</label>
-        <input id="licenseIn" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0">
+        <input enterkeyhint="done" name="license-key-text" id="licenseIn" type="text" placeholder="License key (letters and numbers)" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0">
         <button type="button" class="btn btn-gold" id="licenseBtn">Unlock instantly</button>
         <p id="licenseNote" style="margin-top:10px"></p>
         <hr style="margin:16px 0;opacity:.25">
@@ -2427,7 +2474,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
           <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Coupon balance</span></div>
           <p style="margin:8px 0 0">Have a coupon? Apply it here or at payment in your cart. It locks to this device, this device remembers it after refresh, and it keeps working until its balance finishes. Only checking? Nothing is bought or deducted — remove it from this device anytime below.</p>
           <label for="couponIn">Coupon code</label>
-          <input id="couponIn" type="text" placeholder="Coupon code" inputmode="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="couponNote" style="width:100%;margin:8px 0">
+          <input enterkeyhint="done" name="coupon-code-text" id="couponIn" type="text" placeholder="Coupon code (letters and numbers)" inputmode="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="couponNote" style="width:100%;margin:8px 0">
           <div class="ml-coupon-btns">
             <button type="button" class="btn btn-gold" id="couponBtn">Apply coupon</button>
             <button type="button" class="btn btn-line" id="couponCheckBtn">Check balance</button>
@@ -2568,8 +2615,8 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
     <p class="hint" id="modeHint">Each card below has its own “for”, message and “from” — write them separately.</p>
     <div class="shared-box" id="sharedBox">
       <div class="field-row">
-        <div><label class="field-lbl" for="sharedTo">For (all cards)</label><input class="cart-field" id="sharedTo" maxlength="30" placeholder="Who is it for?"></div>
-        <div><label class="field-lbl" for="sharedFrom">From (all cards)</label><input class="cart-field" id="sharedFrom" maxlength="30" placeholder="Your name"></div>
+        <div><label class="field-lbl" for="sharedTo">For (all cards)</label><input type="text" inputmode="text" autocomplete="off" class="cart-field" id="sharedTo" maxlength="30" placeholder="Who is it for?"></div>
+        <div><label class="field-lbl" for="sharedFrom">From (all cards)</label><input type="text" inputmode="text" autocomplete="off" class="cart-field" id="sharedFrom" maxlength="30" placeholder="Your name"></div>
       </div>
       <label class="field-lbl" for="sharedMsg">Message (same on every card)</label>
       <textarea class="cart-field" id="sharedMsg" maxlength="140" placeholder="One message for the whole cart…"></textarea>
@@ -2587,7 +2634,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <div class="ml-ticket ml-cart-coupon">
     <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Paying? Use your coupon</span></div>
     <label for="cartCouponIn">Coupon code</label>
-    <input class="cart-field" id="cartCouponIn" type="text" placeholder="Coupon code" inputmode="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <input enterkeyhint="done" name="cart-coupon-code-text" class="cart-field" id="cartCouponIn" type="text" placeholder="Coupon code (letters and numbers)" inputmode="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <div class="ml-coupon-btns">
       <button type="button" class="btn btn-gold" id="cartCouponBtn">Apply at payment</button>
       <button type="button" class="btn btn-line" id="cartCouponCheckBtn">Check balance</button>
@@ -3555,8 +3602,8 @@ function syncCart(){
         +'<button type="button" class="di-remove" aria-label="Remove '+c.name+'">Remove</button></div>'
         +'<span class="status-pill"></span>'
         +'<div class="di-fields'+(locked?" locked":"")+'">'
-        +'<div class="field-row"><div><label class="field-lbl">For</label><input class="cart-field di-to" maxlength="30" placeholder="Who is it for?"'+(locked?" disabled":"")+'></div>'
-        +'<div><label class="field-lbl">From</label><input class="cart-field di-from" maxlength="30" placeholder="Your name"'+(locked?" disabled":"")+'></div></div>'
+        +'<div class="field-row"><div><label class="field-lbl">For</label><input class="cart-field di-to" type="text" inputmode="text" autocomplete="off" maxlength="30" placeholder="Who is it for?"'+(locked?" disabled":"")+'></div>'
+        +'<div><label class="field-lbl">From</label><input class="cart-field di-from" type="text" inputmode="text" autocomplete="off" maxlength="30" placeholder="Your name"'+(locked?" disabled":"")+'></div></div>'
         +'<label class="field-lbl">Message on this card</label>'
         +'<textarea class="cart-field di-msg" maxlength="140" placeholder="Write this card’s own message…"'+(locked?" disabled":"")+'></textarea>'
         +'<div class="di-count"><span>0</span> / 140'+(locked?" · same for all — edit it at the top":"")+'</div></div>'
@@ -5940,5 +5987,15 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
   });
 }catch(e){}})();
 </script>
+<script>/* fresh-v46 coupon keyboard: letter+number pakka, number-only kabhi nahi */
+(function(){var ids=["couponIn","cartCouponIn","licenseIn","claimProofIn"];
+function fix(el){if(!el)return;if(el.type!=="text")el.type="text";if(el.getAttribute("inputmode")!=="text")el.setAttribute("inputmode","text");
+ el.removeAttribute("pattern");el.setAttribute("autocomplete","off");
+ el.setAttribute("autocapitalize","characters");el.setAttribute("spellcheck","false");}
+ids.forEach(function(id){var el=document.getElementById(id);fix(el);
+ if(el){el.addEventListener("focus",function(){fix(el)});el.addEventListener("touchstart",function(){fix(el)},{passive:true});}});
+new MutationObserver(function(){ids.forEach(function(id){fix(document.getElementById(id))})})
+ .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["type","inputmode","pattern"]});
+})();</script>
 </body>
 </html>
