@@ -1939,6 +1939,87 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
         padding-right:max(14px,env(safe-area-inset-right,0px))}
 }
 </style>
+
+<style id="ml-v45-mobile-overlap">
+/* ===== fresh-v45 mobile overlap fix (Amisha 2026-12-27: koi koi ek dusre par aa raha hai)
+   Ek final mobile layer: purane 18 style ke override jhagde ke upar ye jeetega.
+   Cursor/coupon/segment/song code nahi chheda, sirf layout. ===== */
+@media(max-width:640px){
+ html,body{overflow-x:clip!important;max-width:100%!important}
+ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+ img,video,canvas,svg{max-width:100%!important}
+ section,header,footer,.panel,.hero,.player{max-width:100%!important;box-sizing:border-box}
+ section[id]{scroll-margin-top:72px}
+ /* header: logo + language + cart ek line, kata/overlap nahi */
+ header .wrap.nav{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px!important;
+   padding-left:12px!important;padding-right:12px!important;min-width:0}
+ header .logo{font-size:16.5px!important;gap:6px!important;flex:0 1 auto;min-width:0;white-space:nowrap}
+ header .logo-disc{width:23px!important;height:23px!important;flex:none}
+ header select{flex:0 1 auto;min-width:0;max-width:104px;font-size:14px!important;padding:8px 22px 8px 10px!important}
+ header .cart-btn{flex:none!important;margin-left:auto!important;padding:0 5px 0 10px!important;font-size:13px!important;min-height:44px}
+ /* hero: button ek ke neeche ek, text kata nahi, fan/badge text par nahi */
+ .hero{overflow:clip!important}
+ .hero h1{overflow-wrap:break-word}
+ .hero .cta,.hero-cta,.hero .btn-row{display:flex!important;flex-direction:column!important;gap:10px!important;width:100%}
+ .hero .btn{flex:none!important;width:100%!important;min-height:52px;white-space:normal!important;text-align:center}
+ .float-badge{max-width:46vw;font-size:11px!important;padding:6px 10px!important;white-space:normal;text-align:center}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+ .stat{min-width:0;padding:8px 2px!important}
+ .stat b,.stat span{overflow-wrap:break-word}
+ /* player/CD: pills wrap, wave label stack, play text par nahi */
+ .player{overflow:clip!important;padding:14px 12px!important}
+ .player .chips,.player .cat-row{flex-wrap:wrap!important;overflow-x:visible!important}
+ .record-wrap{max-width:min(66vw,240px)!important;margin-inline:auto!important}
+ .wave-head,.wave-meta{display:flex!important;flex-wrap:wrap!important;gap:4px 10px;align-items:baseline;justify-content:space-between}
+ /* segment hub + grids: minmax(0) taaki tile ek dusre par na chadhe */
+ .seg-hub{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .seg-tile{min-width:0!important}
+ .seg-tile .seg-name{font-size:11px!important;padding:18px 5px 6px!important;overflow-wrap:break-word}
+ .nd-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .card,.nd-card{min-width:0!important;overflow:hidden}
+ .card .body,.nd-meta{padding:10px!important}
+ .card h3,.nd-meta h3,.nd-meta b{overflow-wrap:break-word;font-size:14px!important;line-height:1.25}
+ .card .btn,.nd-unlock{width:100%!important;white-space:normal!important;min-height:46px}
+ .cat-row{max-width:100%!important}
+ /* pricing / buy coupon / coupon ticket: sab stack, input+button squeeze nahi */
+ .plans,.ml-buy-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .plan,.ml-buy-card,.ml-ticket,.calc{min-width:0!important;width:100%!important;box-sizing:border-box}
+ .calc{grid-template-columns:minmax(0,1fr)!important;padding:16px 14px!important}
+ .ml-coupon-btns{display:flex!important;flex-direction:column!important;gap:9px!important}
+ .ml-coupon-btns .btn,.ml-coupon-btns button{width:100%!important;min-height:50px;white-space:normal!important}
+ .ml-ticket input,.calc input[type=text],.cart-field{width:100%!important;min-width:0!important;box-sizing:border-box;font-size:16px!important}
+ .field-row{grid-template-columns:minmax(0,1fr)!important}
+ .row-item{gap:12px!important;padding:16px 2px!important}
+ .row-item .grow{min-width:0!important}
+ .row-item .go{white-space:normal!important;text-align:right}
+ /* fixed cheezein: bottombar content ke upar nahi chadhega (body padding upar diya),
+    live-bar bottombar ke upar alag, toast live-bar ke upar alag */
+ .bottombar{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;z-index:60!important}
+ .bottombar a,.bottombar button{min-height:48px!important;min-width:0;flex:1 1 0;padding:6px 2px!important;font-size:11.5px!important}
+ .live-bar{left:8px!important;right:8px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;z-index:65!important}
+ .toast{left:12px!important;right:12px!important;bottom:calc(140px + env(safe-area-inset-bottom,0px))!important;
+   transform:translateY(16px)!important;max-width:none!important;text-align:center;z-index:80!important}
+ .toast.show{transform:translateY(0)!important}
+ /* drawer/modal/coupon popup: screen ke andar, safe-area ke saath */
+ .drawer{width:calc(100dvw - 16px)!important;max-width:calc(100dvw - 16px)!important;right:8px!important;
+   top:8px!important;bottom:8px!important;border-radius:20px;box-sizing:border-box}
+ .modal{width:calc(100dvw - 24px)!important;max-width:calc(100dvw - 24px)!important;
+   max-height:calc(100dvh - 32px)!important;overflow-y:auto;box-sizing:border-box}
+ .ml-coupon-pop{padding:14px!important}
+ .ml-coupon-card{width:100%!important;max-height:calc(100dvh - 28px);overflow-y:auto;padding:20px 16px!important;box-sizing:border-box}
+ .ml-coupon-card h3{font-size:30px!important}
+ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important;overflow-wrap:anywhere}
+ footer a{display:inline-block;padding:6px 4px}
+ /* touch par cursor canvas band (ripple kept), taaki overlay artifact na bane */
+ #mlTrail,#mlCursor{display:none!important}
+}
+@media(max-width:380px){
+ .seg-hub,.nd-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ header select{max-width:88px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
