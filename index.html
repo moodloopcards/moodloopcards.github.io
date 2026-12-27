@@ -1777,6 +1777,141 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
   .nd-card h3{font-size:11px}
 }
 </style>
+
+<style>/* fresh-v36: mobile COMPACT (Amisha 2026-12-27 00:05: CD ke niche ka
+   hissa lamba hai, mobile me bahut scroll padta hai). Measured v35 at 390px:
+   page 13791px, hero 1358px, player 783px tall but only 248px wide.
+   Fix: hero text tight, player full-width with smaller CD, wave kept but
+   shorter, mood pills one swipe row, section spacing/card heights cut,
+   plans + buy-coupon 3-across. Desktop untouched above 760px. */
+@media(max-width:760px){
+  section{padding:20px 0 4px!important;scroll-margin-top:64px}
+  .sec-head{margin-bottom:10px!important;gap:8px}
+  .sec-head h2{font-size:25px!important;line-height:1.15}
+  .sec-head p{font-size:13px;line-height:1.4;margin-top:4px}
+  .panel{padding:14px 12px}
+  /* hero text compact */
+  .hero-grid{gap:10px!important;padding-top:10px!important;padding-bottom:14px!important}
+  .eyebrow{font-size:11px;letter-spacing:.14em}
+  .greet-chip{padding:6px 12px!important;font-size:13px;line-height:1.3;margin-top:8px}
+  .hero h1{font-size:31px!important;line-height:1.06;margin-top:10px}
+  .hero .sub{font-size:13.5px;line-height:1.45;margin-top:8px;max-width:100%}
+  .hero-cta{gap:8px;margin-top:12px}
+  .hero-cta .btn{flex:1 1 140px;padding:11px 10px!important;font-size:15px;min-height:48px}
+  .stats{gap:4px;margin-top:12px!important;padding-top:10px}
+  .stat{padding:4px 2px!important}
+  .stat b{font-size:17px}.stat span{font-size:8.5px}
+  /* player: full width, CD smaller, niche ka hissa fit */
+  .player{width:100%!important;max-width:100%!important;padding:12px 12px 10px!important;margin:0 auto}
+  .record-wrap{width:min(46vw,182px)!important;max-width:182px!important;margin-top:2px!important}
+  .float-badge{font-size:10px;padding:4px 8px}
+  .play-btn{width:52px;height:52px}
+  .now{margin-top:6px!important}
+  #nowTitle{font-size:19px;line-height:1.15}
+  #nowSub{font-size:12px;margin-top:2px}
+  .wave-box{margin-top:6px!important}
+  .pulse-head{font-size:11px}
+  #graph{height:48px!important;margin-top:4px!important}
+  .graph-hint{font-size:10.5px;line-height:1.3;margin-top:4px}
+  .controls{margin-top:6px!important;gap:8px}
+  .ctl-btn{width:40px;height:40px;min-height:40px}
+  .vol-row{margin-top:4px!important;min-height:34px;font-size:12.5px}
+  .moods{margin-top:6px!important;flex-wrap:nowrap!important;overflow-x:auto;
+    justify-content:flex-start!important;padding-bottom:4px;scrollbar-width:none}
+  .moods::-webkit-scrollbar{display:none}
+  .moods .chip{flex:0 0 auto;padding:7px 12px;min-height:38px;font-size:13px}
+  .autonext-row{margin-top:4px!important}
+  .autonext-row .chip{padding:7px 12px;min-height:38px;font-size:12.5px}
+  .now-showing{font-size:11.5px;line-height:1.35;margin-top:6px}
+  .road{padding:8px 0}
+  /* finder */
+  .finder h3{font-size:18px}
+  .f-q{margin:10px 0 6px!important;font-size:13.5px}
+  .f-row{gap:7px}
+  .f-row .chip{padding:8px 12px;min-height:40px;font-size:13.5px}
+  .finder-hint{font-size:12.5px;line-height:1.4;margin-top:10px}
+  /* chips rows: one swipe row everywhere */
+  .cat-row,.filters,.ml-tabs{flex-wrap:nowrap!important;overflow-x:auto;
+    justify-content:flex-start!important;padding-bottom:4px;scrollbar-width:none}
+  .cat-row::-webkit-scrollbar,.filters::-webkit-scrollbar,.ml-tabs::-webkit-scrollbar{display:none}
+  .cat-row .chip,.filters .chip,.ml-tabs button{flex:0 0 auto}
+  /* new designs smaller */
+  #new-designs .panel{padding:12px}
+  #new-designs .nd-grid{gap:8px;margin-top:8px}
+  .nd-card{padding:5px}
+  .nd-art{aspect-ratio:1/1.05}
+  .nd-card h3{font-size:11.5px;margin:5px 2px 1px}
+  .nd-meta{font-size:9.5px}
+  .nd-unlock{padding:6px;min-height:36px;font-size:12px;margin-top:5px}
+  /* collection */
+  .inside612{padding:10px 12px!important;gap:12px}
+  .inside612 .donut{width:56px;height:56px;flex:0 0 auto}
+  .search-row{display:grid!important;grid-template-columns:minmax(0,1fr) 128px;gap:8px;margin-top:10px}
+  .search-box,.sort-select{min-height:44px}
+  .result-count{font-size:11.5px}
+  .grid{gap:10px!important;margin-top:10px}
+  .card .art,.card.shape-tall .art,.card.shape-portrait .art,
+  .card.shape-classic .art,.card.shape-slim .art,.card.shape-square .art{aspect-ratio:4/3.6!important}
+  .card.shape-wide .art{aspect-ratio:16/8!important}
+  .card .body{padding:9px 10px 10px!important;margin-top:6px}
+  .card .body h3{font-size:14.5px!important;line-height:1.2}
+  .card .body p{font-size:12px;line-height:1.35;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .body .btn,.card .add-btn{padding:9px 8px;min-height:42px;font-size:13px}
+  /* write */
+  .write h2{font-size:20px}
+  .write input,.write textarea{padding:10px 12px}
+  .write textarea{min-height:64px}
+  .style-row{gap:7px}
+  .style-row .chip,.pv-size-row .chip{padding:8px 12px;min-height:40px;font-size:13px}
+  .pv-size-row{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .write-actions{gap:8px;margin-top:10px}
+  .write-actions .btn{padding:11px 10px;min-height:48px}
+  #previewBox{max-height:300px}
+  .pv-cap{font-size:11.5px;margin-top:6px}
+  /* pricing: plans + buy coupon 3-across, calc/license tight */
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+  .plan{padding:10px 7px!important;text-align:center}
+  .plan .tag{font-size:9px;padding:3px 7px}
+  .plan .amt{font-size:17px!important}
+  .plan .per{font-size:10.5px;line-height:1.3}
+  .plan .btn{width:100%;padding:9px 4px!important;min-height:44px;font-size:12.5px}
+  .calc{padding:14px 12px!important;margin-top:12px}
+  .calc h3{font-size:18px}
+  .calc p{font-size:13px;line-height:1.45}
+  .calc-toggle{gap:7px}
+  .calc-toggle .chip{padding:8px 10px;min-height:40px;font-size:12.5px}
+  .calc-out{padding:12px;margin-top:10px}
+  .ml-buy-coupon{padding:14px 12px!important;margin-top:12px}
+  .ml-buy-head h3{font-size:20px}
+  .ml-offer-badge{font-size:10px;padding:4px 9px}
+  .ml-offer-timer{font-size:13px;padding:6px 10px}
+  .ml-buy-sub{font-size:13px;line-height:1.45}
+  .ml-claim-steps{font-size:12.5px;line-height:1.4;gap:6px}
+  .ml-claim{padding:12px}
+  .ml-buy-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+  .ml-buy-card{padding:10px 6px!important}
+  .ml-buy-card .btn{width:100%;padding:9px 4px!important;min-height:44px;font-size:11.5px}
+  .ml-buy-note{font-size:12px;line-height:1.4}
+  #licensePanel{padding:14px 12px!important;margin-top:12px}
+  .ml-license-steps{font-size:12.5px;line-height:1.4;gap:6px}
+  .ml-license-note{font-size:12.5px;line-height:1.4}
+  /* how / videos / rows */
+  .ml-demo-videos{grid-template-columns:1fr 1fr!important;gap:8px}
+  .ml-demo-videos figcaption{font-size:11px;line-height:1.35;padding:6px 2px}
+  .row-item{padding:10px 4px!important;gap:10px}
+  .row-item .grow p{font-size:13px;line-height:1.4}
+  /* footer */
+  footer{padding-top:20px;padding-bottom:24px;font-size:13px}
+  footer .cols{gap:12px}
+}
+@media(max-width:380px){
+  .hero h1{font-size:29px!important}
+  .record-wrap{width:min(48vw,168px)!important}
+  .plan .amt{font-size:15.5px!important}
+  .plan .btn{font-size:11.5px}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1927,7 +2062,7 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
     </div><span class="sec-rule"></span></div>
     <div class="panel">
       <div class="cat-row" id="ndCats" role="group" aria-label="New design categories">
-        <button type="button" class="chip" data-ndcat="all" aria-pressed="true">All new</button><button type="button" class="chip" data-ndcat="birthday" aria-pressed="false">Birthday</button><button type="button" class="chip" data-ndcat="love" aria-pressed="false">Love</button><button type="button" class="chip" data-ndcat="sorry" aria-pressed="false">Sorry</button><button type="button" class="chip" data-ndcat="thanks" aria-pressed="false">Thanks</button><button type="button" class="chip" data-ndcat="congrats" aria-pressed="false">Congrats</button><button type="button" class="chip" data-ndcat="good-morning" aria-pressed="false">Good Morning</button><button type="button" class="chip" data-ndcat="good-night" aria-pressed="false">Good Night</button><button type="button" class="chip" data-ndcat="get-well" aria-pressed="false">Get Well</button><button type="button" class="chip" data-ndcat="christmas" aria-pressed="false">Christmas</button><button type="button" class="chip" data-ndcat="new-year" aria-pressed="false">New Year</button><button type="button" class="chip" data-ndcat="wedding" aria-pressed="false">Wedding</button><button type="button" class="chip" data-ndcat="baby-shower" aria-pressed="false">Baby Shower</button><button type="button" class="chip" data-ndcat="graduation" aria-pressed="false">Graduation</button><button type="button" class="chip" data-ndcat="sympathy" aria-pressed="false">Sympathy</button><button type="button" class="chip" data-ndcat="friendship" aria-pressed="false">Friendship</button>
+        <button type="button" class="chip" data-ndcat="all" aria-pressed="true">All new</button><button type="button" class="chip" data-ndcat="birthday" aria-pressed="false">Birthday</button><button type="button" class="chip" data-ndcat="love" aria-pressed="false">Love</button><button type="button" class="chip" data-ndcat="sorry" aria-pressed="false">Sorry</button><button type="button" class="chip" data-ndcat="thanks" aria-pressed="false">Thanks</button><button type="button" class="chip" data-ndcat="congrats" aria-pressed="false">Congrats</button><button type="button" class="chip" data-ndcat="good-morning" aria-pressed="false">Good Morning</button><button type="button" class="chip" data-ndcat="good-night" aria-pressed="false">Good Night</button><button type="button" class="chip" data-ndcat="get-well" aria-pressed="false">Get Well</button><button type="button" class="chip" data-ndcat="christmas" aria-pressed="false">Christmas</button><button type="button" class="chip" data-ndcat="new-year" aria-pressed="false">New Year</button><button type="button" class="chip" data-ndcat="wedding" aria-pressed="false">Wedding</button><button type="button" class="chip" data-ndcat="baby-shower" aria-pressed="false">Baby Shower</button><button type="button" class="chip" data-ndcat="graduation" aria-pressed="false">Graduation</button><button type="button" class="chip" data-ndcat="sympathy" aria-pressed="false">Sympathy</button><button type="button" class="chip" data-ndcat="friendship" aria-pressed="false">Friendship</button><button type="button" class="chip" data-ndcat="vision-board" aria-pressed="false">Vision Board</button><button type="button" class="chip" data-ndcat="planner" aria-pressed="false">Planner</button><button type="button" class="chip" data-ndcat="valentine" aria-pressed="false">Valentine</button><button type="button" class="chip" data-ndcat="sticker" aria-pressed="false">Stickers</button><button type="button" class="chip" data-ndcat="kids-coloring" aria-pressed="false">Kids Coloring</button><button type="button" class="chip" data-ndcat="habit-tracker" aria-pressed="false">Habit Tracker</button>
       </div>
       <div class="nd-grid" id="ndGrid"></div>
       <div class="nd-empty" id="ndEmpty">Nothing new in this category yet — check the collection below.</div>
@@ -5121,15 +5256,15 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
 
 <script>/* v22 new designs registry: add future approved uploads HERE only, category-wise.
    Example: {name:"...",category:"birthday",img:"...",tier:"premium",credits:1} — front shows max 6. */
-window.ML_NEW_DESIGNS=[{"name": "Merry Christmas Wishes", "category": "christmas", "img": "designs/new/24-christmas-merry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Elegant Wedding Day", "category": "wedding", "img": "designs/new/25-wedding-elegant.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Pastel Baby Shower", "category": "baby-shower", "img": "designs/new/26-baby-shower-pastel.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Bold", "category": "graduation", "img": "designs/new/27-graduation-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Soft Sympathy Flowers", "category": "sympathy", "img": "designs/new/28-sympathy-soft.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Fun Day", "category": "friendship", "img": "designs/new/29-friendship-fun.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Dreamy Good Night", "category": "good-night", "img": "designs/new/30-good-night-dreamy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Birthday Pop 2D", "category": "birthday", "img": "designs/new/16-birthday-2d.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love in 3D", "category": "love", "img": "designs/new/17-love-3d.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Paper Collage", "category": "thanks", "img": "designs/new/18-thanks-paper.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Watercolor", "category": "good-morning", "img": "designs/new/19-good-morning-watercolor.jpg", "tier": "Premium HD", "credits": 1}, {"name": "New Year Clay Party", "category": "new-year", "img": "designs/new/20-new-year-clay.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Sorry in Neon", "category": "sorry", "img": "designs/new/21-sorry-neon.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Pixel Party", "category": "congrats", "img": "designs/new/22-congrats-pixel.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Anime Hug", "category": "get-well", "img": "designs/new/23-get-well-anime.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Happy Birthday Cat Cake", "category": "birthday", "img": "designs/new/01-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love You More Cats", "category": "love", "img": "designs/new/02-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "I'm So Sorry Frog", "category": "sorry", "img": "designs/new/03-sorry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Raccoon Reading", "category": "thanks", "img": "designs/new/04-thanks.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Coffee Cat", "category": "good-morning", "img": "designs/new/05-good-morning.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Soon Bunny", "category": "get-well", "img": "designs/new/06-get-well.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Raccoon Balloons", "category": "congrats", "img": "designs/new/07-congrats.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Night Sleeping Cat", "category": "good-night", "img": "designs/new/08-good-night.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Merry Christmas Cat Tree", "category": "christmas", "img": "designs/new/09-christmas.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Hello 2027 Sparkler Cat", "category": "new-year", "img": "designs/new/10-new-year.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Wedding Day Cats", "category": "wedding", "img": "designs/new/11-wedding.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Baby Shower Bunny", "category": "baby-shower", "img": "designs/new/12-baby-shower.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Cat", "category": "graduation", "img": "designs/new/13-graduation.jpg", "tier": "Premium HD", "credits": 1}, {"name": "With Sympathy Bird", "category": "sympathy", "img": "designs/new/14-sympathy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Frog and Cat", "category": "friendship", "img": "designs/new/15-friendship.jpg", "tier": "Premium HD", "credits": 1}];
+window.ML_NEW_DESIGNS=[{"name": "Space New Year", "category": "new-year", "img": "designs/new/39-space-newyear.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Forest Good Morning", "category": "good-morning", "img": "designs/new/40-forest-goodmorning.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Retro 70s Birthday", "category": "birthday", "img": "designs/new/41-retro70s-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Luxury Vision Board", "category": "vision-board", "img": "designs/new/42-luxury-visionboard.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Pastel Valentine", "category": "valentine", "img": "designs/new/43-pastel-valentine.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Tropical Birthday", "category": "birthday", "img": "designs/new/44-tropical-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Vintage Love Letter", "category": "love", "img": "designs/new/45-vintage-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Ocean Thank You", "category": "thanks", "img": "designs/new/46-ocean-thankyou.jpg", "tier": "Premium HD", "credits": 1}, {"name": "My 2027 Vision Board", "category": "vision-board", "img": "designs/new/31-vision-board-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "2027 Planner", "category": "planner", "img": "designs/new/32-planner-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Hello 2027 Wallpaper", "category": "new-year", "img": "designs/new/33-new-year-wallpaper.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Be My Valentine", "category": "valentine", "img": "designs/new/34-valentine-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Birthday Invitation Pop", "category": "birthday", "img": "designs/new/35-birthday-invitation.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Planner Stickers Kawaii", "category": "sticker", "img": "designs/new/36-planner-stickers.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Kids Coloring New Year", "category": "kids-coloring", "img": "designs/new/37-kids-coloring-newyear.jpg", "tier": "Premium HD", "credits": 1}, {"name": "2027 Habit Tracker", "category": "habit-tracker", "img": "designs/new/38-habit-tracker-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Merry Christmas Wishes", "category": "christmas", "img": "designs/new/24-christmas-merry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Elegant Wedding Day", "category": "wedding", "img": "designs/new/25-wedding-elegant.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Pastel Baby Shower", "category": "baby-shower", "img": "designs/new/26-baby-shower-pastel.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Bold", "category": "graduation", "img": "designs/new/27-graduation-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Soft Sympathy Flowers", "category": "sympathy", "img": "designs/new/28-sympathy-soft.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Fun Day", "category": "friendship", "img": "designs/new/29-friendship-fun.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Dreamy Good Night", "category": "good-night", "img": "designs/new/30-good-night-dreamy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Birthday Pop 2D", "category": "birthday", "img": "designs/new/16-birthday-2d.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love in 3D", "category": "love", "img": "designs/new/17-love-3d.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Paper Collage", "category": "thanks", "img": "designs/new/18-thanks-paper.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Watercolor", "category": "good-morning", "img": "designs/new/19-good-morning-watercolor.jpg", "tier": "Premium HD", "credits": 1}, {"name": "New Year Clay Party", "category": "new-year", "img": "designs/new/20-new-year-clay.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Sorry in Neon", "category": "sorry", "img": "designs/new/21-sorry-neon.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Pixel Party", "category": "congrats", "img": "designs/new/22-congrats-pixel.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Anime Hug", "category": "get-well", "img": "designs/new/23-get-well-anime.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Happy Birthday Cat Cake", "category": "birthday", "img": "designs/new/01-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love You More Cats", "category": "love", "img": "designs/new/02-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "I'm So Sorry Frog", "category": "sorry", "img": "designs/new/03-sorry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Raccoon Reading", "category": "thanks", "img": "designs/new/04-thanks.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Coffee Cat", "category": "good-morning", "img": "designs/new/05-good-morning.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Soon Bunny", "category": "get-well", "img": "designs/new/06-get-well.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Raccoon Balloons", "category": "congrats", "img": "designs/new/07-congrats.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Night Sleeping Cat", "category": "good-night", "img": "designs/new/08-good-night.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Merry Christmas Cat Tree", "category": "christmas", "img": "designs/new/09-christmas.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Hello 2027 Sparkler Cat", "category": "new-year", "img": "designs/new/10-new-year.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Wedding Day Cats", "category": "wedding", "img": "designs/new/11-wedding.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Baby Shower Bunny", "category": "baby-shower", "img": "designs/new/12-baby-shower.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Cat", "category": "graduation", "img": "designs/new/13-graduation.jpg", "tier": "Premium HD", "credits": 1}, {"name": "With Sympathy Bird", "category": "sympathy", "img": "designs/new/14-sympathy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Frog and Cat", "category": "friendship", "img": "designs/new/15-friendship.jpg", "tier": "Premium HD", "credits": 1}];
 (function(){var cat="all",expanded=false,grid=document.getElementById("ndGrid"),empty=document.getElementById("ndEmpty"),more=document.getElementById("ndMore");
 function render(){var list=window.ML_NEW_DESIGNS.filter(function(d){return cat==="all"||d.category===cat});
- var show=expanded?list:list.slice(0,6);grid.innerHTML="";
+ var frontN=window.innerWidth<=760?2:4;var show=expanded?list:list.slice(0,frontN);grid.innerHTML="";
  show.forEach(function(d){var el=document.createElement("article");el.className="nd-card";el.innerHTML='<div class="nd-art"><img src="'+d.img+'" alt="'+d.name+'" loading="lazy" decoding="async" width="400" height="500" draggable="false"><span class="nd-wm">MoodLoop Cards preview</span></div><h3>'+d.name+'</h3><p class="nd-meta">'+d.category.replace(/-/g," ")+' · Premium HD · '+d.credits+' credit</p><a class="nd-unlock" href="#pricing">Unlock</a>';grid.appendChild(el);});
- empty.style.display=list.length?"none":"";more.hidden=list.length<=6;more.setAttribute("aria-expanded",expanded?"true":"false");
+ empty.style.display=list.length?"none":"";more.hidden=list.length<=frontN;more.setAttribute("aria-expanded",expanded?"true":"false");
  more.textContent=expanded?"Show less":"Show all "+list.length+" new designs";}
 document.getElementById("ndCats").addEventListener("click",function(e){var b=e.target.closest("[data-ndcat]");if(!b)return;cat=b.getAttribute("data-ndcat");expanded=false;Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render();});
-more.addEventListener("click",function(){expanded=!expanded;render();if(!expanded)document.getElementById("new-designs").scrollIntoView({behavior:"smooth",block:"start"});});grid.addEventListener("contextmenu",function(e){e.preventDefault()});render();})();
+more.addEventListener("click",function(){expanded=!expanded;render();if(!expanded)document.getElementById("new-designs").scrollIntoView({behavior:"smooth",block:"start"});});grid.addEventListener("contextmenu",function(e){e.preventDefault()});var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(render,200)});render();})();
 </script>
 
 <script>/* fresh-v34: Gumroad link guard — exact slugs only, nothing rewrites a buy link.
