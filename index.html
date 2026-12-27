@@ -5180,23 +5180,53 @@ window.mlCouponPopup=function(balanceCents,credits){
   mlCouponResultPopup(true,"✓ Successfully applied!",
     "Balance is deducted only when you download or send a paid card. It keeps working until the balance finishes.",
     balanceCents,credits);};
+/* fresh-v47: coupon kabhi-kabhi fail ki asli wajah — ek hi fetch, koi
+   retry/timeout nahi tha; mobile network ka ek jhatka = "Could not
+   reach". Ab 3 try, backoff, 8s timeout, no-store cache. Invalid code
+   (4xx) par retry nahi — wo pakka jawab hai. */
+function mlCouponNetMsg(e){
+  if(e&&e.kind==="timeout")return "Coupon server took too long. Your balance is safe — tap again.";
+  return "Network problem — coupon server tak baat nahi hui. Balance safe hai, tap again.";
+}
 function mlCouponCall(path,payload){
-  return fetch("https://moodloop-dashboard.pages.dev"+path,{method:"POST",
-    headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
-    .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})});
+  var delays=[0,700,1800];
+  function attempt(i){
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort()},8000):null;
+    return fetch("https://moodloop-dashboard.pages.dev"+path,{method:"POST",mode:"cors",
+      credentials:"omit",cache:"no-store",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),
+      signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){if(timer)clearTimeout(timer);
+      return r.json().catch(function(){return{}}).then(function(d){
+        if((r.status>=500||r.status===429)&&i<2)
+          return new Promise(function(res){setTimeout(res,r.status===429?2500:delays[i+1])})
+            .then(function(){return attempt(i+1)});
+        return{ok:r.ok,status:r.status,d:d}});})
+    .catch(function(e){if(timer)clearTimeout(timer);
+      if(i<2)return new Promise(function(res){setTimeout(res,delays[i+1])})
+        .then(function(){return attempt(i+1)});
+      throw{kind:(e&&e.name==="AbortError")?"timeout":"network"};});
+  }
+  return attempt(0);
 }
 function mlCouponWire(inId,btnId,checkId,noteId){
   var inp=document.getElementById(inId),btn=document.getElementById(btnId),
       chk=document.getElementById(checkId),note=document.getElementById(noteId);
   if(!inp||!btn||!note)return;
-  function mlCouponErr(m){ m=String(m||"");
+  function mlCouponErr(m,x){ m=String(m||"");
+    var code=x&&x.d&&x.d.code;
+    if(code==="rate"||(x&&x.status===429))return "Too many tries just now. Wait one minute — balance safe hai.";
+    if(code==="invalid"||(x&&x.status===404))return "That coupon code was not found. Letters/numbers dobara check karo.";
+    if(code==="origin")return "Coupon is page se nahi chalega — moodloopcards.github.io khol kar try karo.";
+    if(x&&x.status>=500)return "Coupon server problem. Balance safe hai — thodi der me tap again.";
     if(/another device|device.?lock/i.test(m)) return "This coupon could not be applied here yet. Please tap Apply again — your balance is safe.";
     if(/not found|invalid|not valid/i.test(m)) return "That coupon code was not found. Check the code and try again.";
     if(/expired/i.test(m)) return "This coupon has expired.";
     if(/used up|no balance|empty|finished/i.test(m)) return "This coupon balance is finished.";
     if(/too many|rate|wait/i.test(m)) return "Too many tries. Please wait a minute and try again.";
     return m||"This coupon did not unlock. Check the code and try again."; }
-  function bad(msg,bal,cr){msg=mlCouponErr(msg);note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";note.textContent="✕ "+msg;
+  function bad(msg,bal,cr,x){msg=mlCouponErr(msg,x);note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";note.textContent="✕ "+msg;
      mlCouponRemoveUI(!!mlStore.getItem("ml_coupon_token"));
     mlCouponResultPopup(false,"✕ Coupon not applied",msg,bal||0,cr||0);inp.focus();}
   function good(msg,bal,cr,title){note.style.cssText="color:#19c2a6;font-weight:800;font-size:17px";note.textContent="✓ "+msg;
@@ -5216,8 +5246,8 @@ function mlCouponWire(inId,btnId,checkId,noteId){
         good(x.d.message||("Balance $"+((x.d.balance_cents||0)/100).toFixed(2)+" USD — "+mlCredits+" credits."),
           x.d.balance_cents,mlCredits,x.d.already_active?"✓ Coupon already active":"✓ Successfully applied!");
       }else bad((x.d&&x.d.error)||"This coupon did not unlock. Check the code and try again.",
-        x.d&&x.d.balance_cents,x.d&&x.d.credits);
-    }).catch(function(){bad("Could not reach the coupon server. Your card stays locked; please try again.");})
+        x.d&&x.d.balance_cents,x.d&&x.d.credits,x);
+    }).catch(function(e){bad(mlCouponNetMsg(e));})
     .finally(function(){btn.disabled=false;btn.textContent=btnId==="cartCouponBtn"?"Apply at payment":"Apply coupon";});
   });
   if(chk)chk.addEventListener("click",function(){
@@ -5229,12 +5259,12 @@ function mlCouponWire(inId,btnId,checkId,noteId){
       /* fresh-v41: balance check kisi bhi device par success — device-lock
          wala unsuccess band. Sahi code = balance dikhega, kuch katega nahi. */
       if(x.ok&&typeof x.d.balance_cents==="number"){
-        mlStore.setItem("ml_coupon_balance_cents",x.d.balance_cents);
-        if(x.d.coupon_token)mlStore.setItem("ml_coupon_token",x.d.coupon_token);
+        /* v47: check-only — token store nahi, device bind nahi,
+           kuch kata nahi. Dost ke phone par bhi sirf balance dikhega. */
         good(x.d.message||("Balance remaining $"+(x.d.balance_cents/100).toFixed(2)+" USD."),
           x.d.balance_cents,x.d.credits,"🎟️ Coupon balance");
-      }else bad((x.d&&x.d.error)||"Could not check this coupon.",x.d&&x.d.balance_cents,x.d&&x.d.credits);
-    }).catch(function(){bad("Could not reach the coupon server. Please try again.");})
+      }else bad((x.d&&x.d.error)||"Could not check this coupon.",x.d&&x.d.balance_cents,x.d&&x.d.credits,x);
+    }).catch(function(e){bad(mlCouponNetMsg(e));})
     .finally(function(){chk.disabled=false;chk.textContent="Check balance";});
   });
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();btn.click();}});
@@ -5291,6 +5321,9 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
 (function(){
   var token=mlStore.getItem("ml_coupon_token");
   mlCouponHidePills();
+  var lastChk=Number(mlStore.getItem("ml_coupon_last_check")||0);
+  if(token&&Date.now()-lastChk<600000)token=null;
+  else if(token)mlStore.setItem("ml_coupon_last_check",Date.now());
   if(token)mlCouponCall("/api/coupon/balance",{coupon_token:token,device_id:mlDeviceId()}).then(function(x){
     if(x.ok&&x.d.device_locked){
       mlStore.removeItem("ml_coupon_token");mlStore.removeItem("ml_coupon_balance_cents");
@@ -5848,6 +5881,23 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
 @keyframes mlRipple{to{transform:scale(7);opacity:0}}
 @media(prefers-reduced-motion:reduce){
   #mlCursor,#mlTrail,.ml-ripple{display:none!important}
+}
+
+/* fresh-v47 iOS Safari final layer */
+@supports(-webkit-touch-callout:none){
+ html{-webkit-text-size-adjust:100%}
+ body{min-height:100dvh;overscroll-behavior-y:none}
+ input,textarea,select{font-size:16px!important}
+ button,a,input,select,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ header{position:-webkit-sticky;position:sticky;background:rgba(12,14,21,.96)}
+ .bottombar{position:fixed;transform:translateZ(0);padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+ .drawer,.cart-drawer{height:100dvh;max-height:100dvh;-webkit-overflow-scrolling:touch}
+ .ml-coupon-pop{height:100dvh}
+ .modal-scrim{height:100dvh}
+ img{-webkit-user-drag:none}
+}
+@media(max-width:640px){
+ .ml-coupon-card{max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 }
 </style>
 
