@@ -1912,6 +1912,33 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
   .plan .btn{font-size:11.5px}
 }
 </style>
+
+<style id="ml-ios-v41">
+/* fresh-v41 iOS Safari: achhe se khule, zoom/scroll/crash band */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+body{min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,.seg-tile,.card,summary,input,select,textarea{touch-action:manipulation}
+input,select,textarea{font-size:16px!important} /* iOS auto-zoom band */
+header,.bottombar,.ml-coupon-pop,.modal-scrim,.toast{
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header{background:#0c0e15!important}
+  .bottombar,.toast{background:#12141f!important}
+  .ml-coupon-pop,.modal-scrim{background:rgba(5,6,12,.92)!important}
+}
+.modal,.drawer,.cart-drawer,.ml-coupon-card{max-height:92vh;max-height:92dvh}
+.drawer,.cart-drawer{height:100vh;height:100dvh;
+  padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+header{padding-top:env(safe-area-inset-top,0px)}
+.bottombar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+img{max-width:100%;height:auto;-webkit-user-drag:none}
+@media(max-width:640px){
+  button,.btn,a.btn,.seg-tile,summary{min-height:44px} /* tap target */
+  .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));
+        padding-right:max(14px,env(safe-area-inset-right,0px))}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4735,7 +4762,15 @@ window.ML={CARDS:CARDS,MOODS:MOODS,toast:toast,reduced:reduced,tierLabel:tierLab
   <script>
 
 /* ===== real store wiring (demo design unchanged) ===== */
-var mlCredits=+(localStorage.getItem("ml_credits")||0);
+/* fresh-v41 iOS: storage band/private mode me bhi page crash nahi hoga */
+var mlStore=(function(){var mem={};
+  function ls(){try{return window.localStorage;}catch(e){return null;}}
+  return {
+    getItem:function(k){var s=ls();try{var v=s?s.getItem(k):null;return v==null?(k in mem?mem[k]:null):v;}catch(e){return k in mem?mem[k]:null;}},
+    setItem:function(k,v){mem[k]=String(v);var s=ls();try{if(s)s.setItem(k,String(v));}catch(e){}},
+    removeItem:function(k){delete mem[k];var s=ls();try{if(s)s.removeItem(k);}catch(e){}}
+  };})();
+var mlCredits=+(mlStore.getItem("ml_credits")||0);
 function mlCard(){ return ML.getSelected()||ML.getQuick()||ML.CARDS.filter(function(c){return c.mood===ML.getMood().id})[0]||ML.CARDS[0]; }
 window.mlCard=mlCard;
 function mlUnlocked(c){ return !c||c.tier==="free"||mlCredits>=c.credits; }
@@ -4751,7 +4786,7 @@ function mlGuard(c){
 function mlSpend(c){
   if(!c||c.tier==="free") return true;
   if(mlCredits<c.credits) return false;
-  mlCredits-=c.credits; localStorage.setItem("ml_credits",mlCredits); mlBalance(); return true;
+  mlCredits-=c.credits; mlStore.setItem("ml_credits",mlCredits); mlBalance(); return true;
 }
 mlBalance();
 
@@ -4781,14 +4816,14 @@ window.mlCouponPopup=function(balanceCents,credits){
   if(e.target===this){this.classList.remove("open");this.style.display="none";document.body.style.overflow="";}});
 /* Coupon deduction is server-side: download/send only proceeds after
    /api/coupon/consume succeeds. License credits stay local fallback. */
-function mlDeviceId(){var id=localStorage.getItem("ml_device_id");
+function mlDeviceId(){var id=mlStore.getItem("ml_device_id");
   if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():
     "dev-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,10);
-    try{localStorage.setItem("ml_device_id",id);}catch(e){}}
+    try{mlStore.setItem("ml_device_id",id);}catch(e){}}
   return id;}
 window.mlSpendAsync=function(c,cb){
   if(!c||c.tier==="free"){cb(true);return;}
-  var token=localStorage.getItem("ml_coupon_token");
+  var token=mlStore.getItem("ml_coupon_token");
   if(!token){cb(mlSpend(c));return;}
   if(mlCredits<c.credits){cb(false);return;}
   fetch("https://moodloop-dashboard.pages.dev/api/coupon/consume",{method:"POST",
@@ -4799,10 +4834,10 @@ window.mlSpendAsync=function(c,cb){
     if(x.ok&&x.d&&x.d.ok){
       if(typeof x.d.credits==="number") mlCredits=x.d.credits;
       else mlCredits=Math.max(0,mlCredits-c.credits);
-      if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
+      if(x.d.coupon_token)mlStore.setItem("ml_coupon_token",x.d.coupon_token);
       if(typeof x.d.balance_cents==="number")
-        localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
-      localStorage.setItem("ml_credits",mlCredits); mlBalance(); mlProtectAll();
+        mlStore.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+      mlStore.setItem("ml_credits",mlCredits); mlBalance(); mlProtectAll();
       if(ML.syncCart)ML.syncCart();
       if(typeof x.d.balance_cents==="number"&&window.mlCouponPills)mlCouponPills(x.d.balance_cents,mlCredits);
       ML.toast("Coupon balance updated: $"+(((x.d.balance_cents||0))/100).toFixed(2)+" USD · "+mlCredits+" credits left");
@@ -4890,8 +4925,8 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
   .then(function(x){
     var got=x.d.credits!=null?x.d.credits:(x.d.credits_remaining!=null?x.d.credits_remaining:x.d.balance);
     if(x.ok&&typeof got==="number"&&got>0){
-      mlCredits=got; localStorage.setItem("ml_credits",mlCredits);
-      if(x.d.token) localStorage.setItem("ml_token",x.d.token);
+      mlCredits=got; mlStore.setItem("ml_credits",mlCredits);
+      if(x.d.token) mlStore.setItem("ml_token",x.d.token);
       note.textContent="Unlocked. You have "+mlCredits+" credits. Pick your card and download.";
       mlBalance(); mlProtectAll(); if(ML.syncCart) ML.syncCart(); ML.toast("Unlocked ✓ "+mlCredits+" credits");
     }else note.textContent="That key did not unlock credits. Check the key from your Gumroad receipt and try again.";
@@ -4913,18 +4948,18 @@ function mlCouponRemoveUI(show){
 }
 function mlCouponForget(ask){
   if(ask&&!confirm("Remove this coupon from this device?\n\nNobody else on this phone or website will be able to use it. Your balance stays safe on the coupon — enter the code again whenever you want to use it."))return false;
-  var hadToken=!!localStorage.getItem("ml_coupon_token");
-  var bal=+(localStorage.getItem("ml_coupon_balance_cents")||0);
-  localStorage.removeItem("ml_coupon_token");
-  localStorage.removeItem("ml_coupon_balance_cents");
+  var hadToken=!!mlStore.getItem("ml_coupon_token");
+  var bal=+(mlStore.getItem("ml_coupon_balance_cents")||0);
+  mlStore.removeItem("ml_coupon_token");
+  mlStore.removeItem("ml_coupon_balance_cents");
   ["couponIn","cartCouponIn","claimProofIn"].forEach(function(id){var el=document.getElementById(id); if(el)el.value="";});
   ["couponBalPill","cartCouponBalPill"].forEach(function(id){
     var el=document.getElementById(id); if(el){el.textContent="";el.classList.remove("show");}});
   if(window.mlCouponHidePills)mlCouponHidePills();
   if(hadToken){
     mlCredits=Math.max(0,mlCredits-Math.floor(bal/299));
-    if(mlCredits>0)localStorage.setItem("ml_credits",mlCredits);
-    else localStorage.removeItem("ml_credits");
+    if(mlCredits>0)mlStore.setItem("ml_credits",mlCredits);
+    else mlStore.removeItem("ml_credits");
     mlBalance(); mlProtectAll(); if(ML.syncCart)ML.syncCart();
   }
   ["couponNote","cartCouponNote"].forEach(function(id){
@@ -4948,7 +4983,7 @@ window.mlCouponForget=mlCouponForget;
       var p=document.getElementById("mlCouponPop");
       if(p){p.classList.remove("open");p.style.display="none";document.body.style.overflow="";}
     }});
-  if(localStorage.getItem("ml_coupon_token"))
+  if(mlStore.getItem("ml_coupon_token"))
     mlCouponRemoveUI(true);
 })();
 /* fresh-v29 limited-offer countdown: real timer to Sunday 23:59 local,
@@ -5026,21 +5061,28 @@ function mlCouponWire(inId,btnId,checkId,noteId){
   var inp=document.getElementById(inId),btn=document.getElementById(btnId),
       chk=document.getElementById(checkId),note=document.getElementById(noteId);
   if(!inp||!btn||!note)return;
-  function bad(msg,bal,cr){note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";note.textContent="✕ "+msg;
-     mlCouponRemoveUI(!!localStorage.getItem("ml_coupon_token"));
+  function mlCouponErr(m){ m=String(m||"");
+    if(/another device|device.?lock/i.test(m)) return "This coupon could not be applied here yet. Please tap Apply again — your balance is safe.";
+    if(/not found|invalid|not valid/i.test(m)) return "That coupon code was not found. Check the code and try again.";
+    if(/expired/i.test(m)) return "This coupon has expired.";
+    if(/used up|no balance|empty|finished/i.test(m)) return "This coupon balance is finished.";
+    if(/too many|rate|wait/i.test(m)) return "Too many tries. Please wait a minute and try again.";
+    return m||"This coupon did not unlock. Check the code and try again."; }
+  function bad(msg,bal,cr){msg=mlCouponErr(msg);note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";note.textContent="✕ "+msg;
+     mlCouponRemoveUI(!!mlStore.getItem("ml_coupon_token"));
     mlCouponResultPopup(false,"✕ Coupon not applied",msg,bal||0,cr||0);inp.focus();}
   function good(msg,bal,cr,title){note.style.cssText="color:#19c2a6;font-weight:800;font-size:17px";note.textContent="✓ "+msg;
     mlCouponPills(bal,cr,true);mlCouponResultPopup(true,title||"✓ Successfully applied!",msg,bal,cr);}
   btn.addEventListener("click",function(){
-    var code=inp.value.trim();
+    var code=inp.value.trim().toUpperCase().replace(/[\s-]+/g,"");
     if(!code){bad("Enter your coupon code first.");return;}
     if(btn.disabled)return;btn.disabled=true;btn.textContent="Checking…";
     note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking your coupon…";
     mlCouponCall("/api/coupon/redeem",{coupon_code:code,device_id:mlDeviceId()}).then(function(x){
       if(x.ok&&x.d.unlocked&&typeof x.d.credits==="number"){
-        mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);
-        if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
-        if(typeof x.d.balance_cents==="number")localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+        mlCredits=x.d.credits;mlStore.setItem("ml_credits",mlCredits);
+        if(x.d.coupon_token)mlStore.setItem("ml_coupon_token",x.d.coupon_token);
+        if(typeof x.d.balance_cents==="number")mlStore.setItem("ml_coupon_balance_cents",x.d.balance_cents);
         mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();
         ML.toast("✓ Coupon applied · "+mlCredits+" credits");
         good(x.d.message||("Balance $"+((x.d.balance_cents||0)/100).toFixed(2)+" USD — "+mlCredits+" credits."),
@@ -5051,21 +5093,16 @@ function mlCouponWire(inId,btnId,checkId,noteId){
     .finally(function(){btn.disabled=false;btn.textContent=btnId==="cartCouponBtn"?"Apply at payment":"Apply coupon";});
   });
   if(chk)chk.addEventListener("click",function(){
-    var code=inp.value.trim(),token=localStorage.getItem("ml_coupon_token");
+    var code=inp.value.trim().toUpperCase().replace(/[\s-]+/g,""),token=mlStore.getItem("ml_coupon_token");
     if(!code&&!token){bad("Enter your coupon code first, then check its balance.");return;}
     if(chk.disabled)return;chk.disabled=true;chk.textContent="Checking…";
     note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking coupon balance…";
     mlCouponCall("/api/coupon/balance",code?{coupon_code:code,device_id:mlDeviceId()}:{coupon_token:token,device_id:mlDeviceId()}).then(function(x){
-      if(x.ok&&x.d.device_locked&&typeof x.d.balance_cents==="number"){
-        note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";
-        note.textContent="✕ "+(x.d.message||"This coupon is already applied on another device.");
-        mlCouponRemoveUI(!!localStorage.getItem("ml_coupon_token"));
-        mlCouponResultPopup(false,"✕ Coupon on another device",
-          x.d.message||"This coupon is already applied on another device, so it cannot be used here.",
-          x.d.balance_cents,x.d.credits);
-      }else if(x.ok&&typeof x.d.balance_cents==="number"){
-        localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
-        if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
+      /* fresh-v41: balance check kisi bhi device par success — device-lock
+         wala unsuccess band. Sahi code = balance dikhega, kuch katega nahi. */
+      if(x.ok&&typeof x.d.balance_cents==="number"){
+        mlStore.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+        if(x.d.coupon_token)mlStore.setItem("ml_coupon_token",x.d.coupon_token);
         good(x.d.message||("Balance remaining $"+(x.d.balance_cents/100).toFixed(2)+" USD."),
           x.d.balance_cents,x.d.credits,"🎟️ Coupon balance");
       }else bad((x.d&&x.d.error)||"Could not check this coupon.",x.d&&x.d.balance_cents,x.d&&x.d.credits);
@@ -5090,9 +5127,9 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
     note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking payment and creating your 6-digit coupon…";
     mlCouponCall("/api/coupon/claim",{payment_proof:proof,device_id:mlDeviceId()}).then(function(x){
       if(x.ok&&x.d.ok&&typeof x.d.balance_cents==="number"){
-        mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);
-        if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
-        localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+        mlCredits=x.d.credits;mlStore.setItem("ml_credits",mlCredits);
+        if(x.d.coupon_token)mlStore.setItem("ml_coupon_token",x.d.coupon_token);
+        mlStore.setItem("ml_coupon_balance_cents",x.d.balance_cents);
         mlBalance();mlProtectAll();if(ML.syncCart)ML.syncCart();
         if(x.d.coupon_code){codeEl.textContent=x.d.coupon_code;box.hidden=false;
           var ci=document.getElementById("couponIn");if(ci)ci.value=x.d.coupon_code;}
@@ -5124,17 +5161,17 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
 /* on load: refresh credits silently if a token is saved, but NEVER
    show the balance pill -- only Check balance / Apply reveals it */
 (function(){
-  var token=localStorage.getItem("ml_coupon_token");
+  var token=mlStore.getItem("ml_coupon_token");
   mlCouponHidePills();
   if(token)mlCouponCall("/api/coupon/balance",{coupon_token:token,device_id:mlDeviceId()}).then(function(x){
     if(x.ok&&x.d.device_locked){
-      localStorage.removeItem("ml_coupon_token");localStorage.removeItem("ml_coupon_balance_cents");
+      mlStore.removeItem("ml_coupon_token");mlStore.removeItem("ml_coupon_balance_cents");
       mlCouponRemoveUI(false);
       return;}
     if(x.ok&&typeof x.d.balance_cents==="number"){
-      localStorage.setItem("ml_coupon_balance_cents",x.d.balance_cents);
-      if(x.d.coupon_token)localStorage.setItem("ml_coupon_token",x.d.coupon_token);
-      mlCredits=x.d.credits;localStorage.setItem("ml_credits",mlCredits);mlBalance();
+      mlStore.setItem("ml_coupon_balance_cents",x.d.balance_cents);
+      if(x.d.coupon_token)mlStore.setItem("ml_coupon_token",x.d.coupon_token);
+      mlCredits=x.d.credits;mlStore.setItem("ml_credits",mlCredits);mlBalance();
       var n=document.getElementById("couponNote");
       if(n&&x.d.credits>0){n.style.cssText="color:#19c2a6;font-weight:800;font-size:16px";
         n.textContent="✓ Coupon remembered on this device — tap Check balance to see the remaining balance.";}
@@ -5234,12 +5271,12 @@ function mlApplyLang(l){
     var tr=(I18N[l]&&I18N[l][key])||item[2];
     item[0].nodeValue=item[1].replace(item[2],tr);
   });
-  try{localStorage.setItem("ml_lang",l)}catch(e){}
+  try{mlStore.setItem("ml_lang",l)}catch(e){}
 }
 document.getElementById("langSel").addEventListener("change",function(){mlApplyLang(this.value)});
 (function(){
   var q=new URLSearchParams(location.search).get("lang");
-  var saved=null; try{saved=localStorage.getItem("ml_lang")}catch(e){}
+  var saved=null; try{saved=mlStore.getItem("ml_lang")}catch(e){}
   var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");
   var byTz={"Europe/Madrid":"es","Europe/Paris":"fr","Europe/Berlin":"de","Europe/Rome":"it","Europe/Lisbon":"pt","Europe/Amsterdam":"nl","Europe/Warsaw":"pl","Asia/Seoul":"ko","Asia/Tokyo":"ja","Europe/Moscow":"ru"};
   var l=q||saved||byTz[tz]||"en";
@@ -5570,70 +5607,111 @@ render();})();
 </script>
 
 <style id="ml-cursor-css">
-/* ===== fresh-v39 cursor animation (Amisha 2026-12-27) ===== */
+/* ===== fresh-v41 cursor: bada saaf, jis button ke paas usi hisaab se ===== */
 #mlTrail{position:fixed;inset:0;z-index:9998;pointer-events:none}
 #mlCursor{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;
-  width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
-  border:1.5px solid rgba(240,210,138,.85);
-  display:grid;place-items:center;opacity:0;
-  transition:width .22s,height .22s,margin .22s,border-radius .22s,
-    background .22s,border-color .22s,box-shadow .22s,opacity .25s}
-#mlCursor .ml-glyph{font-size:0;line-height:1;color:#f0d28a;
-  transition:font-size .18s;text-shadow:0 0 10px rgba(240,210,138,.9)}
-#mlCursor .ml-dot{position:absolute;width:5px;height:5px;border-radius:50%;
-  background:#f0d28a;box-shadow:0 0 8px rgba(240,210,138,.95);
+  width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+  border:2.5px solid rgba(240,210,138,.95);
+  background:radial-gradient(circle,rgba(240,210,138,.14),transparent 70%);
+  box-shadow:0 0 18px rgba(240,210,138,.45),inset 0 0 10px rgba(240,210,138,.25);
+  display:grid;place-items:center;opacity:0;will-change:transform;
+  transition:width .2s,height .2s,margin .2s,border-radius .2s,
+    background .2s,border-color .2s,box-shadow .2s,opacity .25s}
+#mlCursor .ml-glyph{font-size:0;line-height:1;color:#f0d28a;font-weight:800;
+  transition:font-size .18s;text-shadow:0 0 12px rgba(240,210,138,.95),0 2px 6px rgba(0,0,0,.6)}
+#mlCursor .ml-dot{position:absolute;width:8px;height:8px;border-radius:50%;
+  background:#f0d28a;box-shadow:0 0 10px rgba(240,210,138,1);
   transition:transform .18s,opacity .18s}
 html.ml-cursor-on,html.ml-cursor-on a,html.ml-cursor-on button,
 html.ml-cursor-on .card .art,html.ml-cursor-on .seg-tile,
 html.ml-cursor-on summary,html.ml-cursor-on .record-wrap{cursor:none}
 html.ml-cursor-on input,html.ml-cursor-on textarea,html.ml-cursor-on select{cursor:text}
 html.ml-cursor-on input[type=range]{cursor:pointer}
-/* card ke paas: bada glow dil */
-#mlCursor.ml-card{width:58px;height:58px;margin:-29px 0 0 -29px;
-  background:radial-gradient(circle,rgba(255,93,115,.28),rgba(240,210,138,.10) 70%);
-  border-color:rgba(255,150,165,.9);
-  box-shadow:0 0 24px rgba(255,93,115,.45),inset 0 0 14px rgba(255,150,165,.35);
-  animation:mlHeartBeat .9s ease-in-out infinite}
-#mlCursor.ml-card .ml-glyph{font-size:24px;color:#ff8fa3}
+/* card: bada dhadakta dil */
+#mlCursor.ml-card{width:76px;height:76px;margin:-38px 0 0 -38px;
+  background:radial-gradient(circle,rgba(255,93,115,.38),rgba(240,210,138,.12) 72%);
+  border-color:rgba(255,150,165,1);border-width:3px;
+  box-shadow:0 0 34px rgba(255,93,115,.6),inset 0 0 18px rgba(255,150,165,.45);
+  animation:mlHeartBeat .85s ease-in-out infinite}
+#mlCursor.ml-card .ml-glyph{font-size:36px;color:#ff8fa3}
 #mlCursor.ml-card .ml-dot{opacity:0;transform:scale(.3)}
-@keyframes mlHeartBeat{0%,100%{transform:scale(1)}30%{transform:scale(1.09)}45%{transform:scale(.97)}}
-/* button par: ghumti dashed pulse ring */
-#mlCursor.ml-btn{width:46px;height:46px;margin:-23px 0 0 -23px;
-  border-style:dashed;border-color:rgba(240,210,138,.95);
-  box-shadow:0 0 16px rgba(240,210,138,.35);
-  animation:mlRingSpin 2.4s linear infinite,mlRingPulse 1.1s ease-in-out infinite}
-#mlCursor.ml-btn .ml-dot{transform:scale(1.5)}
+@keyframes mlHeartBeat{0%,100%{scale:1}30%{scale:1.12}45%{scale:.96}60%{scale:1.06}}
+/* Buy/Pay: sunehra sikka $ ghumta */
+#mlCursor.ml-buy{width:70px;height:70px;margin:-35px 0 0 -35px;
+  background:radial-gradient(circle at 35% 30%,#ffe9a8,#e3b34e 62%,#b9822a);
+  border-color:#ffe9a8;border-width:3px;
+  box-shadow:0 0 30px rgba(227,179,78,.75),inset 0 0 0 4px rgba(146,96,20,.45);
+  animation:mlCoinFlip 1.15s ease-in-out infinite}
+#mlCursor.ml-buy .ml-glyph{font-size:34px;color:#5c3d05;text-shadow:none}
+#mlCursor.ml-buy .ml-dot{opacity:0}
+@keyframes mlCoinFlip{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+/* Download/Send: neeche arrow uchhalta */
+#mlCursor.ml-download{width:68px;height:68px;margin:-34px 0 0 -34px;
+  background:radial-gradient(circle,rgba(25,194,166,.35),transparent 72%);
+  border-color:rgba(64,224,196,1);border-width:3px;
+  box-shadow:0 0 28px rgba(25,194,166,.6)}
+#mlCursor.ml-download .ml-glyph{font-size:34px;color:#40e0c4;
+  animation:mlArrowDown .8s ease-in-out infinite}
+#mlCursor.ml-download .ml-dot{opacity:0}
+@keyframes mlArrowDown{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+/* aam button: ghumti dashed pulse ring + bada dot */
+#mlCursor.ml-btn{width:60px;height:60px;margin:-30px 0 0 -30px;
+  border-style:dashed;border-color:rgba(240,210,138,1);border-width:3px;
+  box-shadow:0 0 22px rgba(240,210,138,.55);
+  animation:mlRingSpin 2.2s linear infinite,mlRingPulse 1s ease-in-out infinite}
+#mlCursor.ml-btn .ml-dot{transform:scale(1.7)}
 @keyframes mlRingSpin{to{rotate:360deg}}
-@keyframes mlRingPulse{0%,100%{scale:1}50%{scale:1.13}}
-/* CD/player par: music note */
-#mlCursor.ml-music{width:50px;height:50px;margin:-25px 0 0 -25px;
-  border-color:rgba(196,160,255,.9);
-  background:radial-gradient(circle,rgba(150,110,255,.22),transparent 70%);
-  box-shadow:0 0 20px rgba(150,110,255,.4);
-  animation:mlNoteBob 1s ease-in-out infinite}
-#mlCursor.ml-music .ml-glyph{font-size:22px;color:#cdb2ff}
+@keyframes mlRingPulse{0%,100%{scale:1}50%{scale:1.15}}
+/* CD/Play: bada music note nachta */
+#mlCursor.ml-music{width:70px;height:70px;margin:-35px 0 0 -35px;
+  border-color:rgba(196,160,255,1);border-width:3px;
+  background:radial-gradient(circle,rgba(150,110,255,.34),transparent 72%);
+  box-shadow:0 0 28px rgba(150,110,255,.6);
+  animation:mlNoteBob .9s ease-in-out infinite}
+#mlCursor.ml-music .ml-glyph{font-size:34px;color:#cdb2ff}
 #mlCursor.ml-music .ml-dot{opacity:0}
-@keyframes mlNoteBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-4px) rotate(6deg)}}
-/* segment tile par: gol-chaukor + arrow */
-#mlCursor.ml-seg{width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:16px;
-  border-color:rgba(240,210,138,.95);
-  background:rgba(240,210,138,.10);
-  box-shadow:0 0 18px rgba(240,210,138,.35)}
-#mlCursor.ml-seg .ml-glyph{font-size:20px}
+@keyframes mlNoteBob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+/* segment tile: gol-chaukor + bada arrow */
+#mlCursor.ml-seg{width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:20px;
+  border-color:rgba(240,210,138,1);border-width:3px;
+  background:rgba(240,210,138,.18);
+  box-shadow:0 0 26px rgba(240,210,138,.55);
+  animation:mlSegNudge 1s ease-in-out infinite}
+#mlCursor.ml-seg .ml-glyph{font-size:32px}
 #mlCursor.ml-seg .ml-dot{opacity:0}
-/* link par: chhota tez ring */
-#mlCursor.ml-link{width:26px;height:26px;margin:-13px 0 0 -13px;
-  border-color:rgba(255,255,255,.85)}
-/* input me: follower gayab, asli text cursor */
-#mlCursor.ml-input{opacity:0!important}
-/* click dabane par sikudta hai */
-#mlCursor.ml-down{scale:.78}
-/* mobile tap ripple */
+@keyframes mlSegNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+/* coupon/input likhne ki jagah: pen, asli text cursor bhi dikhega */
+#mlCursor.ml-pen{width:56px;height:56px;margin:-28px 0 0 -28px;
+  border-color:rgba(255,213,128,.95);border-width:2.5px;
+  background:radial-gradient(circle,rgba(255,176,32,.25),transparent 72%);
+  box-shadow:0 0 20px rgba(255,176,32,.5);
+  animation:mlPenWiggle 1.1s ease-in-out infinite}
+#mlCursor.ml-pen .ml-glyph{font-size:26px;color:#ffd580}
+#mlCursor.ml-pen .ml-dot{opacity:0}
+@keyframes mlPenWiggle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+/* link: chhota tez safed ring */
+#mlCursor.ml-link{width:38px;height:38px;margin:-19px 0 0 -19px;
+  border-color:rgba(255,255,255,.95);border-width:2.5px;
+  box-shadow:0 0 16px rgba(255,255,255,.5)}
+#mlCursor.ml-down{scale:.75}
+/* hover par card/button khud bhi glow+lift — pata chalega kaha hai cursor */
+@media(hover:hover) and (pointer:fine){
+  button,.btn,.seg-tile,.card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  button:hover,.btn:hover{transform:translateY(-2px);
+    box-shadow:0 8px 26px rgba(227,179,78,.4),0 0 0 1.5px rgba(240,210,138,.75)}
+  .seg-tile:hover{transform:translateY(-4px) scale(1.02);
+    box-shadow:0 14px 34px rgba(227,179,78,.45),0 0 0 2px rgba(240,210,138,.85)}
+  .card:hover{transform:translateY(-4px);
+    box-shadow:0 16px 38px rgba(255,93,115,.35),0 0 0 2px rgba(255,150,165,.8)}
+}
+/* mobile tap: bada ripple + dil burst */
 .ml-ripple{position:fixed;z-index:9998;pointer-events:none;border-radius:50%;
-  border:2px solid rgba(240,210,138,.9);width:14px;height:14px;
-  margin:-7px 0 0 -7px;animation:mlRipple .55s ease-out forwards}
-.ml-ripple.ml-ripple-card{border-color:rgba(255,143,163,.95)}
-@keyframes mlRipple{to{transform:scale(4.6);opacity:0}}
+  border:3px solid rgba(240,210,138,.95);width:18px;height:18px;
+  margin:-9px 0 0 -9px;box-shadow:0 0 18px rgba(240,210,138,.7);
+  animation:mlRipple .65s ease-out forwards}
+.ml-ripple.ml-ripple-card{border-color:rgba(255,143,163,1);
+  box-shadow:0 0 22px rgba(255,93,115,.8)}
+@keyframes mlRipple{to{transform:scale(7);opacity:0}}
 @media(prefers-reduced-motion:reduce){
   #mlCursor,#mlTrail,.ml-ripple{display:none!important}
 }
@@ -5662,7 +5740,7 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
       var a = Math.random() * Math.PI * 2, s = (Math.random() * .9 + .25) * spread;
       parts.push({x:x, y:y, vx:Math.cos(a)*s, vy:Math.sin(a)*s - .45,
         life:1, decay:.016 + Math.random()*.02,
-        r:kind==="heart" ? 7+Math.random()*6 : 1.6+Math.random()*2.6,
+        r:kind==="heart" ? 10+Math.random()*9 : 2.2+Math.random()*3.4,
         kind:kind, rot:(Math.random()-.5)*.8,
         c:COLORS[(Math.random()*COLORS.length)|0]});
     }
@@ -5701,8 +5779,8 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
     rip.style.left = e.clientX + "px"; rip.style.top = e.clientY + "px";
     document.body.appendChild(rip);
     setTimeout(function(){ rip.remove(); }, 600);
-    spawn(e.clientX, e.clientY, "heart", onCard ? 7 : 3, onCard ? 1.7 : 1.1);
-    spawn(e.clientX, e.clientY, "spark", onCard ? 9 : 6, 2.1);
+    spawn(e.clientX, e.clientY, "heart", onCard ? 12 : 6, onCard ? 2.4 : 1.6);
+    spawn(e.clientX, e.clientY, "spark", onCard ? 14 : 10, 2.8);
     if (cur) cur.classList.add("ml-down");
   }, {passive:true});
   document.addEventListener("pointerup", function(){
@@ -5727,7 +5805,7 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
     moving = Math.abs(mx - cx) + Math.abs(my - cy) > .4;
     if (moving) kick();
   }
-  var GLYPHS = {card:"\u2665", music:"\u266A", seg:"\u2192"};
+  var GLYPHS = {card:"\u2665", music:"\u266A", seg:"\u2192", buy:"$", download:"\u2B07", pen:"\u270E"};
   function setState(s){
     if (s === state) return; state = s;
     cur.className = s ? "ml-" + s : "";
@@ -5740,9 +5818,16 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
     var t = e.target;
     var near = t.closest ? t : null;
     if (near){
-      if (near.closest("input,textarea,select")) setState("input");
+      /* v41: jis button ke paas, usi hisaab se animation */
+      var act = near.closest("button,a,.btn,[role=button]");
+      var txt = act ? (act.textContent||"") + " " + (act.getAttribute("href")||"") : "";
+      if (near.closest("input,textarea,select")) setState("pen");
       else if (near.closest(".seg-tile")) setState("seg");
-      else if (near.closest("#player,.record-wrap,.play-btn")) setState("music");
+      else if (near.closest("#player,.record-wrap,.play-btn") ||
+               (act && /^\s*(play|pause)/i.test(txt))) setState("music");
+      else if (act && /download|send|save|share|get the|get my/i.test(txt) &&
+               !/gumroad|buy|pay|checkout|coupon|credit/i.test(txt)) setState("download");
+      else if (act && /buy|pay|checkout|gumroad|coupon|credit|get on|unlock|\$\s?\d/i.test(txt)) setState("buy");
       else if (near.closest("button,.btn")) setState("btn");
       else if (near.closest(".card,.nd-card")) setState("card");
       else if (near.closest("a,summary,[role=button]")) setState("link");
@@ -5750,7 +5835,7 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
     }
     /* halki sparkle trail, doori par hi */
     var dx = mx - lastTrailX, dy = my - lastTrailY;
-    if (dx*dx + dy*dy > 900){
+    if (dx*dx + dy*dy > 420){
       lastTrailX = mx; lastTrailY = my;
       spawn(mx, my, Math.random() < .18 ? "heart" : "spark", 1, .35);
     }
@@ -5759,6 +5844,14 @@ html.ml-cursor-on input[type=range]{cursor:pointer}
   document.addEventListener("mouseleave", function(){ cur.style.opacity = "0"; shown = false; });
   document.addEventListener("mouseenter", function(){ if (shown) cur.style.opacity = "1"; });
 })();
+</script>
+<script id="ml-img-v41">
+(function(){try{
+  document.querySelectorAll("img").forEach(function(im,i){
+    if(i>2&&!im.hasAttribute("loading"))im.setAttribute("loading","lazy");
+    if(!im.hasAttribute("decoding"))im.setAttribute("decoding","async");
+  });
+}catch(e){}})();
 </script>
 </body>
 </html>
