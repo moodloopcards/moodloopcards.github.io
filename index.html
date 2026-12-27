@@ -2244,7 +2244,7 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
       </ol>
       <div class="ml-claim" id="couponClaim">
         <label for="claimProofIn">Already paid for a coupon? Paste your Gumroad receipt proof</label>
-        <input id="claimProofIn" placeholder="Gumroad receipt / license key (payment proof only)" autocomplete="off" style="width:100%;margin:8px 0">
+        <input id="claimProofIn" type="text" placeholder="Gumroad receipt / license key (payment proof only)" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0">
         <button type="button" class="btn btn-gold" id="claimCouponBtn">Get my 6-digit coupon</button>
         <div class="ml-claim-result" id="claimResult" hidden>
           <span>Your MoodLoop coupon code</span>
@@ -2295,7 +2295,7 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
       </div>
       <div>
         <label for="licenseIn">Gumroad license key</label>
-        <input id="licenseIn" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" style="width:100%;margin:8px 0">
+        <input id="licenseIn" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0">
         <button type="button" class="btn btn-gold" id="licenseBtn">Unlock instantly</button>
         <p id="licenseNote" style="margin-top:10px"></p>
         <hr style="margin:16px 0;opacity:.25">
@@ -2303,7 +2303,7 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
           <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Coupon balance</span></div>
           <p style="margin:8px 0 0">Have a coupon? Apply it here or at payment in your cart. It locks to this device, this device remembers it after refresh, and it keeps working until its balance finishes. Only checking? Nothing is bought or deducted — remove it from this device anytime below.</p>
           <label for="couponIn">Coupon code</label>
-          <input id="couponIn" placeholder="6-digit coupon code" inputmode="numeric" maxlength="6" autocomplete="off" autocapitalize="characters" aria-describedby="couponNote" style="width:100%;margin:8px 0">
+          <input id="couponIn" type="text" placeholder="Coupon code" inputmode="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="couponNote" style="width:100%;margin:8px 0">
           <div class="ml-coupon-btns">
             <button type="button" class="btn btn-gold" id="couponBtn">Apply coupon</button>
             <button type="button" class="btn btn-line" id="couponCheckBtn">Check balance</button>
@@ -2463,7 +2463,7 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
   <div class="ml-ticket ml-cart-coupon">
     <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Paying? Use your coupon</span></div>
     <label for="cartCouponIn">Coupon code</label>
-    <input class="cart-field" id="cartCouponIn" placeholder="6-digit coupon code" inputmode="numeric" maxlength="6" autocomplete="off" autocapitalize="characters">
+    <input class="cart-field" id="cartCouponIn" type="text" placeholder="Coupon code" inputmode="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <div class="ml-coupon-btns">
       <button type="button" class="btn btn-gold" id="cartCouponBtn">Apply at payment</button>
       <button type="button" class="btn btn-line" id="cartCouponCheckBtn">Check balance</button>
