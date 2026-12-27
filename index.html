@@ -2054,16 +2054,31 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
 
 
 
+  <!-- SEGMENTS: front par sirf segment cards, click = naya page (hash route) -->
+  <section id="segments">
+    <div class="sec-head"><span class="sec-num">✦</span><div>
+      <h2>Pick a <span class="serif">segment</span></h2>
+      <p>Tap a segment and its own page opens with everything inside it. The front page stays short.</p>
+    </div><span class="sec-rule"></span></div>
+    <div class="panel"><div class="seg-hub" id="segHub"></div></div>
+  </section>
+  <section id="segPage" hidden>
+    <div class="seg-head"><button type="button" class="btn btn-line seg-back" id="segPageBack">← Back</button><b id="segPageTitle"></b></div>
+    <p class="seg-page-sub" id="segPageSub"></p>
+    <div class="nd-grid seg-items" id="segPageGrid"></div>
+  </section>
+
   <!-- NEW DESIGNS: every future upload goes here only, category-wise; front shows max 6 -->
   <section id="new-designs">
     <div class="sec-head"><span class="sec-num">✦</span><div>
       <h2>New <span class="serif">designs</span></h2>
-      <p>Fresh uploads live here only, category by category — the front page stays short. Tap a category to see its new designs.</p>
+      <p>Pick a segment — only that segment opens, and the front page stays short.</p>
     </div><span class="sec-rule"></span></div>
     <div class="panel">
       <div class="cat-row" id="ndCats" role="group" aria-label="New design categories">
         <button type="button" class="chip" data-ndcat="all" aria-pressed="true">All new</button><button type="button" class="chip" data-ndcat="birthday" aria-pressed="false">Birthday</button><button type="button" class="chip" data-ndcat="love" aria-pressed="false">Love</button><button type="button" class="chip" data-ndcat="sorry" aria-pressed="false">Sorry</button><button type="button" class="chip" data-ndcat="thanks" aria-pressed="false">Thanks</button><button type="button" class="chip" data-ndcat="congrats" aria-pressed="false">Congrats</button><button type="button" class="chip" data-ndcat="good-morning" aria-pressed="false">Good Morning</button><button type="button" class="chip" data-ndcat="good-night" aria-pressed="false">Good Night</button><button type="button" class="chip" data-ndcat="get-well" aria-pressed="false">Get Well</button><button type="button" class="chip" data-ndcat="christmas" aria-pressed="false">Christmas</button><button type="button" class="chip" data-ndcat="new-year" aria-pressed="false">New Year</button><button type="button" class="chip" data-ndcat="wedding" aria-pressed="false">Wedding</button><button type="button" class="chip" data-ndcat="baby-shower" aria-pressed="false">Baby Shower</button><button type="button" class="chip" data-ndcat="graduation" aria-pressed="false">Graduation</button><button type="button" class="chip" data-ndcat="sympathy" aria-pressed="false">Sympathy</button><button type="button" class="chip" data-ndcat="friendship" aria-pressed="false">Friendship</button><button type="button" class="chip" data-ndcat="vision-board" aria-pressed="false">Vision Board</button><button type="button" class="chip" data-ndcat="planner" aria-pressed="false">Planner</button><button type="button" class="chip" data-ndcat="valentine" aria-pressed="false">Valentine</button><button type="button" class="chip" data-ndcat="sticker" aria-pressed="false">Stickers</button><button type="button" class="chip" data-ndcat="kids-coloring" aria-pressed="false">Kids Coloring</button><button type="button" class="chip" data-ndcat="habit-tracker" aria-pressed="false">Habit Tracker</button>
       </div>
+      <div class="seg-head" id="ndSegHead" hidden><button type="button" class="btn btn-line seg-back" id="ndBack">← All segments</button><b id="ndSegTitle"></b></div>
       <div class="nd-grid" id="ndGrid"></div>
       <div class="nd-empty" id="ndEmpty">Nothing new in this category yet — check the collection below.</div>
       <div style="text-align:center;margin-top:14px"><button type="button" class="btn btn-line" id="ndMore" hidden>Show all new designs</button></div>
@@ -2109,8 +2124,9 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
       <button class="chip" data-filter="fav" aria-pressed="false">♥ Favourites</button>
     </div>
     <div class="cat-row" id="catFilters" role="group" aria-label="Card categories"><button type="button" class="chip" data-cat="all" aria-pressed="true">All categories</button><button type="button" class="chip" data-cat="birthday" aria-pressed="false">Birthday</button><button type="button" class="chip" data-cat="love" aria-pressed="false">Love</button><button type="button" class="chip" data-cat="sorry" aria-pressed="false">Sorry</button><button type="button" class="chip" data-cat="thanks" aria-pressed="false">Thanks</button><button type="button" class="chip" data-cat="congrats" aria-pressed="false">Congrats</button><button type="button" class="chip" data-cat="morning" aria-pressed="false">Good Morning</button><button type="button" class="chip" data-cat="night" aria-pressed="false">Good Night</button><button type="button" class="chip" data-cat="getwell" aria-pressed="false">Get Well</button></div>
+    <div class="seg-head" id="segHead" hidden><button type="button" class="btn btn-line seg-back" id="segBack">← All segments</button><b id="segTitle"></b></div>
     <div class="grid" id="cardGrid"></div>
-    <div style="text-align:center;margin-top:18px"><button type="button" class="btn btn-line" id="showMoreBtn">Load more designs</button></div>
+    <div style="text-align:center;margin-top:18px"><button type="button" class="btn btn-line" id="showMoreBtn">Load more designs</button><p class="seg-end" id="segEnd" hidden></p></div>
   </section>
 
   <!-- WRITE -->
@@ -3111,7 +3127,7 @@ document.getElementById("shuffleMood").addEventListener("click",function(){
 });
 
 /* cards + cart */
-var CARDS=[
+var CARDS=window.CARDS=[
  {name:"Love, On Loop",      mood:"love",     tier:"free",      credits:0, img:IMG.i2,      line:"For the one who makes days glow", shape:"tall",     size:"Tall card"},
  {name:"Birthday Bash",      mood:"birthday", tier:"premium",   credits:1, img:IMG.i0,  line:"Cake, confetti, zero small talk", shape:"classic",  size:"Classic portrait"},
  {name:"Sorry, Softly",      mood:"sorry",    tier:"free",      credits:0, img:IMG.i3,     line:"A gentle way back in",            shape:"square",   size:"Square card"},
@@ -3203,9 +3219,49 @@ function cardSnapshot(){
 }
 var cart=[], currentFilter="all", currentCat="all", gridLimit=12, currentQuery="", currentSort="featured", favs=[], messageMode="each";
 var grid=document.getElementById("cardGrid");
+/* fresh-v38: front par sirf segment tiles, har segment ka 1 random card.
+   Segment click = sirf wahi segment khulta hai, front lamba nahi hota. */
+window.__mlSegOpen=false;
+function renderSegTiles(){
+  grid.classList.add("seg-mode"); grid.innerHTML="";
+  if(!window.__mlSegRep){ window.__mlSegRep={};
+    MOODS.forEach(function(m){ var pool=CARDS.filter(function(c){return c.mood===m.id});
+      window.__mlSegRep[m.id]=pool[Math.floor(Math.random()*pool.length)]; }); }
+  MOODS.forEach(function(m){
+    var rep=window.__mlSegRep[m.id];
+    var count=CARDS.filter(function(c){return c.mood===m.id}).length;
+    var b=document.createElement("button"); b.type="button"; b.className="seg-tile";
+    b.setAttribute("data-seg",m.id); b.setAttribute("aria-label","Open "+m.label+" segment");
+    b.innerHTML='<img src="'+rep.img+'" alt="'+m.label+' segment" loading="lazy" decoding="async" draggable="false">'
+      +'<span class="seg-name">'+m.label+'<span class="seg-count">'+count+' designs · tap to open</span></span>';
+    b.addEventListener("click",function(){
+      window.__mlSegOpen=true; currentCat=m.id; gridLimit=12;
+      var cf=document.getElementById("catFilters");
+      if(cf) Array.prototype.forEach.call(cf.children,function(x){
+        x.setAttribute("aria-pressed",x.getAttribute("data-cat")===m.id?"true":"false")});
+      renderCards(currentFilter);
+      document.getElementById("cards").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    grid.appendChild(b);
+  });
+  document.getElementById("resultCount").textContent="Pick a segment — only that segment opens";
+  var smb=document.getElementById("showMoreBtn"); if(smb) smb.style.display="none";
+  var se=document.getElementById("segEnd"); if(se) se.hidden=true;
+  var sh=document.getElementById("segHead"); if(sh) sh.hidden=true;
+  var cf2=document.getElementById("catFilters"); if(cf2) cf2.style.display="none";
+  var fl=document.getElementById("filters"); if(fl) fl.style.display="none";
+}
 function tierLabel(c){return c.tier==="free"?"Free":c.tier==="premium"?"Premium HD":"Signature"}
 function renderCards(filter,appendFrom){
   var appending=(typeof appendFrom==="number"&&appendFrom>0);
+  if(!window.__mlSegOpen&&!appending){ renderSegTiles(); return; }
+  grid.classList.remove("seg-mode");
+  var _cf3=document.getElementById("catFilters"); if(_cf3) _cf3.style.display="";
+  var _fl3=document.getElementById("filters"); if(_fl3) _fl3.style.display="";
+  var _sh=document.getElementById("segHead");
+  if(_sh){ _sh.hidden=false;
+    var _m=MOODS.filter(function(x){return x.id===currentCat})[0];
+    document.getElementById("segTitle").textContent=_m?_m.label+" segment":"All designs"; }
   if(!appending) grid.innerHTML="";
   var list=CARDS.filter(function(c){
     var tierOk=(filter==="all"||c.tier===filter||(filter==="fav"&&favs.indexOf(c)>-1))&&(currentCat==="all"||c.mood===currentCat);
@@ -3226,9 +3282,23 @@ function renderCards(filter,appendFrom){
   else if(currentSort==="credits") list=list.slice().sort(function(a,b){return a.credits-b.credits||a.name.localeCompare(b.name)});
   else if(currentSort==="name") list=list.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
   {var _sn={},_sv={};list=list.filter(function(c){var v=c.img+"|"+(c.hue||0)+"|"+(c.cropX||0)+"|"+(c.pattern||0)+"|"+c.shape;if(_sn[c.name]||_sv[v])return false;_sn[c.name]=1;_sv[v]=1;return true;});}
+  /* fresh-v38 duplicate fix: naam alag lekin tasveer same wala repeat band —
+     koi bhi tasveer pichhle 11 card ke andar dobara nahi aayegi, isliye
+     Load more ke har batch me sirf nayi tasveer dikhegi. */
+  {var _sp=[],_pool=list.slice(),_recent=[];
+   while(_pool.length){ var _pick=-1;
+     for(var _i=0;_i<_pool.length;_i++){ if(_recent.indexOf(_pool[_i].img)<0){_pick=_i;break;} }
+     if(_pick<0) _pick=0;
+     var _c=_pool.splice(_pick,1)[0]; _sp.push(_c);
+     _recent.push(_c.img); if(_recent.length>11) _recent.shift(); }
+   list=_sp;}
   document.getElementById("resultCount").textContent=
     Math.min(gridLimit,list.length)+" of "+list.length+(list.length===1?" design":" designs")+" shown · 612 in the full collection";
   var smb=document.getElementById("showMoreBtn"); if(smb){smb.style.display=list.length>gridLimit?"":"none";smb.textContent="Load more designs ("+(list.length-gridLimit)+" more)";}
+  var _se=document.getElementById("segEnd");
+  if(_se){ var _done=list.length>0&&gridLimit>=list.length;
+    _se.hidden=!_done;
+    if(_done) _se.textContent="All "+list.length+" designs shown — no repeats."; }
   if(!list.length&&!appending){
     grid.innerHTML=filter==="fav"
       ? '<div class="grid-empty"><span class="serif">No favourites yet</span>Tap the ♥ on any card and it will wait for you here.</div>'
@@ -3254,11 +3324,13 @@ function renderCards(filter,appendFrom){
       var i=favs.indexOf(c);
       if(i>-1){ favs.splice(i,1); toast(c.name+" removed from favourites"); }
       else{ favs.push(c); toast(c.name+" saved to favourites ♥"); }
-      renderCards(currentFilter);
+      this.classList.toggle("on",favs.indexOf(c)>-1);
+      this.setAttribute("aria-pressed",favs.indexOf(c)>-1?"true":"false");
     });
     el.querySelector(".add-btn").addEventListener("click",function(){
       if(cartEntry(c)){ openCart(); return; }
-      setSelectedCard(c); addToCart(c); syncCart(); renderCards(currentFilter);
+      setSelectedCard(c); addToCart(c); syncCart();
+      this.classList.add("added"); this.textContent="Added ✓";
       toast(c.name+" added — write its message in the cart");
     });
     grid.appendChild(el);
@@ -3266,16 +3338,17 @@ function renderCards(filter,appendFrom){
 }
 document.getElementById("filters").addEventListener("click",function(e){
   var b=e.target.closest(".chip"); if(!b) return;
-  currentFilter=b.getAttribute("data-filter");gridLimit=12;
+  window.__mlSegOpen=true; currentFilter=b.getAttribute("data-filter");gridLimit=12;
   Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
   renderCards(currentFilter);
 });
 document.getElementById("cardSearch").addEventListener("input",function(){
-  currentQuery=this.value; gridLimit=12; renderCards(currentFilter);
+  currentQuery=this.value; if(currentQuery.trim()) window.__mlSegOpen=true; gridLimit=12; renderCards(currentFilter);
 });
 document.getElementById("showMoreBtn").addEventListener("click",function(){var prev=gridLimit;gridLimit+=12;renderCards(currentFilter,prev);var firstNew=grid.children[prev];if(firstNew){firstNew.scrollIntoView({behavior:"smooth",block:"start"});firstNew.setAttribute("tabindex","-1");firstNew.focus({preventScroll:true});}toast("More designs loaded — new ones are right here, no repeats");});
-var _cf=document.getElementById("catFilters");if(_cf)_cf.addEventListener("click",function(e){var b=e.target.closest("[data-cat]");if(!b)return;currentCat=b.getAttribute("data-cat");gridLimit=12;Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});renderCards(currentFilter);});
-renderCards("all");
+var _cf=document.getElementById("catFilters");if(_cf)_cf.addEventListener("click",function(e){var b=e.target.closest("[data-cat]");if(!b)return;currentCat=b.getAttribute("data-cat");window.__mlSegOpen=currentCat!=="all";gridLimit=12;Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});renderCards(currentFilter);});
+var _sb=document.getElementById("segBack");if(_sb)_sb.addEventListener("click",function(){window.__mlSegOpen=false;currentCat="all";currentQuery="";var _cs=document.getElementById("cardSearch");if(_cs)_cs.value="";gridLimit=12;renderCards(currentFilter);document.getElementById("cards").scrollIntoView({behavior:"smooth",block:"start"});});
+window.renderCards=renderCards; renderCards("all");
 if(!selectedCard) setSelectedCard(CARDS[0]);
 
 var drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
@@ -4170,7 +4243,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
 
   document.querySelectorAll("[data-jump-filter]").forEach(function(b){
     b.addEventListener("click",function(){
-      currentFilter=b.getAttribute("data-jump-filter");
+      window.__mlSegOpen=true; currentFilter=b.getAttribute("data-jump-filter");
       document.querySelectorAll("#filters .chip").forEach(function(x){
         x.setAttribute("aria-pressed",x.getAttribute("data-filter")===currentFilter?"true":"false")});
       renderCards(currentFilter);
@@ -4179,7 +4252,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
   });
 
   document.getElementById("sortSelect").addEventListener("change",function(){
-    currentSort=this.value; renderCards(currentFilter);
+    window.__mlSegOpen=true; currentSort=this.value; renderCards(currentFilter);
   });
 
   var LINES={
@@ -5257,14 +5330,56 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
 <script>/* v22 new designs registry: add future approved uploads HERE only, category-wise.
    Example: {name:"...",category:"birthday",img:"...",tier:"premium",credits:1} — front shows max 6. */
 window.ML_NEW_DESIGNS=[{"name": "Space New Year", "category": "new-year", "img": "designs/new/39-space-newyear.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Forest Good Morning", "category": "good-morning", "img": "designs/new/40-forest-goodmorning.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Retro 70s Birthday", "category": "birthday", "img": "designs/new/41-retro70s-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Luxury Vision Board", "category": "vision-board", "img": "designs/new/42-luxury-visionboard.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Pastel Valentine", "category": "valentine", "img": "designs/new/43-pastel-valentine.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Tropical Birthday", "category": "birthday", "img": "designs/new/44-tropical-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Vintage Love Letter", "category": "love", "img": "designs/new/45-vintage-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Ocean Thank You", "category": "thanks", "img": "designs/new/46-ocean-thankyou.jpg", "tier": "Premium HD", "credits": 1}, {"name": "My 2027 Vision Board", "category": "vision-board", "img": "designs/new/31-vision-board-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "2027 Planner", "category": "planner", "img": "designs/new/32-planner-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Hello 2027 Wallpaper", "category": "new-year", "img": "designs/new/33-new-year-wallpaper.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Be My Valentine", "category": "valentine", "img": "designs/new/34-valentine-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Birthday Invitation Pop", "category": "birthday", "img": "designs/new/35-birthday-invitation.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Planner Stickers Kawaii", "category": "sticker", "img": "designs/new/36-planner-stickers.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Kids Coloring New Year", "category": "kids-coloring", "img": "designs/new/37-kids-coloring-newyear.jpg", "tier": "Premium HD", "credits": 1}, {"name": "2027 Habit Tracker", "category": "habit-tracker", "img": "designs/new/38-habit-tracker-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Merry Christmas Wishes", "category": "christmas", "img": "designs/new/24-christmas-merry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Elegant Wedding Day", "category": "wedding", "img": "designs/new/25-wedding-elegant.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Pastel Baby Shower", "category": "baby-shower", "img": "designs/new/26-baby-shower-pastel.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Bold", "category": "graduation", "img": "designs/new/27-graduation-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Soft Sympathy Flowers", "category": "sympathy", "img": "designs/new/28-sympathy-soft.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Fun Day", "category": "friendship", "img": "designs/new/29-friendship-fun.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Dreamy Good Night", "category": "good-night", "img": "designs/new/30-good-night-dreamy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Birthday Pop 2D", "category": "birthday", "img": "designs/new/16-birthday-2d.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love in 3D", "category": "love", "img": "designs/new/17-love-3d.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Paper Collage", "category": "thanks", "img": "designs/new/18-thanks-paper.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Watercolor", "category": "good-morning", "img": "designs/new/19-good-morning-watercolor.jpg", "tier": "Premium HD", "credits": 1}, {"name": "New Year Clay Party", "category": "new-year", "img": "designs/new/20-new-year-clay.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Sorry in Neon", "category": "sorry", "img": "designs/new/21-sorry-neon.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Pixel Party", "category": "congrats", "img": "designs/new/22-congrats-pixel.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Anime Hug", "category": "get-well", "img": "designs/new/23-get-well-anime.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Happy Birthday Cat Cake", "category": "birthday", "img": "designs/new/01-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love You More Cats", "category": "love", "img": "designs/new/02-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "I'm So Sorry Frog", "category": "sorry", "img": "designs/new/03-sorry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Raccoon Reading", "category": "thanks", "img": "designs/new/04-thanks.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Coffee Cat", "category": "good-morning", "img": "designs/new/05-good-morning.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Soon Bunny", "category": "get-well", "img": "designs/new/06-get-well.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Raccoon Balloons", "category": "congrats", "img": "designs/new/07-congrats.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Night Sleeping Cat", "category": "good-night", "img": "designs/new/08-good-night.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Merry Christmas Cat Tree", "category": "christmas", "img": "designs/new/09-christmas.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Hello 2027 Sparkler Cat", "category": "new-year", "img": "designs/new/10-new-year.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Wedding Day Cats", "category": "wedding", "img": "designs/new/11-wedding.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Baby Shower Bunny", "category": "baby-shower", "img": "designs/new/12-baby-shower.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Cat", "category": "graduation", "img": "designs/new/13-graduation.jpg", "tier": "Premium HD", "credits": 1}, {"name": "With Sympathy Bird", "category": "sympathy", "img": "designs/new/14-sympathy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Frog and Cat", "category": "friendship", "img": "designs/new/15-friendship.jpg", "tier": "Premium HD", "credits": 1}];
-(function(){var cat="all",expanded=false,grid=document.getElementById("ndGrid"),empty=document.getElementById("ndEmpty"),more=document.getElementById("ndMore");
-function render(){var list=window.ML_NEW_DESIGNS.filter(function(d){return cat==="all"||d.category===cat});
- var frontN=window.innerWidth<=760?2:4;var show=expanded?list:list.slice(0,frontN);grid.innerHTML="";
- show.forEach(function(d){var el=document.createElement("article");el.className="nd-card";el.innerHTML='<div class="nd-art"><img src="'+d.img+'" alt="'+d.name+'" loading="lazy" decoding="async" width="400" height="500" draggable="false"><span class="nd-wm">MoodLoop Cards preview</span></div><h3>'+d.name+'</h3><p class="nd-meta">'+d.category.replace(/-/g," ")+' · Premium HD · '+d.credits+' credit</p><a class="nd-unlock" href="#pricing">Unlock</a>';grid.appendChild(el);});
- empty.style.display=list.length?"none":"";more.hidden=list.length<=frontN;more.setAttribute("aria-expanded",expanded?"true":"false");
- more.textContent=expanded?"Show less":"Show all "+list.length+" new designs";}
-document.getElementById("ndCats").addEventListener("click",function(e){var b=e.target.closest("[data-ndcat]");if(!b)return;cat=b.getAttribute("data-ndcat");expanded=false;Array.prototype.forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});render();});
-more.addEventListener("click",function(){expanded=!expanded;render();if(!expanded)document.getElementById("new-designs").scrollIntoView({behavior:"smooth",block:"start"});});grid.addEventListener("contextmenu",function(e){e.preventDefault()});var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(render,200)});render();})();
+(function(){var openCat=null,ndLimit=12,grid=document.getElementById("ndGrid"),empty=document.getElementById("ndEmpty"),more=document.getElementById("ndMore"),chips=document.getElementById("ndCats"),head=document.getElementById("ndSegHead"),title=document.getElementById("ndSegTitle");
+var LABELS={"birthday":"Birthday","love":"Love","sorry":"Sorry","thanks":"Thank You","congrats":"Congrats","good-morning":"Good Morning","good-night":"Good Night","get-well":"Get Well","christmas":"Christmas","new-year":"New Year","wedding":"Wedding","baby-shower":"Baby Shower","graduation":"Graduation","sympathy":"Sympathy","friendship":"Friendship","vision-board":"Vision Board","planner":"Planner","valentine":"Valentine","sticker":"Stickers","kids-coloring":"Kids Coloring","habit-tracker":"Habit Tracker"};
+function cats(){var seen=[],out=[];window.ML_NEW_DESIGNS.forEach(function(d){if(seen.indexOf(d.category)<0){seen.push(d.category);out.push(d.category);}});return out;}
+var repCache={};
+function repFor(cat){ if(!repCache[cat]){ var pool=window.ML_NEW_DESIGNS.filter(function(d){return d.category===cat});
+  repCache[cat]=pool[Math.floor(Math.random()*pool.length)]; } return repCache[cat]; }
+function cardEl(d){var el=document.createElement("article");el.className="nd-card";el.setAttribute("data-nd-name",d.name);
+ el.innerHTML='<div class="nd-art"><img src="'+d.img+'" alt="'+d.name+'" loading="lazy" decoding="async" width="400" height="500" draggable="false"><span class="nd-wm">MoodLoop Cards preview</span></div><h3>'+d.name+'</h3><p class="nd-meta">'+d.category.replace(/-/g," ")+' · Premium HD · '+d.credits+' credit</p><a class="nd-unlock" href="#pricing">Unlock</a>';return el;}
+function render(){
+ if(!openCat){ /* front: sirf segment tiles, har segment ka 1 random card */
+  grid.classList.add("seg-mode"); grid.innerHTML="";
+  cats().forEach(function(cat){ var rep=repFor(cat);
+   var count=window.ML_NEW_DESIGNS.filter(function(d){return d.category===cat}).length;
+   var b=document.createElement("button"); b.type="button"; b.className="seg-tile";
+   b.setAttribute("data-ndseg",cat); b.setAttribute("aria-label","Open "+(LABELS[cat]||cat)+" segment");
+   b.innerHTML='<img src="'+rep.img+'" alt="'+(LABELS[cat]||cat)+' segment" loading="lazy" decoding="async" draggable="false">'
+     +'<span class="seg-name">'+(LABELS[cat]||cat)+'<span class="seg-count">'+count+' designs · tap to open</span></span>';
+   b.addEventListener("click",function(){openCat=cat;ndLimit=12;render();
+     document.getElementById("new-designs").scrollIntoView({behavior:"smooth",block:"start"});});
+   grid.appendChild(b); });
+  empty.style.display="none"; more.hidden=true; head.hidden=true; chips.style.display="none";
+  return;
+ }
+ /* segment khula: sirf wahi segment, Load more sirf naye jodta hai */
+ grid.classList.remove("seg-mode"); chips.style.display=""; head.hidden=false;
+ var list=window.ML_NEW_DESIGNS.filter(function(d){return d.category===openCat});
+ title.textContent=(LABELS[openCat]||openCat)+" segment · "+list.length+" designs";
+ Array.prototype.forEach.call(chips.children,function(x){
+   x.setAttribute("aria-pressed",x.getAttribute("data-ndcat")===openCat?"true":"false")});
+ grid.innerHTML="";
+ list.slice(0,ndLimit).forEach(function(d){grid.appendChild(cardEl(d));});
+ empty.style.display=list.length?"none":"";
+ if(list.length>ndLimit){ more.hidden=false; more.disabled=false;
+   more.textContent="Load more ("+(list.length-ndLimit)+" more)"; }
+ else if(list.length>12){ more.hidden=false; more.disabled=true;
+   more.textContent="All "+list.length+" designs shown — no repeats"; }
+ else more.hidden=true;
+}
+chips.addEventListener("click",function(e){var b=e.target.closest("[data-ndcat]");if(!b)return;
+ var c=b.getAttribute("data-ndcat"); openCat=(c==="all")?null:c; ndLimit=12; render();});
+more.addEventListener("click",function(){ if(more.disabled) return;
+ var prev=ndLimit; ndLimit+=12;
+ var list=window.ML_NEW_DESIGNS.filter(function(d){return d.category===openCat});
+ list.slice(prev,ndLimit).forEach(function(d){grid.appendChild(cardEl(d));});
+ if(list.length>ndLimit) more.textContent="Load more ("+(list.length-ndLimit)+" more)";
+ else { more.disabled=true; more.textContent="All "+list.length+" designs shown — no repeats"; }});
+document.getElementById("ndBack").addEventListener("click",function(){openCat=null;ndLimit=12;render();
+ document.getElementById("new-designs").scrollIntoView({behavior:"smooth",block:"start"});});
+grid.addEventListener("contextmenu",function(e){e.preventDefault()});
+render();})();
 </script>
 
 <script>/* fresh-v34: Gumroad link guard — exact slugs only, nothing rewrites a buy link.
@@ -5282,6 +5397,171 @@ more.addEventListener("click",function(){expanded=!expanded;render();if(!expande
       if(!OK[slug]) a.href="https://moodloopcards.gumroad.com/";});
   }
   pin(); document.addEventListener("DOMContentLoaded",pin);
+})();
+</script>
+<style>/* fresh-v38 segment system: front = segment tiles only, click = that segment only */
+.seg-head{display:flex;align-items:center;gap:10px;margin:10px 0 4px;flex-wrap:wrap}
+.seg-back{padding:7px 14px!important;font-size:13px}
+.seg-end{margin:6px 0 0;font-size:13px;opacity:.85}
+.seg-tile{position:relative;border:1px solid rgba(255,215,130,.35);border-radius:12px;overflow:hidden;padding:0;background:#171126;cursor:pointer;text-align:left;width:100%}
+.seg-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.seg-tile .seg-name{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 5px;font-size:11.5px;font-weight:800;color:#fff;line-height:1.15;background:linear-gradient(transparent,rgba(5,3,15,.9))}
+.seg-tile .seg-count{display:block;font-size:9.5px;font-weight:600;opacity:.88}
+#cardGrid.seg-mode{display:grid;grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+#new-designs .nd-grid.seg-mode{display:grid;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;justify-content:stretch}
+@media(min-width:761px){
+ #new-designs .nd-grid.seg-mode{grid-template-columns:repeat(7,1fr)!important}
+ #cardGrid.seg-mode{grid-template-columns:repeat(8,1fr)!important}
+ .seg-tile .seg-name{font-size:12.5px}
+}
+</style>
+<script>/* fresh-v38: collection artwork pool — 612 card pehle sirf 8 base
+   tasveer ke variant the, Load more par wahi same card dikhta tha. Ab har
+   segment ke pool me us category ke asli naye design (46) bhi hai, aur
+   renderCards ek batch ke andar same tasveer repeat nahi karta. */
+(function(){
+  /* pool kam se kam 12 asli tasveer ka, taaki ek batch me same repeat na ho;
+     apni category pehle, phir usse milti-julti category */
+  var MAP={birthday:["birthday","congrats","new-year","christmas","graduation"],
+    love:["love","valentine","wedding","friendship","thanks"],
+    sorry:["sorry","sympathy","thanks","get-well","friendship"],
+    thanks:["thanks","friendship","good-morning","love","sorry"],
+    congrats:["congrats","graduation","birthday","new-year","wedding"],
+    morning:["good-morning","new-year","vision-board","planner","habit-tracker","good-night"],
+    night:["good-night","good-morning","sympathy","vision-board","love"],
+    getwell:["get-well","sympathy","sorry","thanks","friendship"]};
+  if(!window.CARDS||!window.ML_NEW_DESIGNS) return;
+  var byMood={};
+  window.CARDS.forEach(function(c){ (byMood[c.mood]=byMood[c.mood]||[]).push(c); });
+  Object.keys(byMood).forEach(function(mood){
+    var pool=[];
+    (MAP[mood]||[]).forEach(function(cat){
+      window.ML_NEW_DESIGNS.forEach(function(d){ if(d.category===cat) pool.push(d.img); }); });
+    var demo=byMood[mood].filter(function(c){return c.variant==null})[0];
+    if(demo) pool.push(demo.img);
+    if(!pool.length) return;
+    var n=0;
+    byMood[mood].forEach(function(c){
+      if(c.variant==null) return; /* demo card apni asli tasveer rakhega */
+      c.img=pool[n%pool.length]; n++;
+      /* asli artwork saaf dikhe, rang-biranga hue variant nahi */
+      c.hue=0; c.sat="1"; c.bri="1"; c.pattern=0; c.zoom="1.02";
+    });
+  });
+  if(typeof window.renderCards==="function") window.renderCards("all");
+})();
+</script>
+<style>/* fresh-v38 segment hub + page */
+.seg-hub{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.seg-hub .seg-tile img{aspect-ratio:4/3}
+.seg-hub .seg-name{font-size:13px;padding:18px 8px 7px}
+.seg-page-sub{opacity:.85;margin:4px 0 10px}
+#segPage .seg-items{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:761px){.seg-hub{grid-template-columns:repeat(5,1fr)}#segPage .seg-items{grid-template-columns:repeat(5,1fr)}}
+</style>
+<script>/* fresh-v38 segment router: click = naya page (hash route), back = front.
+   Front par new-designs/cards/write band rehte hai (front lamba nahi),
+   Cards segment page me khulte hai. */
+(function(){
+  var STORE="https://moodloopcards.gumroad.com/";
+  var SEGS=[
+   {id:"cards",label:"Cards",sub:"Every card segment inside — pick a feeling, only that segment opens.",cats:["birthday","love","thanks","good-morning"],show:["new-designs","cards","write"]},
+   {id:"stickers",label:"Stickers",sub:"Digital download only. No physical sticker will be shipped.",cats:["sticker"],show:["stickers"],
+    items:[{name:"Sticker Pack 12",meta:"12 designs · $4.99 · digital download",img:"designs/new/36-planner-stickers.jpg",href:STORE,cta:"Get on Gumroad"}]},
+   {id:"ebooks",label:"Ebooks",sub:"Wishes, messages and kids books — instant PDF download on Gumroad.",cats:[],show:[],
+    items:[
+     {name:"365 Birthday Wishes",meta:"70 pages · $9.99",img:"designs/new/16-birthday-2d.jpg",href:"https://moodloopcards.gumroad.com/l/365-birthday-wishes",cta:"Get the ebook"},
+     {name:"Love Messages For Her & Him",meta:"43 pages · $6.99",img:"designs/new/17-love-3d.jpg",href:"https://moodloopcards.gumroad.com/l/love-messages-for-her-and-him",cta:"Get the ebook"},
+     {name:"Merry Christmas Wishes",meta:"43 pages · $5.99",img:"designs/new/24-christmas-merry.jpg",href:"https://moodloopcards.gumroad.com/l/merry-christmas-wishes",cta:"Get the ebook"},
+     {name:"Good Morning Quotes",meta:"43 pages · $4.99",img:"designs/new/19-good-morning-watercolor.jpg",href:"https://moodloopcards.gumroad.com/l/good-morning-quotes",cta:"Get the ebook"},
+     {name:"Thank You & Sorry Messages",meta:"43 pages · $5.99",img:"designs/new/18-thanks-paper.jpg",href:"https://moodloopcards.gumroad.com/l/thank-you-and-sorry-messages",cta:"Get the ebook"},
+     {name:"New Year 2027 Wishes & Vision Board",meta:"45 pages · $7.99",img:"designs/new/20-new-year-clay.jpg",href:"https://moodloopcards.gumroad.com/l/new-year-2027-wishes-vision-board",cta:"Get the ebook"},
+     {name:"Kids Coloring Book",meta:"43 pages · $5.99",img:"designs/new/37-kids-coloring-newyear.jpg",href:"https://moodloopcards.gumroad.com/l/kids-coloring-book",cta:"Get the ebook"},
+     {name:"ABC Animals & Bedtime Stories",meta:"44 pages · $7.99",img:"designs/new/23-get-well-anime.jpg",href:STORE,cta:"See on Gumroad"}]},
+   {id:"planner",label:"Planner",sub:"2027 planner, habit tracker and planner stickers.",cats:["planner","habit-tracker","sticker"],show:[],
+    items:[{name:"2027 Planner",meta:"69 pages · $9.99 · PDF",img:"designs/new/32-planner-2027.jpg",href:STORE,cta:"Get on Gumroad"}]},
+   {id:"journal",label:"Journal",sub:"My Feelings Journal — 60 prompt pages to write your day.",cats:[],show:[],
+    items:[{name:"My Feelings Journal",meta:"62 pages · $7.99 · PDF",img:"designs/new/40-forest-goodmorning.jpg",href:STORE,cta:"Get on Gumroad"}]},
+   {id:"wallpaper",label:"Wallpaper",sub:"Phone wallpapers for every mood, 1080×1920.",cats:["new-year","good-morning","good-night"],show:[],
+    items:[{name:"Phone Wallpaper Pack 6",meta:"6 wallpapers · $3.99",img:"designs/new/33-new-year-wallpaper.jpg",href:STORE,cta:"Get on Gumroad"}]},
+   {id:"gif",label:"GIF Cards",sub:"Pick a card, write your line, make a truly animated GIF card.",cats:["new-year","birthday","love"],show:["write"]},
+   {id:"kids-coloring",label:"Kids Coloring",sub:"Cute coloring pages for kids, print-ready.",cats:["kids-coloring"],show:[],
+    items:[{name:"Kids Coloring Book",meta:"43 pages · $5.99 · PDF",img:"designs/new/37-kids-coloring-newyear.jpg",href:"https://moodloopcards.gumroad.com/l/kids-coloring-book",cta:"Get the ebook"}]},
+   {id:"vision-board",label:"Vision Board",sub:"My 2027 Vision Board — plan the year you want.",cats:["vision-board"],show:[],
+    items:[{name:"New Year 2027 Wishes & Vision Board",meta:"45 pages · $7.99 · ebook",img:"designs/new/31-vision-board-2027.jpg",href:"https://moodloopcards.gumroad.com/l/new-year-2027-wishes-vision-board",cta:"Get the ebook"}]}
+  ];
+  function repImg(seg){ var pool=(window.ML_NEW_DESIGNS||[]).filter(function(d){return seg.cats.indexOf(d.category)>-1});
+    if(pool.length) return pool[Math.floor(Math.random()*pool.length)].img;
+    if(seg.items&&seg.items.length) return seg.items[0].img; return "designs/new/01-birthday.jpg"; }
+  var hub=document.getElementById("segHub");
+  SEGS.forEach(function(seg){
+    var b=document.createElement("button"); b.type="button"; b.className="seg-tile";
+    b.setAttribute("data-hubseg",seg.id); b.setAttribute("aria-label","Open "+seg.label+" page");
+    b.innerHTML='<img src="'+repImg(seg)+'" alt="'+seg.label+'" loading="lazy" decoding="async" draggable="false">'
+      +'<span class="seg-name">'+seg.label+'<span class="seg-count">tap to open page</span></span>';
+    b.addEventListener("click",function(){ location.hash="#/segment/"+seg.id; });
+    hub.appendChild(b);
+  });
+  var FRONT_HIDE=["new-designs","cards","write"];
+  function sections(){ return Array.prototype.slice.call(document.querySelectorAll("main.wrap > section")); }
+  function showFront(anchor){
+    var hero=document.getElementById("top"); if(hero) hero.style.display="";
+    sections().forEach(function(s){ s.style.display=FRONT_HIDE.indexOf(s.id)>-1?"none":""; });
+    document.getElementById("segPage").hidden=true;
+    if(anchor){ var t=document.getElementById(anchor);
+      if(t) setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"});},60); }
+  }
+  function itemCard(it){ var el=document.createElement("article"); el.className="nd-card";
+    el.innerHTML='<div class="nd-art"><img src="'+it.img+'" alt="'+it.name+'" loading="lazy" decoding="async" draggable="false"></div>'
+      +'<h3>'+it.name+'</h3><p class="nd-meta">'+it.meta+'</p>'
+      +'<a class="nd-unlock" href="'+it.href+'" target="_blank" rel="noopener">'+it.cta+'</a>';
+    return el; }
+  function designCard(d){ var el=document.createElement("article"); el.className="nd-card";
+    el.setAttribute("data-nd-name",d.name);
+    el.innerHTML='<div class="nd-art"><img src="'+d.img+'" alt="'+d.name+'" loading="lazy" decoding="async" draggable="false"><span class="nd-wm">MoodLoop Cards preview</span></div>'
+      +'<h3>'+d.name+'</h3><p class="nd-meta">'+d.category.replace(/-/g," ")+' · Premium HD · '+d.credits+' credit</p>'
+      +'<a class="nd-unlock" href="#pricing">Unlock</a>';
+    return el; }
+  function showSegment(seg){
+    var hero=document.getElementById("top"); if(hero) hero.style.display="none";
+    sections().forEach(function(s){
+      s.style.display=(s.id==="segPage"||seg.show.indexOf(s.id)>-1)?"":"none"; });
+    var page=document.getElementById("segPage"); page.hidden=false;
+    document.getElementById("segPageTitle").textContent=seg.label;
+    document.getElementById("segPageSub").textContent=seg.sub;
+    var grid=document.getElementById("segPageGrid"); grid.innerHTML="";
+    (seg.items||[]).forEach(function(it){grid.appendChild(itemCard(it));});
+    if(seg.id!=="cards"&&seg.id!=="gif"){
+      (window.ML_NEW_DESIGNS||[]).filter(function(d){return seg.cats.indexOf(d.category)>-1})
+        .forEach(function(d){grid.appendChild(designCard(d));});
+    }
+    grid.style.display=grid.children.length?"":"none";
+    if(seg.show.indexOf("stickers")>-1){ var st=document.getElementById("stickers");
+      st.classList.add("ml-open"); }
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var m=location.hash.match(/^#\/segment\/([a-z-]+)/);
+    if(m){ var seg=SEGS.filter(function(s){return s.id===m[1]})[0];
+      if(seg){ showSegment(seg); return; } }
+    var anchor=location.hash.replace("#","");
+    showFront(anchor&&document.getElementById(anchor)?anchor:null);
+  }
+  window.addEventListener("hashchange",route);
+  document.getElementById("segPageBack").addEventListener("click",function(){
+    if(location.hash.indexOf("#/segment/")===0) history.back();
+    else location.hash=""; });
+  /* nav ke Cards/Stickers link seedha segment page khole */
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest('a[href="#cards"],a[href="#stickers"]'):null;
+    if(a){ e.preventDefault();
+      location.hash="#/segment/"+(a.getAttribute("href")==="#cards"?"cards":"stickers"); return; }
+    if(e.target.closest&&e.target.closest("#frPlayWrite")){
+      if(location.hash!=="#/segment/cards"){ location.hash="#/segment/cards";
+        setTimeout(function(){var w=document.getElementById("write");
+          if(w)w.scrollIntoView({behavior:"smooth"});},350); } }
+  },true);
+  route();
 })();
 </script>
 </body>
