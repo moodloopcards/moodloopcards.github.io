@@ -1200,7 +1200,7 @@ section{padding:22px 0 6px!important}
 .finder .f-row{gap:6px}
 details{padding:10px 14px!important;margin:6px 0!important}
 footer{padding:18px 0 76px!important}
-.bottombar{padding-bottom:env(safe-area-inset-bottom)}
+.bottombar{padding-bottom:env(safe-area-inset-bottom,0px)}
 /* secondary sections as tabs: only one open at a time */
 .ml-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
 .ml-tabs button{border:1px solid rgba(255,215,130,.35);background:rgba(255,255,255,.05);color:inherit;
@@ -1290,7 +1290,7 @@ img,video,canvas{max-width:100%}
 input,select,textarea{font-size:16px}/* iOS no auto-zoom */
 button,.chip,.btn{min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @supports(height:100dvh){.ml-coupon-pop{height:100dvh}}
-.ml-coupon-pop{padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.ml-coupon-pop{padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px))}
 .ml-coupon-card{max-height:92dvh;overflow:auto}
 @media(max-width:430px){
  .wrap{padding-left:16px;padding-right:16px}
@@ -1305,7 +1305,7 @@ button,.chip,.btn{min-height:44px;-webkit-tap-highlight-color:transparent;touch-
  .ml-coupon-card{padding:18px}.ml-coupon-card h3{font-size:30px}
  .ml-coupon-bal{flex-wrap:wrap}
  video{width:100%;height:auto}
- footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 </style><style>/* fresh-v24: coupon popup visible, small new-design cards, mobile iOS/Android */
 .ml-coupon-pop{z-index:2147483000}
@@ -1335,14 +1335,14 @@ html,body{overflow-x:clip;max-width:100%}
  .cat-row .chip,.filters .chip{flex:0 0 auto}
  .search-row{display:grid;grid-template-columns:1fr;gap:8px}
  input,select,textarea,button{max-width:100%}
- .ml-coupon-pop{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+ .ml-coupon-pop{padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
  .ml-coupon-card{width:min(400px,100%);max-height:92dvh;overflow:auto;padding:18px 16px}
  .ml-coupon-card img{width:min(180px,62%)}
  .ml-coupon-card .btn{display:block;width:100%;margin:8px 0 0}
  .drawer,.cart-drawer{width:min(94vw,420px)!important;max-width:94vw}
  .modal>div,[role=dialog]>div{max-width:calc(100vw - 24px)}
  video{width:100%;height:auto}
- footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ footer{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:360px){#new-designs .nd-grid{grid-template-columns:repeat(3,1fr);gap:7px}.grid{gap:8px}}
 </style><style>/* fresh-v25 mobile compact final (iOS/Android) */
@@ -1380,8 +1380,8 @@ html,body{overflow-x:clip;max-width:100%}
  .cat-row .chip,.filters .chip{flex:0 0 auto}
  input,select,textarea{font-size:16px;max-width:100%}
  .drawer,.cart-drawer{width:min(94vw,420px)!important;max-width:94vw}
- .bottombar{left:8px;right:8px;padding-bottom:env(safe-area-inset-bottom)}
- footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ .bottombar{left:8px;right:8px;padding-bottom:env(safe-area-inset-bottom,0px)}
+ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 }
 @media(max-width:380px){
  .grid{grid-template-columns:repeat(2,1fr)!important;gap:8px!important}
@@ -1414,7 +1414,7 @@ html,body{overflow-x:clip;max-width:100%}
    and wins. Desktop untouched. */
 @media(max-width:640px){
  html,body{overflow-x:clip!important;max-width:100%}
- body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
  .wrap{width:calc(100% - 24px)!important;padding-left:0!important;padding-right:0!important;margin-inline:auto}
  /* header: one compact line, nothing squeezed/wrapped */
  header .nav{flex-wrap:nowrap!important;gap:6px!important;padding:7px 0!important}
@@ -1492,24 +1492,24 @@ html,body{overflow-x:clip;max-width:100%}
  .row-item .go{font-size:13px}
  summary{font-size:15.5px;padding:15px 2px}
  details p{font-size:14.5px;padding:0 2px 16px}
- footer{margin-top:36px;padding:28px 0 calc(84px + env(safe-area-inset-bottom))!important}
+ footer{margin-top:36px;padding:28px 0 calc(84px + env(safe-area-inset-bottom,0px))!important}
  footer .cols{gap:18px}
  /* drawer / modal / coupon popup / bottombar / toast fit screen */
- .drawer,.cart-drawer{width:min(100vw,420px)!important;max-width:100vw;padding:16px!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+ .drawer,.cart-drawer{width:min(100vw,420px)!important;max-width:100vw;padding:16px!important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
  .drawer h2{font-size:26px}
  .modal-scrim{padding:10px}
  .modal{max-height:94dvh;border-radius:18px}
  .modal .m-body{padding:18px}.modal .m-body h3{font-size:29px}
- .ml-coupon-pop{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))!important}
+ .ml-coupon-pop{padding:max(10px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px))!important}
  .ml-coupon-card{width:min(400px,100%)!important;max-height:94dvh;padding:16px 14px!important}
  .ml-coupon-card h3{font-size:27px!important}
  #mlCouponSub{font-size:14.5px;margin:4px 0 8px}
  .ml-coupon-card img{width:min(150px,55%)!important;margin-inline:auto}
  .ml-coupon-bal{margin:12px 0;gap:8px}.ml-coupon-bal b{font-size:20px}
  .ml-coupon-card .btn{display:block;width:100%;margin:8px 0 0;padding:11px 12px}
- .bottombar{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));padding:5px}
+ .bottombar{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:5px}
  .bottombar a,.bottombar button{font-size:12px;padding:6px 9px;min-height:46px}
- .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);font-size:14px}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px);font-size:14px}
  input,select,textarea{font-size:16px;max-width:100%}
  img,video,canvas{max-width:100%}
  video[data-defer-video]{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
@@ -1590,7 +1590,7 @@ img,video,canvas,svg{max-width:100%}
   *,*::before,*::after{box-sizing:border-box}
   body{width:100%;min-width:0}
   .wrap,section,header,footer,.hero,.finder,.panel{max-width:100vw}
-  .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
   /* header: one compact line, nothing cut */
   header .wrap,header .nav{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
   .logo{min-width:0;flex:0 1 auto}
@@ -1635,12 +1635,12 @@ img,video,canvas,svg{max-width:100%}
   /* cart / modal / drawer: screen fit + safe area */
   .modal,.drawer{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;
     max-height:calc(100dvh - 24px);overflow-y:auto;border-radius:20px;
-    margin-bottom:env(safe-area-inset-bottom)}
+    margin-bottom:env(safe-area-inset-bottom,0px)}
   .modal .btn,.drawer .btn{min-height:50px}
   .field-row,.cart-field{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
   /* video + footer */
   video{width:100%;height:auto;aspect-ratio:16/9}
-  footer{padding-bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;overflow-wrap:anywhere}
+  footer{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;overflow-wrap:anywhere}
   .btn,button{min-height:44px}
   a,button{touch-action:manipulation}
 }
@@ -1656,7 +1656,7 @@ img,video,canvas,svg{max-width:100%}
 /* speed: below-fold sections render when near, first paint stays light */
 main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
 @media(max-width:760px){
-  .wrap{width:100%!important;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .wrap{width:100%!important;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
   /* header really fits 320-430px: logo + language + cart, nothing cut */
   header .wrap.nav{gap:6px;padding-top:8px;padding-bottom:8px}
   .logo{font-size:18px!important;gap:6px;white-space:nowrap}
@@ -1691,8 +1691,8 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
   .row-item{gap:10px}.row-item .grow{min-width:0}.row-item h3,.row-item p{overflow-wrap:anywhere}
   .ml-tabs{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .ml-tabs::-webkit-scrollbar{display:none}
-  .bottombar,.live-bar{left:8px;right:8px;max-width:calc(100vw - 16px);padding-bottom:env(safe-area-inset-bottom)}
-  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .bottombar,.live-bar{left:8px;right:8px;max-width:calc(100vw - 16px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:380px){
   .logo{font-size:16px!important}
@@ -1700,6 +1700,81 @@ main.wrap>section{content-visibility:auto;contain-intrinsic-size:auto 640px}
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   .stat b{font-size:14px}.stat span{font-size:9px}
   #new-designs .nd-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
+
+<style>/* fresh-v35: REAL mobile fit, verified headless 390x844 + 360x800.
+   v33/v34 padding never applied (env() no fallback -> declaration dropped,
+   computed padding 0px). Plain px first, env only as enhancement.
+   Desktop untouched above 760px. */
+@media(max-width:760px){
+  /* no scroll-jump placeholders on phones: real heights, smooth scroll */
+  main.wrap>section{content-visibility:visible;contain-intrinsic-size:none}
+  .wrap{width:100%!important;padding-left:16px!important;padding-right:16px!important}
+  section{padding:42px 0 6px;scroll-margin-top:70px}
+  /* header one line, nothing cut: logo + English + Cart */
+  header .wrap.nav{gap:8px;padding:8px 16px!important}
+  .logo{font-size:17px!important;gap:7px;white-space:nowrap;min-width:0}
+  .logo-disc{width:26px;height:26px;flex:0 0 auto}
+  #langSel{flex:0 0 104px!important;width:104px!important;max-width:104px!important;font-size:15px!important;
+    padding:8px 6px;margin-left:auto!important}
+  .cart-btn{flex:0 0 auto;padding:0 8px 0 12px;font-size:13px;min-height:44px;gap:6px}
+  /* hero */
+  .hero-grid{gap:18px;padding:22px 0 30px}
+  .hero h1{font-size:clamp(34px,10vw,42px)!important;line-height:1.08}
+  .greet-chip{max-width:100%;flex-wrap:wrap;justify-content:center;text-align:center;
+    padding:10px 16px;line-height:1.35}
+  .hero-cta{gap:10px}
+  .hero-cta .btn{flex:1 1 150px;padding:13px 14px}
+  .stats{gap:4px;margin-top:26px}
+  .stat{padding:12px 2px 2px;text-align:center}
+  .stat b{font-size:20px}.stat span{font-size:9.5px;letter-spacing:.05em}
+  /* player */
+  .player{padding:18px 14px 16px}
+  .record-wrap{width:min(64vw,238px)!important}
+  .controls{gap:8px}
+  .controls .progress{min-width:0;flex:1}
+  .vol-row{flex-wrap:nowrap;gap:10px}
+  .vol-row input[type=range]{flex:1;min-width:60px}
+  /* section heads + panels get breathing room */
+  .sec-head{margin-bottom:20px}
+  .sec-head h2{font-size:clamp(27px,7.6vw,34px)}
+  .finder,.write,.calc,.panel{padding:18px 14px}
+  /* collection: 2 cols, cards not giant-tall */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .card{padding:7px 7px 0}
+  .card .art,.card.shape-tall .art,.card.shape-portrait .art,
+  .card.shape-classic .art,.card.shape-slim .art{aspect-ratio:4/4.4}
+  .card.shape-square .art{aspect-ratio:1/1}
+  .card.shape-wide{grid-column:span 2}
+  .card.shape-wide .art{aspect-ratio:16/9.5}
+  .card .body{margin:8px -7px 0;padding:12px 12px 13px}
+  .card .body h3{font-size:16px;line-height:1.25}
+  /* new designs: 3 small cols inside padded panel */
+  #new-designs .nd-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px}
+  /* pricing / buy coupon / claim / coupon stack with padding */
+  .plans,.ml-buy-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  .plan,.ml-buy-card,.ml-ticket,.ml-claim{width:100%;min-width:0}
+  .ml-buy-card .btn,.plan .btn,.ml-claim .btn{width:100%;min-height:52px}
+  /* drawer / modal / bottom bar fit screen */
+  .drawer,.cart-drawer{width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important;right:8px!important}
+  .modal{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important}
+  .bottombar,.live-bar{left:10px;right:10px;max-width:calc(100vw - 20px)}
+  footer{padding-left:16px!important;padding-right:16px!important}
+  .spark{display:none!important}
+  input,textarea,select{font-size:16px}
+  #langSel{font-size:15px!important}
+}
+@media(max-width:380px){
+  .wrap{padding-left:13px!important;padding-right:13px!important}
+  header .wrap.nav{padding-left:13px!important;padding-right:13px!important}
+  .logo{font-size:15.5px!important;gap:6px}
+  .logo-disc{width:23px;height:23px}
+  #langSel{flex-basis:96px!important;width:96px!important;max-width:96px!important}
+  .cart-btn{padding:0 7px 0 10px;font-size:12.5px}
+  .hero h1{font-size:33px!important}
+  #new-designs .nd-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}
+  .nd-card h3{font-size:11px}
 }
 </style>
 </head>
@@ -5046,7 +5121,7 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
 
 <script>/* v22 new designs registry: add future approved uploads HERE only, category-wise.
    Example: {name:"...",category:"birthday",img:"...",tier:"premium",credits:1} — front shows max 6. */
-window.ML_NEW_DESIGNS=[{"name": "Happy Birthday Cat Cake", "category": "birthday", "img": "designs/new/01-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love You More Cats", "category": "love", "img": "designs/new/02-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "I'm So Sorry Frog", "category": "sorry", "img": "designs/new/03-sorry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Raccoon Reading", "category": "thanks", "img": "designs/new/04-thanks.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Coffee Cat", "category": "good-morning", "img": "designs/new/05-good-morning.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Soon Bunny", "category": "get-well", "img": "designs/new/06-get-well.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Raccoon Balloons", "category": "congrats", "img": "designs/new/07-congrats.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Night Sleeping Cat", "category": "good-night", "img": "designs/new/08-good-night.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Merry Christmas Cat Tree", "category": "christmas", "img": "designs/new/09-christmas.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Hello 2027 Sparkler Cat", "category": "new-year", "img": "designs/new/10-new-year.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Wedding Day Cats", "category": "wedding", "img": "designs/new/11-wedding.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Baby Shower Bunny", "category": "baby-shower", "img": "designs/new/12-baby-shower.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Cat", "category": "graduation", "img": "designs/new/13-graduation.jpg", "tier": "Premium HD", "credits": 1}, {"name": "With Sympathy Bird", "category": "sympathy", "img": "designs/new/14-sympathy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Frog and Cat", "category": "friendship", "img": "designs/new/15-friendship.jpg", "tier": "Premium HD", "credits": 1}];
+window.ML_NEW_DESIGNS=[{"name": "Merry Christmas Wishes", "category": "christmas", "img": "designs/new/24-christmas-merry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Elegant Wedding Day", "category": "wedding", "img": "designs/new/25-wedding-elegant.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Pastel Baby Shower", "category": "baby-shower", "img": "designs/new/26-baby-shower-pastel.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Bold", "category": "graduation", "img": "designs/new/27-graduation-2027.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Soft Sympathy Flowers", "category": "sympathy", "img": "designs/new/28-sympathy-soft.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Fun Day", "category": "friendship", "img": "designs/new/29-friendship-fun.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Dreamy Good Night", "category": "good-night", "img": "designs/new/30-good-night-dreamy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Birthday Pop 2D", "category": "birthday", "img": "designs/new/16-birthday-2d.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love in 3D", "category": "love", "img": "designs/new/17-love-3d.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Paper Collage", "category": "thanks", "img": "designs/new/18-thanks-paper.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Watercolor", "category": "good-morning", "img": "designs/new/19-good-morning-watercolor.jpg", "tier": "Premium HD", "credits": 1}, {"name": "New Year Clay Party", "category": "new-year", "img": "designs/new/20-new-year-clay.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Sorry in Neon", "category": "sorry", "img": "designs/new/21-sorry-neon.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Pixel Party", "category": "congrats", "img": "designs/new/22-congrats-pixel.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Anime Hug", "category": "get-well", "img": "designs/new/23-get-well-anime.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Happy Birthday Cat Cake", "category": "birthday", "img": "designs/new/01-birthday.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Love You More Cats", "category": "love", "img": "designs/new/02-love.jpg", "tier": "Premium HD", "credits": 1}, {"name": "I'm So Sorry Frog", "category": "sorry", "img": "designs/new/03-sorry.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Thank You Raccoon Reading", "category": "thanks", "img": "designs/new/04-thanks.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Morning Coffee Cat", "category": "good-morning", "img": "designs/new/05-good-morning.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Get Well Soon Bunny", "category": "get-well", "img": "designs/new/06-get-well.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Congrats Raccoon Balloons", "category": "congrats", "img": "designs/new/07-congrats.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Good Night Sleeping Cat", "category": "good-night", "img": "designs/new/08-good-night.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Merry Christmas Cat Tree", "category": "christmas", "img": "designs/new/09-christmas.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Hello 2027 Sparkler Cat", "category": "new-year", "img": "designs/new/10-new-year.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Wedding Day Cats", "category": "wedding", "img": "designs/new/11-wedding.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Baby Shower Bunny", "category": "baby-shower", "img": "designs/new/12-baby-shower.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Graduation 2027 Cat", "category": "graduation", "img": "designs/new/13-graduation.jpg", "tier": "Premium HD", "credits": 1}, {"name": "With Sympathy Bird", "category": "sympathy", "img": "designs/new/14-sympathy.jpg", "tier": "Premium HD", "credits": 1}, {"name": "Friendship Frog and Cat", "category": "friendship", "img": "designs/new/15-friendship.jpg", "tier": "Premium HD", "credits": 1}];
 (function(){var cat="all",expanded=false,grid=document.getElementById("ndGrid"),empty=document.getElementById("ndEmpty"),more=document.getElementById("ndMore");
 function render(){var list=window.ML_NEW_DESIGNS.filter(function(d){return cat==="all"||d.category===cat});
  var show=expanded?list:list.slice(0,6);grid.innerHTML="";
