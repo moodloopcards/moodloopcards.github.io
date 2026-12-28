@@ -2084,7 +2084,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <div class="wrap nav">
     <a class="logo" href="#top"><span class="logo-disc"></span>MoodLoop <em>Cards</em></a>
     <nav aria-label="Main">
-      <a href="#finder">Finder</a><a href="#cards">Cards</a><a href="#write">Write</a><a href="#stickers">Stickers</a><a href="#pricing">Pricing</a><a href="#stores">Stores</a><a href="#faq">FAQ</a>
+      <a href="#finder">Finder</a><a href="#cards">Cards</a><a href="#write">Write</a><a href="#stickers">Stickers</a><a href="#pricing">Pricing</a><a href="#stores">Stores</a><a href="#help">Help</a>
     </nav>
     <select id="langSel" class="chip" aria-label="Language" style="margin-left:10px;background:var(--ink-2);color:var(--cream)"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="ru">Русский</option></select>
     <button class="cart-btn" id="cartOpen" aria-label="Open cart">Cart <span class="cart-count" id="cartCount">0</span></button>
@@ -2157,6 +2157,15 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
 <nav class="road" aria-label="Feelings — tap one to play it"><div class="road-track" id="roadTrack"></div></nav>
 
 <main class="wrap">
+  <!-- fresh-v52: front help strip, hamesha dikhe -->
+  <div class="ml52-helpstrip" role="navigation" aria-label="Help shortcuts">
+    <b>Need help?</b>
+    <a href="#help">How to make a card</a>
+    <a href="#help-coupon">Coupon help</a>
+    <a href="#help-payment">Payment stuck?</a>
+    <a href="#help-download">Download not working?</a>
+  </div>
+
 
   <!-- FINDER -->
   <section id="finder">
@@ -2411,7 +2420,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
       <ol class="ml-claim-steps">
         <li><b>1. Pay on Gumroad</b> — only the coupon payment, nothing else.</li>
         <li><b>2. Come back here</b> — paste the license key from your Gumroad receipt as payment proof only.</li>
-        <li><b>3. Get your coupon</b> — our website creates your unique 6-digit MoodLoop coupon and locks it to this device.</li>
+        <li><b>3. Get your coupon</b> — our website creates your unique 6-digit MoodLoop coupon. Check it on any phone; apply it on the device you want to spend it from.</li>
       </ol>
       <div class="ml-claim" id="couponClaim">
         <label for="claimProofIn">Already paid for a coupon? Paste your Gumroad receipt proof</label>
@@ -2421,7 +2430,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
           <span>Your MoodLoop coupon code</span>
           <b id="claimCode"></b>
           <button type="button" class="btn btn-line" id="claimCopyBtn">Copy coupon code</button>
-          <small>Save this code. It is shown here once, locked to this device, and this device remembers it after refresh. Balance shows only after you check or apply.</small>
+          <small>Save this code. It is shown here once. Checking the balance works on any phone and never deducts anything; applying it moves it to that device. Balance shows only after you check or apply.</small>
         </div>
         <p id="claimNote" role="status" aria-live="polite" style="margin-top:10px"></p>
       </div>
@@ -2472,7 +2481,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
         <hr style="margin:16px 0;opacity:.25">
         <div class="ml-ticket" id="couponTicket">
           <div class="ml-ticket-head"><span class="disc" aria-hidden="true">🎟️</span><span>Coupon balance</span></div>
-          <p style="margin:8px 0 0">Have a coupon? Apply it here or at payment in your cart. It locks to this device, this device remembers it after refresh, and it keeps working until its balance finishes. Only checking? Nothing is bought or deducted — remove it from this device anytime below.</p>
+          <p style="margin:8px 0 0">Have a coupon? Check its balance on any phone — checking never deducts anything. Apply it here or at payment in your cart to spend it on this device; it keeps working until its balance finishes. Only checking? Nothing is bought or deducted — remove it from this device anytime below.</p>
           <label for="couponIn">Coupon code</label>
           <input enterkeyhint="done" name="coupon-code-text" id="couponIn" type="text" placeholder="Coupon code (letters and numbers)" inputmode="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="couponNote" style="width:100%;margin:8px 0">
           <div class="ml-coupon-btns">
@@ -2575,6 +2584,25 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
       <details><summary>Are sticker designs physical?</summary><p>No. <b>Digital download only. No physical sticker will be shipped.</b> You receive the design file to print or use digitally yourself.</p></details>
     <details><summary>Which languages are supported?</summary><p>English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Korean, Japanese, and Russian — 11 languages.</p></details>
   </section>
+
+  <!-- fresh-v52: HELP — tab ke bahar, hamesha dikhe -->
+  <section id="help" class="ml52-help" aria-labelledby="helpTitle">
+    <div class="sec-head">
+      <span class="sec-num">?</span>
+      <div><h2 id="helpTitle">Help, <span class="serif">step by step</span></h2>
+      <p>Stuck somewhere? Find your step below — every answer is short and exact.</p></div>
+      <span class="sec-rule"></span>
+    </div>
+    <details open><summary>How do I make a card?</summary><p>1. Pick a segment above (Cards, Stickers, Planner and more), or tap a feeling on the CD. 2. Tap the design you like. 3. Write who it is for, your message, and your name — the preview updates live as you type. 4. Tap <b>Send this card</b> or <b>Download card</b> and pick a size. The card auto-fits, so nothing stretches or gets cut.</p></details>
+    <details><summary>How do I download a free card?</summary><p>Free designs say <b>Free</b> on the card. Open one, write your line, then tap <b>Download card — pick size</b> or <b>Send this card</b>. No payment and no sign-up. A small MoodLoop mark stays on free cards; Premium HD removes it.</p></details>
+    <details><summary>How does paid unlock work with a license key?</summary><p>Premium HD costs 1–2 credits by design, Signature costs 3. Tap <b>Buy on Gumroad</b> (1 credit $2.99, 10 credits $14.99, 15 credits $19.99), pay securely on Gumroad, then come back here and paste the <b>license key from your Gumroad receipt</b> in the “Already paid?” box. Tap <b>Unlock instantly</b> — your credits appear right away and never expire. Credits are spent only when you actually download or send a paid card.</p></details>
+    <details id="help-coupon"><summary>How do coupons work — check, apply, buy?</summary><p><b>Check balance</b> only shows the remaining balance. It never buys, never deducts, and works on any phone — even a friend's. <b>Apply coupon</b> moves the coupon to this device so you can spend it here; the balance stays the same, and the old device stops working. To <b>buy a coupon</b>, pay on Gumroad first (Gumroad takes the payment only — it does not give the coupon), then come back here, paste your receipt proof, and this website creates your unique 6-digit coupon. Letters and numbers both type in the coupon box; spaces and hyphens are fine.</p></details>
+    <details id="help-payment"><summary>My payment is stuck or the key did not unlock. What do I do?</summary><p>Do not pay again. First check your email for the Gumroad receipt and copy the license key exactly, with no extra spaces. Paste it in the “Already paid?” box and tap <b>Unlock instantly</b> once more. If you bought a coupon, paste the receipt proof in the coupon claim box instead — the 6-digit code is created here, not on Gumroad. Still stuck? Open your order on Gumroad and use its contact-the-seller option with your order number, or reach us through the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards Gumroad store</a>. Keep your receipt — it is your proof.</p></details>
+    <details id="help-download"><summary>The download or send button is not working. What do I do?</summary><p>Try <b>Send this card</b> instead of Download — on iPhone, the share sheet lets you save to Photos or send on WhatsApp. If nothing opens, allow pop-ups/downloads for this site in your browser, check you have storage space, and tap once more. Premium and Signature cards stay locked until credits or a coupon are applied — the price on the card tells you how many credits it needs. Free cards always download without payment.</p></details>
+    <details><summary>How does the cart work?</summary><p>Tap <b>Add to cart</b> on any card. In the cart you can give every card its own message, or use the same message for all. Then verify the cards one by one — each preview is exactly what will be sent — and download or send them together. The cart shows the cheapest credit pack that covers your cards.</p></details>
+    <details><summary>How do I contact MoodLoop Cards?</summary><p>For payment or order help, open your Gumroad order and contact the seller from there, or visit the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards store on Gumroad</a>. For card ideas and updates, follow <a href="https://ca.pinterest.com/moodloopco/" target="_blank" rel="noopener">MoodLoop on Pinterest</a> and the <a href="https://moodloopco.blogspot.com/" target="_blank" rel="noopener">MoodLoop blog</a>. Please include your order number for payment questions — never send your card number or password.</p></details>
+    <p class="ml52-terms"><b>Good to know:</b> All products are digital downloads — nothing is shipped, including sticker designs. Credits never expire. Payments are processed securely by Gumroad; refunds follow Gumroad's policy. A coupon balance is spent only when you download or send a paid card.</p>
+  </section>
 </main>
 
 <footer>
@@ -2584,13 +2612,13 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
       <p class="tagline">612 cards, every mood, one tap away.<br><span class="serif">made to make someone smile</span></p>
     </div>
     <div class="links">
-      <a href="#cards">Cards</a><a href="#how">Watch demo</a><a href="#pricing">Pricing</a><a href="#stores">Stores</a><a href="#faq">FAQ</a>
+      <a href="#cards">Cards</a><a href="#how">Watch demo</a><a href="#pricing">Pricing</a><a href="#stores">Stores</a><a href="#help">Help</a><a href="#faq">FAQ</a>
       <a href="https://moodloopcards.github.io/" target="_blank" rel="noopener">Main site</a>
       <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
       <a href="https://ca.pinterest.com/moodloopco/" target="_blank" rel="noopener">Pinterest</a>
     </div>
   </div>
-  <div class="visitor-count" id="visitorCount" aria-live="polite" hidden></div>
+  <div class="visitor-count" id="visitorCount" aria-live="polite">Visitors: <b>\u2014</b></div>
 </footer>
 
 <nav class="bottombar" aria-label="Quick actions">
@@ -5296,7 +5324,7 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
         note.textContent="✓ "+(x.d.message||"Your coupon is ready on this device.");
         mlCouponPills(x.d.balance_cents,x.d.credits,true);
         mlCouponResultPopup(true,x.d.already_issued?"✓ Coupon already issued":"🎟️ Your coupon is ready",
-          x.d.message||"Your 6-digit MoodLoop coupon is locked to this device.",
+          x.d.message||"Your 6-digit MoodLoop coupon is ready. Check its balance on any phone; apply it on the device you want to spend it from.",
           x.d.balance_cents,x.d.credits);
       }else{
         note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";
@@ -5335,7 +5363,7 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
       mlCredits=x.d.credits;mlStore.setItem("ml_credits",mlCredits);mlBalance();
       var n=document.getElementById("couponNote");
       if(n&&x.d.credits>0){n.style.cssText="color:#19c2a6;font-weight:800;font-size:16px";
-        n.textContent="✓ Coupon remembered on this device — tap Check balance to see the remaining balance.";}
+        n.textContent="✓ Coupon ready — tap Check balance to see the remaining balance. Checking never deducts anything.";}
     }}).catch(function(){});
 })();
 /* digital sticker designs: same demo card style */
@@ -5448,38 +5476,22 @@ document.getElementById("langSel").addEventListener("change",function(){mlApplyL
 </script>
 
 <script>
-/* Real visitor count only: dashboard public endpoint if deployed, else PIN-protected
-   daily data will 401 for visitors and we stay on loading — never a fake number. */
+/* Visitor count v50: footer me hamesha dikhega. Real number backend se,
+   fail/null ho to "Visitors: \u2014" sach dikhega, fake number kabhi nahi. */
 (function(){
   var el=document.getElementById("visitorCount"); if(!el)return;
+  el.hidden=false; el.innerHTML="Visitors: <b>\u2014</b>";
   function show(today,total){
     if(typeof total!=="number"||!isFinite(total))return false;
-    el.hidden=false;el.innerHTML=(typeof today==="number"&&isFinite(today))
-      ? "Visitors today: <b>"+today.toLocaleString()+"</b> · Total visitors: <b>"+total.toLocaleString()+"</b>"
+    el.innerHTML=(typeof today==="number"&&isFinite(today))
+      ? "Visitors today: <b>"+today.toLocaleString()+"</b> \u00b7 Total visitors: <b>"+total.toLocaleString()+"</b>"
       : "Total visitors: <b>"+total.toLocaleString()+"</b>";
     return true;
   }
-  function fromRows(rows){
-    if(!Array.isArray(rows)||!rows.length)return false;
-    var total=0,today=null,now=new Date();
-    var iso=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-    rows.forEach(function(r){var v=+(r.visitors!=null?r.visitors:r.users);if(isFinite(v)){total+=v;if(r.date===iso)today=v;}});
-    return show(today,total);
-  }
-  function handle(d){
-    if(!d)return false;
-    if(show(d.today!=null?+d.today:(d.visitors_today!=null?+d.visitors_today:null),
-            d.total!=null?+d.total:(d.total_visitors!=null?+d.total_visitors:null)))return true;
-    return fromRows(d.rows||d.days||d.data);
-  }
-  var urls=["https://moodloop-dashboard.pages.dev/api/public-visitors",
-            "https://moodloop-dashboard.pages.dev/api/daily?range=month"];
-  (function next(i){
-    if(i>=urls.length)return; /* stays hidden — no invented count */
-    fetch(urls[i],{credentials:"omit"}).then(function(r){return r.ok?r.json():null;})
-      .then(function(d){if(!handle(d))next(i+1);})
-      .catch(function(){next(i+1);});
-  })(0);
+  fetch("https://moodloop-dashboard.pages.dev/api/public-visitors",{credentials:"omit",cache:"no-store"})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){ if(d) show(d.today!=null?+d.today:null, d.total!=null?+d.total:null); })
+    .catch(function(){ /* dash rehta hai, jhoota number nahi */ });
 })();
 </script>
 
@@ -6053,5 +6065,113 @@ ids.forEach(function(id){var el=document.getElementById(id);fix(el);
 new MutationObserver(function(){ids.forEach(function(id){fix(document.getElementById(id))})})
  .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["type","inputmode","pattern"]});
 })();</script>
+
+<!-- fresh-v51 conversion layer: visitor -> free -> first purchase. Honest offers only. -->
+<style>
+.ml51-hero{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ml51-hero a{flex:1 1 120px;text-align:center;padding:11px 10px;border-radius:999px;border:1px solid rgba(245,217,139,.55);color:#f5d98b;text-decoration:none;font-weight:800;font-size:14px;background:rgba(0,0,0,.25)}
+.ml51-sticky{display:none}
+@media(max-width:899px){.ml51-sticky{display:block;position:fixed;right:12px;bottom:calc(76px + var(--safe-b,0px));z-index:61;background:linear-gradient(135deg,#f5d98b,#e8a93d);color:#241a05;font-weight:900;text-decoration:none;padding:12px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14px}}
+.ml51-sheet{position:fixed;inset:0;z-index:200;background:rgba(5,3,10,.72);display:none;align-items:flex-end;justify-content:center}
+.ml51-sheet.open{display:flex}
+.ml51-card{background:#171126;color:#fff;width:min(480px,100%);max-height:92dvh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + var(--safe-b,0px));box-sizing:border-box}
+@media(min-width:700px){.ml51-sheet{align-items:center}.ml51-card{border-radius:22px}}
+.ml51-card h3{margin:0 0 6px;font-size:22px}.ml51-card p{margin:6px 0;opacity:.92;line-height:1.45}
+.ml51-opt{display:block;text-decoration:none;border:1px solid rgba(245,217,139,.5);border-radius:16px;padding:14px;margin:10px 0;color:#fff}
+.ml51-opt b{color:#f5d98b;font-size:17px}.ml51-opt span{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.ml51-trust{font-size:13px;opacity:.85;text-align:center}
+.ml51-close{width:100%;padding:12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-weight:800;margin-top:6px}
+.ml51-cartbuy{display:inline-block;margin-top:8px;background:linear-gradient(135deg,#f5d98b,#e8a93d);color:#241a05!important;font-weight:900;text-decoration:none;padding:10px 16px;border-radius:999px}
+</style>
+<script>
+(function(){
+var G="https://moodloopcards.gumroad.com/l/";
+function credits(){try{return parseInt(localStorage.getItem("ml_credits")||"0",10)||0}catch(e){return 0}}
+/* hero demand CTA */
+var hc=document.querySelector(".hero-cta");
+if(hc&&!document.querySelector(".ml51-hero")){
+ var row=document.createElement("div");row.className="ml51-hero";
+ row.innerHTML='<a href="#/segment/cards">🎆 New Year cards</a><a href="#/segment/planner">🗓️ 2027 Planner</a><a href="#/segment/cards">🎂 Birthday cards</a>';
+ hc.parentNode.insertBefore(row,hc.nextSibling);
+}
+/* sticky buy credits mobile, above bottombar */
+if(!document.querySelector(".ml51-sticky")){
+ var st=document.createElement("a");st.className="ml51-sticky";st.href="#pricing";st.textContent="Buy credits · $2.99";
+ document.body.appendChild(st);
+}
+/* one-screen unlock / offer sheet */
+var sheet=document.createElement("div");sheet.className="ml51-sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");
+sheet.innerHTML='<div class="ml51-card"><h3 id="ml51Title">Unlock Premium cards</h3><p id="ml51Sub"></p>'
++'<a class="ml51-opt" href="'+G+'wuweeq" target="_blank" rel="noopener"><b>1 credit — $2.99</b><span>Unlock one 1-credit Premium HD card in full HD, no watermark.</span></a>'
++'<a class="ml51-opt" href="'+G+'moodloop-coupon-10?wanted=true" target="_blank" rel="noopener"><b>$10 coupon balance — $8.99</b><span>Best first buy: pay once, get a 6-digit coupon here, spend it card by card.</span></a>'
++'<a class="ml51-opt" href="'+G+'xejcryr" target="_blank" rel="noopener"><b>10 credits — $14.99</b><span>$1.50 per credit for birthdays, thank-yous and New Year all year.</span></a>'
++'<p class="ml51-trust">🔒 Secure payment on Gumroad · Instant unlock with your license key · Credits never expire</p>'
++'<button type="button" class="ml51-close">Keep browsing free cards</button></div>';
+document.body.appendChild(sheet);
+function openSheet(title,sub){document.getElementById("ml51Title").textContent=title;document.getElementById("ml51Sub").textContent=sub;sheet.classList.add("open");}
+function closeSheet(){sheet.classList.remove("open");}
+sheet.querySelector(".ml51-close").addEventListener("click",closeSheet);
+sheet.addEventListener("click",function(e){if(e.target===sheet)closeSheet();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();});
+/* free download -> paid offer, once per session, only if no credits */
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button,a"); if(!b)return;
+ var t=(b.textContent||"").trim();
+ if(/^(Download card|Download|Save GIF|Share \/ send|Send)$/.test(t)&&credits()===0){
+   try{if(sessionStorage.getItem("ml51offer"))return;sessionStorage.setItem("ml51offer","1");}catch(err){}
+   setTimeout(function(){openSheet("Loved your free card?","Premium HD cards unlock in full HD with no watermark. Start small — one credit is $2.99, and your first coupon gives $10 of balance for $8.99.");},1400);
+ }
+ /* premium/locked click -> clear price + unlock path, do not block existing flow */
+ if(/Premium HD|Signature|Locked/.test(t)&&credits()===0&&!/Get|Buy/.test(t)){
+   setTimeout(function(){if(!sheet.classList.contains("open"))openSheet("This card is Premium","See the exact price and unlock it in one screen — pay securely on Gumroad, paste your license key here, and the card opens instantly.");},600);
+ }
+},true);
+/* cart: cheapest-fit already computed; add one-tap buy button for the suggested pack */
+var reco=document.getElementById("drawerReco");
+if(reco&&window.MutationObserver){
+ new MutationObserver(function(){
+   if(reco.querySelector(".ml51-cartbuy"))return;
+   var m=reco.textContent.match(/Cheapest fit[^$]*\$([0-9.]+)/);
+   if(!m)return;
+   var cost=parseFloat(m[1]),slug=cost<=2.99?"wuweeq":(cost<=14.99?"xejcryr":"adbyw");
+   var a=document.createElement("a");a.className="ml51-cartbuy";a.target="_blank";a.rel="noopener";
+   a.href=G+slug;a.textContent="Buy the cheapest fit — $"+m[1]+" on Gumroad";
+   reco.appendChild(document.createElement("br"));reco.appendChild(a);
+ }).observe(reco,{childList:true,subtree:true,characterData:true});
+}
+})();
+</script>
+
+<style>
+/* fresh-v52 help layer */
+.ml52-helpstrip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 4px;padding:12px 14px;border:1px solid rgba(255,215,130,.35);border-radius:16px;background:rgba(255,215,130,.06)}
+.ml52-helpstrip b{color:var(--gold-soft,#f5d98b)}
+.ml52-helpstrip a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;min-height:36px;display:inline-flex;align-items:center}
+.ml52-help{scroll-margin-top:84px;margin-top:34px}
+.ml52-help details{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;margin:10px 0;background:rgba(255,255,255,.03)}
+.ml52-help summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.ml52-help details p{margin:10px 0 2px;line-height:1.55;overflow-wrap:anywhere}
+.ml52-help a{color:var(--gold-soft,#f5d98b)}
+.ml52-terms{margin-top:16px;line-height:1.55;opacity:.92}
+@media(max-width:640px){.ml52-helpstrip{gap:4px 10px;padding:10px 12px}.ml52-help details{padding:12px}.ml52-help{scroll-margin-top:72px}}
+</style>
+<script>
+/* fresh-v52: help accordion, ek samay par ek open; #help-coupon jaise link par sahi wala khule */
+(function(){
+  var items=document.querySelectorAll(".ml52-help details");
+  items.forEach(function(d){d.addEventListener("toggle",function(){
+    if(d.open)items.forEach(function(o){if(o!==d)o.open=false;});
+  });});
+  function openFromHash(){
+    var id=(location.hash||"").slice(1); if(!id)return;
+    var el=document.getElementById(id);
+    if(el&&el.tagName==="DETAILS"){el.open=true;}
+  }
+  document.querySelectorAll('a[href^="#help"]').forEach(function(a){
+    a.addEventListener("click",function(){setTimeout(openFromHash,60);});
+  });
+  openFromHash();
+})();
+</script>
 </body>
 </html>
