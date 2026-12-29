@@ -6487,5 +6487,16 @@ img,video,canvas,svg{max-width:100%}
 })();
 </script>
 
+<style id="ml-v57-poster">
+.ml56-vidwrap{background:linear-gradient(135deg,#3b2a63,#171126)}
+.ml56-poster{filter:brightness(1.18) saturate(1.08);z-index:1}
+.ml56-play{background:linear-gradient(180deg,rgba(10,6,24,0),rgba(10,6,24,.18))!important;z-index:2}
+.ml56-badge,.ml56-note{z-index:3}
+.ml56-err{z-index:4}
+@media(max-width:760px){.ml56-play .ml56-disc{width:64px;height:64px}.ml56-play .ml56-tap{font-size:15px}}
+</style>
+<script>
+(function(){document.querySelectorAll(".ml56-poster").forEach(function(img){img.loading="eager";img.decoding="async";if(img.complete&&img.naturalWidth===0){img.style.display="none";}});})();
+</script>
 </body>
 </html>
