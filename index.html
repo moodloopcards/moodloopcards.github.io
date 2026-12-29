@@ -1583,7 +1583,7 @@ html,body{overflow-x:clip;max-width:100%}
 .ml-demo-videos video{background:#171126}
 @media(max-width:760px){.ml-license-steps{gap:7px}}
 </style>
-<style>/* fresh-v32: our 6-digit coupon claim, Gumroad payment only */
+<style>/* fresh-v32: our strong coupon code claim, Gumroad payment only */
 .ml-claim-steps{margin:12px 0;padding-left:20px;display:grid;gap:7px;line-height:1.45;text-align:left}
 .ml-claim{margin-top:14px;padding:16px;border:1px solid rgba(255,215,130,.55);border-radius:18px;background:rgba(255,215,130,.07);text-align:left}
 .ml-claim-result{margin-top:14px;padding:16px;border:2px dashed rgba(255,215,130,.8);border-radius:16px;text-align:center;display:grid;gap:8px;justify-items:center}
@@ -2407,11 +2407,12 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
     <div class="panel calc">
       <div>
         <h3>How many cards <span class="serif">this year?</span></h3>
-        <p>Slide to your number — we will work out the cheapest credits for it. Premium HD designs cost 1–2 credits each, so that estimate uses 1 credit per card; a 2-credit design needs one extra credit.</p>
+        <p>Slide to your number — we will work out the cheapest credits for it. Standard cards cost 1 credit, Premium HD cards cost 2 credits, and Signature cards cost 3 credits. This calculator uses the exact credit cost for the type you pick.</p>
         <input type="range" id="calcRange" min="1" max="30" value="10" aria-label="Cards per year">
         <p><b id="calcCards" style="color:var(--gold-soft)">10 cards</b> a year</p>
         <div class="calc-toggle" role="group" aria-label="Card type">
-          <button type="button" class="chip" data-credits-per="1" aria-pressed="true">Premium HD · 1–2 credits by design (estimate at 1)</button>
+          <button type="button" class="chip" data-credits-per="1" aria-pressed="true">Standard · 1 credit</button>
+          <button type="button" class="chip" data-credits-per="2" aria-pressed="false">Premium HD · 2 credits</button>
           <button type="button" class="chip" data-credits-per="3" aria-pressed="false">Signature · 3 credits</button>
         </div>
       </div>
@@ -2425,10 +2426,10 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
     <div class="ml-buy-coupon" id="buyCoupon">
       <div class="ml-buy-head">
         <h3>🎟️ Buy a <span class="serif">coupon</span></h3>
-        <span class="ml-offer-badge">LIMITED-TIME OFFER</span>
-        <span class="ml-offer-timer" id="mlOfferTimer" role="timer">⏳ Offer ends soon</span>
+        <span class="ml-offer-badge">COUPON BALANCE PACKS</span>
+        <span class="ml-offer-timer">No countdown — the price shown is the price you pay.</span>
       </div>
-      <p class="ml-buy-sub">Pay less, get more balance. <b>Gumroad is only for payment — Gumroad does not give your coupon.</b> After paying, come back to this website, paste your Gumroad receipt proof below, and <b>MoodLoop Cards will generate your own 6-digit coupon code</b> here. Use it until the balance finishes. Checking a balance never buys or deducts anything.</p>
+      <p class="ml-buy-sub">Pay less, get more balance. <b>Gumroad is only for payment — Gumroad does not give your coupon.</b> After paying, come back to this website, paste your Gumroad receipt proof below, and <b>MoodLoop Cards will generate your own strong coupon code code</b> here. Use it until the balance finishes. Checking a balance never buys or deducts anything.</p>
       <ol class="ml-claim-steps">
         <li><b>1. Pay on Gumroad</b> — only the coupon payment, nothing else.</li>
         <li><b>2. Come back here</b> — paste the license key from your Gumroad receipt as payment proof only.</li>
@@ -2437,7 +2438,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
       <div class="ml-claim" id="couponClaim">
         <label for="claimProofIn">Already paid for a coupon? Paste your Gumroad receipt proof</label>
         <input enterkeyhint="done" name="claim-proof-text" id="claimProofIn" type="text" placeholder="Paste receipt proof (letters and numbers)" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0">
-        <button type="button" class="btn btn-gold" id="claimCouponBtn">Get my 6-digit coupon</button>
+        <button type="button" class="btn btn-gold" id="claimCouponBtn">Get my strong coupon code</button>
         <div class="ml-claim-result" id="claimResult" hidden>
           <span>Your MoodLoop coupon code</span>
           <b id="claimCode"></b>
@@ -2608,8 +2609,8 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
     <details open><summary>How do I make a card?</summary><p>1. Pick a segment above (Cards, Stickers, Planner and more), or tap a feeling on the CD. 2. Tap the design you like. 3. Write who it is for, your message, and your name — the preview updates live as you type. 4. Tap <b>Send this card</b> or <b>Download card</b> and pick a size. The card auto-fits, so nothing stretches or gets cut.</p></details>
     <details><summary>How do I download a free card?</summary><p>Free designs say <b>Free</b> on the card. Open one, write your line, then tap <b>Download card — pick size</b> or <b>Send this card</b>. No payment and no sign-up. A small MoodLoop mark stays on free cards; Premium HD removes it.</p></details>
     <details><summary>How does paid unlock work with a license key?</summary><p>Premium HD costs 1–2 credits by design, Signature costs 3. Tap <b>Buy on Gumroad</b> (1 credit $2.99, 10 credits $14.99, 15 credits $19.99), pay securely on Gumroad, then come back here and paste the <b>license key from your Gumroad receipt</b> in the “Already paid?” box. Tap <b>Unlock instantly</b> — your credits appear right away and never expire. Credits are spent only when you actually download or send a paid card.</p></details>
-    <details id="help-coupon"><summary>How do coupons work — check, apply, buy?</summary><p><b>Check balance</b> only shows the remaining balance. It never buys, never deducts, and works on any phone — even a friend's. <b>Apply coupon</b> moves the coupon to this device so you can spend it here; the balance stays the same, and the old device stops working. To <b>buy a coupon</b>, pay on Gumroad first (Gumroad takes the payment only — it does not give the coupon), then come back here, paste your receipt proof, and this website creates your unique 6-digit coupon. Letters and numbers both type in the coupon box; spaces and hyphens are fine.</p></details>
-    <details id="help-payment"><summary>My payment is stuck or the key did not unlock. What do I do?</summary><p>Do not pay again. First check your email for the Gumroad receipt and copy the license key exactly, with no extra spaces. Paste it in the “Already paid?” box and tap <b>Unlock instantly</b> once more. If you bought a coupon, paste the receipt proof in the coupon claim box instead — the 6-digit code is created here, not on Gumroad. Still stuck? Open your order on Gumroad and use its contact-the-seller option with your order number, or reach us through the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards Gumroad store</a>. Keep your receipt — it is your proof.</p></details>
+    <details id="help-coupon"><summary>How do coupons work — check, apply, buy?</summary><p><b>Check balance</b> only shows the remaining balance. It never buys, never deducts, and works on any phone — even a friend's. <b>Apply coupon</b> moves the coupon to this device so you can spend it here; the balance stays the same, and the old device stops working. To <b>buy a coupon</b>, pay on Gumroad first (Gumroad takes the payment only — it does not give the coupon), then come back here, paste your receipt proof, and this website creates your unique strong coupon code. Letters and numbers both type in the coupon box; spaces and hyphens are fine.</p></details>
+    <details id="help-payment"><summary>My payment is stuck or the key did not unlock. What do I do?</summary><p>Do not pay again. First check your email for the Gumroad receipt and copy the license key exactly, with no extra spaces. Paste it in the “Already paid?” box and tap <b>Unlock instantly</b> once more. If you bought a coupon, paste the receipt proof in the coupon claim box instead — the coupon code is created here, not on Gumroad. Still stuck? Open your order on Gumroad and use its contact-the-seller option with your order number, or reach us through the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards Gumroad store</a>. Keep your receipt — it is your proof.</p></details>
     <details id="help-download"><summary>The download or send button is not working. What do I do?</summary><p>Try <b>Send this card</b> instead of Download — on iPhone, the share sheet lets you save to Photos or send on WhatsApp. If nothing opens, allow pop-ups/downloads for this site in your browser, check you have storage space, and tap once more. Premium and Signature cards stay locked until credits or a coupon are applied — the price on the card tells you how many credits it needs. Free cards always download without payment.</p></details>
     <details><summary>How does the cart work?</summary><p>Tap <b>Add to cart</b> on any card. In the cart you can give every card its own message, or use the same message for all. Then verify the cards one by one — each preview is exactly what will be sent — and download or send them together. The cart shows the cheapest credit pack that covers your cards.</p></details>
     <details><summary>How do I contact MoodLoop Cards?</summary><p>For payment or order help, open your Gumroad order and contact the seller from there, or visit the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards store on Gumroad</a>. For card ideas and updates, follow <a href="https://ca.pinterest.com/moodloopco/" target="_blank" rel="noopener">MoodLoop on Pinterest</a> and the <a href="https://moodloopco.blogspot.com/" target="_blank" rel="noopener">MoodLoop blog</a>. Please include your order number for payment questions — never send your card number or password.</p></details>
@@ -2628,6 +2629,8 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
       <a href="https://moodloopcards.github.io/" target="_blank" rel="noopener">Main site</a>
       <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
       <a href="https://ca.pinterest.com/moodloopco/" target="_blank" rel="noopener">Pinterest</a>
+      <a href="#" data-ml58-open="privacy">Privacy Policy</a><a href="#" data-ml58-open="refund">Refund Policy</a>
+      <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Support — contact MoodLoop Cards on Gumroad</a>
     </div>
   </div>
   <div class="visitor-count" id="visitorCount" aria-live="polite">Visitors: <b>\u2014</b></div>
@@ -4321,7 +4324,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
     if(best.a)parts.push(best.a+" × 15 credits");
     if(best.b)parts.push(best.b+" × 10 credits");
     if(best.d)parts.push(best.d+" × 1 credit");
-    document.getElementById("calcCards").textContent=cards+(cards===1?" card":" cards")+(creditsPer===3?" · Signature":" · Premium HD");
+    document.getElementById("calcCards").textContent=cards+(cards===1?" card":" cards")+(creditsPer===3?" · Signature":creditsPer===2?" · Premium HD":" · Standard");
     document.getElementById("calcPrice").textContent="$"+best.cost.toFixed(2)+" USD";
     document.getElementById("calcDetail").textContent=
       parts.join(" + ")+" = "+best.credits+" credits"+
@@ -5154,23 +5157,6 @@ window.mlCouponForget=mlCouponForget;
   if(mlStore.getItem("ml_coupon_token"))
     mlCouponRemoveUI(true);
 })();
-/* fresh-v29 limited-offer countdown: real timer to Sunday 23:59 local,
-   then the next week's offer window starts (owner rotates prices). */
-(function(){
-  var el=document.getElementById("mlOfferTimer"); if(!el)return;
-  function end(){var d=new Date(); d.setHours(23,59,59,999);
-    d.setDate(d.getDate()+((7-d.getDay())%7)); return d;}
-  var target=end();
-  function tick(){
-    var ms=target-new Date();
-    if(ms<0){target=end(); target.setDate(target.getDate()+7); ms=target-new Date();}
-    var s=Math.floor(ms/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),
-        mm=Math.floor(s%3600/60),ss=s%60;
-    function pad(n){return (n<10?"0":"")+n;}
-    el.textContent="⏳ Offer ends in "+dd+"d "+pad(hh)+":"+pad(mm)+":"+pad(ss);
-  }
-  tick(); setInterval(tick,1000);
-})();
 
 /* fresh-v30: balance pill only after check/apply in THIS session.
    Load/refresh/download never reveal it on their own. */
@@ -5322,7 +5308,7 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
     var proof=inp.value.trim();
     if(!proof){note.style.cssText="color:#ff8fa0;font-weight:800";note.textContent="✕ Paste your Gumroad receipt proof first.";inp.focus();return;}
     if(btn.disabled)return;btn.disabled=true;btn.textContent="Creating your coupon…";
-    note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking payment and creating your 6-digit coupon…";
+    note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking payment and creating your strong coupon code…";
     mlCouponCall("/api/coupon/claim",{payment_proof:proof,device_id:mlDeviceId()}).then(function(x){
       if(x.ok&&x.d.ok&&typeof x.d.balance_cents==="number"){
         mlCredits=x.d.credits;mlStore.setItem("ml_credits",mlCredits);
@@ -5347,7 +5333,7 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
       }
     }).catch(function(){note.style.cssText="color:#ff8fa0;font-weight:800";
       note.textContent="✕ Could not reach the coupon server. No coupon was created; please try again.";})
-    .finally(function(){btn.disabled=false;btn.textContent="Get my 6-digit coupon";});
+    .finally(function(){btn.disabled=false;btn.textContent="Get my strong coupon code";});
   });
   var cp=document.getElementById("claimCopyBtn");
   if(cp)cp.addEventListener("click",function(){
@@ -5606,7 +5592,7 @@ render();})();
 
 <script>/* fresh-v34: Gumroad link guard — exact slugs only, nothing rewrites a buy link.
    1 credit wuweeq · 10 credits xejcryr · 15 credits adbyw ·
-   coupons moodloop-coupon-10/25/50 (payment only, 6-digit coupon from our website). */
+   coupons moodloop-coupon-10/25/50 (payment only, strong coupon code from our website). */
 (function(){
   var OK={wuweeq:1,xejcryr:1,adbyw:1,"moodloop-coupon-10":1,"moodloop-coupon-25":1,"moodloop-coupon-50":1};
   function pin(){
@@ -6115,7 +6101,7 @@ if(!document.querySelector(".ml51-sticky")){
 var sheet=document.createElement("div");sheet.className="ml51-sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");
 sheet.innerHTML='<div class="ml51-card"><h3 id="ml51Title">Unlock Premium cards</h3><p id="ml51Sub"></p>'
 +'<a class="ml51-opt" href="'+G+'wuweeq" target="_blank" rel="noopener"><b>1 credit — $2.99</b><span>Unlock one 1-credit Premium HD card in full HD, no watermark.</span></a>'
-+'<a class="ml51-opt" href="'+G+'moodloop-coupon-10?wanted=true" target="_blank" rel="noopener"><b>$10 coupon balance — $8.99</b><span>Best first buy: pay once, get a 6-digit coupon here, spend it card by card.</span></a>'
++'<a class="ml51-opt" href="'+G+'moodloop-coupon-10?wanted=true" target="_blank" rel="noopener"><b>$10 coupon balance — $8.99</b><span>Best first buy: pay once, get a strong coupon code here, spend it card by card.</span></a>'
 +'<a class="ml51-opt" href="'+G+'xejcryr" target="_blank" rel="noopener"><b>10 credits — $14.99</b><span>$1.50 per credit for birthdays, thank-yous and New Year all year.</span></a>'
 +'<p class="ml51-trust">🔒 Secure payment on Gumroad · Instant unlock with your license key · Credits never expire</p>'
 +'<button type="button" class="ml51-close">Keep browsing free cards</button></div>';
@@ -6497,6 +6483,87 @@ img,video,canvas,svg{max-width:100%}
 </style>
 <script>
 (function(){document.querySelectorAll(".ml56-poster").forEach(function(img){img.loading="eager";img.decoding="async";if(img.complete&&img.naturalWidth===0){img.style.display="none";}});})();
+</script>
+
+<style id="ml-v58">
+#visitorCount{display:none!important}
+#visitorCount.ml58-show{display:block!important}
+.ml58-banner{position:sticky;top:0;z-index:9998;display:none;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px;background:#241a05;color:#ffe9b0;font-weight:700;text-align:center}
+.ml58-banner.show{display:flex}
+.ml58-banner button{min-height:44px;border-radius:999px;border:1.5px dashed #ff8fa0;background:rgba(255,93,115,.14);color:#ffd7de;font-weight:900;padding:9px 16px;cursor:pointer}
+.ml58-trust{margin:10px 0 0;font-size:13.5px;line-height:1.45;opacity:.92}
+.ml58-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,4,14,.72)}
+.ml58-modal.open{display:flex}
+.ml58-card{max-width:640px;max-height:86vh;overflow:auto;background:#171126;color:#f7ecd2;border:1px solid rgba(232,194,104,.55);border-radius:18px;padding:22px;line-height:1.55}
+.ml58-card h2{margin-top:0}.ml58-card button{min-height:44px;border-radius:999px;padding:9px 18px;font-weight:900;cursor:pointer}
+</style>
+<div class="ml58-banner" id="ml58DeviceBanner" role="status">
+  <span>🎟️ A coupon is active on this device.</span>
+  <button type="button" id="ml58LockBtn">Remove / Lock from this device</button>
+</div>
+<div class="ml58-modal" id="ml58Modal" role="dialog" aria-modal="true" aria-labelledby="ml58ModalTitle">
+  <div class="ml58-card"><h2 id="ml58ModalTitle"></h2><div id="ml58ModalBody"></div>
+  <p><button type="button" id="ml58ModalClose">Close</button></p></div>
+</div>
+<script>
+(function(){
+"use strict";
+/* v58 trust: secure checkout note near buy buttons */
+document.querySelectorAll('#calcBuy,.ml-buy-card .btn,#buyCoupon .btn-gold').forEach(function(a){
+  if(a.parentNode&&!a.parentNode.querySelector('.ml58-trust')){
+    var p=document.createElement('p');p.className='ml58-trust';
+    p.textContent='🔒 Secure Checkout via Gumroad — payment is handled by Gumroad, never on this page. After paying, come back here and paste your receipt proof or license key; you will see a clear confirmation when credits unlock.';
+    a.parentNode.appendChild(p);
+  }
+});
+/* device banner */
+function hasToken(){try{return !!localStorage.getItem('ml_coupon_token')}catch(e){return false}}
+var banner=document.getElementById('ml58DeviceBanner');
+function syncBanner(){banner.classList.toggle('show',hasToken())}
+syncBanner();setInterval(syncBanner,3000);
+document.getElementById('ml58LockBtn').addEventListener('click',function(){
+  if(window.mlCouponForget&&window.mlCouponForget(true)){syncBanner();return;}
+  try{localStorage.removeItem('ml_coupon_token');localStorage.removeItem('ml_coupon_balance_cents')}catch(e){}
+  syncBanner();
+});
+/* visitor counter: real backend only, hide low/test numbers */
+var vc=document.getElementById('visitorCount');
+if(vc){var obs=new MutationObserver(function(){
+  var m=vc.textContent.match(/Total visitors:\s*([\d,]+)/);
+  vc.classList.toggle('ml58-show',!!(m&&parseInt(m[1].replace(/,/g,''),10)>=100));
+});obs.observe(vc,{childList:true,subtree:true,characterData:true});}
+/* frontend cooldown: max 5 coupon/license attempts per minute on this device.
+   Correct-code balance checks are not punished server-side; this only slows
+   repeated button hammering. Server enforces the real limit. */
+var hits=[];
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#couponBtn,#couponCheckBtn,#cartCouponBtn,#cartCouponCheckBtn,#claimBtn,#licenseBtn');
+  if(!b)return;
+  var now=Date.now();hits=hits.filter(function(t){return now-t<60000});
+  if(hits.length>=5){
+    e.preventDefault();e.stopImmediatePropagation();
+    var wait=Math.ceil((60000-(now-hits[0]))/1000);
+    alert('Too many attempts. Please wait '+wait+' seconds and try again. Your balance is safe — checking never deducts anything.');
+    return;
+  }
+  hits.push(now);
+},true);
+/* privacy / refund modals */
+var texts={
+privacy:{t:'Privacy Policy',b:'<p>MoodLoop Cards does not sell your personal data. Card names and messages you type stay in your browser unless you send or download the card yourself.</p><p>Payments are processed by Gumroad; we never see or store your card number. To verify a purchase we store only a one-way hash of your license key or coupon code, your credit balance, and the order details needed to unlock your cards and prevent reuse.</p><p>We use Google Analytics to count visits in aggregate. Coupon tokens saved on your device can be removed anytime with “Remove / Lock from this device”.</p><p>Questions: contact MoodLoop Cards through your Gumroad order receipt, or via our Gumroad store page linked in the footer.</p>'},
+refund:{t:'Refund Policy',b:'<p>Digital cards, credits and coupon balances are delivered instantly after payment verification, so refunds follow Gumroad’s refund policy for digital products.</p><p>If you paid but your credits did not unlock, do not pay again. Open Help → “Payment stuck?”, then contact MoodLoop Cards through your Gumroad order receipt with your order ID. We will check the payment and unlock your credits or help with a Gumroad refund request where the purchase qualifies.</p><p>A coupon balance is spent only when you download or send a paid card. Checking a balance never deducts anything.</p>'}
+};
+var modal=document.getElementById('ml58Modal');
+document.querySelectorAll('[data-ml58-open]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();
+    var x=texts[a.getAttribute('data-ml58-open')];
+    document.getElementById('ml58ModalTitle').textContent=x.t;
+    document.getElementById('ml58ModalBody').innerHTML=x.b;
+    modal.classList.add('open');});
+});
+document.getElementById('ml58ModalClose').addEventListener('click',function(){modal.classList.remove('open')});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+})();
 </script>
 </body>
 </html>
