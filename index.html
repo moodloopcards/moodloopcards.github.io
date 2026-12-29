@@ -2181,7 +2181,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <!-- FINDER -->
   <section id="finder">
     <div class="sec-head">
-      <span class="sec-num">✦</span>
+      <span class="sec-num">01</span>
       <div>
         <h2>Not sure? <span class="serif">Two taps.</span></h2>
         
@@ -2231,7 +2231,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
 
   <!-- SEGMENTS: front par sirf segment cards, click = naya page (hash route) -->
   <section id="segments">
-    <div class="sec-head"><span class="sec-num">✦</span><div>
+    <div class="sec-head"><span class="sec-num">02</span><div>
       <h2>Pick a <span class="serif">segment</span></h2>
       <p>Tap a segment and its own page opens with everything inside it. The front page stays short.</p>
     </div><span class="sec-rule"></span></div>
@@ -2245,7 +2245,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
 
   <!-- NEW DESIGNS: every future upload goes here only, category-wise; front shows max 6 -->
   <section id="new-designs">
-    <div class="sec-head"><span class="sec-num">✦</span><div>
+    <div class="sec-head"><span class="sec-num">03</span><div>
       <h2>New <span class="serif">designs</span></h2>
       <p>Pick a segment — only that segment opens, and the front page stays short.</p>
     </div><span class="sec-rule"></span></div>
@@ -2263,7 +2263,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <!-- COLLECTION -->
   <section id="cards">
     <div class="sec-head">
-      <span class="sec-num">01</span>
+      <span class="sec-num">04</span>
       <div>
         <h2>The <span class="serif">collection</span></h2>
         <p>Tall, square, slim and wide — every design is a real card in its own size, with your words written on its paper panel. Start with 10 free, unlock Premium HD for 1–2 credits by design, or go Signature for 3 credits.</p>
@@ -2307,7 +2307,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <!-- WRITE -->
   <section id="write">
     <div class="sec-head">
-      <span class="sec-num">02</span>
+      <span class="sec-num">05</span>
       <div><h2>Your <span class="serif">words</span></h2></div>
       <span class="sec-rule"></span>
     </div>
@@ -2377,7 +2377,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <!-- PRICING -->
   <section id="pricing">
     <div class="sec-head">
-      <span class="sec-num">03</span>
+      <span class="sec-num">06</span>
       <div>
         <h2>Simple credits, <span class="serif">no subscription</span></h2>
         <p>Buy credits once on Gumroad, unlock cards instantly with your license key. Premium HD is 1–2 credits by design, Signature is 3 — credits never expire.</p>
@@ -2517,7 +2517,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <!-- HOW -->
   <section id="how" class="ml-tabpane ml-open">
     <div class="sec-head">
-      <span class="sec-num">04</span>
+      <span class="sec-num">07</span>
       <div><h2>Three taps, <span class="serif">one smile</span></h2></div>
       <span class="sec-rule"></span>
     </div>
@@ -2550,7 +2550,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <!-- STORES -->
   <section id="stores" class="ml-tabpane">
     <div class="sec-head">
-      <span class="sec-num">05</span>
+      <span class="sec-num">08</span>
       <div>
         <h2>MoodLoop, <span class="serif">everywhere you shop</span></h2>
         <p>Cards live on the main site; the same art also travels to tees, stickers, prints and more.</p>
@@ -2571,7 +2571,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <!-- STICKERS -->
   <section id="stickers" class="ml-tabpane">
     <div class="sec-head">
-      <span class="sec-num">06</span>
+      <span class="sec-num">09</span>
       <div>
         <h2>Digital <span class="serif">sticker designs</span></h2>
         <p><b>Digital download only. No physical sticker will be shipped.</b> You receive the design file to print or use digitally yourself. Free sample is free; Premium and Signature sticker designs unlock after payment.</p>
@@ -2584,7 +2584,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <!-- FAQ -->
   <section id="faq" class="ml-tabpane">
     <div class="sec-head">
-      <span class="sec-num">07</span>
+      <span class="sec-num">10</span>
       <div><h2>Good <span class="serif">questions</span></h2></div>
       <span class="sec-rule"></span>
     </div>
@@ -2601,7 +2601,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
   <!-- fresh-v52: HELP — tab ke bahar, hamesha dikhe -->
   <section id="help" class="ml52-help" aria-labelledby="helpTitle">
     <div class="sec-head">
-      <span class="sec-num">?</span>
+      <span class="sec-num">11</span>
       <div><h2 id="helpTitle">Help, <span class="serif">step by step</span></h2>
       <p>Stuck somewhere? Find your step below — every answer is short and exact.</p></div>
       <span class="sec-rule"></span>
@@ -6068,7 +6068,7 @@ new MutationObserver(function(){ids.forEach(function(id){fix(document.getElement
 <style>
 .ml51-hero{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ml51-hero a{flex:1 1 120px;text-align:center;padding:11px 10px;border-radius:999px;border:1px solid rgba(245,217,139,.55);color:#f5d98b;text-decoration:none;font-weight:800;font-size:14px;background:rgba(0,0,0,.25)}
-.ml51-sticky{display:none}
+.ml51-sticky{display:none;opacity:0;visibility:hidden;pointer-events:none}
 @media(max-width:899px){.ml51-sticky{display:block;position:fixed;right:12px;bottom:calc(76px + var(--safe-b,0px));z-index:61;background:linear-gradient(135deg,#f5d98b,#e8a93d);color:#241a05;font-weight:900;text-decoration:none;padding:12px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14px}}
 .ml51-sheet{position:fixed;inset:0;z-index:200;background:rgba(5,3,10,.72);display:none;align-items:flex-end;justify-content:center}
 .ml51-sheet.open{display:flex}
@@ -6094,7 +6094,7 @@ if(hc&&!document.querySelector(".ml51-hero")){
 }
 /* sticky buy credits mobile, above bottombar */
 if(!document.querySelector(".ml51-sticky")){
- var st=document.createElement("a");st.className="ml51-sticky";st.href="#pricing";st.textContent="Buy credits · $2.99";
+ var st=document.createElement("a");st.className="ml51-sticky";st.href="#pricing";st.innerHTML="Starter Pack · $2.99<small>1 credit · unlock a Premium HD card</small>";st.setAttribute("aria-label","Starter Pack, 2 dollars 99, 1 credit to unlock a Premium HD card");
  document.body.appendChild(st);
 }
 /* one-screen unlock / offer sheet */
@@ -6689,19 +6689,22 @@ if(hc&&!document.querySelector('.ml60-trustline')){
 /* floating starter pack: value framing + show only after hero */
 var st=document.querySelector('.ml51-sticky');
 if(st){
-  st.innerHTML='Starter Pack · $2.99<small>Send a Premium HD card</small>';
-  st.setAttribute('aria-label','Starter Pack, 2 dollars 99, send a Premium HD card');
+  st.innerHTML='Starter Pack · $2.99<small>1 credit · unlock a Premium HD card</small>';
+  st.setAttribute('aria-label','Starter Pack, 2 dollars 99, 1 credit to unlock a Premium HD card');
   var hero=document.querySelector('.hero');
+  var pricing=document.getElementById('pricing');
   function onScroll(){
-    var past=hero?(window.scrollY>hero.offsetTop+hero.offsetHeight-120):window.scrollY>600;
-    st.classList.toggle('ml60-show',past);
+    var past=hero?(hero.getBoundingClientRect().bottom<120):window.scrollY>600;
+    var atPricing=false;
+    if(pricing){var r=pricing.getBoundingClientRect();atPricing=(r.top<window.innerHeight&&r.bottom>0);}
+    st.classList.toggle('ml60-show',past&&!atPricing);
   }
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll);
   onScroll();
 }
 /* Secure Checkout once at bottom of coupon section (remove per-pack repeats) */
-document.querySelectorAll('#buyCoupon .ml-buy-card .ml58-trust').forEach(function(p){p.remove();});
+document.querySelectorAll('#buyCoupon .ml58-trust').forEach(function(p){p.remove();});
 var bc=document.getElementById('buyCoupon');
 if(bc&&!bc.querySelector('.ml60-coupon-trust')){
   var cp=document.createElement('p');cp.className='ml60-coupon-trust';
@@ -6749,6 +6752,26 @@ function watchNote(id){
   }).observe(el,{childList:true,characterData:true,subtree:true});
 }
 watchNote('licenseNote');watchNote('claimNote');
+})();
+</script>
+
+<style id="ml-v61">
+/* Starter Pack: naam do line me saaf, chhoti screen par text na kate */
+.ml51-sticky{max-width:min(78vw,280px);white-space:normal}
+.ml51-sticky small{white-space:normal}
+</style>
+<script>
+(function(){"use strict";
+/* v61: Secure Checkout coupon section me sirf ek baar, sabse neeche */
+function dedupeCouponTrust(){
+  var bc=document.getElementById('buyCoupon');if(!bc)return;
+  bc.querySelectorAll('.ml58-trust').forEach(function(p){p.remove();});
+  var notes=bc.querySelectorAll('.ml60-coupon-trust');
+  for(var i=1;i<notes.length;i++)notes[i].remove();
+  if(notes.length===1&&bc.lastElementChild!==notes[0])bc.appendChild(notes[0]);
+}
+dedupeCouponTrust();
+setTimeout(dedupeCouponTrust,800);
 })();
 </script>
 </body>
