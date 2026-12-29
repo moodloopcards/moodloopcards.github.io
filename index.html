@@ -6543,7 +6543,7 @@ document.addEventListener('click',function(e){
   if(hits.length>=5){
     e.preventDefault();e.stopImmediatePropagation();
     var wait=Math.ceil((60000-(now-hits[0]))/1000);
-    alert('Too many attempts. Please wait '+wait+' seconds and try again. Your balance is safe — checking never deducts anything.');
+    var n=document.getElementById('ml59Cooldown');if(n){n.hidden=false;n.textContent='⏳ Too many attempts — please wait '+wait+' seconds and try again. Your balance is safe; checking never deducts anything.';n.scrollIntoView({block:'nearest'});}
     return;
   }
   hits.push(now);
@@ -6563,6 +6563,75 @@ document.querySelectorAll('[data-ml58-open]').forEach(function(a){
 });
 document.getElementById('ml58ModalClose').addEventListener('click',function(){modal.classList.remove('open')});
 modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open')});
+})();
+</script>
+
+<style id="ml-v59-fix">
+.calc-toggle .chip{min-height:44px}
+.ml59-cooldown{margin:10px 0 0;padding:10px 12px;border:1px solid rgba(255,176,32,.6);border-radius:12px;background:rgba(255,176,32,.12);color:#ffe9b0;font-weight:700;line-height:1.45}
+.ml59-cooldown-note{margin:10px 0 0;font-size:13px;line-height:1.45;opacity:.92}
+.ml56-poster{filter:brightness(1.35) saturate(1.15)!important;z-index:1;opacity:1!important}
+.ml56-vidwrap{background:linear-gradient(135deg,#3b2a63,#7a4a12)}
+</style>
+<script>
+(function(){"use strict";
+/* v59-1 calculator blank pill fix: i18n chips arrays had only 2 labels for 3 buttons,
+   so 3rd (Signature) went blank. Set all 3 labels per language, guard blanks. */
+var L={
+en:["Standard · 1 credit","Premium HD · 2 credits","Signature · 3 credits"],
+es:["Estándar · 1 crédito","Premium HD · 2 créditos","Signature · 3 créditos"],
+fr:["Standard · 1 crédit","Premium HD · 2 crédits","Signature · 3 crédits"],
+de:["Standard · 1 Credit","Premium HD · 2 Credits","Signature · 3 Credits"],
+it:["Standard · 1 credito","Premium HD · 2 crediti","Signature · 3 crediti"],
+pt:["Standard · 1 crédito","Premium HD · 2 créditos","Signature · 3 créditos"],
+nl:["Standaard · 1 credit","Premium HD · 2 credits","Signature · 3 credits"],
+pl:["Standard · 1 kredyt","Premium HD · 2 kredyty","Signature · 3 kredyty"],
+ko:["스탠다드 · 1 크레딧","Premium HD · 2 크레딧","Signature · 3 크레딧"],
+ja:["スタンダード · 1クレジット","Premium HD · 2クレジット","Signature · 3クレジット"],
+ru:["Стандарт · 1 кредит","Premium HD · 2 кредита","Signature · 3 кредита"]};
+function fixChips(){
+ var sel=document.getElementById('langSel');
+ var lang=(sel&&sel.value)||document.documentElement.lang||'en';
+ var labels=L[lang]||L.en;
+ document.querySelectorAll('.calc-toggle .chip').forEach(function(c,i){
+   if(labels[i])c.textContent=labels[i];
+ });
+}
+fixChips();
+var sel=document.getElementById('langSel');
+if(sel)sel.addEventListener('change',function(){setTimeout(fixChips,0);setTimeout(fixChips,300);});
+setInterval(function(){
+ document.querySelectorAll('.calc-toggle .chip').forEach(function(c){
+   if(!c.textContent.trim())fixChips();
+ });
+},1500);
+/* v59-2 coupon cooldown note: visible before hitting limit, inline after */
+var btns=document.querySelector('.ml-coupon-btns');
+if(btns&&!document.getElementById('ml59Cooldown')){
+ var note=document.createElement('p');
+ note.className='ml59-cooldown-note';
+ note.textContent='🛡️ For safety, after 5 wrong attempts in 1 minute, coupon checking pauses for 60 seconds. A correct code is never blocked, and checking a balance never deducts anything.';
+ btns.parentNode.insertBefore(note,btns.nextSibling);
+ var live=document.createElement('p');
+ live.id='ml59Cooldown';live.className='ml59-cooldown';live.hidden=true;
+ live.setAttribute('role','alert');
+ note.parentNode.insertBefore(live,note.nextSibling);
+}
+/* v59-3 video poster artwork: real bright design image over dark poster.
+   Demo poster file is very dark (mean ~37/255); use live design artwork
+   as poster so preview is never dark/blank. Play still loads real video. */
+var ART=['designs/new/10-new-year.jpg','designs/new/01-birthday.jpg'];
+document.querySelectorAll('.ml56-vidwrap').forEach(function(w,i){
+ var img=w.querySelector('.ml56-poster');
+ if(img){img.src=ART[i]||ART[0];img.loading='eager';img.alt='';img.style.display='block';}
+});
+/* posters are created by v56 script; if order differs, retry once */
+setTimeout(function(){
+ document.querySelectorAll('.ml56-vidwrap').forEach(function(w,i){
+  var img=w.querySelector('.ml56-poster');
+  if(img&&img.src.indexOf('designs/new/')<0){img.src=ART[i]||ART[0];img.style.display='block';}
+ });
+},600);
 })();
 </script>
 </body>
