@@ -2429,11 +2429,11 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
         <span class="ml-offer-badge">COUPON BALANCE PACKS</span>
         <span class="ml-offer-timer">No countdown — the price shown is the price you pay.</span>
       </div>
-      <p class="ml-buy-sub">Pay less, get more balance. <b>Gumroad is only for payment — Gumroad does not give your coupon.</b> After paying, come back to this website, paste your Gumroad receipt proof below, and <b>MoodLoop Cards will generate your own strong coupon code code</b> here. Use it until the balance finishes. Checking a balance never buys or deducts anything.</p>
+      <p class="ml-buy-sub">Pay less, get more balance. <b>Gumroad is only for payment — Gumroad does not give your coupon.</b> After paying, come back to this website, paste your Gumroad receipt proof below, and <b>MoodLoop Cards will generate your own strong coupon code</b> here. Use it until the balance finishes. Checking a balance never buys or deducts anything.</p>
       <ol class="ml-claim-steps">
-        <li><b>1. Pay on Gumroad</b> — only the coupon payment, nothing else.</li>
-        <li><b>2. Come back here</b> — paste the license key from your Gumroad receipt as payment proof only.</li>
-        <li><b>3. Get your coupon</b> — our website creates your unique 6-digit MoodLoop coupon. Check it on any phone; apply it on the device you want to spend it from.</li>
+        <li><b>Pay on Gumroad</b> — only the coupon payment, nothing else.</li>
+        <li><b>Come back here</b> — paste the license key from your Gumroad receipt as payment proof only.</li>
+        <li><b>Get your coupon</b> — our website creates your unique strong MoodLoop coupon code (ML-XXXX-XXXX). Older owner coupons still work. Check it on any phone; apply it on the device you want to spend it from.</li>
       </ol>
       <div class="ml-claim" id="couponClaim">
         <label for="claimProofIn">Already paid for a coupon? Paste your Gumroad receipt proof</label>
@@ -2481,7 +2481,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
         <p id="creditBalance" style="color:var(--gold-soft);font-weight:700"></p>
         <ol class="ml-license-steps">
           <li><b>Pay on Gumroad</b> — credits, or a coupon above. Only that item is in the checkout.</li>
-          <li><b>Paste your key or coupon code</b> — a credits license key unlocks credits; a bought coupon is claimed above with receipt proof, then its 6-digit MoodLoop code goes in the coupon box.</li>
+          <li><b>Paste your key or coupon code</b> — a credits license key unlocks credits; a bought coupon is claimed above with receipt proof, then its strong ML-XXXX-XXXX MoodLoop code goes in the coupon box (older owner coupons still work).</li>
           <li><b>Download or send</b> — balance/credits are spent only when you actually download, send, or make a GIF/sticker.</li>
         </ol>
         <p class="ml-license-note">Only checking a coupon? <b>Check balance</b> never buys or deducts anything, and the remaining balance shows only after you check or apply. Remove the coupon from this device anytime so nobody else can use it.</p>
@@ -5298,7 +5298,7 @@ function mlCouponWire(inId,btnId,checkId,noteId){
 mlCouponWire("couponIn","couponBtn","couponCheckBtn","couponNote");
 mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote");
 /* fresh-v32: Gumroad = payment only. Our backend verifies the receipt
-   proof, generates the unique 6-digit MoodLoop coupon, stores only its
+   proof, generates the unique strong ML-XXXX-XXXX MoodLoop coupon, stores only its
    hash + balance + device lock in our database, and returns it once. */
 (function(){
   var btn=document.getElementById("claimCouponBtn"); if(!btn)return;
@@ -5322,7 +5322,7 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
         note.textContent="✓ "+(x.d.message||"Your coupon is ready on this device.");
         mlCouponPills(x.d.balance_cents,x.d.credits,true);
         mlCouponResultPopup(true,x.d.already_issued?"✓ Coupon already issued":"🎟️ Your coupon is ready",
-          x.d.message||"Your 6-digit MoodLoop coupon is ready. Check its balance on any phone; apply it on the device you want to spend it from.",
+          x.d.message||"Your strong MoodLoop coupon code is ready. Check its balance on any phone; apply it on the device you want to spend it from.",
           x.d.balance_cents,x.d.credits);
       }else{
         note.style.cssText="color:#ff8fa0;font-weight:800;font-size:16px";
@@ -6632,6 +6632,123 @@ setTimeout(function(){
   if(img&&img.src.indexOf('designs/new/')<0){img.src=ART[i]||ART[0];img.style.display='block';}
  });
 },600);
+})();
+</script>
+
+<style id="ml-v60">
+/* floating buy: hidden over hero, appears after scroll past hero */
+.ml51-sticky{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility .25s;text-align:center;line-height:1.2}
+.ml51-sticky.ml60-show{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none}
+.ml51-sticky small{display:block;font-size:11px;font-weight:700;opacity:.85}
+@media(max-width:899px){.hero .stats{padding-bottom:28px}}
+/* Write & send gradient fills whole pill smoothly, no coral cut-off */
+.btn-send{background:linear-gradient(92deg,#ff5d73 0%,#d96bb8 38%,#b388ff 68%,#6c3df4 100%)!important;background-size:100% 100%!important;animation:none!important;border:0}
+/* announcement banner */
+.ml60-banner{position:relative;z-index:70;display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 44px 9px 14px;background:linear-gradient(92deg,#3b2a63,#7a2d5a);color:#fff;font-size:14px;font-weight:700;text-align:center}
+.ml60-banner a{color:#ffe9b0}
+.ml60-banner button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+/* hero hierarchy + trust line */
+.hero-cta .btn-gold{font-size:17px;padding:15px 26px;box-shadow:0 14px 34px rgba(227,179,78,.4)}
+.hero-cta .btn-send{font-size:15px;padding:13px 20px;opacity:.94}
+.ml51-hero a{opacity:.82;font-size:13.5px!important}
+.ml60-trustline{margin:12px 0 0;font-size:13.5px;font-weight:700;color:var(--gold-soft,#f5d98b)}
+/* card badges */
+.card .art{position:relative}
+.ml60-badge{position:absolute;top:10px;left:10px;z-index:5;padding:5px 10px;border-radius:999px;background:linear-gradient(92deg,#f5d98b,#e8a93d);color:#241a05;font-size:11px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none}
+.ml60-badge.trending{background:linear-gradient(92deg,#ff5d73,#b388ff);color:#fff}
+.ml60-coupon-trust{margin:16px 0 0;text-align:center;font-size:13.5px;opacity:.9}
+</style>
+<script>
+(function(){"use strict";
+/* v60 event tracking: GA4 gtag if present, dataLayer always. No personal data. */
+function track(name,params){
+  try{
+    var p=params||{}; p.event_category=p.event_category||'moodloop';
+    if(typeof window.gtag==='function')window.gtag('event',name,p);
+    else{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},p));}
+  }catch(e){}
+}
+window.mlTrack=track;
+/* top banner, dismissible for the session */
+try{
+  if(!sessionStorage.getItem('ml60_banner_off')&&!document.querySelector('.ml60-banner')){
+    var b=document.createElement('div');b.className='ml60-banner';b.setAttribute('role','region');b.setAttribute('aria-label','Announcement');
+    b.innerHTML='<span>🎆 New Year 2027 cards are live — <a href="#/segment/cards">send your animated wish in 30 seconds</a>.</span><button type="button" aria-label="Dismiss announcement">×</button>';
+    b.querySelector('button').addEventListener('click',function(){try{sessionStorage.setItem('ml60_banner_off','1')}catch(e){} b.remove();});
+    var header=document.querySelector('header');
+    if(header&&header.parentNode)header.parentNode.insertBefore(b,header);
+  }
+}catch(e){}
+/* trust line under hero CTA */
+var hc=document.querySelector('.hero-cta');
+if(hc&&!document.querySelector('.ml60-trustline')){
+  var t=document.createElement('p');t.className='ml60-trustline';
+  t.textContent='✓ Instant link · No app needed · Secure Gumroad checkout';
+  hc.parentNode.insertBefore(t,hc.nextSibling);
+}
+/* floating starter pack: value framing + show only after hero */
+var st=document.querySelector('.ml51-sticky');
+if(st){
+  st.innerHTML='Starter Pack · $2.99<small>Send a Premium HD card</small>';
+  st.setAttribute('aria-label','Starter Pack, 2 dollars 99, send a Premium HD card');
+  var hero=document.querySelector('.hero');
+  function onScroll(){
+    var past=hero?(window.scrollY>hero.offsetTop+hero.offsetHeight-120):window.scrollY>600;
+    st.classList.toggle('ml60-show',past);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+}
+/* Secure Checkout once at bottom of coupon section (remove per-pack repeats) */
+document.querySelectorAll('#buyCoupon .ml-buy-card .ml58-trust').forEach(function(p){p.remove();});
+var bc=document.getElementById('buyCoupon');
+if(bc&&!bc.querySelector('.ml60-coupon-trust')){
+  var cp=document.createElement('p');cp.className='ml60-coupon-trust';
+  cp.textContent='🔒 Secure Checkout via Gumroad — payment is handled by Gumroad, never on this page. After paying, come back here and paste your receipt proof; you will see a clear confirmation when your coupon is ready.';
+  bc.appendChild(cp);
+}
+/* Most Popular / Trending badges on featured + New Year cards */
+var POP={'Love, On Loop':1,'Birthday Bash':1};
+function badgeCards(root){
+  (root||document).querySelectorAll('.card[data-card-name]').forEach(function(card){
+    if(card.querySelector('.ml60-badge'))return;
+    var name=card.getAttribute('data-card-name')||'';
+    var label=/new year|2027/i.test(name)?'Trending':(POP[name]?'Most Popular':'');
+    if(!label)return;
+    var art=card.querySelector('.art');if(!art)return;
+    var bd=document.createElement('span');
+    bd.className='ml60-badge'+(label==='Trending'?' trending':'');
+    bd.textContent=label;art.appendChild(bd);
+  });
+}
+badgeCards(document);
+var grid=document.getElementById('grid')||document.querySelector('.grid');
+if(grid&&window.MutationObserver){
+  new MutationObserver(function(){badgeCards(grid);}).observe(grid,{childList:true});
+}
+/* preview / checkout / purchase-complete (client confirmation only) events */
+document.addEventListener('play',function(e){
+  if(e.target&&e.target.tagName==='VIDEO')track('card_preview_play',{preview_type:'video'});
+},true);
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a'):null;
+  if(a&&/gumroad\.com/.test(a.href||''))track('checkout_click',{link_url:a.href.split('?')[0]});
+  var art=e.target.closest?e.target.closest('.card .art'):null;
+  if(art){var card=art.closest('.card');track('card_preview_play',{preview_type:'quick_view',card_name:card?card.getAttribute('data-card-name'):''});}
+  if(e.target.closest&&e.target.closest('#playBtn'))track('card_preview_play',{preview_type:'music'});
+},true);
+var sent={};
+function watchNote(id){
+  var el=document.getElementById(id);if(!el||!window.MutationObserver)return;
+  new MutationObserver(function(){
+    var txt=(el.textContent||'').toLowerCase();
+    if(!sent[id]&&/(unlocked|coupon is ready|credits unlock|you have \d+ credits)/.test(txt)){
+      sent[id]=1;track('purchase_complete_client',{source:id});
+    }
+  }).observe(el,{childList:true,characterData:true,subtree:true});
+}
+watchNote('licenseNote');watchNote('claimNote');
 })();
 </script>
 </body>
