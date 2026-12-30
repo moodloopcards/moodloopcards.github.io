@@ -2524,16 +2524,16 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
     <h3 class="ml-demo-head">Watch: <span class="serif">how to use MoodLoop</span></h3>
     <div class="ml-demo-videos">
       <figure>
-        <video controls playsinline preload="none" poster="videos/moodloop-demo.jpg"
-               src="videos/moodloop-demo.mp4"
+        <video controls playsinline webkit-playsinline preload="metadata" poster="videos/moodloop-demo.jpg?v=63"
+               src="videos/moodloop-demo.mp4?v=63"
                aria-label="Demo video: how to use MoodLoop Cards">
           Your browser cannot play this video.
         </video>
         <figcaption><b>Demo video</b>Pick a mood, write your line, pay on Gumroad, paste your license key and download.</figcaption>
       </figure>
       <figure>
-        <video controls playsinline preload="none" poster="videos/moodloop-step-by-step.jpg"
-               src="videos/moodloop-step-by-step.mp4"
+        <video controls playsinline webkit-playsinline preload="metadata" poster="videos/moodloop-step-by-step.jpg?v=63"
+               src="videos/moodloop-step-by-step.mp4?v=63"
                aria-label="Step-by-step video: search, write, verify, pay or use a coupon, then download">
           Your browser cannot play this video.
         </video>
@@ -2775,7 +2775,11 @@ var MOODS = [
  {id:"congrats", label:"Congrats",  word:"big win",  title:"Congrats, loudly",     img:IMG.i1,  c1:"#6c3df4", c2:"#ff5d73", amp:.8,  speed:1.3, spin:"9s",  notes:[392,523.25,659.25,587.33,523.25,659.25,783.99,659.25,587.33,523.25,587.33,659.25]},
  {id:"morning",  label:"Morning",   word:"morning",  title:"Good morning, gently", img:IMG.i5,   c1:"#ffb84d", c2:"#19c2a6", amp:.55, speed:.8,  spin:"18s", notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,659.25,880,783.99,659.25]},
  {id:"night",    label:"Goodnight", word:"goodnight",title:"Goodnight, dreamy",    img:IMG.i6, c1:"#6c3df4", c2:"#7ab8ff", amp:.3,  speed:.4, spin:"30s", notes:[783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25]},
- {id:"getwell",  label:"Get Well",  word:"get well", title:"Get well, gently",     img:IMG.i7, c1:"#19c2a6", c2:"#7ab8ff", amp:.45, speed:.7,  spin:"20s", notes:[523.25,587.33,659.25,587.33,523.25,440,493.88,523.25,587.33,659.25,587.33,523.25]}
+ {id:"getwell",  label:"Get Well",  word:"get well", title:"Get well, gently",     img:IMG.i7, c1:"#19c2a6", c2:"#7ab8ff", amp:.45, speed:.7,  spin:"20s", notes:[523.25,587.33,659.25,587.33,523.25,440,493.88,523.25,587.33,659.25,587.33,523.25]},
+ {id:"newyear",  label:"New Year",  word:"2027",     title:"New Year, sparkling",  img:IMG.i1, c1:"#ffb020", c2:"#6c3df4", amp:.9,  speed:1.35,spin:"7s",  notes:[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,783.99,880,783.99,659.25,783.99]},
+ {id:"wedding",  label:"Wedding",   word:"forever",  title:"Wedding, elegant",     img:IMG.i2, c1:"#ff8fa0", c2:"#e8c268", amp:.5,  speed:.75, spin:"18s", notes:[392,493.88,587.33,493.88,440,523.25,659.25,523.25,493.88,440,392,493.88]},
+ {id:"friendship",label:"Friendship",word:"bestie",  title:"Friendship, sunny",    img:IMG.i4, c1:"#19c2a6", c2:"#ffb84d", amp:.7,  speed:1.05,spin:"11s", notes:[440,523.25,440,587.33,659.25,587.33,523.25,440,493.88,587.33,523.25,440]},
+ {id:"baby",     label:"Baby",      word:"little one",title:"Baby, soft and sweet",img:IMG.i6, c1:"#7ab8ff", c2:"#ff8fa0", amp:.35, speed:.55, spin:"26s", notes:[659.25,783.99,659.25,587.33,523.25,587.33,659.25,783.99,880,783.99,659.25,587.33]}
 ];
 /* every mood has its OWN song: different tune, rhythm, instrument and bassline */
 var SONGS = {
@@ -2786,7 +2790,11 @@ var SONGS = {
  congrats:{song:"Victory trumpet & drums", inst:"trumpet",  key:1.189, pattern:[.8,.8,1.2,.8,1.2,1.6,1.8,1.2,.8,.8,1.2,2.2],         bass:[164.81,130.81,146.83,196,164.81,130.81,196,164.81,146.83,130.81,146.83,164.81], kick:.45, harmony:1.25, harmonyGain:.05, perc:"snare"},
  morning: {song:"Sunrise flute & birds",   inst:"flute",    key:1.122, pattern:[1.2,1.0,1.2,1.6,1.2,1.0,1.2,1.0,1.2,1.6,1.4,2.0],   bass:[123.47,98,110,146.83,110,123.47,98,110,123.47,146.83,110,123.47], kick:0,   harmony:2,    harmonyGain:.035,perc:"birds"},
  night:   {song:"Music box lullaby",       inst:"musicbox", key:0.944, pattern:[1.4,1.2,1.4,1.6,1.4,1.2,1.6,1.4,1.2,1.6,1.4,2.4],   bass:[0,0,0,0,0,0,0,0,0,0,0,0], kick:0,   harmony:2,    harmonyGain:.035,perc:"none"},
- getwell: {song:"Gentle harp glissando",   inst:"harp",     key:1.000, pattern:[1.3,1.2,1.3,1.2,1.5,1.7,1.3,1.2,1.3,1.5,1.3,2.2],   bass:[98,110,123.47,98,110,98,110,123.47,98,110,98,98], kick:0,   harmony:1.5,  harmonyGain:.05, perc:"none"}
+ getwell: {song:"Gentle harp glissando",   inst:"harp",     key:1.000, pattern:[1.3,1.2,1.3,1.2,1.5,1.7,1.3,1.2,1.3,1.5,1.3,2.2],   bass:[98,110,123.47,98,110,98,110,123.47,98,110,98,98], kick:0,   harmony:1.5,  harmonyGain:.05, perc:"none"},
+ newyear: {song:"Fireworks brass & bells", inst:"brass",    key:1.189, pattern:[.7,.7,.7,1.2,.7,1.2,.9,.9,1.4,.9,1.2,2.4],           bass:[130.81,164.81,196,261.63,196,164.81,146.83,196,220,196,164.81,196], kick:.55, harmony:1.5,  harmonyGain:.06, perc:"clap"},
+ wedding: {song:"Strings & harp vows",     inst:"strings",  key:1.059, pattern:[2.0,1.6,2.0,1.6,1.8,2.4,1.6,1.6,2.0,1.8,1.6,3.0],   bass:[98,123.47,146.83,123.47,110,130.81,164.81,130.81,123.47,110,98,123.47], kick:0, harmony:1.5, harmonyGain:.08, perc:"none"},
+ friendship:{song:"Sunny guitar & shaker", inst:"guitar",   key:1.122, pattern:[1.0,1.0,1.2,1.0,1.2,1.4,1.0,1.0,1.2,1.4,1.2,1.8],   bass:[110,130.81,110,146.83,164.81,146.83,130.81,110,123.47,146.83,130.81,110], kick:.3, harmony:1.25, harmonyGain:.05, perc:"shaker"},
+ baby:    {song:"Music box & soft flute",  inst:"musicbox", key:1.000, pattern:[1.6,1.4,1.6,1.4,1.8,2.0,1.6,1.4,1.8,2.0,1.6,2.8],   bass:[0,0,0,0,0,0,0,0,0,0,0,0], kick:0, harmony:2, harmonyGain:.04, perc:"none"}
 };
 MOODS.forEach(function(m){ var s=SONGS[m.id]; if(s) for(var k in s) m[k]=s[k]; });
 var SUGGEST = {
@@ -2797,7 +2805,11 @@ var SUGGEST = {
  congrats:"You did it! So proud of you — this is only the beginning.",
  morning:"Good morning! Today already looks brighter with you in it.",
  night:"Goodnight. Dream something beautiful — you deserve it.",
- getwell:"Thinking of you — rest up, brighter days are coming."
+ getwell:"Thinking of you — rest up, brighter days are coming.",
+ newyear:"Happy New Year 2027! May your year sparkle from day one.",
+ wedding:"Congratulations! Wishing you a lifetime of love and laughter.",
+ friendship:"So grateful for you — best friends make every day brighter.",
+ baby:"Welcome, little one! Congratulations on your beautiful new arrival."
 };
 var mood = MOODS[0];
 var msgDirty=false;
@@ -6395,8 +6407,8 @@ img,video,canvas,svg{max-width:100%}
 /* fresh-v56: video preview — poster + bada play, tap par load, fail fallback */
 (function(){
   var META=[
-    {dur:"0:56",size:"1.8 MB",label:"Play demo video, 56 seconds"},
-    {dur:"1:23",size:"3.2 MB",label:"Play step-by-step video, 1 minute 23 seconds"}
+    {dur:"0:56",size:"3.3 MB",label:"Play demo video, 56 seconds"},
+    {dur:"1:23",size:"5.1 MB",label:"Play step-by-step video, 1 minute 23 seconds"}
   ];
   var conn=navigator.connection||{};
   var saver=!!conn.saveData||/(^|-)2g$/.test(conn.effectiveType||"");
@@ -6620,7 +6632,7 @@ if(btns&&!document.getElementById('ml59Cooldown')){
 /* v59-3 video poster artwork: real bright design image over dark poster.
    Demo poster file is very dark (mean ~37/255); use live design artwork
    as poster so preview is never dark/blank. Play still loads real video. */
-var ART=['designs/new/10-new-year.jpg','designs/new/01-birthday.jpg'];
+var ART=['videos/moodloop-demo.jpg?v=63','videos/moodloop-step-by-step.jpg?v=63'];
 document.querySelectorAll('.ml56-vidwrap').forEach(function(w,i){
  var img=w.querySelector('.ml56-poster');
  if(img){img.src=ART[i]||ART[0];img.loading='eager';img.alt='';img.style.display='block';}
@@ -6629,7 +6641,7 @@ document.querySelectorAll('.ml56-vidwrap').forEach(function(w,i){
 setTimeout(function(){
  document.querySelectorAll('.ml56-vidwrap').forEach(function(w,i){
   var img=w.querySelector('.ml56-poster');
-  if(img&&img.src.indexOf('designs/new/')<0){img.src=ART[i]||ART[0];img.style.display='block';}
+  if(img&&img.src.indexOf('videos/moodloop-')<0){img.src=ART[i]||ART[0];img.style.display='block';}
  });
 },600);
 })();
