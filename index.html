@@ -7951,5 +7951,97 @@ document.addEventListener("click",function(e){
   }
 });
 </script>
+
+<style id="ml-v90-finder">
+/* ===== v90 finder: click par kuch hota saaf dikhe — phone / iPad / Mac ===== */
+.finder .f-row{display:flex;flex-wrap:wrap;gap:10px}
+.finder .f-row .chip{min-height:48px;padding:10px 18px;font-size:15px;font-weight:700;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
+.finder .f-row .chip:active{transform:scale(.97)}
+.finder .f-row .chip[aria-pressed="true"]{
+  background:linear-gradient(180deg,var(--gold-soft,#f0d18a),var(--gold,#e3b34e))!important;
+  border-color:var(--gold,#e3b34e)!important;color:#241a04!important;
+  box-shadow:0 4px 16px rgba(227,179,78,.45)}
+.finder .f-row .chip[aria-pressed="true"]::before{content:"✓ ";font-weight:900}
+.finder .f-row .chip:focus-visible{outline:3px solid var(--gold,#e3b34e);outline-offset:2px}
+#finderStatus{margin:12px 0 4px;font-size:15px;font-weight:700;color:var(--gold-soft,#f0d18a);
+  min-height:22px;line-height:1.4}
+#momentQ,#finderResult{scroll-margin-top:96px;scroll-margin-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+#finder{scroll-margin-top:80px}
+.finder-result.ml90-pop{animation:ml90pop .45s ease}
+@keyframes ml90pop{0%{transform:scale(.98);box-shadow:0 0 0 0 rgba(227,179,78,.55)}
+  100%{transform:scale(1);box-shadow:0 0 0 14px rgba(227,179,78,0)}}
+.f-row.ml90-pulse .chip{animation:ml90pulse 1s ease 2}
+@keyframes ml90pulse{0%,100%{border-color:rgba(242,236,221,.26)}
+  50%{border-color:var(--gold,#e3b34e);box-shadow:0 0 0 3px rgba(227,179,78,.35)}}
+@media(prefers-reduced-motion:reduce){
+  .finder-result.ml90-pop,.f-row.ml90-pulse .chip{animation:none}
+  .finder .f-row .chip{transition:none}}
+/* Phone: 320 / 360 / 390 — 3 button ek line, tap 48px, overlap nahi */
+@media(max-width:560px){
+  .finder .f-row{gap:8px}
+  .finder .f-row .chip{flex:1 1 30%;min-height:48px;padding:10px 6px;font-size:14.5px}
+  #finderStatus{font-size:14.5px}
+}
+/* iOS Safari: input par auto-zoom na ho */
+@media(max-width:1100px){
+  input,select,textarea{font-size:16px}
+}
+/* iPad / tablet: 768 / 820 portrait, 1024 landscape */
+@media(min-width:700px) and (max-width:1100px){
+  .finder .f-row .chip{flex:1 1 22%;min-height:48px}
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .seg-hub{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  header nav,.site-nav{flex-wrap:wrap}
+  .cart-drawer,.drawer{max-width:min(440px,92vw)}
+  button,.btn,.chip{min-height:44px}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .seg-hub{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+/* Mac / desktop badi width: finder saaf, button ek line me aa jaye to aa jaye */
+@media(min-width:1101px){
+  .finder .f-row .chip{flex:0 1 auto;min-width:104px;min-height:48px}
+}
+</style>
+<script>/* v90 finder feedback: selected + status + step-2/result scroll (alag block) */
+(function(){
+  var whoRow=document.getElementById("whoRow"), momentRow=document.getElementById("momentRow");
+  if(!whoRow||!momentRow) return;
+  var status=document.createElement("p");
+  status.id="finderStatus"; status.setAttribute("aria-live","polite");
+  whoRow.parentNode.insertBefore(status,momentRow.previousElementSibling);
+  var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var selWho=null, selMoment=null, whoLabel="", momentLabel="";
+  function go(el){ if(el) el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"}); }
+  function mark(row,b){
+    Array.prototype.forEach.call(row.children,function(x){
+      x.setAttribute("aria-pressed",x===b?"true":"false");});
+  }
+  function both(){
+    var box=document.getElementById("finderResult");
+    status.textContent="✓ "+whoLabel+" · "+momentLabel+" — your card is ready below ↓";
+    if(box){ box.classList.remove("ml90-pop"); void box.offsetWidth; box.classList.add("ml90-pop"); }
+    setTimeout(function(){ go(box); }, reduced?0:120);
+  }
+  whoRow.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".chip"):null; if(!b) return;
+    selWho=b.getAttribute("data-who"); whoLabel=b.textContent.trim(); mark(whoRow,b);
+    if(selMoment){ both(); return; }
+    status.textContent="✓ "+whoLabel+" selected — now pick the moment ↓";
+    momentRow.classList.remove("ml90-pulse"); void momentRow.offsetWidth;
+    momentRow.classList.add("ml90-pulse");
+    setTimeout(function(){ go(document.getElementById("momentQ")); }, reduced?0:150);
+  });
+  momentRow.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".chip"):null; if(!b) return;
+    selMoment=b.getAttribute("data-moment"); momentLabel=b.textContent.trim(); mark(momentRow,b);
+    if(selWho){ both(); return; }
+    status.textContent="✓ "+momentLabel+" selected — now pick who it is for ↑";
+    setTimeout(function(){ go(document.getElementById("whoQ")); }, reduced?0:150);
+  });
+})();
+</script>
 </body>
 </html>
