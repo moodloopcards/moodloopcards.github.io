@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="MoodLoop Cards — 612 greeting cards in 11 languages. 10 free, 576 Premium HD, 26 Signature, animated GIF cards and digital sticker designs. Pick a mood, press play, send the feeling.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23171126%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2711%27 fill=%27%23e3b34e%27/%3E%3C/svg%3E"><meta name="theme-color" content="#171126"><meta property="og:image" content="https://moodloopcards.github.io/videos/moodloop-demo.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:image" content="https://moodloopcards.github.io/videos/moodloop-demo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230a0c20%27/%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 x2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23ff2fb3%27/%3E%3Cstop offset=%27.5%27 stop-color=%27%23b388ff%27/%3E%3Cstop offset=%271%27 stop-color=%27%2314d8ff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%27M32 32c-5-7-11-10-16-10-6.5 0-11 4.5-11 10s4.5 10 11 10c5 0 11-3 16-105 7 11 10 16 10 6.5 0 11-4.5 11-10s-4.5-10-11-10c-5 0-11 3-16 10z%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%274.5%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%273%27 fill=%27%23ff6b9d%27/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="assets/logo-neon-512.png"><meta name="theme-color" content="#0a0c20"><meta property="og:image" content="https://moodloopcards.github.io/videos/moodloop-demo.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:image" content="https://moodloopcards.github.io/videos/moodloop-demo.jpg">
 <title>MoodLoop Cards — Press Play on a Feeling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1267,7 +1267,7 @@ footer{padding:18px 0 76px!important}
 <link rel="alternate" hreflang="x-default" href="https://moodloopcards.github.io/">
 <script>/* fresh-v25: GA deferred to idle */window.addEventListener("load",function(){var go=function(){var t=document.createElement("script");t.async=true;t.src="https://www.googletagmanager.com/gtag/js?id=G-WD5D3HVDLK";document.head.appendChild(t);};if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:6000});else setTimeout(go,3500);});</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD5D3HVDLK');</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MoodLoop Cards","url":"https://moodloopcards.github.io/","inLanguage":["en","es","fr","de","it","pt","nl","pl","ko","ja","ru"],"offers":{"@type":"Offer","price":"2.99","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MoodLoop Cards","logo":"https://moodloopcards.github.io/assets/logo-neon.png","url":"https://moodloopcards.github.io/","inLanguage":["en","es","fr","de","it","pt","nl","pl","ko","ja","ru"],"offers":{"@type":"Offer","price":"2.99","priceCurrency":"USD"}}</script>
 <style>
 /* v21 coupon popup + exact size auto-fit */
 .preview.sz-story{aspect-ratio:9/16}.preview.sz-post{aspect-ratio:4/5}.preview.sz-square{aspect-ratio:1/1}
@@ -2077,7 +2077,28 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
  header .logo{font-size:15px!important}
 }
 <style>/* v66 click safety */#mlCursor,#mlTrail,.ml-ripple,.stars,.spark,.note-float{pointer-events:none!important}.scrim:not(.open),.modal-scrim:not(.open){pointer-events:none!important}</style>
-</head>
+<style>/* v72 mobile compact: header chhota, saare button dikhen, overlap nahi */
+@media(max-width:819px){
+ .ml60-banner{padding:7px 46px 7px 12px!important;font-size:13px!important;line-height:1.35!important}
+ .ml60-banner button{width:36px!important;height:36px!important;min-height:36px!important;top:50%!important;transform:translateY(-50%)!important}
+ header .wrap.nav{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px!important;padding:9px 12px 10px!important}
+ header .logo{order:1!important;font-size:18px!important}
+ header .cart-btn{order:2!important;margin-left:auto!important;min-height:40px!important;padding:7px 12px!important}
+ header #langSel{order:3!important;flex:1 1 auto!important;width:auto!important;max-width:none!important;min-height:40px!important;font-size:15px!important;margin:0!important}
+ header .ml53-pin-follow{order:4!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;margin:0!important}
+ header .nav nav{order:5!important;width:100%!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;overflow:visible!important}
+ header .nav nav a{flex:1 1 21%!important;min-height:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:6px 4px!important;font-size:13.5px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important}
+ .hero{padding-top:16px!important}
+ .greet-chip{font-size:13px!important;padding:8px 12px!important;line-height:1.4!important}
+ .hero h1{font-size:36px!important;line-height:1.08!important}
+ .hero .sub{font-size:15px!important;line-height:1.5!important}
+ .hero-cta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+ .hero-cta .btn-gold{grid-column:1/-1!important}
+ .hero-cta .btn{min-height:48px!important;padding:11px 10px!important;font-size:14.5px!important}
+ .bottombar{left:8px!important;right:8px!important;padding:7px 4px!important}
+ body{padding-bottom:92px!important}
+}
+</style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 16.6s-4.4-2.7-4.4-5.5c0-1.5 1.1-2.6 2.5-2.6.8 0 1.5.4 1.9 1 .4-.6 1.1-1 1.9-1 1.4 0 2.5 1.1 2.5 2.6 0 2.8-4.4 5.5-4.4 5.5z" fill="currentColor" stroke="none"/></symbol>
@@ -2092,7 +2113,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top"><span class="logo-disc"></span>MoodLoop <em>Cards</em></a>
+    <a class="logo ml-neon-logo" href="#top" aria-label="MoodLoop Cards — home"><svg class="ml-neon-mark" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><defs><linearGradient id="mlNeonH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2fb3"/><stop offset=".5" stop-color="#b388ff"/><stop offset="1" stop-color="#14d8ff"/></linearGradient></defs><path d="M60 32c-10-14-22-20-32-20C15 12 6 21 6 32s9 20 22 20c10 0 22-6 32-2010 14 22 20 32 20 13 0 22-9 22-20S105 12 92 12c-10 0-22 6-32 20z" fill="none" stroke="url(#mlNeonH)" stroke-width="7" stroke-linecap="round"/><path d="M60 39c-4.5-4.8-8-7.4-8-11a4.6 4.6 0 0 1 8-3.2A4.6 4.6 0 0 1 68 28c0 3.6-3.5 6.2-8 11z" fill="#ff6b9d"/></svg><span class="ml-neon-word">MOODLOOP <em>CARDS</em></span></a>
     <nav aria-label="Main">
       <a href="#finder">Finder</a><a href="#cards">Cards</a><a href="#write">Write</a><a href="#stickers">Stickers</a><a href="#pricing">Pricing</a><a href="#stores">Stores</a><a href="#help">Help</a>
     </nav>
@@ -2631,7 +2652,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
 <footer>
   <div class="wrap cols">
     <div>
-      <a class="logo" href="#top"><span class="logo-disc"></span>MoodLoop <em>Cards</em></a>
+      <a class="logo ml-neon-logo" href="#top" aria-label="MoodLoop Cards — home"><svg class="ml-neon-mark" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><defs><linearGradient id="mlNeonF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2fb3"/><stop offset=".5" stop-color="#b388ff"/><stop offset="1" stop-color="#14d8ff"/></linearGradient></defs><path d="M60 32c-10-14-22-20-32-20C15 12 6 21 6 32s9 20 22 20c10 0 22-6 32-2010 14 22 20 32 20 13 0 22-9 22-20S105 12 92 12c-10 0-22 6-32 20z" fill="none" stroke="url(#mlNeonF)" stroke-width="7" stroke-linecap="round"/><path d="M60 39c-4.5-4.8-8-7.4-8-11a4.6 4.6 0 0 1 8-3.2A4.6 4.6 0 0 1 68 28c0 3.6-3.5 6.2-8 11z" fill="#ff6b9d"/></svg><span class="ml-neon-word">MOODLOOP <em>CARDS</em></span></a>
       <p class="tagline">612 cards, every mood, one tap away.<br><span class="serif">made to make someone smile</span></p>
     </div>
     <div class="links">
@@ -6704,7 +6725,7 @@ window.mlTrack=track;
 try{
   if(!sessionStorage.getItem('ml60_banner_off')&&!document.querySelector('.ml60-banner')){
     var b=document.createElement('div');b.className='ml60-banner';b.setAttribute('role','region');b.setAttribute('aria-label','Announcement');
-    b.innerHTML='<span>🎆 New Year 2027 cards are live — <a href="#/segment/cards">send your animated wish in 30 seconds</a>.</span><button type="button" aria-label="Dismiss announcement">×</button>';
+    b.innerHTML='<span>🎆 New Year 2027 cards are live — <a href="#/segment/cards">send your animated wish</a>.</span><button type="button" aria-label="Dismiss announcement">×</button>';
     b.querySelector('button').addEventListener('click',function(){try{sessionStorage.setItem('ml60_banner_off','1')}catch(e){} b.remove();});
     var header=document.querySelector('header');
     if(header&&header.parentNode)header.parentNode.insertBefore(b,header);
@@ -6894,7 +6915,7 @@ if(vids&&!document.querySelector('.ml62-transcript')){
 }
 /* banner / trust / badge / starter short strings 11 language me */
 var T={
- en:{b:'New Year 2027 cards are live — send your animated wish in 30 seconds.',t:'✓ Instant link · No app needed · Secure Gumroad checkout',p:'Most Popular',tr:'Trending',s:'1 credit · unlock a Premium HD card'},
+ en:{b:'New Year 2027 cards are live — send your animated wish.',t:'✓ Instant link · No app needed · Secure Gumroad checkout',p:'Most Popular',tr:'Trending',s:'1 credit · unlock a Premium HD card'},
  es:{b:'Las tarjetas de Año Nuevo 2027 ya están aquí: envía tu deseo animado en 30 segundos.',t:'✓ Enlace instantáneo · Sin app · Pago seguro con Gumroad',p:'Más popular',tr:'Tendencia',s:'1 crédito · desbloquea una tarjeta Premium HD'},
  fr:{b:'Les cartes du Nouvel An 2027 sont en ligne — envoyez votre vœu animé en 30 secondes.',t:'✓ Lien instantané · Sans application · Paiement sécurisé Gumroad',p:'Le plus populaire',tr:'Tendance',s:'1 crédit · débloquez une carte Premium HD'},
  de:{b:'Neujahrskarten 2027 sind da — sende deinen animierten Wunsch in 30 Sekunden.',t:'✓ Sofort-Link · Keine App nötig · Sicherer Gumroad-Checkout',p:'Am beliebtesten',tr:'Im Trend',s:'1 Credit · Premium-HD-Karte freischalten'},
@@ -7180,9 +7201,10 @@ html.ml-cursor-on,html.ml-cursor-on a,html.ml-cursor-on button{cursor:auto!impor
       "<title>MoodLoop Cards bill"+(b.order_id?" — "+esc(b.order_id):"")+"</title>"+
       "<style>*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;color:#3a2f1d;margin:0;padding:28px 16px;background:#f3ead8}"+
       ".bill{max-width:680px;margin:auto;background:#fffaf0;border:1px solid #e3c98a;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(122,90,20,.16)}"+
-      ".band{background:linear-gradient(135deg,#f6e3ae,#e9c46a);padding:26px 32px 20px;text-align:center;border-bottom:3px double #b98a2e}"+
-      ".band h1{margin:0;font-size:34px;letter-spacing:.02em;color:#4a3510}.band h1 em{font-style:italic;color:#8a5a12}"+
-      ".sub{margin:6px 0 0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#7a5c1e}"+
+      ".band{background:#0a0c20;padding:24px 32px 18px;text-align:center;border-bottom:3px solid #14d8ff}"+
+      ".band h1{margin:0;font-family:Arial,sans-serif;font-size:30px;letter-spacing:.14em;color:#fff}.band h1 em{font-style:normal;color:#7ae1ff;letter-spacing:.3em;font-size:20px}"+
+      ".band svg{width:150px;height:auto;display:block;margin:0 auto 4px}"+
+      ".sub{margin:8px 0 0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a5b9eb}"+
       ".body{padding:26px 32px 30px}.total{text-align:center;margin:0 0 6px;font-size:44px;color:#4a3510}"+
       ".paid{display:inline-block;border:2px solid #b98a2e;color:#8a5a12;border-radius:999px;padding:3px 16px;"+
       "font-family:Arial,sans-serif;font-weight:700;letter-spacing:.18em;font-size:12px;transform:rotate(-3deg)}"+
@@ -7195,7 +7217,9 @@ html.ml-cursor-on,html.ml-cursor-on a,html.ml-cursor-on button{cursor:auto!impor
       ".foot{margin-top:18px;text-align:center;color:#8a7a55;font-family:Arial,sans-serif;font-size:12.5px;line-height:1.6}"+
       "@media print{body{background:#fff;padding:0}.bill{box-shadow:none}}"+
       "@media(max-width:520px){.body{padding:20px}.band{padding:20px}.total{font-size:36px}th{width:46%}}</style></head><body>"+
-      "<main class=\"bill\"><div class=\"band\"><h1>MoodLoop <em>Cards</em></h1>"+
+      "<main class=\"bill\"><div class=\"band\">"+
+      '<svg class="ml-neon-mark" viewBox="0 0 120 64" aria-hidden="true" focusable="false"><defs><linearGradient id="mlNeonB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2fb3"/><stop offset=".5" stop-color="#b388ff"/><stop offset="1" stop-color="#14d8ff"/></linearGradient></defs><path d="M60 32c-10-14-22-20-32-20C15 12 6 21 6 32s9 20 22 20c10 0 22-6 32-2010 14 22 20 32 20 13 0 22-9 22-20S105 12 92 12c-10 0-22 6-32 20z" fill="none" stroke="url(#mlNeonB)" stroke-width="7" stroke-linecap="round"/><path d="M60 39c-4.5-4.8-8-7.4-8-11a4.6 4.6 0 0 1 8-3.2A4.6 4.6 0 0 1 68 28c0 3.6-3.5 6.2-8 11z" fill="#ff6b9d"/></svg>'+
+      "<h1>MOODLOOP <em>CARDS</em></h1>"+
       "<p class=\"sub\">Computer-generated bill · Purchase summary</p></div>"+
       "<div class=\"body\"><p class=\"total\">"+money(b.amount_cents,b.currency)+"</p>"+
       "<p class=\"center\"><span class=\"paid\">PAID</span></p>"+
@@ -7356,6 +7380,144 @@ html.ml-cursor-on,html.ml-cursor-on a,html.ml-cursor-on button{cursor:auto!impor
   .bottombar a,.bottombar button{font-size:11px!important}
   .grid,.nd-grid{gap:8px!important}
 }
+</style>
+
+<style id="ml-v71-mobile-missing">
+/* v71: mobile par gayab button wapas.
+   Root cause: purani layer me bare `nav{display:none!important}` (<=760px)
+   ne bottombar <nav> aur feelings road <nav> dono maar diye the.
+   Header nav scroll-strip me Pricing/Stores/Help screen ke bahar the. */
+@media(max-width:899px){
+  nav.bottombar{display:flex!important}
+  nav.road{display:block!important}
+}
+@media(max-width:819px){
+  header{position:static!important}
+  header .wrap.nav{display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-areas:"logo logo cart" "lang pin pin" "nav nav nav";
+    align-items:center;column-gap:8px;row-gap:6px;padding:8px 12px!important}
+  header .logo{grid-area:logo}
+  header .cart-btn{grid-area:cart}
+  header #langSel{grid-area:lang;width:150px!important;max-width:150px!important;
+    min-height:44px;font-size:16px!important}
+  header .ml53-pin-follow{grid-area:pin;display:inline-flex!important;
+    width:44px;height:44px;min-height:44px;align-items:center;justify-content:center;
+    border:1px solid rgba(242,236,221,.28);border-radius:999px}
+  header .ml53-pin-follow .ml53-pin-txt{display:none!important}
+  header .ml53-pin-follow svg{width:20px;height:20px}
+  header .nav nav,.nav nav{grid-area:nav;display:flex!important;flex-wrap:wrap!important;
+    overflow:visible!important;gap:5px;padding:0;min-width:0}
+  .nav nav a{flex:1 1 22%;min-height:44px;display:inline-flex;align-items:center;
+    justify-content:center;padding:8px 2px!important;font-size:13.5px;white-space:nowrap;
+    border:1px solid rgba(242,236,221,.22);background:rgba(255,255,255,.04)}
+  section[id]{scroll-margin-top:16px!important}
+  html{scroll-padding-top:16px!important}
+  .plan ul{display:block!important;margin:8px 0;padding-left:18px;font-size:14px;line-height:1.5}
+  .filters,.cat-row,.ml-tabs,.moods,.chips{flex-wrap:wrap!important;overflow:visible!important}
+  .filters .chip,.cat-row .chip,.moods .chip,.chips .chip{flex:1 1 auto;min-height:44px}
+  .ml-tabs button{flex:1 1 21%;min-height:44px;padding:9px 4px;font-size:13.5px}
+}
+</style>
+<script id="ml-v71-cta-fix">
+/* v71: dead button fix. Front par cards/write section band rehte hai
+   (segment model), isliye Make a free card / stats / Write link
+   pehle Cards segment kholenge, phir sahi jagah jayenge. */
+(function(){
+  function openCardsThen(fn){
+    if(location.hash!=="#/segment/cards") location.hash="#/segment/cards";
+    setTimeout(fn,180);
+  }
+  document.addEventListener("click",function(e){
+    var jf=e.target.closest?e.target.closest("[data-jump-filter]"):null;
+    if(jf){
+      e.preventDefault(); e.stopPropagation();
+      var f=jf.getAttribute("data-jump-filter");
+      openCardsThen(function(){
+        var chip=document.querySelector('#filters .chip[data-filter="'+f+'"]');
+        if(chip) chip.click();
+        var c=document.getElementById("cards");
+        if(c) c.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      return;
+    }
+    var w=e.target.closest?e.target.closest('a[href="#write"]'):null;
+    if(w){
+      e.preventDefault(); e.stopPropagation();
+      openCardsThen(function(){
+        var t=document.getElementById("write");
+        if(t) t.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+    }
+  },true);
+  if(location.hash==="#write"||location.hash==="#new-designs"){
+    var target=location.hash.slice(1);
+    openCardsThen(function(){
+      var t=document.getElementById(target);
+      if(t) t.scrollIntoView({block:"start"});
+    });
+  }
+})();
+</script>
+<style id="ml-v73-mobile-future">
+/* v73 final layer: v72 head CSS ko v71 end layer daba raha tha; ye sabse last hai */
+@media(max-width:819px){
+ .ml60-banner{padding:8px 56px 8px 12px!important;font-size:13.5px!important;line-height:1.4!important}
+ .ml60-banner button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+ header{position:static!important}
+ header .wrap.nav{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px!important;padding:9px 12px 10px!important}
+ header .logo{order:1!important}
+ header .cart-btn{order:2!important;margin-left:auto!important;min-height:44px!important}
+ header #langSel{order:3!important;flex:1 1 150px!important;width:auto!important;max-width:none!important;min-height:44px!important;font-size:16px!important;margin:0!important}
+ header .ml53-pin-follow{order:4!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important}
+ header .nav nav{order:5!important;width:100%!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;overflow:visible!important}
+ header .nav nav a{flex:1 1 21%!important;min-height:44px!important;padding:8px 3px!important;font-size:13.5px!important;white-space:normal!important;text-align:center!important}
+ nav.bottombar{display:flex!important;bottom:calc(8px + env(safe-area-inset-bottom))!important}
+ nav.road{display:block!important}
+ .filters,.cat-row,.ml-tabs,.moods,.chips{flex-wrap:wrap!important;overflow:visible!important}
+ .filters .chip,.cat-row .chip,.moods .chip,.chips .chip,.ml-tabs button{min-height:44px!important}
+ .plan ul{display:block!important}
+ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+}
+</style><style id="ml-v74-mobile-gap">
+/* v74: mobile gap kam, fit tight; tap target 44px barkarar */
+@media(max-width:819px){
+ .ml60-banner{padding:6px 52px 6px 10px!important;font-size:13px!important;line-height:1.32!important}
+ header .wrap.nav{gap:5px!important;padding:7px 10px 8px!important}
+ header .nav nav{gap:4px!important}
+ header .nav nav a{flex:1 1 22%!important;padding:6px 2px!important;font-size:13px!important}
+ .hero{padding:12px 14px 18px!important}
+ .hero h1{margin:8px 0!important}
+ .hero .sub{margin:6px 0 12px!important}
+ .hero-cta{gap:7px!important}
+ .hero-cta .btn{min-height:46px!important;padding:9px 8px!important}
+ section{padding-top:26px!important;padding-bottom:26px!important}
+ .wrap{padding-left:14px!important;padding-right:14px!important}
+ .filters,.cat-row,.ml-tabs,.moods,.chips{gap:5px!important}
+ .card-grid,.grid,.design-grid{gap:10px!important}
+ .plan{gap:10px!important}
+ footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:380px){
+ header .nav nav a{flex-basis:30%!important}
+ .hero h1{font-size:33px!important}
+}
+</style>
+<style id="ml-v75-neon-logo">
+/* v75: Neon logo FINAL (Amisha 2026-12-30) — header/footer sab jagah yahi.
+   Pink->cyan infinity + dil, safed MOODLOOP, cyan CARDS. */
+.logo.ml-neon-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;
+  font-family:"Outfit",system-ui,sans-serif;text-decoration:none}
+.ml-neon-mark{width:58px;height:auto;flex:none;filter:drop-shadow(0 0 6px rgba(255,47,179,.45)) drop-shadow(0 0 6px rgba(20,216,255,.45))}
+.ml-neon-word{font-weight:800;letter-spacing:.12em;font-size:19px;color:#fff;white-space:nowrap}
+.ml-neon-word em{font-style:normal;color:#7ae1ff;letter-spacing:.28em;font-size:14px;
+  background:none!important;-webkit-text-fill-color:#7ae1ff!important;animation:none!important}
+@media(max-width:819px){
+  .ml-neon-mark{width:46px}
+  .ml-neon-word{font-size:15px}
+  .ml-neon-word em{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.ml-neon-mark{filter:none}}
 </style>
 </body>
 </html>
