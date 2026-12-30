@@ -2407,7 +2407,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
     <div class="panel calc">
       <div>
         <h3>How many cards <span class="serif">this year?</span></h3>
-        <p>Slide to your number — we will work out the cheapest credits for it. Standard cards cost 1 credit, Premium HD cards cost 2 credits, and Signature cards cost 3 credits. This calculator uses the exact credit cost for the type you pick.</p>
+        <p>Slide to your number — we will work out the cheapest pack combination for it. Standard is 1 credit per card, Premium HD is 1–2 credits by design (this calculator safely uses the 2-credit maximum, so you are never short), and Signature is 3 credits per card.</p>
         <input type="range" id="calcRange" min="1" max="30" value="10" aria-label="Cards per year">
         <p><b id="calcCards" style="color:var(--gold-soft)">10 cards</b> a year</p>
         <div class="calc-toggle" role="group" aria-label="Card type">
@@ -2429,15 +2429,15 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
         <span class="ml-offer-badge">COUPON BALANCE PACKS</span>
         <span class="ml-offer-timer">No countdown — the price shown is the price you pay.</span>
       </div>
-      <p class="ml-buy-sub">Pay less, get more balance. <b>Gumroad is only for payment — Gumroad does not give your coupon.</b> After paying, come back to this website, paste your Gumroad receipt proof below, and <b>MoodLoop Cards will generate your own strong coupon code</b> here. Use it until the balance finishes. Checking a balance never buys or deducts anything.</p>
+      <p class="ml-buy-sub">Pay less, get more balance. <b>Step 1:</b> Gumroad securely handles your payment. <b>Step 2:</b> come back here and paste the license key from your Gumroad receipt — our server verifies it with Gumroad. <b>Step 3:</b> MoodLoop instantly creates your personal strong balance code (<b>ML-XXXX-XXXX</b>) and shows it below. Spend it until the balance finishes; checking a balance never buys or deducts anything.</p>
       <ol class="ml-claim-steps">
         <li><b>Pay on Gumroad</b> — only the coupon payment, nothing else.</li>
-        <li><b>Come back here</b> — paste the license key from your Gumroad receipt as payment proof only.</li>
-        <li><b>Get your coupon</b> — our website creates your unique strong MoodLoop coupon code (ML-XXXX-XXXX). Older owner coupons still work. Check it on any phone; apply it on the device you want to spend it from.</li>
+        <li><b>Come back here</b> — paste the license key from your Gumroad receipt; our server verifies it with Gumroad before anything is issued.</li>
+        <li><b>Get your balance code</b> — your unique ML-XXXX-XXXX code appears here and is stored on our server, so the balance works on any device. Older owner coupons still work. Check it on any phone; apply it on the device you want to spend it from.</li>
       </ol>
       <div class="ml-claim" id="couponClaim">
-        <label for="claimProofIn">Already paid for a coupon? Paste your Gumroad receipt proof</label>
-        <input enterkeyhint="done" name="claim-proof-text" id="claimProofIn" type="text" placeholder="Paste receipt proof (letters and numbers)" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0">
+        <label for="claimProofIn">Already paid? Paste your Gumroad license key to claim your balance code</label>
+        <input enterkeyhint="done" name="claim-proof-text" id="claimProofIn" type="text" placeholder="Gumroad license key (letters and numbers)" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0">
         <button type="button" class="btn btn-gold" id="claimCouponBtn">Get my strong coupon code</button>
         <div class="ml-claim-result" id="claimResult" hidden>
           <span>Your MoodLoop coupon code</span>
@@ -2481,7 +2481,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
         <p id="creditBalance" style="color:var(--gold-soft);font-weight:700"></p>
         <ol class="ml-license-steps">
           <li><b>Pay on Gumroad</b> — credits, or a coupon above. Only that item is in the checkout.</li>
-          <li><b>Paste your key or coupon code</b> — a credits license key unlocks credits; a bought coupon is claimed above with receipt proof, then its strong ML-XXXX-XXXX MoodLoop code goes in the coupon box (older owner coupons still work).</li>
+          <li><b>Paste your key or coupon code</b> — a credits license key unlocks credits; a bought coupon is claimed in the Coupon packs tab with its license key, then its strong ML-XXXX-XXXX MoodLoop code goes in the coupon box (older owner coupons still work).</li>
           <li><b>Download or send</b> — balance/credits are spent only when you actually download, send, or make a GIF/sticker.</li>
         </ol>
         <p class="ml-license-note">Only checking a coupon? <b>Check balance</b> never buys or deducts anything, and the remaining balance shows only after you check or apply. Remove the coupon from this device anytime so nobody else can use it.</p>
@@ -2609,8 +2609,8 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
     <details open><summary>How do I make a card?</summary><p>1. Pick a segment above (Cards, Stickers, Planner and more), or tap a feeling on the CD. 2. Tap the design you like. 3. Write who it is for, your message, and your name — the preview updates live as you type. 4. Tap <b>Send this card</b> or <b>Download card</b> and pick a size. The card auto-fits, so nothing stretches or gets cut.</p></details>
     <details><summary>How do I download a free card?</summary><p>Free designs say <b>Free</b> on the card. Open one, write your line, then tap <b>Download card — pick size</b> or <b>Send this card</b>. No payment and no sign-up. A small MoodLoop mark stays on free cards; Premium HD removes it.</p></details>
     <details><summary>How does paid unlock work with a license key?</summary><p>Premium HD costs 1–2 credits by design, Signature costs 3. Tap <b>Buy on Gumroad</b> (1 credit $2.99, 10 credits $14.99, 15 credits $19.99), pay securely on Gumroad, then come back here and paste the <b>license key from your Gumroad receipt</b> in the “Already paid?” box. Tap <b>Unlock instantly</b> — your credits appear right away and never expire. Credits are spent only when you actually download or send a paid card.</p></details>
-    <details id="help-coupon"><summary>How do coupons work — check, apply, buy?</summary><p><b>Check balance</b> only shows the remaining balance. It never buys, never deducts, and works on any phone — even a friend's. <b>Apply coupon</b> moves the coupon to this device so you can spend it here; the balance stays the same, and the old device stops working. To <b>buy a coupon</b>, pay on Gumroad first (Gumroad takes the payment only — it does not give the coupon), then come back here, paste your receipt proof, and this website creates your unique strong coupon code. Letters and numbers both type in the coupon box; spaces and hyphens are fine.</p></details>
-    <details id="help-payment"><summary>My payment is stuck or the key did not unlock. What do I do?</summary><p>Do not pay again. First check your email for the Gumroad receipt and copy the license key exactly, with no extra spaces. Paste it in the “Already paid?” box and tap <b>Unlock instantly</b> once more. If you bought a coupon, paste the receipt proof in the coupon claim box instead — the coupon code is created here, not on Gumroad. Still stuck? Open your order on Gumroad and use its contact-the-seller option with your order number, or reach us through the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards Gumroad store</a>. Keep your receipt — it is your proof.</p></details>
+    <details id="help-coupon"><summary>How do coupons work — check, apply, buy?</summary><p><b>Check balance</b> only shows the remaining balance. It never buys, never deducts, and works on any phone — even a friend's. <b>Apply coupon</b> moves the coupon to this device so you can spend it here; the balance stays the same, and the old device stops working. To <b>buy a coupon</b>, pay on Gumroad first, then come back here, paste your license key, and MoodLoop creates your unique strong ML-XXXX-XXXX balance code. Letters and numbers both type in the coupon box; spaces and hyphens are fine.</p></details>
+    <details id="help-payment"><summary>My payment is stuck or the key did not unlock. What do I do?</summary><p>Do not pay again. First check your email for the Gumroad receipt and copy the license key exactly, with no extra spaces. Paste it in the “Already paid?” box and tap <b>Unlock instantly</b> once more. If you bought a coupon, paste the license key in the coupon claim box instead — your ML-XXXX-XXXX balance code appears there. Still stuck? Open your order on Gumroad and use its contact-the-seller option with your order number, or reach us through the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards Gumroad store</a>. Keep your receipt — it is your proof.</p></details>
     <details id="help-download"><summary>The download or send button is not working. What do I do?</summary><p>Try <b>Send this card</b> instead of Download — on iPhone, the share sheet lets you save to Photos or send on WhatsApp. If nothing opens, allow pop-ups/downloads for this site in your browser, check you have storage space, and tap once more. Premium and Signature cards stay locked until credits or a coupon are applied — the price on the card tells you how many credits it needs. Free cards always download without payment.</p></details>
     <details><summary>How does the cart work?</summary><p>Tap <b>Add to cart</b> on any card. In the cart you can give every card its own message, or use the same message for all. Then verify the cards one by one — each preview is exactly what will be sent — and download or send them together. The cart shows the cheapest credit pack that covers your cards.</p></details>
     <details><summary>How do I contact MoodLoop Cards?</summary><p>For payment or order help, open your Gumroad order and contact the seller from there, or visit the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards store on Gumroad</a>. For card ideas and updates, follow <a href="https://ca.pinterest.com/moodloopco/" target="_blank" rel="noopener">MoodLoop on Pinterest</a> and the <a href="https://moodloopco.blogspot.com/" target="_blank" rel="noopener">MoodLoop blog</a>. Please include your order number for payment questions — never send your card number or password.</p></details>
@@ -4338,14 +4338,17 @@ document.getElementById("mWrite").addEventListener("click",function(){
     if(best.d)parts.push(best.d+" × 1 credit");
     document.getElementById("calcCards").textContent=cards+(cards===1?" card":" cards")+(creditsPer===3?" · Signature":creditsPer===2?" · Premium HD":" · Standard");
     document.getElementById("calcPrice").textContent="$"+best.cost.toFixed(2)+" USD";
+    var T64=(window.ML64_CALC&&window.ML64_CALC())||null;
     document.getElementById("calcDetail").textContent=
+      (T64?T64.need(cards,creditsPer,need):cards+" cards \u00d7 "+creditsPer+" credits = "+need+" credits needed. Cheapest cover: ")+
       parts.join(" + ")+" = "+best.credits+" credits"+
-      (best.credits>need?", "+(best.credits-need)+" spare for later.":".")+
-      " That is $"+(best.cost/cards).toFixed(2)+" USD a card.";
+      (best.credits>need?(T64?T64.spare(best.credits-need):", "+(best.credits-need)+" spare for later.") :".")+
+      (T64?T64.per((best.cost/cards).toFixed(2)):" That is $"+(best.cost/cards).toFixed(2)+" USD a card.");
     var buy=document.getElementById("calcBuy");
-    if(buy){var slug=need<=1?"wuweeq":(need<=10?"xejcryr":"adbyw");
+    if(buy){var slug=best.a?"adbyw":(best.b?"xejcryr":"wuweeq");
       buy.href="https://moodloopcards.gumroad.com/l/"+slug;
-      buy.lastChild.textContent=need>15?"Get these credits (15-credit pack \u00d7 "+best.a+")":"Get these credits";}
+      var packs=(best.a?best.a+"\u00d715 ":"")+(best.b?best.b+"\u00d710 ":"")+(best.d?best.d+"\u00d71":"");
+      buy.lastChild.textContent=(best.a+best.b+best.d)>1?("Get these credits ("+packs.trim()+" packs)"):"Get these credits";}
   }
   document.querySelectorAll("[data-credits-per]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -5318,7 +5321,7 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
   var box=document.getElementById("claimResult"),codeEl=document.getElementById("claimCode");
   btn.addEventListener("click",function(){
     var proof=inp.value.trim();
-    if(!proof){note.style.cssText="color:#ff8fa0;font-weight:800";note.textContent="✕ Paste your Gumroad receipt proof first.";inp.focus();return;}
+    if(!proof){note.style.cssText="color:#ff8fa0;font-weight:800";note.textContent="✕ Paste your Gumroad license key first.";inp.focus();return;}
     if(btn.disabled)return;btn.disabled=true;btn.textContent="Creating your coupon…";
     note.style.cssText="color:#ffd782;font-weight:700";note.textContent="Checking payment and creating your strong coupon code…";
     mlCouponCall("/api/coupon/claim",{payment_proof:proof,device_id:mlDeviceId()}).then(function(x){
@@ -6524,7 +6527,7 @@ img,video,canvas,svg{max-width:100%}
 document.querySelectorAll('#calcBuy,.ml-buy-card .btn,#buyCoupon .btn-gold').forEach(function(a){
   if(a.parentNode&&!a.parentNode.querySelector('.ml58-trust')){
     var p=document.createElement('p');p.className='ml58-trust';
-    p.textContent='🔒 Secure Checkout via Gumroad — payment is handled by Gumroad, never on this page. After paying, come back here and paste your receipt proof or license key; you will see a clear confirmation when credits unlock.';
+    p.textContent='🔒 Secure Checkout via Gumroad — payment is handled by Gumroad, never on this page. After paying, come back here and paste your license key; you will see a clear confirmation when credits unlock.';
     a.parentNode.appendChild(p);
   }
 });
@@ -6720,7 +6723,7 @@ document.querySelectorAll('#buyCoupon .ml58-trust').forEach(function(p){p.remove
 var bc=document.getElementById('buyCoupon');
 if(bc&&!bc.querySelector('.ml60-coupon-trust')){
   var cp=document.createElement('p');cp.className='ml60-coupon-trust';
-  cp.textContent='🔒 Secure Checkout via Gumroad — payment is handled by Gumroad, never on this page. After paying, come back here and paste your receipt proof; you will see a clear confirmation when your coupon is ready.';
+  cp.textContent='🔒 Secure Checkout via Gumroad — payment is handled by Gumroad, never on this page. After paying, come back here and paste your license key; you will see a clear confirmation when your coupon is ready.';
   bc.appendChild(cp);
 }
 /* Most Popular / Trending badges on featured + New Year cards */
@@ -6870,7 +6873,7 @@ if(vids&&!document.querySelector('.ml62-transcript')){
   var d=document.createElement('details');d.className='ml62-transcript';
   d.innerHTML='<summary>Video steps in text</summary><p>Pick a mood and a design, write your name and message, '+
   'check the live preview, then download a free card or unlock a Premium HD card with credits, a license key, '+
-  'or a coupon. Payment is handled by Gumroad; come back here to paste your license key or receipt proof.</p>';
+  'or a coupon. Payment is handled by Gumroad; come back here to paste your license key.</p>';
   vids.parentNode.insertBefore(d,vids.nextSibling);
 }
 /* banner / trust / badge / starter short strings 11 language me */
@@ -6902,5 +6905,129 @@ if(sel)sel.addEventListener('change',function(){setTimeout(applyShortLang,120);}
 setTimeout(applyShortLang,600);
 })();
 </script>
+
+<style id="ml-v64-css">
+.ml64-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.ml64-tab{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--ink-2);color:var(--cream);font-weight:700;cursor:pointer}
+.ml64-tab[aria-selected="true"]{background:linear-gradient(120deg,#ffb020,#ff5f8f);color:#1b1030;border-color:transparent}
+.ml64-panel[hidden]{display:none!important}
+.ml64-note{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;background:rgba(255,176,32,.07);line-height:1.55}
+.ml64-trust{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.ml64-trust span{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700}
+#cartCredits{font-weight:800;color:var(--gold-soft)}
+.drawer{z-index:90!important;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+.scrim{z-index:89!important}
+body.ml64-lock{overflow:hidden}
+@media(max-width:640px){.ml64-tab{flex:1 1 44%;padding:10px 8px;font-size:13.5px}}
+</style>
+<script id="ml-v64">
+(function(){
+"use strict";
+var L={
+en:{t1:"Credits & calculator",t2:"Coupon packs",t3:"License & balance",t4:"Help",bal:"<b>How balance & refunds work:</b> credits and coupon balance never expire. Checking a balance never deducts anything — money only moves when you download, send, or make a GIF/sticker. Unused credits/balance: refund via Gumroad within the Refund Policy window. Credits already spent on a delivered card cannot be refunded. A refunded or disputed payment removes its unused credits/balance.",clear:"Clear coupon from this device",cleared:"Coupon cleared from this device. Your server balance is unchanged — apply the code again anytime.",trust:["🔒 Secure Gumroad checkout","⚡ Instant license unlock","♾️ Credits never expire","↩️ Refund policy below"],need:function(c,r,n){return c+" cards × "+r+" credits = "+n+" credits needed. Cheapest cover: "},spare:function(x){return ", "+x+" spare for later."},per:function(x){return " That is $"+x+" USD a card."},priv:"Privacy Policy",ref:"Refund Policy",sup:"Support"},
+es:{t1:"Créditos y calculadora",t2:"Packs de cupón",t3:"Licencia y saldo",t4:"Ayuda",bal:"<b>Cómo funcionan el saldo y los reembolsos:</b> los créditos y el saldo del cupón nunca vencen. Consultar el saldo nunca descuenta nada: solo se gasta al descargar, enviar o crear un GIF/sticker. Créditos/saldo sin usar: reembolso por Gumroad según la política. Lo ya gastado en una tarjeta entregada no se reembolsa. Un pago reembolsado o disputado retira sus créditos/saldo sin usar.",clear:"Quitar el cupón de este dispositivo",cleared:"Cupón quitado de este dispositivo. Tu saldo en el servidor no cambia: aplica el código cuando quieras.",trust:["🔒 Pago seguro con Gumroad","⚡ Desbloqueo instantáneo","♾️ Los créditos nunca vencen","↩️ Política de reembolso abajo"],need:function(c,r,n){return c+" tarjetas × "+r+" créditos = "+n+" créditos necesarios. Opción más barata: "},spare:function(x){return ", "+x+" de sobra para después."},per:function(x){return " Son $"+x+" USD por tarjeta."},priv:"Política de privacidad",ref:"Política de reembolso",sup:"Soporte"},
+fr:{t1:"Crédits et calculateur",t2:"Packs coupon",t3:"Licence et solde",t4:"Aide",bal:"<b>Solde et remboursements :</b> les crédits et le solde coupon n'expirent jamais. Vérifier un solde ne déduit rien — on ne dépense qu'en téléchargeant, envoyant ou créant un GIF/sticker. Crédits/solde non utilisés : remboursement via Gumroad selon la politique. Les crédits déjà dépensés pour une carte livrée ne sont pas remboursables. Un paiement remboursé ou contesté retire ses crédits/solde non utilisés.",clear:"Retirer le coupon de cet appareil",cleared:"Coupon retiré de cet appareil. Votre solde serveur est inchangé — réappliquez le code quand vous voulez.",trust:["🔒 Paiement Gumroad sécurisé","⚡ Déblocage instantané","♾️ Crédits sans expiration","↩️ Politique de remboursement ci-dessous"],need:function(c,r,n){return c+" cartes × "+r+" crédits = "+n+" crédits nécessaires. Le moins cher : "},spare:function(x){return ", "+x+" en réserve."},per:function(x){return " Soit $"+x+" USD par carte."},priv:"Politique de confidentialité",ref:"Politique de remboursement",sup:"Assistance"},
+de:{t1:"Credits & Rechner",t2:"Coupon-Pakete",t3:"Lizenz & Guthaben",t4:"Hilfe",bal:"<b>Guthaben & Rückerstattung:</b> Credits und Coupon-Guthaben verfallen nie. Guthaben prüfen zieht nichts ab — bezahlt wird nur beim Herunterladen, Senden oder GIF/Sticker-Erstellen. Ungenutzte Credits/Guthaben: Rückerstattung über Gumroad laut Richtlinie. Bereits für eine gelieferte Karte ausgegebene Credits sind nicht erstattbar. Eine erstattete oder angefochtene Zahlung entfernt ihre ungenutzten Credits/das Guthaben.",clear:"Coupon von diesem Gerät entfernen",cleared:"Coupon von diesem Gerät entfernt. Dein Server-Guthaben bleibt unverändert — Code jederzeit erneut anwenden.",trust:["🔒 Sicherer Gumroad-Checkout","⚡ Sofortige Lizenz-Freischaltung","♾️ Credits verfallen nie","↩️ Rückerstattung unten"],need:function(c,r,n){return c+" Karten × "+r+" Credits = "+n+" Credits nötig. Günstigste Abdeckung: "},spare:function(x){return ", "+x+" übrig für später."},per:function(x){return " Das sind $"+x+" USD pro Karte."},priv:"Datenschutz",ref:"Rückerstattung",sup:"Support"},
+it:{t1:"Crediti e calcolatore",t2:"Pacchetti coupon",t3:"Licenza e saldo",t4:"Aiuto",bal:"<b>Saldo e rimborsi:</b> crediti e saldo coupon non scadono mai. Controllare il saldo non detrae nulla — si spende solo scaricando, inviando o creando GIF/sticker. Crediti/saldo non usati: rimborso tramite Gumroad secondo la policy. I crediti già spesi per una carta consegnata non sono rimborsabili. Un pagamento rimborsato o contestato rimuove crediti/saldo non usati.",clear:"Rimuovi il coupon da questo dispositivo",cleared:"Coupon rimosso da questo dispositivo. Il saldo sul server è invariato — riapplica il codice quando vuoi.",trust:["🔒 Checkout Gumroad sicuro","⚡ Sblocco istantaneo","♾️ I crediti non scadono","↩️ Policy di rimborso sotto"],need:function(c,r,n){return c+" carte × "+r+" crediti = "+n+" crediti necessari. Copertura più economica: "},spare:function(x){return ", "+x+" di riserva."},per:function(x){return " Sono $"+x+" USD a carta."},priv:"Privacy",ref:"Rimborsi",sup:"Supporto"},
+pt:{t1:"Créditos e calculadora",t2:"Packs de cupão",t3:"Licença e saldo",t4:"Ajuda",bal:"<b>Saldo e reembolsos:</b> créditos e saldo do cupão nunca expiram. Verificar o saldo nunca deduz nada — só se gasta ao baixar, enviar ou criar GIF/sticker. Créditos/saldo não usados: reembolso via Gumroad conforme a política. Créditos já gastos num cartão entregue não são reembolsáveis. Pagamento reembolsado ou disputado remove créditos/saldo não usados.",clear:"Remover cupão deste dispositivo",cleared:"Cupão removido deste dispositivo. O saldo no servidor não muda — aplique o código quando quiser.",trust:["🔒 Checkout Gumroad seguro","⚡ Desbloqueio instantâneo","♾️ Créditos nunca expiram","↩️ Política de reembolso abaixo"],need:function(c,r,n){return c+" cartões × "+r+" créditos = "+n+" créditos necessários. Cobertura mais barata: "},spare:function(x){return ", "+x+" de sobra."},per:function(x){return " São $"+x+" USD por cartão."},priv:"Privacidade",ref:"Reembolsos",sup:"Suporte"},
+nl:{t1:"Credits & calculator",t2:"Couponpakketten",t3:"Licentie & saldo",t4:"Help",bal:"<b>Saldo & terugbetalingen:</b> credits en couponsaldo verlopen nooit. Saldo controleren trekt niets af — je betaalt alleen bij downloaden, verzenden of GIF/sticker maken. Ongebruikte credits/saldo: terugbetaling via Gumroad volgens het beleid. Credits die al aan een geleverde kaart zijn besteed, worden niet terugbetaald. Een terugbetaalde of betwiste betaling verwijdert ongebruikte credits/saldo.",clear:"Coupon van dit apparaat verwijderen",cleared:"Coupon van dit apparaat verwijderd. Je serversaldo blijft ongewijzigd — pas de code opnieuw toe wanneer je wilt.",trust:["🔒 Veilige Gumroad-checkout","⚡ Direct ontgrendelen","♾️ Credits verlopen nooit","↩️ Terugbetalingsbeleid hieronder"],need:function(c,r,n){return c+" kaarten × "+r+" credits = "+n+" credits nodig. Goedkoopste dekking: "},spare:function(x){return ", "+x+" over voor later."},per:function(x){return " Dat is $"+x+" USD per kaart."},priv:"Privacybeleid",ref:"Terugbetalingsbeleid",sup:"Support"},
+pl:{t1:"Kredyty i kalkulator",t2:"Pakiety kuponów",t3:"Licencja i saldo",t4:"Pomoc",bal:"<b>Saldo i zwroty:</b> kredyty i saldo kuponu nigdy nie wygasają. Sprawdzenie salda niczego nie odejmuje — płacisz tylko przy pobieraniu, wysyłce lub tworzeniu GIF-a/naklejki. Niewykorzystane kredyty/saldo: zwrot przez Gumroad zgodnie z polityką. Kredyty wydane na dostarczoną kartę nie podlegają zwrotowi. Zwrócona lub zakwestionowana płatność usuwa niewykorzystane kredyty/saldo.",clear:"Usuń kupon z tego urządzenia",cleared:"Kupon usunięty z tego urządzenia. Saldo na serwerze bez zmian — zastosuj kod ponownie w każdej chwili.",trust:["🔒 Bezpieczna płatność Gumroad","⚡ Natychmiastowe odblokowanie","♾️ Kredyty nigdy nie wygasają","↩️ Polityka zwrotów poniżej"],need:function(c,r,n){return c+" kart × "+r+" kredytów = potrzeba "+n+" kredytów. Najtańsze pokrycie: "},spare:function(x){return ", "+x+" na później."},per:function(x){return " To $"+x+" USD za kartę."},priv:"Polityka prywatności",ref:"Polityka zwrotów",sup:"Wsparcie"},
+ko:{t1:"크레딧 및 계산기",t2:"쿠폰 팩",t3:"라이선스 및 잔액",t4:"도움말",bal:"<b>잔액 및 환불 안내:</b> 크레딧과 쿠폰 잔액은 만료되지 않습니다. 잔액 조회는 아무것도 차감하지 않으며, 다운로드·전송·GIF/스티커 제작 시에만 사용됩니다. 미사용 크레딧/잔액은 정책에 따라 Gumroad를 통해 환불됩니다. 이미 전달된 카드에 사용한 크레딧은 환불되지 않습니다. 환불되거나 이의 제기된 결제는 미사용 크레딧/잔액이 제거됩니다.",clear:"이 기기에서 쿠폰 지우기",cleared:"이 기기에서 쿠폰을 지웠습니다. 서버 잔액은 그대로이며 언제든 코드를 다시 적용할 수 있습니다.",trust:["🔒 안전한 Gumroad 결제","⚡ 즉시 잠금 해제","♾️ 크레딧 만료 없음","↩️ 아래 환불 정책"],need:function(c,r,n){return c+"장 × "+r+"크레딧 = "+n+"크레딧 필요. 가장 저렴한 구성: "},spare:function(x){return ", "+x+"개 남음."},per:function(x){return " 장당 $"+x+" USD입니다."},priv:"개인정보 처리방침",ref:"환불 정책",sup:"지원"},
+ja:{t1:"クレジットと計算機",t2:"クーポンパック",t3:"ライセンスと残高",t4:"ヘルプ",bal:"<b>残高と返金について：</b>クレジットとクーポン残高に期限はありません。残高確認で差し引かれることはなく、ダウンロード・送信・GIF/ステッカー作成時のみ使われます。未使用クレジット/残高はポリシーに従いGumroad経由で返金できます。配達済みカードに使ったクレジットは返金できません。返金・異議申立ての支払いは未使用分が取り消されます。",clear:"この端末からクーポンを消去",cleared:"この端末からクーポンを消去しました。サーバー残高は変わりません。いつでもコードを再適用できます。",trust:["🔒 安全なGumroad決済","⚡ 即時アンロック","♾️ クレジット期限なし","↩️ 返金ポリシーは下記"],need:function(c,r,n){return c+"枚 × "+r+"クレジット = "+n+"クレジット必要。最安の組み合わせ： "},spare:function(x){return "、"+x+"余ります。"},per:function(x){return " 1枚あたり $"+x+" USDです。"},priv:"プライバシーポリシー",ref:"返金ポリシー",sup:"サポート"},
+ru:{t1:"Кредиты и калькулятор",t2:"Купонные пакеты",t3:"Лицензия и баланс",t4:"Помощь",bal:"<b>Баланс и возвраты:</b> кредиты и баланс купона никогда не истекают. Проверка баланса ничего не списывает — оплата только при скачивании, отправке или создании GIF/стикера. Неиспользованные кредиты/баланс: возврат через Gumroad по политике. Кредиты, уже потраченные на доставленную открытку, не возвращаются. Возвращённый или оспоренный платёж удаляет неиспользованные кредиты/баланс.",clear:"Убрать купон с этого устройства",cleared:"Купон убран с этого устройства. Баланс на сервере не изменился — примените код снова в любое время.",trust:["🔒 Безопасная оплата Gumroad","⚡ Мгновенная разблокировка","♾️ Кредиты не истекают","↩️ Политика возврата ниже"],need:function(c,r,n){return c+" открыток × "+r+" кредитов = нужно "+n+" кредитов. Самый дешёвый вариант: "},spare:function(x){return ", "+x+" в запасе."},per:function(x){return " Это $"+x+" USD за открытку."},priv:"Конфиденциальность",ref:"Возвраты",sup:"Поддержка"}
+};
+function lang(){var s=document.getElementById("langSel");return (s&&L[s.value])?s.value:"en"}
+window.ML64_CALC=function(){return L[lang()]};
+/* Tabs: Pricing / Coupon / License, Help anchor */
+var pricing=document.getElementById("pricing"), buyCoupon=document.getElementById("buyCoupon"), lic=document.getElementById("licensePanel");
+if(pricing&&buyCoupon&&lic){
+  var plans=pricing.querySelector(".plans"), calc=pricing.querySelector(".panel.calc");
+  var bar=document.createElement("div");bar.className="ml64-tabs";bar.setAttribute("role","tablist");bar.id="ml64Tabs";
+  var defs=[["credits","t1"],["coupon","t2"],["license","t3"]];
+  var panels={};
+  defs.forEach(function(d){var p=document.createElement("div");p.className="ml64-panel";p.id="ml64-"+d[0];p.setAttribute("role","tabpanel");panels[d[0]]=p;});
+  pricing.insertBefore(bar,plans);
+  pricing.insertBefore(panels.credits,plans); panels.credits.appendChild(plans); if(calc)panels.credits.appendChild(calc);
+  pricing.appendChild(panels.coupon); panels.coupon.appendChild(buyCoupon);
+  pricing.appendChild(panels.license); panels.license.appendChild(lic);
+  var btns={};
+  defs.forEach(function(d){var b=document.createElement("button");b.type="button";b.className="ml64-tab";b.id="ml64tab-"+d[0];b.setAttribute("role","tab");b.dataset.k=d[1];
+    b.addEventListener("click",function(){show(d[0])});bar.appendChild(b);btns[d[0]]=b;});
+  var hb=document.createElement("a");hb.className="ml64-tab";hb.href="#help";hb.dataset.k="t4";hb.style.textDecoration="none";hb.style.display="inline-flex";hb.style.alignItems="center";bar.appendChild(hb);
+  window.ML64_SHOW=function(k){show(k)};
+  function show(k){Object.keys(panels).forEach(function(x){panels[x].hidden=x!==k;btns[x].setAttribute("aria-selected",x===k?"true":"false")});}
+  var h=location.hash;
+  show(h==="#buyCoupon"||h==="#couponClaim"?"coupon":(h==="#licensePanel"||h==="#couponTicket")?"license":"credits");
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute("href").slice(1);
+    if(id==="buyCoupon"||id==="couponClaim")show("coupon");
+    if(id==="licensePanel"||id==="couponTicket")show("license");});
+  /* trust badges + balance/refunds note */
+  var trust=document.createElement("div");trust.className="ml64-trust";trust.id="ml64Trust";panels.credits.appendChild(trust);
+  var note=document.createElement("p");note.className="ml64-note";note.id="ml64BalNote";lic.appendChild(note);
+  var note2=document.createElement("p");note2.className="ml64-note";note2.id="ml64BalNote2";buyCoupon.appendChild(note2);
+  /* Clear from this device */
+  var clr=document.createElement("button");clr.type="button";clr.className="btn btn-line";clr.id="ml64Clear";clr.style.marginTop="12px";
+  clr.addEventListener("click",function(){
+    ["ml_coupon_token","ml_coupon_balance_cents","ml_coupon_last_check","ml_token"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+    try{sessionStorage.clear()}catch(e){}
+    ["couponIn","cartCouponIn","claimProofIn"].forEach(function(id){var el=document.getElementById(id);if(el)el.value=""});
+    ["couponBalPill","cartCouponBalPill"].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=true;el.textContent=""}});
+    var ban=document.getElementById("ml58DeviceBanner");if(ban)ban.hidden=true;
+    var n=document.getElementById("couponNote");if(n)n.textContent=L[lang()].cleared;
+  });
+  lic.appendChild(clr);
+}
+/* Cart counter: items + credit total */
+var cartBtn=document.getElementById("cartOpen"), cartCount=document.getElementById("cartCount");
+if(cartBtn&&cartCount&&!document.getElementById("cartCredits")){
+  var cs=document.createElement("span");cs.id="cartCredits";cs.textContent=" · 0 cr";cartBtn.appendChild(cs);
+  var paint=function(){
+    var items=parseInt(cartCount.textContent,10)||0, total=0;
+    try{if(typeof cart!=="undefined")total=cart.reduce(function(a,e){return a+(e.card?e.card.credits:0)},0)}catch(e){}
+    cs.textContent=" · "+total+" cr";
+    cartBtn.setAttribute("aria-label","Open cart, "+items+" items, "+total+" credits total");
+  };
+  new MutationObserver(paint).observe(cartCount,{childList:true,characterData:true,subtree:true});
+  var dt=document.getElementById("drawerTotal");if(dt)new MutationObserver(paint).observe(dt,{childList:true,characterData:true,subtree:true});
+  paint();
+}
+/* Drawer: scroll lock, Escape, focus */
+var drawer=document.getElementById("drawer");
+if(drawer){
+  var lastFocus=null;
+  new MutationObserver(function(){
+    var open=drawer.classList.contains("open");
+    document.body.classList.toggle("ml64-lock",open);
+    if(open){lastFocus=document.activeElement;var c=document.getElementById("cartClose");if(c)c.focus();}
+    else if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }).observe(drawer,{attributes:true,attributeFilter:["class"]});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&drawer.classList.contains("open")){
+      drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");
+      var sc=document.getElementById("scrim");if(sc)sc.classList.remove("open");
+    }});
+}
+/* i18n apply for v64 strings + legal links */
+function applyLang(){
+  var t=L[lang()];
+  document.querySelectorAll("#ml64Tabs .ml64-tab").forEach(function(b){if(t[b.dataset.k])b.textContent=t[b.dataset.k]});
+  ["ml64BalNote","ml64BalNote2"].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=t.bal});
+  var clr=document.getElementById("ml64Clear");if(clr)clr.textContent="✕ "+t.clear;
+  var tr=document.getElementById("ml64Trust");if(tr)tr.innerHTML=t.trust.map(function(x){return "<span>"+x+"</span>"}).join("");
+  document.querySelectorAll("footer a, .ml58-legal a").forEach(function(a){
+    var tx=a.textContent.trim();
+    if(/Privacy|Privacidad|Confidentialité|Datenschutz|Privacy|Privacidade|Privacybeleid|Prywatności|개인정보|プライバシー|Конфиденциальность/.test(tx))a.textContent=t.priv;
+    else if(/Refund|Reembolso|Remboursement|Rückerstattung|Rimborsi|Reembolsos|Terugbetaling|zwrotów|환불|返金|Возвраты/.test(tx))a.textContent=t.ref;
+    else if(/^(Support|Soporte|Assistance|Supporto|Suporte|Wsparcie|지원|サポート|Поддержка)$/.test(tx))a.textContent=t.sup;
+  });
+  var r=document.getElementById("calcRange");if(r)r.dispatchEvent(new Event("input"));
+}
+var sel=document.getElementById("langSel");
+if(sel)sel.addEventListener("change",function(){setTimeout(applyLang,60)});
+applyLang();
+})();
+</script>
+
 </body>
 </html>
