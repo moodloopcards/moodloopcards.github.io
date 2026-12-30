@@ -2136,7 +2136,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
           <span class="record-sheen" aria-hidden="true"></span>
         </div>
         <span class="float-badge badge-words">♥ Your words inside</span>
-        <span class="float-badge badge-instant">⚡ Instant delivery</span>
+        <span class="float-badge badge-instant">♪ 12 mood songs</span>
         <div class="tonearm" aria-hidden="true"></div>
         <button type="button" class="play-btn" id="playBtn" aria-label="Play mood music" aria-pressed="false">▶</button>
       </div>
@@ -2470,6 +2470,14 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
           <span class="ml-buy-save">Save 14%</span>
           <a class="btn btn-line" data-buy-coupon="50" href="https://moodloopcards.gumroad.com/l/moodloop-coupon-50?wanted=true" target="_blank" rel="noopener">Buy $50 coupon</a>
         </div>
+      </div>
+
+      <div class="ml70-rate" role="note" aria-label="How coupon balance converts to credits">
+        <b>How coupon balance converts:</b> 1 credit = $2.99 of coupon balance.
+        So $10 balance = 3 credits + $1.03 left, $25 = 8 credits + $1.08 left,
+        $50 = 16 credits + $2.16 left — leftover balance stays on your code until you spend it.
+        Sending many cards? Credit packs are cheaper per credit ($1.50 or $1.33 per credit);
+        a coupon is for flexible balance you spend card by card.
       </div>
       <p class="ml-buy-note">Already have a coupon? Only want to check it? Use <b>Check balance</b> below — nothing is bought or deducted, and you can remove it from this device anytime so nobody else can use it.</p>
     </div>
@@ -5238,7 +5246,7 @@ window.mlCouponPopup=function(balanceCents,credits){
    (4xx) par retry nahi — wo pakka jawab hai. */
 function mlCouponNetMsg(e){
   if(e&&e.kind==="timeout")return "Coupon server took too long. Your balance is safe — tap again.";
-  return "Network problem — coupon server tak baat nahi hui. Balance safe hai, tap again.";
+  return "Network problem — we could not reach the coupon server. Your balance is safe; please tap again.";
 }
 function mlCouponCall(path,payload){
   var delays=[0,700,1800];
@@ -5268,10 +5276,10 @@ function mlCouponWire(inId,btnId,checkId,noteId){
   if(!inp||!btn||!note)return;
   function mlCouponErr(m,x){ m=String(m||"");
     var code=x&&x.d&&x.d.code;
-    if(code==="rate"||(x&&x.status===429))return "Too many tries just now. Wait one minute — balance safe hai.";
+    if(code==="rate"||(x&&x.status===429))return "Too many tries just now. Please wait one minute — your balance is safe.";
     if(code==="invalid"||(x&&x.status===404))return "That coupon code was not found. Please check the letters and numbers and try again.";
     if(code==="origin")return "This coupon only works on moodloopcards.github.io. Please open that site and try again.";
-    if(x&&x.status>=500)return "Coupon server problem. Balance safe hai — thodi der me tap again.";
+    if(x&&x.status>=500)return "Coupon server problem. Your balance is safe — please tap again in a moment.";
     if(/another device|device.?lock/i.test(m)) return "This coupon could not be applied here yet. Please tap Apply again — your balance is safe.";
     if(/not found|invalid|not valid/i.test(m)) return "That coupon code was not found. Check the code and try again.";
     if(/expired/i.test(m)) return "This coupon has expired.";
@@ -6127,9 +6135,9 @@ if(!document.querySelector(".ml51-sticky")){
 var sheet=document.createElement("div");sheet.className="ml51-sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");
 sheet.innerHTML='<div class="ml51-card"><h3 id="ml51Title">Unlock Premium cards</h3><p id="ml51Sub"></p>'
 +'<a class="ml51-opt" href="'+G+'wuweeq" target="_blank" rel="noopener"><b>1 credit — $2.99</b><span>Unlock one 1-credit Premium HD card in full HD, no watermark.</span></a>'
-+'<a class="ml51-opt" href="'+G+'moodloop-coupon-10?wanted=true" target="_blank" rel="noopener"><b>$10 coupon balance — $8.99</b><span>Best first buy: pay once, get a strong coupon code here, spend it card by card.</span></a>'
++'<a class="ml51-opt" href="'+G+'moodloop-coupon-10?wanted=true" target="_blank" rel="noopener"><b>$10 coupon balance — $8.99</b><span>= 3 credits + $1.03 balance left (1 credit = $2.99 of coupon balance). Spend it card by card; leftover balance stays on your code.</span></a>'
 +'<a class="ml51-opt" href="'+G+'xejcryr" target="_blank" rel="noopener"><b>10 credits — $14.99</b><span>$1.50 per credit for birthdays, thank-yous and New Year all year.</span></a>'
-+'<p class="ml51-trust">🔒 Secure payment on Gumroad · Instant unlock with your license key · Credits never expire</p>'
++'<p class="ml51-trust">🔒 Secure payment on Gumroad · Unlocks after Gumroad confirms payment · Credits never expire</p>'
 +'<button type="button" class="ml51-close">Keep browsing free cards</button></div>';
 document.body.appendChild(sheet);
 function openSheet(title,sub){document.getElementById("ml51Title").textContent=title;document.getElementById("ml51Sub").textContent=sub;sheet.classList.add("open");}
@@ -6145,10 +6153,7 @@ document.addEventListener("click",function(e){
    try{if(sessionStorage.getItem("ml51offer"))return;sessionStorage.setItem("ml51offer","1");}catch(err){}
    setTimeout(function(){openSheet("Loved your free card?","Premium HD cards unlock in full HD with no watermark. Start small — one credit is $2.99, and your first coupon gives $10 of balance for $8.99.");},1400);
  }
- /* premium/locked click -> clear price + unlock path, do not block existing flow */
- if(/Premium HD|Signature|Locked/.test(t)&&credits()===0&&!/Get|Buy/.test(t)){
-   setTimeout(function(){if(!sheet.classList.contains("open"))openSheet("This card is Premium","See the exact price and unlock it in one screen — pay securely on Gumroad, paste your license key here, and the card opens instantly.");},600);
- }
+ /* v70: filter/premium click par koi popup panel nahi khulega */
 },true);
 /* cart: cheapest-fit already computed; add one-tap buy button for the suggested pack */
 var reco=document.getElementById("drawerReco");
@@ -7096,6 +7101,7 @@ html.ml-cursor-on,html.ml-cursor-on a,html.ml-cursor-on button{cursor:auto!impor
 .ml-bill-actions{display:flex;gap:8px;flex-wrap:wrap}
 .ml-bill-actions .btn{min-height:44px}
 @media(max-width:520px){.ml-bill-actions .btn{flex:1 1 100%;justify-content:center}}
+.ml70-rate{margin:14px 0;padding:14px 16px;border:1px solid rgba(240,210,138,.55);border-radius:14px;background:rgba(240,210,138,.08);line-height:1.55;font-size:14.5px;text-align:left}
 </style>
 <script id="ml-v68-js">
 (function(){
@@ -7172,24 +7178,35 @@ html.ml-cursor-on,html.ml-cursor-on a,html.ml-cursor-on button{cursor:auto!impor
     return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"+
       "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
       "<title>MoodLoop Cards bill"+(b.order_id?" — "+esc(b.order_id):"")+"</title>"+
-      "<style>body{font-family:Arial,sans-serif;color:#171321;margin:0;padding:32px;background:#f6f1e7}"+
-      ".bill{max-width:720px;margin:auto;background:#fff;padding:32px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.12)}"+
-      "h1{margin:0 0 4px;font-size:30px}.sub{color:#665d75;margin:0 0 24px}"+
-      "table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #e7dfd2;vertical-align:top}"+
-      "th{width:42%;color:#554b66}.total td,.total th{font-size:18px;font-weight:700}"+
-      ".note{margin-top:24px;padding:14px;background:#fff7df;border-radius:10px;line-height:1.5}"+
-      ".foot{margin-top:20px;color:#665d75;font-size:13px;line-height:1.5}"+
-      "@media print{body{background:#fff;padding:0}.bill{box-shadow:none;border:1px solid #ddd}}</style></head><body>"+
-      "<main class=\"bill\"><h1>MoodLoop Cards</h1>"+
-      "<p class=\"sub\">Computer-generated bill · Purchase summary</p>"+
+      "<style>*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;color:#3a2f1d;margin:0;padding:28px 16px;background:#f3ead8}"+
+      ".bill{max-width:680px;margin:auto;background:#fffaf0;border:1px solid #e3c98a;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(122,90,20,.16)}"+
+      ".band{background:linear-gradient(135deg,#f6e3ae,#e9c46a);padding:26px 32px 20px;text-align:center;border-bottom:3px double #b98a2e}"+
+      ".band h1{margin:0;font-size:34px;letter-spacing:.02em;color:#4a3510}.band h1 em{font-style:italic;color:#8a5a12}"+
+      ".sub{margin:6px 0 0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#7a5c1e}"+
+      ".body{padding:26px 32px 30px}.total{text-align:center;margin:0 0 6px;font-size:44px;color:#4a3510}"+
+      ".paid{display:inline-block;border:2px solid #b98a2e;color:#8a5a12;border-radius:999px;padding:3px 16px;"+
+      "font-family:Arial,sans-serif;font-weight:700;letter-spacing:.18em;font-size:12px;transform:rotate(-3deg)}"+
+      ".center{text-align:center;margin:0 0 20px}"+
+      "table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14.5px}"+
+      "th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #eadfc4;vertical-align:top}"+
+      "th{width:42%;color:#7a5c1e;font-weight:700}td{color:#3a2f1d}"+
+      ".note{margin-top:22px;padding:14px 16px;background:#fdf3d8;border:1px solid #e3c98a;border-radius:12px;"+
+      "font-family:Arial,sans-serif;font-size:13.5px;line-height:1.55}"+
+      ".foot{margin-top:18px;text-align:center;color:#8a7a55;font-family:Arial,sans-serif;font-size:12.5px;line-height:1.6}"+
+      "@media print{body{background:#fff;padding:0}.bill{box-shadow:none}}"+
+      "@media(max-width:520px){.body{padding:20px}.band{padding:20px}.total{font-size:36px}th{width:46%}}</style></head><body>"+
+      "<main class=\"bill\"><div class=\"band\"><h1>MoodLoop <em>Cards</em></h1>"+
+      "<p class=\"sub\">Computer-generated bill · Purchase summary</p></div>"+
+      "<div class=\"body\"><p class=\"total\">"+money(b.amount_cents,b.currency)+"</p>"+
+      "<p class=\"center\"><span class=\"paid\">PAID</span></p>"+
       "<table>"+tr+"</table>"+
       "<div class=\"note\"><b>Payment note:</b> Gumroad processed this payment. "+
       "Your Gumroad email receipt is the official payment receipt. This MoodLoop bill is a purchase summary, "+
       "not a tax invoice. Any tax/VAT charged, refunds, and the final amount charged are shown on your Gumroad receipt.</div>"+
-      "<p class=\"foot\">Digital product — nothing is shipped. Keep this bill with your Gumroad receipt. "+
+      "<p class=\"foot\">Digital product — nothing is shipped. Keep this bill with your Gumroad receipt.<br>"+
       "For payment help, contact MoodLoop Cards from your Gumroad order and include your order ID. "+
       "Never send your card number, password, or full coupon code.</p>"+
-      "</main></body></html>";}
+      "</div></main></body></html>";}
   function fileName(b){
     var id=(b.order_id||b.gumroad_order_id||"purchase").replace(/[^A-Za-z0-9-]+/g,"-");
     return "moodloop-bill-"+id+".html";}
