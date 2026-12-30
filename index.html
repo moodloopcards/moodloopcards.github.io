@@ -2076,7 +2076,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
  .hero h1{font-size:27px!important}
  header .logo{font-size:15px!important}
 }
-</style>
+<style>/* v66 click safety */#mlCursor,#mlTrail,.ml-ripple,.stars,.spark,.note-float{pointer-events:none!important}.scrim:not(.open),.modal-scrim:not(.open){pointer-events:none!important}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3371,7 +3371,11 @@ function applyVariant(img,c){ if(img) img.style.cssText=variantStyle(c); }
     congrats:["For wins worth shouting about","You did it — celebrate loud","A big win, a bright card","Proud of you, always"],
     morning:["Sunrise in an envelope","Good morning, gently","A bright start for someone","Morning light, sent with love"],
     night:["Stars, moon, sweet dreams","Goodnight, dreamy and calm","Sleep well, loved one","A lullaby in a card"],
-    getwell:["A hug that travels by phone","Get well, gently","Brighter days are coming","Rest up — we are thinking of you"]};
+    getwell:["A hug that travels by phone","Get well, gently","Brighter days are coming","Rest up — we are thinking of you"],
+    newyear:["A sparkling start to 2027","New year, bright wishes","Countdown to a fresh beginning","Cheers to the year ahead"],
+    wedding:["For a love that lasts forever","Two hearts, one beautiful day","Wishing you a lifetime of love","Forever starts here"],
+    friendship:["For the friend who is family","Besties make days brighter","Grateful for you, always","A little sunshine for my bestie"],
+    baby:["Welcome, little one","Soft, sweet and brand new","A tiny blessing has arrived","Hello, beautiful baby"]};
   var usedNames={}, usedKeys={};
   CARDS.forEach(function(c,i){ c.id="demo-"+i; c.variant=null; c.designKey="demo-"+i; usedNames[c.name]=1;
     usedKeys[c.mood+"|demo"+i]=1; });
@@ -3389,7 +3393,7 @@ function applyVariant(img,c){ if(img) img.style.cssText=variantStyle(c); }
       var hue=((n*37)%121)-60, cropX=18+(n*29)%65, cropY=15+(n*41)%70;
       var key=m.id+"|"+hue+"|"+cropX+"|"+cropY+"|"+sh[0]+"|"+(n%6);
       var priceCredits=tier==="free"?0:tier==="signature"?3:(n%5===0?2:1);var card={id:tier+"-"+n,name:name,mood:m.id,tier:tier,credits:priceCredits,img:m.img,
-        line:lines[m.id][((n/8)|0)%lines[m.id].length],shape:sh[0],size:sh[1],
+        line:(lines[m.id]||lines.love)[((n/8)|0)%(lines[m.id]||lines.love).length],shape:sh[0],size:sh[1],
         variant:n,hue:hue,sat:(0.92+(n%9)*0.045).toFixed(2),bri:(0.94+(n%7)*0.02).toFixed(2),
         cropX:cropX,cropY:cropY,zoom:(1.04+(n%8)*0.035).toFixed(2),pattern:n%6,designKey:key};
       if(usedKeys[key]){ card.hue+=3; card.designKey=key+"b"; }
