@@ -2611,6 +2611,7 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
     <details><summary>How do I download a free card?</summary><p>Free designs say <b>Free</b> on the card. Open one, write your line, then tap <b>Download card — pick size</b> or <b>Send this card</b>. No payment and no sign-up. A small MoodLoop mark stays on free cards; Premium HD removes it.</p></details>
     <details><summary>How does paid unlock work with a license key?</summary><p>Premium HD costs 1–2 credits by design, Signature costs 3. Tap <b>Buy on Gumroad</b> (1 credit $2.99, 10 credits $14.99, 15 credits $19.99), pay securely on Gumroad, then come back here and paste the <b>license key from your Gumroad receipt</b> in the “Already paid?” box. Tap <b>Unlock instantly</b> — your credits appear right away and never expire. Credits are spent only when you actually download or send a paid card.</p></details>
     <details id="help-coupon"><summary>How do coupons work — check, apply, buy?</summary><p><b>Check balance</b> only shows the remaining balance. It never buys, never deducts, and works on any phone — even a friend's. <b>Apply coupon</b> moves the coupon to this device so you can spend it here; the balance stays the same, and the old device stops working. To <b>buy a coupon</b>, pay on Gumroad first, then come back here, paste your license key, and MoodLoop creates your unique strong ML-XXXX-XXXX balance code. Letters and numbers both type in the coupon box; spaces and hyphens are fine.</p></details>
+    <details id="help-bill"><summary>Will I get a bill after buying?</summary><p>Yes. After MoodLoop verifies your Gumroad payment here, a <b>Download bill</b> and <b>Print bill</b> button appears with your order ID, date, item, price paid and remaining coupon balance or credits. This computer-generated MoodLoop bill is a purchase summary, not a tax invoice. Gumroad processes the payment, so the Gumroad email receipt is your official payment receipt; any tax/VAT charged is shown there.</p></details>
     <details id="help-payment"><summary>My payment is stuck or the key did not unlock. What do I do?</summary><p>Do not pay again. First check your email for the Gumroad receipt and copy the license key exactly, with no extra spaces. Paste it in the “Already paid?” box and tap <b>Unlock instantly</b> once more. If you bought a coupon, paste the license key in the coupon claim box instead — your ML-XXXX-XXXX balance code appears there. Still stuck? Open your order on Gumroad and use its contact-the-seller option with your order number, or reach us through the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards Gumroad store</a>. Keep your receipt — it is your proof.</p></details>
     <details id="help-download"><summary>The download or send button is not working. What do I do?</summary><p>Try <b>Send this card</b> instead of Download — on iPhone, the share sheet lets you save to Photos or send on WhatsApp. If nothing opens, allow pop-ups/downloads for this site in your browser, check you have storage space, and tap once more. Premium and Signature cards stay locked until credits or a coupon are applied — the price on the card tells you how many credits it needs. Free cards always download without payment.</p></details>
     <details><summary>How does the cart work?</summary><p>Tap <b>Add to cart</b> on any card. In the cart you can give every card its own message, or use the same message for all. Then verify the cards one by one — each preview is exactly what will be sent — and download or send them together. The cart shows the cheapest credit pack that covers your cards.</p></details>
@@ -5036,7 +5037,7 @@ window.mlSpendAsync=function(c,cb){
       mlStore.setItem("ml_credits",mlCredits); mlBalance(); mlProtectAll();
       if(ML.syncCart)ML.syncCart();
       if(typeof x.d.balance_cents==="number"&&window.mlCouponPills)mlCouponPills(x.d.balance_cents,mlCredits);
-      ML.toast("Coupon balance updated: $"+(((x.d.balance_cents||0))/100).toFixed(2)+" USD · "+mlCredits+" credits left");
+      ML.toast("Coupon balance updated: $"+(((x.d.balance_cents||0))/100).toFixed(2)+" USD · "+mlCredits+" credits left"); if(window.mlBillBalanceUpdate)mlBillBalanceUpdate(x.d.balance_cents,mlCredits);
       cb(true);
     }else cb(false);
   }).catch(function(){cb(false);});
@@ -5124,7 +5125,7 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
       mlCredits=got; mlStore.setItem("ml_credits",mlCredits);
       if(x.d.token) mlStore.setItem("ml_token",x.d.token);
       note.textContent="Unlocked. You have "+mlCredits+" credits. Pick your card and download.";
-      mlBalance(); mlProtectAll(); if(ML.syncCart) ML.syncCart(); ML.toast("Unlocked ✓ "+mlCredits+" credits");
+      mlBalance(); mlProtectAll(); if(ML.syncCart) ML.syncCart(); ML.toast("Unlocked ✓ "+mlCredits+" credits"); if(window.mlBillSave)mlBillSave({kind:"credits",receipt:x.d.receipt,order:x.d.order,credits:mlCredits});
     }else note.textContent="That key did not unlock credits. Check the key from your Gumroad receipt and try again.";
   }).catch(function(){ note.textContent="Could not reach the license server. Your card stays locked; please try again."; });
 });
@@ -5345,7 +5346,7 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
         else box.hidden=true;
         note.style.cssText="color:#19c2a6;font-weight:800;font-size:16px";
         note.textContent="✓ "+(x.d.message||"Your coupon is ready on this device.");
-        mlCouponPills(x.d.balance_cents,x.d.credits,true);
+        mlCouponPills(x.d.balance_cents,x.d.credits,true); if(window.mlBillSave)mlBillSave({kind:"coupon",receipt:x.d.receipt,balance_cents:x.d.balance_cents,value_cents:x.d.value_cents,credits:x.d.credits,coupon_code:x.d.coupon_code});
         mlCouponResultPopup(true,x.d.already_issued?"✓ Coupon already issued":"🎟️ Your coupon is ready",
           x.d.message||"Your strong MoodLoop coupon code is ready. Check its balance on any phone; apply it on the device you want to spend it from.",
           x.d.balance_cents,x.d.credits);
@@ -7085,6 +7086,158 @@ html.ml-cursor-on,html.ml-cursor-on a,html.ml-cursor-on button{cursor:auto!impor
   });
   /* cursor halka: sparkle burst band, sirf halka ring rahe */
   var cv=document.getElementById("mlTrail"); if(cv)cv.remove();
+})();
+</script>
+
+<style id="ml-v68">
+.ml-bill-box{margin:14px 0;padding:14px;border:1px solid rgba(240,210,138,.55);border-radius:14px;background:rgba(240,210,138,.08)}
+.ml-bill-box h4{margin:0 0 6px;font-size:17px}
+.ml-bill-box p{margin:0 0 10px;line-height:1.45;font-size:14px}
+.ml-bill-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ml-bill-actions .btn{min-height:44px}
+@media(max-width:520px){.ml-bill-actions .btn{flex:1 1 100%;justify-content:center}}
+</style>
+<script id="ml-v68-js">
+(function(){
+  "use strict";
+  /* v68 computer-generated bill: sirf server-verified license unlock ya
+     coupon claim ke baad banta hai. Gumroad receipt official payment
+     receipt hai; ye MoodLoop purchase summary hai, tax invoice nahi.
+     License key / full coupon code kabhi bill ya storage me nahi. */
+  var KEY="ml_last_bill_v1";
+  function store(){try{return window.localStorage}catch(e){return null}}
+  function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function money(cents,currency){
+    if(typeof cents!=="number"||!isFinite(cents))return "See your Gumroad receipt";
+    return "$"+(cents/100).toFixed(2)+" "+esc(currency||"USD");}
+  function fmtDate(v){
+    if(!v)return "See your Gumroad receipt";
+    var d=new Date(String(v).replace(" ","T")+(String(v).indexOf("Z")<0&&String(v).indexOf("T")<0?"Z":""));
+    return isNaN(d)?esc(v):esc(d.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}));}
+  function clean(v,max){return String(v==null?"":v).replace(/[<>]/g,"").trim().slice(0,max||120);}
+  function num(v){var n=Number(v);return isFinite(n)?n:null;}
+  function normalize(input){
+    input=input||{}; var r=input.receipt||{}, o=input.order||{};
+    var kind=input.kind==="coupon"?"coupon":"credits";
+    var balance=num(r.balance_cents!=null?r.balance_cents:input.balance_cents);
+    var value=num(r.value_cents!=null?r.value_cents:input.value_cents);
+    var credits=num(r.credits_remaining!=null?r.credits_remaining:
+      (r.credits!=null?r.credits:input.credits));
+    var item=clean(r.item,120);
+    if(!item&&kind==="credits"){
+      var plan=num(r.plan!=null?r.plan:o.plan);
+      item=plan?("MoodLoop Cards — "+plan+" credit"+(plan===1?"":"s")):"MoodLoop Cards credits";}
+    if(!item&&kind==="coupon")
+      item=value?("MoodLoop coupon balance pack — $"+(value/100).toFixed(2)+" USD balance"):"MoodLoop coupon balance pack";
+    var code=clean(input.coupon_code,40);
+    return {
+      version:1,kind:kind,
+      order_id:clean(r.order_id||o.id,80)||null,
+      gumroad_order_id:clean(r.gumroad_order_id||r.gumroad_sale_id,80)||null,
+      item:item,
+      amount_cents:num(r.amount_cents!=null?r.amount_cents:o.amount_cents),
+      currency:clean(r.currency||o.currency||"USD",8)||"USD",
+      issued_at:clean(r.issued_at||o.decided_at||o.created_at,40)||null,
+      verified_at:clean(r.verified_at,40)||new Date().toISOString(),
+      credits_total:num(r.credits_total!=null?r.credits_total:o.credits_total),
+      credits_remaining:credits,
+      coupon_value_cents:value,
+      coupon_balance_cents:balance,
+      coupon_masked:code?("••••"+code.replace(/[^A-Z0-9]/gi,"").slice(-4).toUpperCase()):null,
+      balance_updated_at:null
+    };}
+  function load(){var st=store(); if(!st)return null;
+    try{var b=JSON.parse(st.getItem(KEY)||"null"); return b&&b.version===1?b:null;}catch(e){return null;}}
+  function save(b){var st=store(); if(st)try{st.setItem(KEY,JSON.stringify(b));}catch(e){} render();}
+  function rows(b){
+    var out=[
+      ["Order ID",b.order_id||"See your Gumroad receipt"],
+      ["Gumroad order / sale ID",b.gumroad_order_id||"See your Gumroad receipt"],
+      ["Date issued",fmtDate(b.issued_at)],
+      ["Verified on MoodLoop",fmtDate(b.verified_at)],
+      ["Item",b.item],
+      ["Price paid",money(b.amount_cents,b.currency)]
+    ];
+    if(b.credits_total!=null)out.push(["Credits purchased",String(b.credits_total)]);
+    if(b.credits_remaining!=null)out.push(["Credits remaining",String(b.credits_remaining)]);
+    if(b.coupon_value_cents!=null)out.push(["Coupon balance value",money(b.coupon_value_cents,b.currency)]);
+    if(b.coupon_balance_cents!=null)out.push(["Coupon balance remaining",money(b.coupon_balance_cents,b.currency)]);
+    if(b.coupon_masked)out.push(["Coupon code",b.coupon_masked+" (full code is not printed on this bill)"]);
+    if(b.balance_updated_at)out.push(["Balance updated",fmtDate(b.balance_updated_at)]);
+    return out;}
+  function billHtml(b){
+    var tr=rows(b).map(function(r){
+      return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>";}).join("");
+    return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"+
+      "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
+      "<title>MoodLoop Cards bill"+(b.order_id?" — "+esc(b.order_id):"")+"</title>"+
+      "<style>body{font-family:Arial,sans-serif;color:#171321;margin:0;padding:32px;background:#f6f1e7}"+
+      ".bill{max-width:720px;margin:auto;background:#fff;padding:32px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.12)}"+
+      "h1{margin:0 0 4px;font-size:30px}.sub{color:#665d75;margin:0 0 24px}"+
+      "table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #e7dfd2;vertical-align:top}"+
+      "th{width:42%;color:#554b66}.total td,.total th{font-size:18px;font-weight:700}"+
+      ".note{margin-top:24px;padding:14px;background:#fff7df;border-radius:10px;line-height:1.5}"+
+      ".foot{margin-top:20px;color:#665d75;font-size:13px;line-height:1.5}"+
+      "@media print{body{background:#fff;padding:0}.bill{box-shadow:none;border:1px solid #ddd}}</style></head><body>"+
+      "<main class=\"bill\"><h1>MoodLoop Cards</h1>"+
+      "<p class=\"sub\">Computer-generated bill · Purchase summary</p>"+
+      "<table>"+tr+"</table>"+
+      "<div class=\"note\"><b>Payment note:</b> Gumroad processed this payment. "+
+      "Your Gumroad email receipt is the official payment receipt. This MoodLoop bill is a purchase summary, "+
+      "not a tax invoice. Any tax/VAT charged, refunds, and the final amount charged are shown on your Gumroad receipt.</div>"+
+      "<p class=\"foot\">Digital product — nothing is shipped. Keep this bill with your Gumroad receipt. "+
+      "For payment help, contact MoodLoop Cards from your Gumroad order and include your order ID. "+
+      "Never send your card number, password, or full coupon code.</p>"+
+      "</main></body></html>";}
+  function fileName(b){
+    var id=(b.order_id||b.gumroad_order_id||"purchase").replace(/[^A-Za-z0-9-]+/g,"-");
+    return "moodloop-bill-"+id+".html";}
+  function download(){
+    var b=load(); if(!b)return;
+    var blob=new Blob([billHtml(b)],{type:"text/html;charset=utf-8"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download=fileName(b); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    if(window.ML&&ML.toast)ML.toast("Bill downloaded ✓");}
+  function printBill(){
+    var b=load(); if(!b)return;
+    var w=window.open("","_blank");
+    if(!w){download(); if(window.ML&&ML.toast)ML.toast("Print window was blocked, so the bill was downloaded instead."); return;}
+    w.document.open(); w.document.write(billHtml(b)); w.document.close();
+    w.focus(); setTimeout(function(){try{w.print();}catch(e){}},350);}
+  function makeBox(afterId){
+    var after=document.getElementById(afterId); if(!after)return null;
+    var box=document.createElement("div"); box.className="ml-bill-box"; box.hidden=true;
+    box.innerHTML="<h4>🧾 Your MoodLoop bill is ready</h4>"+
+      "<p class=\"ml-bill-summary\"></p>"+
+      "<div class=\"ml-bill-actions\">"+
+      "<button type=\"button\" class=\"btn btn-gold ml-bill-download\">Download bill</button>"+
+      "<button type=\"button\" class=\"btn btn-line ml-bill-print\">Print bill</button></div>"+
+      "<p style=\"margin-top:10px\">Computer-generated purchase summary. Your Gumroad email receipt stays the official payment receipt.</p>";
+    after.insertAdjacentElement("afterend",box);
+    box.querySelector(".ml-bill-download").addEventListener("click",download);
+    box.querySelector(".ml-bill-print").addEventListener("click",printBill);
+    return box;}
+  var boxes=[makeBox("licenseNote"),makeBox("claimNote")].filter(Boolean);
+  function render(){
+    var b=load();
+    boxes.forEach(function(box){
+      box.hidden=!b; if(!b)return;
+      var bits=[b.item,"Price paid: "+money(b.amount_cents,b.currency)];
+      if(b.order_id)bits.push("Order ID: "+b.order_id);
+      if(b.coupon_balance_cents!=null)bits.push("Coupon balance: "+money(b.coupon_balance_cents,b.currency));
+      else if(b.credits_remaining!=null)bits.push("Credits remaining: "+b.credits_remaining);
+      box.querySelector(".ml-bill-summary").textContent=bits.join(" · ");});}
+  window.mlBillSave=function(input){save(normalize(input));};
+  window.mlBillBalanceUpdate=function(balanceCents,credits){
+    var b=load(); if(!b||b.kind!=="coupon")return;
+    if(typeof balanceCents==="number")b.coupon_balance_cents=balanceCents;
+    if(typeof credits==="number")b.credits_remaining=credits;
+    b.balance_updated_at=new Date().toISOString(); save(b);};
+  window.mlBillHtml=billHtml;
+  window.mlBillNormalize=normalize;
+  render();
 })();
 </script>
 </body>
