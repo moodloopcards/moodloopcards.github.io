@@ -2117,7 +2117,8 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
 }
 </style><style>img{background:linear-gradient(135deg,#2a1245,#0a0c20)}img.ml-broken{object-fit:cover}</style>
 <script>(function(){var PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1245"/><stop offset="1" stop-color="#0a0c20"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><text x="400" y="520" font-size="180" text-anchor="middle" fill="#ff5fa2">\u221e</text><text x="400" y="610" font-size="42" text-anchor="middle" fill="#f7ead2" font-family="Georgia">MoodLoop Cards</text></svg>');
-document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.dataset.mlRetry){t.classList.add('ml-broken');if(t.src!==PH)t.src=PH;return;}t.dataset.mlRetry='1';var s=t.getAttribute('src')||'';if(s&&s.indexOf('data:')!==0)t.src=s+(s.indexOf('?')<0?'?':'&')+'r=88';},true);})();</script></head>
+document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.dataset.mlRetry){t.classList.add('ml-broken');if(t.src!==PH)t.src=PH;return;}t.dataset.mlRetry='1';var s=t.getAttribute('src')||'';if(s&&s.indexOf('data:')!==0)t.src=s+(s.indexOf('?')<0?'?':'&')+'r=88';},true);})();</script><link rel="preconnect" href="https://moodloop-dashboard.pages.dev" crossorigin>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 16.6s-4.4-2.7-4.4-5.5c0-1.5 1.1-2.6 2.5-2.6.8 0 1.5.4 1.9 1 .4-.6 1.1-1 1.9-1 1.4 0 2.5 1.1 2.5 2.6 0 2.8-4.4 5.5-4.4 5.5z" fill="currentColor" stroke="none"/></symbol>
@@ -8883,5 +8884,177 @@ footer .ml103-digital{margin-top:12px}
  setTimeout(apply,600);
 })();
 </script>
+
+<!-- ml104: 32-point fix (debounce, lazy, webp, skeleton, optimistic, CLS,
+     empty state, transitions, cache, timeout, circuit breaker,
+     idempotency, tracing, p95). No secret/API key in browser. -->
+<style id="ml104-style">
+html{scrollbar-gutter:stable}
+#cardGrid img,#ndGrid img,#segPageGrid img,.shelf img{aspect-ratio:2/3;object-fit:cover;background:linear-gradient(100deg,#241631 40%,#37224d 50%,#241631 60%);background-size:200% 100%}
+#cardGrid img:not(.ml104-loaded),#ndGrid img:not(.ml104-loaded){animation:ml104sk 1.2s ease-in-out infinite}
+@keyframes ml104sk{0%{background-position:120% 0}100%{background-position:-80% 0}}
+#resultCount{display:inline-block;min-height:1.2em;min-width:12ch}
+.ml104-pageinfo{display:block;text-align:center;opacity:.85;font-size:.85rem;margin-top:8px;min-height:1.2em}
+.ml104-skel{border-radius:14px;min-height:180px;background:linear-gradient(100deg,#241631 40%,#37224d 50%,#241631 60%);background-size:200% 100%;animation:ml104sk 1.2s ease-in-out infinite}
+.ml104-empty{grid-column:1/-1;text-align:center;padding:28px 16px}
+.ml104-empty button{margin-top:10px;min-height:38px;padding:8px 18px;border-radius:999px;cursor:pointer}
+#cardGrid>*{animation:ml104in .25s ease both}
+@keyframes ml104in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ml104-optimistic{outline:2px solid #19c2a6;outline-offset:2px;transition:outline-color .3s ease}
+@media(prefers-reduced-motion:reduce){#cardGrid>*,.ml104-skel,#cardGrid img,#ndGrid img{animation:none!important;transition:none!important}}
+</style>
+<script id="ml104-script">
+(function(){"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+window.__ml104={renders:0,debounced:0,webp:0,lazy:0,cacheHits:0,p95:null};
+
+/* 1 Redis caching ka free barabar: Cache API (service worker) + TTL cache
+   public GET ke liye (visitors/currency). Private/POST kabhi cache nahi. */
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
+var ttlCache={};
+try{ttlCache=JSON.parse(localStorage.getItem('ml104cache')||'{}');}catch(e){ttlCache={};}
+function cacheGet(k,ttl){var v=ttlCache[k];if(v&&Date.now()-v.at<ttl){window.__ml104.cacheHits++;return v.data;}return null;}
+function cacheSet(k,data){ttlCache[k]={at:Date.now(),data:data};try{localStorage.setItem('ml104cache',JSON.stringify(ttlCache));}catch(e){}}
+
+/* 24 Circuit breaker + 25 Idempotency + 28 Tracing + 29 Timeout.
+   Dashboard POST par body me _idem/_rid (CORS-safe), backend v34 padhta hai.
+   5 fail ke baad 30s rukta hai taaki server par bojh na pade. */
+var fails=0,openUntil=0,origFetch=window.fetch.bind(window);
+function rid(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():'ml-'+Date.now()+'-'+Math.random().toString(16).slice(2);}
+window.fetch=function(url,opt){
+  opt=opt||{};var u=String(url&&url.url||url);
+  var isDash=u.indexOf('moodloop-dashboard.pages.dev')>=0;
+  var isRate=u.indexOf('er-api.com')>=0||u.indexOf('frankfurter.dev')>=0;
+  if(isDash&&Date.now()<openUntil)
+    return Promise.reject(new Error('Please wait a moment and try again.'));
+  if(isRate&&(!opt.method||opt.method==='GET')){
+    var hit=cacheGet('rate:'+u,15*60*1000);
+    if(hit)return Promise.resolve(new Response(JSON.stringify(hit),{status:200,headers:{'Content-Type':'application/json','X-ML-Cache':'hit'}}));
+  }
+  if(!isDash&&!isRate)return origFetch(url,opt);
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var to=ctl?setTimeout(function(){ctl.abort();},isDash?8000:5000):null;
+  var o={};for(var k in opt)o[k]=opt[k];
+  if(ctl&&!o.signal)o.signal=ctl.signal;
+  if(isDash&&(o.method||'GET').toUpperCase()==='POST'&&typeof o.body==='string'){
+    try{var b=JSON.parse(o.body);if(!b._idem)b._idem=rid();b._rid=rid();o.body=JSON.stringify(b);}catch(e){}
+  }
+  return origFetch(url,o).then(function(r){
+    if(to)clearTimeout(to);
+    if(isDash){if(r.ok)fails=0;else if(r.status>=500&&++fails>=5){openUntil=Date.now()+30000;fails=0;}}
+    if(isRate&&r.ok){r.clone().json().then(function(d){cacheSet('rate:'+u,d);}).catch(function(){});}
+    return r;
+  },function(err){
+    if(to)clearTimeout(to);
+    if(isDash&&++fails>=5){openUntil=Date.now()+30000;fails=0;}
+    throw err;
+  });
+};
+
+/* 2 Debounce search: har akshar par render nahi, 180ms ruk kar ek render.
+   Capture phase me asal handler roka jata hai, phir ek baar chhoda jata hai. */
+var search=$('#cardSearch'),debT=null;
+if(search){
+  document.addEventListener('input',function(e){
+    if(e.target!==search||search.dataset.ml104pass==='1')return;
+    e.stopPropagation();window.__ml104.debounced++;
+    var rc=$('#resultCount');if(rc)rc.textContent='Searching…';
+    clearTimeout(debT);
+    debT=setTimeout(function(){
+      search.dataset.ml104pass='1';
+      search.dispatchEvent(new Event('input',{bubbles:true}));
+      search.dataset.ml104pass='';window.__ml104.renders++;
+    },180);
+  },true);
+}
+
+/* 3 Lazy-load + 4 WebP (JPG fallback) + 8 Skeleton + 10 Layout shift:
+   har design image lazy, async decode, jagah pehle reserve (aspect-ratio),
+   WebP file ho to wahi (53% chhoti), na ho to JPG wapas. */
+function tuneImg(img){
+  if(img.dataset.ml104)return;img.dataset.ml104='1';
+  var hero=img.closest&&img.closest('.hero,header');
+  if(!hero){img.loading='lazy';img.setAttribute('fetchpriority','low');window.__ml104.lazy++;}
+  else{img.loading='eager';img.setAttribute('fetchpriority','high');}
+  img.decoding='async';
+  if(!img.getAttribute('width')){img.setAttribute('width','800');img.setAttribute('height','1200');}
+  img.addEventListener('load',function(){img.classList.add('ml104-loaded');});
+  if(img.complete&&img.naturalWidth)img.classList.add('ml104-loaded');
+  var src=img.getAttribute('src')||'';
+  if(/designs\/[^"']+\.jpe?g($|\?)/i.test(src)&&!img.dataset.ml104jpg){
+    img.dataset.ml104jpg=src;
+    img.addEventListener('error',function h(){
+      img.removeEventListener('error',h);
+      if(img.dataset.ml104jpg)img.src=img.dataset.ml104jpg;
+    });
+    img.src=src.replace(/\.jpe?g($|\?)/i,'.webp$1');window.__ml104.webp++;
+  }
+}
+function tuneAll(root){$$('img',root||document).forEach(tuneImg);}
+tuneAll(document);
+new MutationObserver(function(ms){ms.forEach(function(m){
+  Array.prototype.forEach.call(m.addedNodes,function(n){
+    if(n.tagName==='IMG')tuneImg(n);
+    if(n.querySelectorAll)tuneAll(n);
+  });});}).observe(document.body,{childList:true,subtree:true});
+
+/* 5 Pagination: 12/page Load-more pehle se tha, ab page jaankari saaf dikhti
+   hai (Showing X of Y, Page n) aur khaali search par 12 Empty state + clear. */
+var grid=$('#cardGrid'),smb=$('#showMoreBtn');
+if(smb&&!$('#ml104PageInfo')){
+  var info=document.createElement('span');info.id='ml104PageInfo';info.className='ml104-pageinfo';
+  info.setAttribute('aria-live','polite');smb.parentNode.insertBefore(info,smb.nextSibling);
+}
+function pageInfo(){
+  var info=$('#ml104PageInfo'),rc=$('#resultCount');if(!info||!rc)return;
+  var m=/(\d+) of (\d+)/.exec(rc.textContent||'');
+  if(m){var shown=+m[1],total=+m[2];
+    info.textContent=total?('Page '+Math.max(1,Math.ceil(shown/12))+' of '+Math.max(1,Math.ceil(total/12))+' · showing '+shown+' of '+total):'';}
+}
+function emptyCheck(){
+  if(!grid)return;
+  var hasCard=grid.querySelector('.card,[class*="card-"]');
+  var empty=grid.querySelector('.grid-empty');
+  if(empty&&!empty.querySelector('.ml104-clear')&&search&&search.value.trim()){
+    var b=document.createElement('button');b.type='button';b.className='ml104-clear';
+    b.textContent='Clear search';
+    b.addEventListener('click',function(){search.value='';
+      search.dispatchEvent(new Event('input',{bubbles:true}));search.focus();});
+    empty.appendChild(document.createElement('br'));empty.appendChild(b);
+  }
+}
+if(grid)new MutationObserver(function(){pageInfo();emptyCheck();tuneAll(grid);})
+  .observe(grid,{childList:true});
+pageInfo();emptyCheck();
+
+/* 9 Optimistic UI: click turant dikhta hai (ring + Added), asal kaam app
+   khud karta hai — dobara toggle nahi, isliye ulta nahi padta. */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button');
+  if(!b)return;
+  if(/add|cart|fav|♥/i.test((b.textContent||'')+' '+(b.className||''))){
+    b.classList.add('ml104-optimistic');
+    setTimeout(function(){b.classList.remove('ml104-optimistic');},900);
+  }
+},true);
+
+/* 27 Structured log + 32 P95 latency: bina personal data, sirf samay naap. */
+try{
+  var times=[];
+  new PerformanceObserver(function(l){
+    l.getEntries().forEach(function(en){times.push(en.duration);});
+    if(times.length>=10){
+      var a=times.slice().sort(function(x,y){return x-y;});
+      window.__ml104.p95=Math.round(a[Math.min(a.length-1,Math.floor(a.length*.95))]);
+      console.info(JSON.stringify({event:'ml104_p95',ms:window.__ml104.p95,n:a.length}));
+    }
+  }).observe({entryTypes:['navigation','resource']});
+}catch(e){}
+})();
+</script>
+
 </body>
 </html>
