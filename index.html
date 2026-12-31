@@ -4850,7 +4850,7 @@ body .ml115-finder-hint p{flex:1 1 220px;margin:0!important;font-size:15.5px!imp
  body .finder-result .fr-body{padding:16px 18px 20px!important}
  body .finder-result .fr-actions .btn{flex:1 1 140px}}
 </style>
-<meta name="ml-version" content="v121">
+<meta name="ml-version" content="v122">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -10391,7 +10391,7 @@ window.__ml104={renders:0,debounced:0,webp:0,lazy:0,cacheHits:0,p95:null};
 /* 1 Redis caching ka free barabar: Cache API (service worker) + TTL cache
    public GET ke liye (visitors/currency). Private/POST kabhi cache nahi. */
 if('serviceWorker' in navigator && location.protocol==='https:'){
-  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=121').catch(function(){});});
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=122').catch(function(){});});
 }
 var ttlCache={};
 try{ttlCache=JSON.parse(localStorage.getItem('ml104cache')||'{}');}catch(e){ttlCache={};}
@@ -12193,5 +12193,110 @@ html body footer .ml112-note{padding:4px 12px 0!important;margin:0 auto!importan
 }
 </style>
 <script id="ml121-marker">document.documentElement.dataset.ml121='compact-fit';</script>
+
+<style id="ml122">
+/* ===== v122: tonearm/BPM/Baby/stats/finder/cursor/gallery fix ===== */
+/* ---- tonearm: player ke andar pura, kata nahi ---- */
+html body #player .tonearm{top:30px!important;right:26px!important;
+  width:31%!important;max-width:150px!important}
+html body #player .tonearm::after{right:-7px!important;top:-8px!important;
+  width:22px!important;height:22px!important}
+/* ---- 92 BPM: ek saath, gap kam, ank kata nahi ---- */
+html body #player .bpm{display:inline-flex!important;align-items:baseline!important;
+  gap:3px!important;white-space:nowrap!important;letter-spacing:0!important}
+html body #player .bpm b{font-size:25px!important;line-height:1!important;
+  letter-spacing:-.02em!important;font-variant-numeric:tabular-nums!important}
+html body #player .bpm small{font-size:10px!important;letter-spacing:.08em!important}
+/* ---- Baby pill: mood chip compact, kataar barabar, akele nahi ---- */
+html body #moods{gap:4px!important;justify-content:center!important;
+  max-width:500px!important;margin-left:auto!important;margin-right:auto!important}
+html body #moods .chip,html body #moods button{min-height:34px!important;
+  padding:5px 10px!important;font-size:12.5px!important;flex:0 1 auto!important}
+/* category patti scroll hai, dahine kinare halka fade = ishara */
+html body #catFilters,html body #ndCats{
+  -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)!important;
+  mask-image:linear-gradient(90deg,#000 92%,transparent)!important}
+/* ---- stats band compact: khali unchaai kam ---- */
+html body #top.hero{padding-bottom:6px!important}
+html body .hero-grid{padding-bottom:6px!important;align-items:start!important}
+html body .stats{padding:6px 0 2px!important;margin-top:8px!important;gap:7px!important;
+  min-height:0!important}
+html body .stat{padding:8px 10px!important;gap:2px!important;min-height:0!important}
+html body .stat b{font-size:24px!important;line-height:1.1!important}
+html body .stat span{font-size:12px!important;line-height:1.3!important}
+html body .stat small{font-size:10.5px!important;line-height:1.25!important}
+/* ---- finder: gap kam, chip text jitna, hint compact ---- */
+html body #finder .panel.finder{padding:14px!important;gap:0!important;
+  row-gap:0!important}
+html body #finder .finder h3{margin:0 0 4px!important;
+  font-size:clamp(22px,3vw,28px)!important;line-height:1.15!important}
+html body #finder #finderStatus:empty{display:none!important}
+html body #finder #finderStatus{margin:6px 0 2px!important;
+  font-size:13.5px!important;line-height:1.4!important}
+html body #finder .f-q{margin:8px 0 5px!important;font-size:13px!important}
+html body #finder .f-row{gap:6px!important;margin:0!important}
+html body #finder .f-row .chip{flex:0 1 auto!important;flex-basis:auto!important;
+  min-width:0!important;min-height:40px!important;height:auto!important;
+  max-height:none!important;padding:7px 12px!important;font-size:13px!important;
+  white-space:nowrap!important}
+html body #finder .finder-hint{margin:8px 0 6px!important;line-height:1.4!important}
+html body #finder .ml115-finder-hint{gap:6px!important;padding:8px!important;
+  margin-top:6px!important}
+html body #finder .ml115-finder-hint img{height:112px!important;
+  object-fit:cover!important;object-position:top center!important}
+html body #finder .ml115-finder-hint p{font-size:13px!important;margin:0!important}
+/* ---- cursor: aur chhota, halka, heading kam dhake ---- */
+html body #mlCursor{opacity:.92!important}
+html body #mlCursor .ml-ring,html body #mlCursor[class] .ml-ring{
+  width:22px!important;height:22px!important;
+  margin:-11px 0 0 -11px!important;border-width:1.5px!important;
+  box-shadow:0 0 6px rgba(240,210,138,.35)!important;animation:none!important;
+  transition:none!important}
+html body #mlCursor.ml-card .ml-ring,html body #mlCursor.ml-buy .ml-ring,
+html body #mlCursor.ml-download .ml-ring,html body #mlCursor.ml-btn .ml-ring,
+html body #mlCursor.ml-music .ml-ring,html body #mlCursor.ml-seg .ml-ring,
+html body #mlCursor.ml-link .ml-ring,html body #mlCursor.ml-text .ml-ring{
+  width:24px!important;height:24px!important;margin:-12px 0 0 -12px!important;
+  border-width:1.5px!important}
+html body #mlCursor .ml-glyph{font-size:11px!important}
+html body #ml116CursorLabel{padding:1px 6px!important;font-size:10px!important;
+  line-height:1.5!important;max-width:64px!important}
+/* ---- gallery: ebook label image ke NEECHE, overlap nahi ---- */
+html body .ml107-page{display:flex!important;flex-direction:column!important;
+  overflow:hidden!important}
+html body .ml107-page img{flex:1 1 auto!important;min-height:0!important;
+  height:auto!important;width:100%!important;object-fit:cover!important;
+  object-position:top center!important}
+html body .ml107-page span{position:static!important;flex:0 0 auto!important;
+  padding:4px 6px!important;font-size:10.5px!important;line-height:1.3!important;
+  text-align:center!important;background:rgba(10,12,32,.92)!important}
+/* spinning side card box ke andar: ghumav ka dayra chhota */
+html body #ml107Sec .ml107-cyl{width:88px!important;height:130px!important;--rz:98px!important}
+html body #ml107Sec .ml107-cyl img{width:88px!important;height:130px!important}
+html body #ml107Sec .ml107-cyl-wrap{height:168px!important}
+@media(max-width:640px){
+  html body #player .tonearm{top:26px!important;right:20px!important;width:30%!important}
+  html body #moods .chip,html body #moods button{min-height:32px!important;
+    padding:4px 8px!important;font-size:12px!important}
+  html body .stat{padding:7px 6px!important}
+  html body .stat b{font-size:20px!important}
+  html body .stat span{font-size:11px!important}
+  html body .stat small{font-size:10px!important}
+  html body #finder .panel.finder{padding:12px!important}
+  html body #finder .f-row .chip{padding:6px 10px!important;font-size:12.5px!important}
+  html body #finder .ml115-finder-hint img{height:96px!important}
+  html body #ml107Sec .ml107-cyl{width:64px!important;height:94px!important;--rz:56px!important}
+  html body #ml107Sec .ml107-cyl img{width:64px!important;height:94px!important}
+  html body #ml107Sec .ml107-cyl-wrap{height:128px!important}
+}
+@media(max-width:360px){
+  html body #ml107Sec .ml107-cyl{width:58px!important;height:86px!important;--rz:48px!important}
+  html body #ml107Sec .ml107-cyl img{width:58px!important;height:86px!important}
+  html body #player .tonearm{top:24px!important;right:18px!important}
+  html body #moods .chip,html body #moods button{padding:4px 7px!important;
+    font-size:11.5px!important}
+}
+</style>
+<script id="ml122-marker">document.documentElement.dataset.ml122='tonearm-finder-gallery';</script>
 </body>
 </html>
