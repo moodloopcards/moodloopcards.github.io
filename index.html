@@ -3916,6 +3916,11 @@ img{content-visibility:auto}
   im.decoding='async';});
 })();
 </script>
+<style id="ml114-style">/* v114 finder: har jodi alag card, result fit, overlap 0 */
+.finder-result{min-width:0}.fr-body{min-width:0}.fr-msg{overflow-wrap:anywhere}
+@media(max-width:560px){.finder-result{grid-template-columns:104px 1fr}.fr-actions .btn{flex:1 1 auto}}
+</style>
+<script id="ml114-js">document.documentElement.dataset.ml114="finder-pairs";window.ML114_PAIRS=48;</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -6522,16 +6527,8 @@ document.getElementById("mWrite").addEventListener("click",function(){
   var WHO={mom:{to:"Mom",call:"Mom"},dad:{to:"Dad",call:"Dad"},
            partner:{to:"My love",call:"my love"},friend:{to:"My friend",call:"my friend"},
            teacher:{to:"Teacher",call:"Teacher"},boss:{to:"Boss",call:"Boss"}};
-  var FIND={
-    birthday:{card:"Birthday Bash",   msg:function(c){return "Happy birthday, "+c+"! Another year of you — the best reason to celebrate.";}},
-    thanks:  {card:"Thanks, Warmly",  msg:function(c){return "Thank you, "+c+" — for everything, and for being you.";}},
-    sorry:   {card:"Sorry, Softly",   msg:function(c){return "I am truly sorry, "+c+". You matter more than my pride.";}},
-    cheer:   {card:"Get Well Soon",   msg:function(c){return "Thinking of you, "+c+" — rest up, brighter days are coming.";}},
-    congrats:{card:"Congrats, Loudly",msg:function(c){return "You did it, "+c+"! So proud of you — this is only the beginning.";}},
-    love:    {card:"Love, On Loop",   msg:function(c){return "Just because, "+c+" — you make ordinary days feel like a celebration.";}},
-    morning: {card:"Good Morning",    msg:function(c){return "Good morning, "+c+"! Today already looks brighter with you in it.";}},
-    night:   {card:"Goodnight, Dreamy",msg:function(c){return "Goodnight, "+c+". Dream something beautiful — you deserve it.";}}
-  };
+  var FIND_PAIRS={"mom": {"birthday": ["Birthday Cake Wish (free-batch1)", "Happy birthday, Mom! Today we celebrate the heart of our home \u2014 you."], "thanks": ["Thanks Sunflowers (free-batch1)", "Thank you, Mom, for every quiet sacrifice and every warm meal. I notice it all."], "sorry": ["Sorry Umbrella Rain (free-batch1)", "I am sorry, Mom. I never meant to hurt the person who has always sheltered me."], "cheer": ["Get Well Soup (free-batch1)", "Rest well, Mom. Let us take care of you for a change \u2014 soup, quiet, and all our love."], "congrats": ["Congrats Trophy (free-batch1)", "You did it, Mom! Nobody deserves this win more than you. We are so proud."], "love": ["Love Glass Heart Roses (free-batch1)", "Just because, Mom \u2014 thank you for making ordinary days feel like home."], "morning": ["Good Morning Sunrise Hills (free-batch1)", "Good morning, Mom! Wishing you a slow, sunny start and a day as kind as you are."], "night": ["Good Night Lantern Lake (free-batch1)", "Goodnight, Mom. Sleep well \u2014 you have carried enough for today. We love you."]}, "dad": {"birthday": ["Birthday Photo Cake (free-batch2)", "Happy birthday, Dad! Thank you for your steady strength and your quiet humour."], "thanks": ["Thanks Photo Sunflowers (free-batch2)", "Thank you, Dad, for always showing up \u2014 with advice, tools, and patience."], "sorry": ["Sorry Watercolor Rain (free-batch2)", "I am sorry, Dad. I respect you too much to leave this unsaid. Can we talk?"], "cheer": ["Get Well Photo Soup (free-batch2)", "Take it easy, Dad. Rest is the job now \u2014 we will handle the rest."], "congrats": ["Congrats Gold Trophy (free-batch2)", "Congratulations, Dad! Your hard work earned this. Proud to be your kid."], "love": ["Love - Light and Clean Batch 3", "Just because, Dad \u2014 I do not say it enough, but I am grateful for you."], "morning": ["Good Morning Photo Sunrise (free-batch2)", "Good morning, Dad! Hope your coffee is strong and your day is easy."], "night": ["Good Night Watercolor Moon (free-batch2)", "Goodnight, Dad. Rest well \u2014 tomorrow can wait."]}, "partner": {"birthday": ["Birthday - Dark Premium", "Happy birthday, my love. Another year of you is my favourite gift."], "thanks": ["Thanks Vintage Letter (free-batch2)", "Thank you, my love, for choosing us every day \u2014 in the big moments and the small ones."], "sorry": ["Sorry - Dark Premium", "I am truly sorry, my love. You matter more than being right. Please let me make it right."], "cheer": ["Get Well - Dark Premium", "Rest, my love. I am right here \u2014 blankets, tea, and zero chores until you feel better."], "congrats": ["Congrats - Dark Premium", "You did it, my love! I watched you earn this. Tonight, we celebrate you."], "love": ["Love - Dark Premium", "Just because, my love \u2014 you make ordinary days feel like a celebration."], "morning": ["Good Morning - Dark Premium", "Good morning, my love. Waking up next to your smile is still my favourite start."], "night": ["Good Night - Dark Premium", "Goodnight, my love. Dream sweetly \u2014 I will be here in the morning."]}, "friend": {"birthday": ["Birthday - Cute Cartoon Batch 3", "Happy birthday! Cake, chaos, and zero adulting today \u2014 you have earned all three."], "thanks": ["Thanks Coffee (free-batch1)", "Thank you, my friend! Coffee is on me \u2014 you saved the day again."], "sorry": ["Sorry - Cute Cartoon Batch 3", "I am sorry, friend. I messed up, and our friendship matters more than my ego."], "cheer": ["Get Well 3D Clay Bear (free-batch2)", "Feel better soon! Sending you a bear hug, bad jokes, and strict orders to rest."], "congrats": ["Congrats Anime Celebration (free-batch2)", "You did it!! I knew you would. Celebration planning starts now \u2014 no excuses."], "love": ["Love - Cute Cartoon", "Just because, my friend \u2014 life is funnier, braver, and better with you in it."], "morning": ["Good Morning - Cute Cartoon Batch 3", "Good morning! Rise, shine, and please bring your legendary energy today."], "night": ["Good Night Moon Cat (free-batch1)", "Goodnight, friend. Sleep tight \u2014 tomorrow we cause only a little trouble."]}, "teacher": {"birthday": ["Birthday - Light and Clean", "Happy birthday, Teacher! Thank you for making learning feel like a gift."], "thanks": ["Thanks - Light and Clean", "Thank you, Teacher, for your patience and for believing in me before I did."], "sorry": ["Sorry - Light and Clean", "I am sorry, Teacher. I will do better, and I appreciate your guidance."], "cheer": ["Get Well Flowers Sunshine (free-batch1)", "Wishing you a speedy recovery, Teacher. Your class misses your smile."], "congrats": ["Congrats Balloon Arch (free-batch1)", "Congratulations, Teacher! Your dedication inspires everyone around you."], "love": ["Love Envelope Note (free-batch1)", "Just a note of appreciation, Teacher \u2014 your lessons stay with me every day."], "morning": ["Good Morning Window (free-batch1)", "Good morning, Teacher! Wishing you a bright class and a calm, happy day."], "night": ["Good Night - Light and Clean", "Goodnight, Teacher. Thank you for today \u2014 rest well and recharge."]}, "boss": {"birthday": ["Birthday - Dark Premium Batch 3", "Happy birthday! Wishing you a successful year ahead and a well-earned celebration."], "thanks": ["Thanks - Dark Premium Batch 3", "Thank you for your leadership and support. I appreciate the trust you place in our team."], "sorry": ["Sorry - Dark Premium Batch 3", "I sincerely apologise. I take responsibility and will make sure it does not happen again."], "cheer": ["Get Well - Light and Clean Batch 3", "Wishing you a full and speedy recovery. Please rest \u2014 the team has things covered."], "congrats": ["Congrats - Dark Premium Batch 3", "Congratulations on this achievement! It is a well-deserved result of your leadership."], "love": ["Love - Light and Clean", "A note of appreciation: thank you for creating a team where good work can grow."], "morning": ["Good Morning - Light and Clean Batch 3", "Good morning! Wishing you a focused, productive day ahead."], "night": ["Good Night - Dark Premium Batch 3", "Good evening \u2014 thank you for today. Wishing you a restful night and a fresh start tomorrow."]}};
+  var FIND_WHY={"mom": "warm and homey, picked for Mom", "dad": "steady and respectful, picked for Dad", "partner": "romantic and close, picked for your partner", "friend": "playful and bright, picked for a friend", "teacher": "respectful and grateful, picked for a teacher", "boss": "professional and polished, picked for your boss"};
   var selWho=null, selMoment=null, found=null;
   function finderUpdate(){
     var hint=document.getElementById("finderHint"), box=document.getElementById("finderResult");
@@ -6542,17 +6539,17 @@ document.getElementById("mWrite").addEventListener("click",function(){
         :"Got it — now pick <b>the moment</b>.";
       return;
     }
-    var f=FIND[selMoment], who=WHO[selWho];
-    found=CARDS.filter(function(c){return c.name===f.card})[0];
+    var pair=FIND_PAIRS[selWho][selMoment], who=WHO[selWho];
+    found=CARDS.filter(function(c){return c.name===pair[0]})[0];
     if(!found) return;
-    found={card:found,to:who.to,msg:f.msg(who.call)}; setSelectedCard(found.card);
+    found={card:found,to:who.to,msg:pair[1]}; setSelectedCard(found.card);
     hint.hidden=true; box.hidden=false;
     document.getElementById("frImg").src=found.card.img; applyVariant(document.getElementById("frImg"),found.card);
     document.getElementById("frImg").alt=found.card.name+" greeting card artwork";
-    document.getElementById("frTag").textContent="For "+who.to+" · "+tierLabel(found.card)
-      +" · "+(found.card.credits===0?"Free":found.card.credits+(found.card.credits===1?" credit":" credits"));
+    document.getElementById("frTag").textContent="For "+who.to+" · "
+      +(found.card.credits===0?"Free":tierLabel(found.card)+" · "+found.card.credits+(found.card.credits===1?" credit":" credits"));
     document.getElementById("frTitle").textContent=found.card.name;
-    document.getElementById("frLine").textContent=found.card.line+" — one of 136 free distinct designs.";
+    document.getElementById("frLine").textContent=found.card.line+" — "+FIND_WHY[selWho]+". One of 136 free distinct designs.";
     document.getElementById("frMsg").textContent="“"+found.msg+"”";
   }
   function wireRow(rowId,attr,set){
