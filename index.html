@@ -4850,7 +4850,7 @@ body .ml115-finder-hint p{flex:1 1 220px;margin:0!important;font-size:15.5px!imp
  body .finder-result .fr-body{padding:16px 18px 20px!important}
  body .finder-result .fr-actions .btn{flex:1 1 140px}}
 </style>
-<meta name="ml-version" content="v120">
+<meta name="ml-version" content="v121">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -10391,7 +10391,7 @@ window.__ml104={renders:0,debounced:0,webp:0,lazy:0,cacheHits:0,p95:null};
 /* 1 Redis caching ka free barabar: Cache API (service worker) + TTL cache
    public GET ke liye (visitors/currency). Private/POST kabhi cache nahi. */
 if('serviceWorker' in navigator && location.protocol==='https:'){
-  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=120').catch(function(){});});
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=121').catch(function(){});});
 }
 var ttlCache={};
 try{ttlCache=JSON.parse(localStorage.getItem('ml104cache')||'{}');}catch(e){ttlCache={};}
@@ -11923,5 +11923,275 @@ html body .seg-tile img{width:100%!important;height:auto!important;
 html body .finder-result:not([hidden])~.ml115-finder-hint{display:none!important}
 </style>
 <script id="ml120-marker">document.documentElement.dataset.ml120='grid-finder-fix';</script>
+
+<style id="ml121">
+/* ===== v121 compact fit: overlap khatm, zyada space kam =====
+   8-point spacing: section 20/16 desktop, 16/12 mobile.
+   Tap target 40-44px rakha, text kata nahi, count/price waisa hi. */
+html{scroll-padding-top:72px!important}
+html body{padding:10px 14px 18px!important;overflow-x:clip!important}
+html body .wrap{max-width:1120px!important}
+html body section,html body .ml-tabpane{scroll-margin-top:72px!important}
+/* reveal dhundla/gayab nahi: scroll-jump par bhi pura dikhe */
+html body .ml110-reveal,html body .rv{opacity:1!important;transform:none!important}
+/* band accordion ka jawab rect me na ghuse, khula hi dikhe */
+html body details:not([open])>*:not(summary){display:none!important}
+/* sticky-stack text overlap band */
+html body .row-item{position:static!important;top:auto!important}
+/* khali fixed dabbe (toast/cursor label) jagah/overlap nahi */
+html body #toast{pointer-events:none!important;max-width:min(92vw,420px)!important;
+  padding:9px 14px!important}
+html body #toast:empty{display:none!important}
+html body .bottombar{display:none!important}
+/* ---- cursor: har state chhota ring, label chhota, touch par band ---- */
+html body #mlCursor .ml-ring{width:26px!important;height:26px!important;
+  margin:-13px 0 0 -13px!important;border-width:2px!important;
+  box-shadow:0 0 8px rgba(240,210,138,.4)!important;animation:none!important}
+html body #mlCursor.ml-card .ml-ring,html body #mlCursor.ml-buy .ml-ring,
+html body #mlCursor.ml-download .ml-ring,html body #mlCursor.ml-btn .ml-ring,
+html body #mlCursor.ml-music .ml-ring,html body #mlCursor.ml-seg .ml-ring,
+html body #mlCursor.ml-link .ml-ring,html body #mlCursor.ml-text .ml-ring{
+  width:30px!important;height:30px!important;margin:-15px 0 0 -15px!important;
+  border-width:2px!important;animation:none!important}
+html body #mlCursor .ml-glyph{font-size:13px!important}
+html body #mlCursor .ml-dot{width:5px!important;height:5px!important;
+  margin:-2.5px 0 0 -2.5px!important}
+html body #ml116CursorLabel{padding:2px 8px!important;font-size:11px!important;
+  line-height:1.5!important;pointer-events:none!important;max-width:72px!important;
+  white-space:nowrap!important;overflow:hidden!important}
+@media(pointer:coarse){
+  html body #mlCursor,html body #ml116CursorLabel,html body #mlTrail{display:none!important}
+  html.ml-cursor-on,html.ml-cursor-on a,html.ml-cursor-on button{cursor:auto!important}}
+/* ---- banner + header compact, nav overlap band ---- */
+html body .ml60-banner,html body .ml98-ann{min-height:0!important;
+  padding:5px 38px 5px 10px!important;font-size:12.5px!important;line-height:1.35!important}
+html body header{position:sticky!important;top:0!important;z-index:60!important}
+html body header .wrap.nav{padding:5px 0!important;gap:4px 8px!important;
+  flex-wrap:nowrap!important;align-items:center!important}
+html body header .wrap.nav a.logo{gap:6px!important;flex:0 1 auto!important;min-width:0!important}
+html body header .wrap.nav a.logo img.ml-company-logo{width:52px!important;height:32px!important;
+  object-fit:contain!important}
+html body header .wrap.nav a.logo .ml-old-word{font-size:21px!important;white-space:nowrap!important}
+html body header .wrap.nav nav{flex:1 1 auto!important;min-width:0!important;margin:0!important;
+  padding:0!important;gap:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+  flex-wrap:nowrap!important;scrollbar-width:none!important}
+html body header nav::-webkit-scrollbar{display:none!important}
+html body header .wrap.nav nav a{flex:0 0 auto!important;min-height:40px!important;
+  padding:5px 7px!important;font-size:13px!important;align-items:center!important}
+html body header .wrap.nav a.ml53-pin-follow.ml76-pin{flex:0 0 auto!important;height:38px!important;
+  min-height:38px!important;padding:0 10px!important}
+html body header .wrap.nav #langSel.chip{flex:0 0 auto!important;width:104px!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;max-width:104px!important;flex:none!important;padding:4px 6px!important;
+  font-size:12.5px!important}
+html body header .wrap.nav #cartOpen.cart-btn{flex:0 0 auto!important;height:38px!important;
+  min-height:38px!important;margin:0!important;padding:0 10px!important;gap:6px!important}
+/* ---- hero + player compact ---- */
+html body #top.hero{padding:14px 0 10px!important}
+html body #top .stars{display:none!important}
+html body .hero-grid{padding:8px 0 10px!important;gap:18px!important}
+html body .hero h1{font-size:clamp(38px,4.6vw,58px)!important;line-height:1.04!important;
+  margin:8px 0!important}
+html body .hero .sub{margin:4px 0 10px!important;font-size:15px!important;line-height:1.5!important}
+html body #greetChip{padding:7px 12px!important;margin:6px 0!important;
+  font-size:13px!important;line-height:1.4!important;max-width:100%!important}
+html body .hero-cta{margin:10px 0 8px!important;gap:8px!important}
+html body .hero-cta .btn,html body .hero-cta a{min-height:44px!important;
+  padding:9px 16px!important}
+html body .ml98-shelf{margin-top:10px!important}
+html body .ml60-trustline{margin-top:8px!important}
+html body .ml51-hero{margin-top:8px!important}
+html body .stats{padding:8px 0 4px!important;margin-top:10px!important;gap:8px!important}
+html body .stat{padding:10px 12px!important;gap:3px!important}
+html body .stat b{font-size:26px!important}
+html body #player{padding:12px!important}
+html body #player .record-wrap{width:min(300px,72%)!important;margin:0 auto!important}
+html body #player .now{margin-top:6px!important}
+html body #player .wave-box{margin-top:7px!important;padding:8px 10px!important}
+html body #player .controls{margin-top:7px!important}
+html body #player .vol-row{min-height:36px!important;margin-top:2px!important}
+html body #moods{margin-top:5px!important;gap:5px!important;padding-bottom:2px!important}
+html body #moods .chip,html body #moods button{min-height:36px!important;
+  padding:6px 11px!important;font-size:13px!important}
+html body #player .autonext-row{min-height:38px!important;margin-top:2px!important}
+html body #player .wave-box #graph{height:46px!important;max-height:46px!important;margin-top:5px!important}
+html body .wave-box>*{margin-top:4px!important;margin-bottom:0!important}
+html body .wave-box canvas{height:54px!important;max-height:54px!important}
+html body .ml98-shelf img{aspect-ratio:4/5!important;object-fit:cover!important;
+  object-position:top center!important;width:100%!important}
+html body .ml51-hero .btn,html body .ml51-hero a,html body .ml51-hero button{
+  min-height:38px!important;padding:7px 12px!important}
+/* ---- har section: padding/margin/heading compact ---- */
+html body section,html body section#finder,html body section#segments,
+html body section#pricing,html body section#how,html body section#help,
+html body section#cards,html body section#write,html body section#stores,
+html body section#stickers,html body section#faq{padding-top:20px!important;padding-bottom:16px!important}
+html body .sec-head{margin-bottom:10px!important;gap:8px!important}
+html body .sec-head h2,html body section>h2{font-size:clamp(24px,3vw,34px)!important;
+  line-height:1.12!important;margin:0 0 5px!important;padding:0!important}
+html body .sec-head p{margin:3px 0 6px!important;line-height:1.5!important}
+html body #ml108-studio,html body #ml109-fun,html body #ml107Sec{
+  padding:14px!important;margin:10px auto!important}
+html body .ml52-helpstrip{margin:10px auto 2px!important;padding:8px 12px!important}
+html body .ml116-marquee{height:32px!important;margin:4px 0!important}
+html body .ml112-audience{padding:16px!important;margin:6px auto!important}
+html body .ml-tabs{margin:10px auto 2px!important;gap:6px!important}
+html body .ml-tabs button,html body .ml-tabs a{min-height:40px!important;
+  padding:7px 12px!important}
+/* finder / chips */
+html body #finder .chip,html body .finder .chip{min-height:40px!important;
+  padding:7px 12px!important}
+html body .f-row,html body #whoRow,html body #momentRow{gap:6px!important;
+  margin:6px 0!important}
+/* ---- tile/card: khali side-space khatm, gap kam ---- */
+html body #cardGrid,html body #ndGrid,html body .nd-grid,
+html body #segPageGrid,html body .seg-hub,html body #segHub,
+html body #stickerGrid{gap:12px!important}
+html body .seg-tile{padding:0!important;overflow:hidden!important}
+html body .seg-tile img,html body .seg-hub .seg-tile img,
+html body #ndGrid.seg-mode .seg-tile img,html body #cardGrid.seg-mode .seg-tile img,
+html body #segHub .seg-tile img,html body #segPageGrid .seg-tile img{
+  aspect-ratio:4/5!important;height:auto!important;object-fit:cover!important;
+  object-position:top center!important}
+html body .seg-tile .seg-name,html body #ndGrid .seg-tile .seg-name,
+html body .seg-hub .seg-tile .seg-name{padding:7px 10px 2px!important;
+  font-size:14.5px!important;min-height:0!important;line-height:1.3!important}
+html body .seg-tile .seg-count,html body #ndGrid .seg-tile .seg-count{
+  padding:0 10px 8px!important;font-size:12px!important;
+  line-height:1.35!important}
+html body .nd-card,html body #cardGrid .card{padding:0!important;overflow:hidden!important}
+html body .nd-card img,html body #cardGrid .card img{object-fit:cover!important;
+  object-position:top center!important}
+html body .nd-card h3,html body #cardGrid .card h3{margin:7px 10px 2px!important;
+  font-size:14.5px!important;line-height:1.3!important}
+html body .nd-card p,html body #cardGrid .card p{margin:2px 10px!important;
+  line-height:1.4!important}
+/* category/filter patti: ek kataar scroll, kata nahi */
+html body #ndCats,html body #catFilters,html body #filters{
+  overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;
+  scrollbar-width:none!important;padding-bottom:4px!important;gap:6px!important}
+html body #ndCats::-webkit-scrollbar,html body #catFilters::-webkit-scrollbar,
+html body #filters::-webkit-scrollbar{display:none!important}
+html body #ndCats>*,html body #catFilters>*,html body #filters>*{flex:0 0 auto!important}
+/* ---- pricing compact ---- */
+html body #pricing .ml103-digital{margin:6px 0 8px!important;padding:7px 11px!important}
+html body #ml64Tabs{margin:10px 0 10px!important;gap:6px!important}
+html body #ml64Tabs .ml64-tab{min-height:40px!important;padding:7px 10px!important;
+  font-size:13px!important}
+html body #pricing .plans{gap:10px!important}
+html body #pricing .plan{padding:14px!important;gap:6px!important}
+html body #pricing .plan .tag{padding:2px 8px!important}
+html body #pricing .plan .ml96-offer{margin:0!important;padding:3px 9px!important}
+html body #pricing .plan .amt{font-size:24px!important;line-height:1.15!important;margin:0!important}
+html body #pricing .plan .ml96-was,html body #pricing .plan .per{margin:0!important}
+html body #pricing .plan ul{margin:6px 0!important;padding:0 0 0 16px!important;
+  gap:5px!important}
+html body #pricing .plan li{margin:3px 0!important;line-height:1.45!important;
+  font-size:13.5px!important}
+html body #pricing .plan .btn{min-height:44px!important;margin-top:auto!important}
+html body #pricing .calc{padding:14px!important;gap:10px!important;margin-top:10px!important}
+html body #pricing .calc p{margin:4px 0 8px!important;line-height:1.5!important}
+html body #pricing .calc-out{padding:11px!important;margin-top:6px!important}
+html body #pricing .calc-out .big{font-size:28px!important;line-height:1.15!important}
+html body #pricing .calc-toggle{gap:6px!important;margin-top:4px!important}
+html body #ml64Trust{margin:10px 0 2px!important;gap:6px!important}
+html body #ml64Trust span{padding:5px 10px!important;font-size:12px!important}
+html body .ml91-note{margin:8px 0 4px!important;font-size:13.5px!important;line-height:1.5!important}
+/* how/help/video compact */
+html body #how .row-item{padding:12px 14px!important;margin:8px 0!important}
+html body #help details,html body #faq details{margin:7px 0!important}
+html body #help summary,html body #faq summary{padding:12px 14px!important;
+  min-height:44px!important;line-height:1.4!important}
+html body #help details>div,html body #help details>p,
+html body #faq details>div,html body #faq details>p{
+  padding:4px 14px 12px!important;line-height:1.55!important;margin:0!important}
+/* ---- footer compact: logo chhota, link kataar saaf ---- */
+html body footer{padding:16px 0 14px!important;margin-top:6px!important}
+html body footer .wrap.cols{gap:14px 28px!important;align-items:flex-start!important}
+html body footer .wrap.cols img.ml-company-logo,html body footer .wrap.cols img{
+  width:56px!important;height:auto!important;max-height:56px!important;
+  object-fit:contain!important}
+html body footer p{margin:5px 0!important;line-height:1.5!important}
+html body footer .links{gap:2px 16px!important;align-content:flex-start!important}
+html body footer .links a{min-height:38px!important;padding:5px 2px!important;
+  display:inline-flex!important;align-items:center!important}
+html body footer .ml117-copy{margin:10px auto 2px!important}
+html body footer .ml112-note{padding:4px 12px 0!important;margin:0 auto!important;
+  line-height:1.5!important}
+/* ---- mobile / iPad ---- */
+@media(max-width:1024px){
+  html{scroll-padding-top:96px!important}
+  html body section{scroll-margin-top:96px!important}
+  /* row1 logo+pin+lang+cart, row2 nav puri chaudi scroll: overlap nahi */
+  html body header .wrap.nav{display:grid!important;padding:5px 0 4px!important;
+    gap:3px 6px!important;grid-template-columns:auto auto auto auto!important;justify-content:space-between!important;
+    grid-template-areas:"logo pin lang cart" "nav nav nav nav"!important;
+    align-items:center!important}
+  html body header .wrap.nav a.logo{grid-area:logo!important}
+  html body header .wrap.nav nav{grid-area:nav!important;width:100%!important}
+  html body header .wrap.nav a.ml53-pin-follow.ml76-pin{grid-area:pin!important;width:38px!important;
+    padding:0!important;justify-content:center!important}
+  html body header .ml53-pin-follow .ml53-pin-txt,
+  html body header .ml53-pin-follow .ml76-pin-txt{display:none!important}
+  html body header .wrap.nav #langSel.chip{grid-area:lang!important;width:88px!important;max-width:88px!important}
+  html body header .wrap.nav #cartOpen.cart-btn{grid-area:cart!important;margin:0!important}
+  html body .hero-grid{gap:14px!important}
+  html body #player .record-wrap{width:min(240px,64%)!important}
+}
+@media(max-width:640px){
+  html body{padding:8px 10px 14px!important}
+  html body section,html body section#finder,html body section#segments,
+  html body section#pricing,html body section#how,html body section#help,
+  html body section#cards,html body section#write,html body section#stores,
+  html body section#stickers,html body section#faq{padding-top:16px!important;padding-bottom:12px!important}
+  html body header .wrap.nav a.logo img.ml-company-logo{width:38px!important;height:26px!important}
+  html body header .wrap.nav a.logo .ml-old-word{font-size:17px!important}
+  html body header .wrap.nav nav a{min-height:38px!important;padding:4px 6px!important;
+    font-size:12.5px!important}
+  html body header .wrap.nav a.ml53-pin-follow.ml76-pin{width:36px!important;height:36px!important;
+    min-height:36px!important}
+  html body header .wrap.nav #langSel.chip{width:86px!important;max-width:86px!important;height:36px!important;
+    min-height:36px!important;max-height:36px!important;font-size:11.5px!important}
+  html body header .wrap.nav #cartOpen.cart-btn{height:36px!important;min-height:36px!important;
+    padding:0 7px!important;font-size:0!important;gap:0!important}
+  html body header #cartCredits{display:none!important}
+  html body header #cartCount{font-size:12px!important}
+  html body #top.hero{padding:10px 0 8px!important}
+  html body .hero-grid{padding:6px 0 8px!important;gap:12px!important}
+  html body .hero h1{font-size:34px!important}
+  html body .hero-cta .btn,html body .hero-cta a{flex:1 1 44%!important;
+    justify-content:center!important;text-align:center!important}
+  html body .stat{padding:8px!important}
+  html body .stat b{font-size:22px!important}
+  html body #player{padding:10px!important}
+  html body #player .record-wrap{width:min(190px,58%)!important}
+  html body #moods .chip,html body #moods button{min-height:34px!important;
+    padding:5px 9px!important;font-size:12.5px!important}
+  html body #ml108-studio,html body #ml109-fun,html body #ml107Sec{
+    padding:11px!important;margin:8px 0!important}
+  html body #cardGrid,html body #ndGrid,html body .nd-grid,
+  html body #segPageGrid,html body .seg-hub,html body #segHub,
+  html body #stickerGrid{gap:8px!important}
+  html body .seg-tile .seg-name{padding:6px 8px 1px!important;font-size:13.5px!important}
+  html body .seg-tile .seg-count{padding:0 8px 7px!important;font-size:11.5px!important}
+  html body #pricing .plan{padding:12px!important}
+  html body #pricing .calc{padding:12px!important}
+  html body footer .wrap.cols{gap:10px!important}
+  html body footer .links{gap:0 14px!important}
+  html body footer .links a{min-height:36px!important}
+}
+@media(max-width:360px){
+  html body header .wrap.nav{gap:3px 4px!important}
+  html body header .wrap.nav a.logo img.ml-company-logo{width:32px!important;height:24px!important}
+  html body header .wrap.nav a.logo .ml-old-word{font-size:15.5px!important}
+  html body header .wrap.nav a.ml53-pin-follow.ml76-pin{width:32px!important;
+    height:34px!important;min-height:34px!important}
+  html body header .wrap.nav #langSel.chip{width:74px!important;max-width:74px!important;
+    height:34px!important;min-height:34px!important;max-height:34px!important;
+    font-size:11px!important;padding:3px 2px!important}
+  html body header .wrap.nav #cartOpen.cart-btn{height:34px!important;
+    min-height:34px!important;padding:0 5px!important}
+}
+</style>
+<script id="ml121-marker">document.documentElement.dataset.ml121='compact-fit';</script>
 </body>
 </html>
