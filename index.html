@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <link rel="dns-prefetch" href="https://moodloop-dashboard.pages.dev">
 <link rel="dns-prefetch" href="https://open.er-api.com">
 <link rel="dns-prefetch" href="https://api.frankfurter.dev">
-<link rel="preload" as="image" href="assets/img/i2.webp" fetchpriority="high">
+<link rel="preload" as="image" href="designs/free3/style1-love.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript></noscript>
 <style>
@@ -2853,7 +2853,7 @@ setTimeout(function(){els.forEach(function(el){el.classList.add('ml105-in');});}
 <div class="live-bar" id="liveBar" aria-hidden="true"><span class="lb-dot"></span><span class="lb-tag">LIVE</span><span class="lb-text" id="liveBarText"></span></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script>var IMG={"i0":"assets/img/i0.webp","i1":"assets/img/i1.webp","i2":"assets/img/i2.webp","i3":"assets/img/i3.webp","i4":"assets/img/i4.webp","i5":"assets/img/i5.webp","i6":"assets/img/i6.webp","i7":"assets/img/i7.webp"};
+<script>var IMG={"i0":"designs/free3/style1-birthday.webp","i1":"designs/free3/style1-congrats.webp","i2":"designs/free3/style1-love.webp","i3":"designs/free3/style1-sorry.webp","i4":"designs/free3/style1-thanks.webp","i5":"designs/free3/style1-good-morning.webp","i6":"designs/free3/style1-good-night.webp","i7":"designs/free3/style1-get-well.webp"};
 document.querySelectorAll("[data-img]").forEach(function(el){var hero=el.id==="recordImg";el.loading=hero?"eager":"lazy";el.decoding="async";if(hero)el.fetchPriority="high";el.src=IMG[el.getAttribute("data-img")];el.classList.add("ml-img-ready")});
 document.querySelectorAll("[data-favicon]").forEach(function(el){el.href=IMG[el.getAttribute("data-favicon")]});</script>
 <script>
@@ -2863,18 +2863,18 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* moods: one accent pair drives record, graph, music and headline together */
 var MOODS = [
- {id:"love",     label:"Love",      word:"feeling",  title:"Love, on loop",        img:IMG.i2,      c1:"#ff5d73", c2:"#ffb020", amp:.62, speed:1.0, spin:"16s", notes:[261.63,329.63,392,440,392,329.63,293.66,329.63,392,493.88,440,392]},
- {id:"birthday", label:"Birthday",  word:"birthday", title:"Birthday, turned up",  img:IMG.i0,  c1:"#ffb020", c2:"#ff5d73", amp:.85, speed:1.25, spin:"8s",  notes:[392,523.25,587.33,523.25,659.25,587.33,523.25,440,523.25,587.33,659.25,523.25]},
- {id:"sorry",    label:"Sorry",     word:"sorry",    title:"Sorry, softly",        img:IMG.i3,     c1:"#7ab8ff", c2:"#6c3df4", amp:.38, speed:.48, spin:"24s", notes:[440,392,349.23,329.63,293.66,329.63,349.23,329.63,293.66,261.63,293.66,329.63]},
- {id:"thanks",   label:"Thanks",    word:"thank-you",title:"Thanks, warmly",       img:IMG.i4,    c1:"#19c2a6", c2:"#ffb020", amp:.6,  speed:.82,spin:"13s", notes:[329.63,392,440,392,329.63,293.66,329.63,392,493.88,440,392,329.63]},
- {id:"congrats", label:"Congrats",  word:"big win",  title:"Congrats, loudly",     img:IMG.i1,  c1:"#6c3df4", c2:"#ff5d73", amp:.8,  speed:1.3, spin:"9s",  notes:[392,523.25,659.25,587.33,523.25,659.25,783.99,659.25,587.33,523.25,587.33,659.25]},
- {id:"morning",  label:"Morning",   word:"morning",  title:"Good morning, gently", img:IMG.i5,   c1:"#ffb84d", c2:"#19c2a6", amp:.55, speed:.8,  spin:"18s", notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,659.25,880,783.99,659.25]},
- {id:"night",    label:"Goodnight", word:"goodnight",title:"Goodnight, dreamy",    img:IMG.i6, c1:"#6c3df4", c2:"#7ab8ff", amp:.3,  speed:.4, spin:"30s", notes:[783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25]},
- {id:"getwell",  label:"Get Well",  word:"get well", title:"Get well, gently",     img:IMG.i7, c1:"#19c2a6", c2:"#7ab8ff", amp:.45, speed:.7,  spin:"20s", notes:[523.25,587.33,659.25,587.33,523.25,440,493.88,523.25,587.33,659.25,587.33,523.25]},
- {id:"newyear",  label:"New Year",  word:"2027",     title:"New Year, sparkling",  img:IMG.i1, c1:"#ffb020", c2:"#6c3df4", amp:.9,  speed:1.35,spin:"7s",  notes:[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,783.99,880,783.99,659.25,783.99]},
- {id:"wedding",  label:"Wedding",   word:"forever",  title:"Wedding, elegant",     img:IMG.i2, c1:"#ff8fa0", c2:"#e8c268", amp:.5,  speed:.75, spin:"18s", notes:[392,493.88,587.33,493.88,440,523.25,659.25,523.25,493.88,440,392,493.88]},
- {id:"friendship",label:"Friendship",word:"bestie",  title:"Friendship, sunny",    img:IMG.i4, c1:"#19c2a6", c2:"#ffb84d", amp:.7,  speed:1.05,spin:"11s", notes:[440,523.25,440,587.33,659.25,587.33,523.25,440,493.88,587.33,523.25,440]},
- {id:"baby",     label:"Baby",      word:"little one",title:"Baby, soft and sweet",img:IMG.i6, c1:"#7ab8ff", c2:"#ff8fa0", amp:.35, speed:.55, spin:"26s", notes:[659.25,783.99,659.25,587.33,523.25,587.33,659.25,783.99,880,783.99,659.25,587.33]}
+ {id:"love",     label:"Love",      word:"feeling",  title:"Love, on loop",        img:"designs/free3/style1-love.webp",      c1:"#ff5d73", c2:"#ffb020", amp:.62, speed:1.0, spin:"16s", notes:[261.63,329.63,392,440,392,329.63,293.66,329.63,392,493.88,440,392]},
+ {id:"birthday", label:"Birthday",  word:"birthday", title:"Birthday, turned up",  img:"designs/free3/style1-birthday.webp",  c1:"#ffb020", c2:"#ff5d73", amp:.85, speed:1.25, spin:"8s",  notes:[392,523.25,587.33,523.25,659.25,587.33,523.25,440,523.25,587.33,659.25,523.25]},
+ {id:"sorry",    label:"Sorry",     word:"sorry",    title:"Sorry, softly",        img:"designs/free3/style1-sorry.webp",     c1:"#7ab8ff", c2:"#6c3df4", amp:.38, speed:.48, spin:"24s", notes:[440,392,349.23,329.63,293.66,329.63,349.23,329.63,293.66,261.63,293.66,329.63]},
+ {id:"thanks",   label:"Thanks",    word:"thank-you",title:"Thanks, warmly",       img:"designs/free3/style1-thanks.webp",    c1:"#19c2a6", c2:"#ffb020", amp:.6,  speed:.82,spin:"13s", notes:[329.63,392,440,392,329.63,293.66,329.63,392,493.88,440,392,329.63]},
+ {id:"congrats", label:"Congrats",  word:"big win",  title:"Congrats, loudly",     img:"designs/free3/style1-congrats.webp",  c1:"#6c3df4", c2:"#ff5d73", amp:.8,  speed:1.3, spin:"9s",  notes:[392,523.25,659.25,587.33,523.25,659.25,783.99,659.25,587.33,523.25,587.33,659.25]},
+ {id:"morning",  label:"Morning",   word:"morning",  title:"Good morning, gently", img:"designs/free3/style1-good-morning.webp",   c1:"#ffb84d", c2:"#19c2a6", amp:.55, speed:.8,  spin:"18s", notes:[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,659.25,880,783.99,659.25]},
+ {id:"night",    label:"Goodnight", word:"goodnight",title:"Goodnight, dreamy",    img:"designs/free3/style1-good-night.webp", c1:"#6c3df4", c2:"#7ab8ff", amp:.3,  speed:.4, spin:"30s", notes:[783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33,523.25,440,523.25]},
+ {id:"getwell",  label:"Get Well",  word:"get well", title:"Get well, gently",     img:"designs/free3/style1-get-well.webp", c1:"#19c2a6", c2:"#7ab8ff", amp:.45, speed:.7,  spin:"20s", notes:[523.25,587.33,659.25,587.33,523.25,440,493.88,523.25,587.33,659.25,587.33,523.25]},
+ {id:"newyear",  label:"New Year",  word:"2027",     title:"New Year, sparkling",  img:"designs/free3/style1-new-year.webp", c1:"#ffb020", c2:"#6c3df4", amp:.9,  speed:1.35,spin:"7s",  notes:[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,783.99,880,783.99,659.25,783.99]},
+ {id:"wedding",  label:"Wedding",   word:"forever",  title:"Wedding, elegant",     img:"designs/free3/style1-wedding.webp", c1:"#ff8fa0", c2:"#e8c268", amp:.5,  speed:.75, spin:"18s", notes:[392,493.88,587.33,493.88,440,523.25,659.25,523.25,493.88,440,392,493.88]},
+ {id:"friendship",label:"Friendship",word:"bestie",  title:"Friendship, sunny",    img:"designs/free3/style1-friendship.webp", c1:"#19c2a6", c2:"#ffb84d", amp:.7,  speed:1.05,spin:"11s", notes:[440,523.25,440,587.33,659.25,587.33,523.25,440,493.88,587.33,523.25,440]},
+ {id:"baby",     label:"Baby",      word:"little one",title:"Baby, soft and sweet",img:"designs/free3/style1-baby.webp", c1:"#7ab8ff", c2:"#ff8fa0", amp:.35, speed:.55, spin:"26s", notes:[659.25,783.99,659.25,587.33,523.25,587.33,659.25,783.99,880,783.99,659.25,587.33]}
 ];
 /* every mood has its OWN song: different tune, rhythm, instrument and bassline */
 var SONGS = {
@@ -9098,5 +9098,349 @@ try{
 })();
 </script>
 
+
+<!-- ml106 DEMO: strong upgrade, live nahi -->
+<style id="ml106-style">
+.ml106-season{position:relative;z-index:3;margin:14px auto 0;max-width:1120px;width:calc(100% - 32px);
+ display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;
+ padding:14px 18px;border-radius:18px;color:#fff7e6;
+ background:linear-gradient(120deg,rgba(124,58,237,.55),rgba(20,10,32,.85) 45%,rgba(14,143,120,.5));
+ border:1px solid rgba(227,179,78,.55);box-shadow:0 16px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.ml106-season b{font-size:clamp(18px,3.4vw,26px);letter-spacing:.01em}
+.ml106-season .ml106-sub{display:block;font-size:14px;opacity:.88;margin-top:2px}
+.ml106-season .ml106-cta{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;
+ background:linear-gradient(135deg,#f6d98a,#e3b34e 55%,#c9932f);color:#2a1a05;font-weight:800;text-decoration:none;
+ box-shadow:0 10px 24px rgba(227,179,78,.35)}
+.ml106-season .ml106-x{background:transparent;border:0;color:#fff7e6;font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
+.ml106-fuzzy{margin:8px 2px 0;font-size:14px;color:#f6d98a}
+.ml106-fuzzy[hidden]{display:none}
+/* card preview bada saaf */
+#previewBox{width:min(540px,100%);margin-inline:auto;box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 1px rgba(227,179,78,.35);border-radius:20px}
+#previewImg{object-fit:cover;width:100%;height:100%}
+#previewMsg{font-size:clamp(24px,5.2vw,38px);line-height:1.18;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+#previewTo,#previewFrom{font-size:clamp(14px,3vw,18px)}
+@media(max-width:640px){.ml106-season{padding:12px 14px}.ml106-season .ml106-cta{width:100%;justify-content:center}
+.ml106-season .ml106-x{position:absolute;top:4px;right:4px}}
+@media(prefers-reduced-motion:reduce){.ml106-season *{transition:none!important;animation:none!important}}
+</style>
+<script id="ml106-script">
+(function(){"use strict";
+var $=function(s,r){return (r||document).querySelector(s);};
+function lang(){var s=$('#langSel');return s?s.value:(document.documentElement.lang||'en');}
+function isEs(){return lang()==='es';}
+
+/* 1 Season New Year hero banner */
+try{
+ if(!sessionStorage.getItem('ml106-season-off')){
+  var hero=$('#top');
+  if(hero&&!$('#ml106Season')){
+   var b=document.createElement('div');b.className='ml106-season';b.id='ml106Season';b.setAttribute('role','region');
+   b.innerHTML='<div><b data-ml106="t"></b><span class="ml106-sub" data-ml106="s"></span></div>'+
+    '<a class="ml106-cta" href="#/segment/cards" data-open-cat="newyear" data-ml106="c"></a>'+
+    '<button type="button" class="ml106-x" aria-label="Dismiss">×</button>';
+   hero.insertBefore(b,hero.firstChild.nextSibling);
+   b.querySelector('.ml106-x').addEventListener('click',function(){
+     b.remove();try{sessionStorage.setItem('ml106-season-off','1');}catch(e){}});
+  }
+ }
+}catch(e){}
+function paintSeason(){
+ var b=$('#ml106Season');if(!b)return;
+ var es=isEs();
+ b.querySelector('[data-ml106="t"]').textContent=es?'🎆 ¡Feliz Año Nuevo 2027!':'🎆 Happy New Year 2027!';
+ b.querySelector('[data-ml106="s"]').textContent=es
+  ?'Tarjetas de Año Nuevo gratis y premium, listas para enviar. Descarga digital solamente.'
+  :'Free and premium New Year cards, ready to send. Digital download only.';
+ b.querySelector('[data-ml106="c"]').textContent=es?'Ver tarjetas de Año Nuevo':'See New Year cards';
+}
+paintSeason();
+
+/* 4 Spanish majboot: banner + search placeholder + html lang */
+function paintLang(){
+ var es=isEs(),search=$('#cardSearch');
+ if(search)search.placeholder=es?'Busca amor, cumpleaños, perdón…':'Search love, birthday, sorry…';
+ if(es)document.documentElement.lang='es';
+ paintSeason();
+}
+var langSel=$('#langSel');
+if(langSel)langSel.addEventListener('change',function(){
+ [60,400,1200].forEach(function(t){setTimeout(paintLang,t);});});
+paintLang();
+
+/* 2 Fuzzy search: galat spelling -> sahi shabd, note ke saath */
+var TERMS=['birthday','love','sorry','thanks','thank','congrats','congratulations','morning','night',
+ 'wedding','friendship','baby','valentine','christmas','anniversary','mother','father','easter',
+ 'halloween','ramadan','sympathy','graduation','planner','journal','wallpaper','sticker','stickers',
+ 'cat','dog','flower','flowers','heart','gold','free','premium','new','year','get','well','good',
+ 'happy','welcome','home','retirement','housewarming','thanksgiving','kids','coloring','vision','board'];
+function dist(a,b){var m=a.length,n=b.length,d=[],i,j;
+ for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;
+ for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,
+   d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+ return d[m][n];}
+function fixToken(t){
+ if(t.length<4||TERMS.indexOf(t)>-1)return t;
+ for(var i=0;i<TERMS.length;i++)if(TERMS[i].indexOf(t)===0)return t;
+ var best=null,bd=99;
+ TERMS.forEach(function(w){var d=dist(t,w);if(d<bd){bd=d;best=w;}});
+ return (best&&bd<=(t.length>6?2:1))?best:t;
+}
+var search=$('#cardSearch'),note=null;
+if(search){
+ note=document.createElement('p');note.className='ml106-fuzzy';note.id='ml106Fuzzy';note.hidden=true;
+ note.setAttribute('aria-live','polite');
+ var row=search.closest('.search-row');if(row&&row.parentNode)row.parentNode.insertBefore(note,row.nextSibling);
+ search.addEventListener('input',function(){
+   var raw=search.value,low=raw.toLowerCase();
+   var fixed=low.split(/(\s+)/).map(function(p){return /^\s+$/.test(p)?p:fixToken(p);}).join('');
+   if(fixed!==low&&fixed.trim()){
+     search.value=fixed;
+     note.textContent=isEs()?('Mostrando resultados para “'+fixed.trim()+'”')
+                            :('Showing results for “'+fixed.trim()+'”');
+     note.hidden=false;
+   }else if(!raw.trim()){note.hidden=true;}
+ });
+}
+
+/* 3 Pinterest se category seedha khule: #/category/birthday, #/cards/birthday,
+      #/segment/cards/birthday, ?cat=birthday */
+var ALIAS={'new-year':'newyear','newyear':'newyear','birthday':'birthday','love':'love',
+ 'sorry':'sorry','thanks':'thanks','thank-you':'thanks','congrats':'congrats',
+ 'good-morning':'morning','morning':'morning','good-night':'night','night':'night',
+ 'get-well':'getwell','getwell':'getwell','wedding':'wedding','friendship':'friendship',
+ 'baby':'baby','baby-shower':'baby'};
+var ND={'newyear':'new-year','birthday':'birthday','love':'love','sorry':'sorry','thanks':'thanks',
+ 'congrats':'congrats','morning':'good-morning','night':'good-night','getwell':'get-well',
+ 'wedding':'wedding','friendship':'friendship','baby':'baby-shower'};
+function openCat(raw){
+ var cat=ALIAS[String(raw||'').toLowerCase()];if(!cat)return false;
+ if(location.hash!=='#/segment/cards')location.hash='#/segment/cards';
+ setTimeout(function(){
+   var chip=document.querySelector('#catFilters .chip[data-cat="'+cat+'"]');
+   if(chip)chip.click();
+   var nd=document.querySelector('[data-ndcat="'+(ND[cat]||cat)+'"]');
+   if(nd)nd.click();
+   var c=document.getElementById('cards');
+   if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
+ },320);
+ return true;
+}
+function deepLink(){
+ var m=location.hash.match(/^#\/(?:category|cards|segment\/cards)\/([a-z-]+)/);
+ if(m)return openCat(m[1]);
+ try{var q=new URLSearchParams(location.search).get('cat');
+     if(q&&!window.__ml106catDone){window.__ml106catDone=1;return openCat(q);}}catch(e){}
+ return false;
+}
+window.addEventListener('hashchange',function(){setTimeout(deepLink,40);});
+setTimeout(deepLink,350);
+
+/* 5 Page tez: hero image eager/high, baki lazy/async/low, naye image bhi */
+function tune(img){
+ if(!img||img.dataset.ml106)return;img.dataset.ml106='1';
+ var hero=img.closest&&img.closest('.hero,header');
+ if(hero){img.loading='eager';img.setAttribute('fetchpriority','high');}
+ else{img.loading='lazy';img.setAttribute('fetchpriority','low');}
+ img.decoding='async';
+}
+document.querySelectorAll('img').forEach(tune);
+if('MutationObserver' in window){
+ new MutationObserver(function(ms){ms.forEach(function(m){
+   m.addedNodes.forEach(function(n){
+     if(n.nodeType!==1)return;
+     if(n.tagName==='IMG')tune(n);
+     if(n.querySelectorAll)n.querySelectorAll('img').forEach(tune);
+   });});}).observe(document.body,{childList:true,subtree:true});
+}
+window.__ml106={openCat:openCat,fixToken:fixToken};
+})();
+</script>
+
+<!-- ml106 3D hatke: card tilt, CD 3D, envelope card bahar, confetti sirf jeet, parallax -->
+<style id="ml106-3d-style">
+#cardGrid,#ndGrid,#segPageGrid{perspective:1100px}
+#cardGrid>*,#ndGrid>*,#segPageGrid>*{transform-style:preserve-3d;will-change:transform}
+#cardGrid>*.ml106-tilt,#ndGrid>*.ml106-tilt,#segPageGrid>*.ml106-tilt{
+ box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(227,179,78,.5)}
+.player{perspective:1000px}
+.record-wrap{transform-style:preserve-3d;animation:ml106CdFloat 7s ease-in-out infinite;
+ filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))}
+@keyframes ml106CdFloat{0%,100%{transform:rotateX(7deg) rotateY(-6deg) translateY(0)}
+ 50%{transform:rotateX(3deg) rotateY(6deg) translateY(-8px)}}
+.record{transform-style:preserve-3d}
+.preview{perspective:1200px;transform-style:preserve-3d}
+.env-flap{transform-origin:top center;backface-visibility:hidden}
+.preview.open .msg{animation:ml106CardOut .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes ml106CardOut{from{transform:translateY(46px) scale(.94) rotateX(14deg);opacity:.35}
+ to{transform:translateY(0) scale(1) rotateX(0);opacity:1}}
+.ml106-confetti{position:fixed;left:0;right:0;top:64px;bottom:0;pointer-events:none;z-index:55;overflow:hidden}
+.ml106-confetti i{position:absolute;top:-16px;width:6px;height:9px;border-radius:2px;opacity:.8;
+ animation:ml106Fall 2.4s ease-in forwards}
+@keyframes ml106Fall{to{transform:translate(var(--dx),105vh) rotate(var(--rr));opacity:.15}}
+.stars{will-change:transform}
+@media(max-width:640px){.record-wrap{animation-duration:9s}
+ #cardGrid>*.ml106-tilt{box-shadow:0 16px 34px rgba(0,0,0,.5)}}
+@media(prefers-reduced-motion:reduce){
+ .record-wrap{animation:none!important;transform:none!important}
+ .preview.open .msg{animation:none!important}
+ .ml106-confetti{display:none!important}
+ #cardGrid>*,#ndGrid>*,#segPageGrid>*{transform:none!important}}
+</style>
+<script id="ml106-3d-script">
+(function(){"use strict";
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced){window.__ml1063d={reduced:true};return;}
+var coarse=window.matchMedia&&matchMedia('(pointer: coarse)').matches;
+
+/* card tilt mouse/touch par, halka */
+var tiltEl=null,raf=0;
+function resetTilt(){if(tiltEl){tiltEl.style.transform='';tiltEl.classList.remove('ml106-tilt');tiltEl=null;}}
+document.addEventListener('pointermove',function(e){
+ var card=e.target.closest&&e.target.closest('#cardGrid>*,#ndGrid>*,#segPageGrid>*');
+ if(!card){resetTilt();return;}
+ if(e.pointerType==='touch')return; /* touch par scroll rukna nahi chahiye */
+ var r=card.getBoundingClientRect();if(!r.width)return;
+ var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+ var max=coarse?4:8;
+ if(raf)cancelAnimationFrame(raf);
+ raf=requestAnimationFrame(function(){
+   if(tiltEl&&tiltEl!==card)resetTilt();
+   tiltEl=card;card.classList.add('ml106-tilt');
+   card.style.transform='translateY(-5px) rotateX('+(-py*max).toFixed(2)+'deg) rotateY('+(px*max).toFixed(2)+'deg) scale(1.02)';
+ });
+},{passive:true});
+document.addEventListener('pointerdown',function(e){
+ if(e.pointerType!=='touch')return;
+ var card=e.target.closest&&e.target.closest('#cardGrid>*,#ndGrid>*,#segPageGrid>*');
+ if(!card)return;
+ card.classList.add('ml106-tilt');
+ card.style.transform='rotateX(3deg) rotateY(-3deg) scale(1.01)';
+ setTimeout(function(){card.style.transform='';card.classList.remove('ml106-tilt');},450);
+},{passive:true});
+document.addEventListener('pointerleave',resetTilt,true);
+
+/* CD 3D: player par mouse ghumao, CD jhukta hai */
+var player=document.querySelector('.player'),wrap=document.querySelector('.record-wrap');
+if(player&&wrap){
+ player.addEventListener('pointermove',function(e){
+   if(e.pointerType==='touch')return;
+   var r=player.getBoundingClientRect();
+   var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+   wrap.style.animation='none';
+   wrap.style.transform='rotateX('+(6-py*12).toFixed(2)+'deg) rotateY('+(px*14).toFixed(2)+'deg) translateY(-4px)';
+ },{passive:true});
+ player.addEventListener('pointerleave',function(){
+   wrap.style.transform='';wrap.style.animation='';});
+}
+
+/* envelope khulta, card bahar: preview tilt + open par dobara animation */
+var pv=document.getElementById('previewBox');
+if(pv){
+ pv.addEventListener('pointermove',function(e){
+   if(e.pointerType==='touch')return;
+   var r=pv.getBoundingClientRect();if(!r.width)return;
+   var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+   pv.style.transform='rotateX('+(-py*5).toFixed(2)+'deg) rotateY('+(px*6).toFixed(2)+'deg)';
+ },{passive:true});
+ pv.addEventListener('pointerleave',function(){pv.style.transform='';});
+}
+
+/* confetti sirf jeet par: unlock/coupon success note aaye tabhi */
+var confettiDone=false;
+function confetti(){
+ if(confettiDone)return;confettiDone=true;
+ var box=document.createElement('div');box.className='ml106-confetti';box.setAttribute('aria-hidden','true');
+ var cols=['#ff5d73','#ffb020','#19c2a6','#7ab8ff','#b388ff','#f0d28a'];
+ var n=window.innerWidth<640?16:28;
+ for(var i=0;i<n;i++){var p=document.createElement('i');
+   p.style.left=(Math.random()*100)+'vw';
+   p.style.background=cols[i%cols.length];
+   p.style.setProperty('--dx',((Math.random()-.5)*220)+'px');
+   p.style.setProperty('--rr',(Math.random()*720-360)+'deg');
+   p.style.animationDelay=(Math.random()*.5)+'s';
+   box.appendChild(p);}
+ document.body.appendChild(box);
+ setTimeout(function(){box.remove();confettiDone=false;},3400);
+}
+['licenseNote','couponNote'].forEach(function(id){
+ var el=document.getElementById(id);if(!el)return;
+ new MutationObserver(function(){
+   if(/unlock|success|applied|added|desbloque|éxito/i.test(el.textContent||''))confetti();
+ }).observe(el,{childList:true,characterData:true,subtree:true});
+});
+
+/* parallax halka: stars + season banner, scroll par thoda */
+var stars=document.querySelector('.stars'),season=document.getElementById('ml106Season'),praf=0;
+function parallax(){
+ if(praf)return;
+ praf=requestAnimationFrame(function(){praf=0;
+   var y=Math.min(window.scrollY||0,900),k=window.innerWidth<640?.03:.06;
+   if(stars)stars.style.transform='translateY('+(y*k).toFixed(1)+'px)';
+   if(season)season.style.transform='translateY('+(-y*k*.35).toFixed(1)+'px)';
+ });
+}
+window.addEventListener('scroll',parallax,{passive:true});
+parallax();
+window.__ml1063d={confetti:confetti,reduced:false};
+})();
+</script>
+
+<!-- ml106 fix: CD asal mood image, card image fallback chain, chip fit, mobile bar -->
+<style id="ml106-fix-style">
+#filters,#catFilters,#ndCats{justify-content:center!important}
+#filters .chip,#catFilters .chip{flex:1 1 140px!important;max-width:285px!important}
+#ndCats .chip{flex:1 1 auto!important;max-width:205px!important;height:40px!important;min-height:40px!important;white-space:nowrap!important;padding:0 13px!important}
+#filters .chip,#catFilters .chip{white-space:nowrap!important}
+@media(max-width:760px){
+ html{scroll-padding-bottom:118px}
+ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+ section{scroll-margin-bottom:118px}
+ .bottombar{transition:transform .25s ease,opacity .25s ease}
+ .bottombar.ml106-bar-hide{transform:translateY(150%);opacity:0;pointer-events:none}
+ .bottombar a,.bottombar button{min-height:44px!important;padding:5px 9px!important}
+}
+@media(prefers-reduced-motion:reduce){.bottombar{transition:none!important}}
+</style>
+<script id="ml106-fix-script">
+(function(){"use strict";
+/* Image fallback chain: webp fail -> jpg, jpg fail -> usi category ki asal
+   design, logo sirf sab fail ho tab (sach me image na ho). */
+var CATIMG={birthday:'designs/free3/style1-birthday.webp',love:'designs/free3/style1-love.webp',
+ sorry:'designs/free3/style1-sorry.webp',thanks:'designs/free3/style1-thanks.webp',
+ congrats:'designs/free3/style1-congrats.webp','good-morning':'designs/free3/style1-good-morning.webp',
+ morning:'designs/free3/style1-good-morning.webp','good-night':'designs/free3/style1-good-night.webp',
+ night:'designs/free3/style1-good-night.webp','get-well':'designs/free3/style1-get-well.webp',
+ getwell:'designs/free3/style1-get-well.webp',wedding:'designs/free3/style1-wedding.webp',
+ friendship:'designs/free3/style1-friendship.webp',baby:'designs/free3/style1-baby.webp',
+ 'baby-shower':'designs/free3/style1-baby.webp','new-year':'designs/free3/style1-new-year.webp',
+ newyear:'designs/free3/style1-new-year.webp'};
+document.addEventListener('error',function(e){
+ var img=e.target;if(!img||img.tagName!=='IMG')return;
+ var stage=+(img.dataset.ml106stage||0),src=img.getAttribute('src')||'';
+ if(src.indexOf('logo-neon')>-1)return;
+ img.dataset.ml106stage=stage+1;
+ if(stage===0&&/\.webp($|\?)/i.test(src)){img.src=src.replace(/\.webp($|\?)/i,'.jpg$1');return;}
+ if(stage<=1&&/\.jpe?g($|\?)/i.test(src)&&src.indexOf('designs/free3/')===-1){
+   var alt=(img.alt||'').toLowerCase(),cat=null;
+   Object.keys(CATIMG).forEach(function(k){if(!cat&&alt.indexOf(k.replace('-',' '))>-1)cat=k;});
+   var card=img.closest&&img.closest('[data-nd-name],article,li,div');
+   var txt=card?(card.textContent||'').toLowerCase():'';
+   if(!cat)Object.keys(CATIMG).forEach(function(k){if(!cat&&txt.indexOf(k.replace('-',' '))>-1)cat=k;});
+   if(cat&&src!==CATIMG[cat]){img.src=CATIMG[cat];return;}
+ }
+ if(stage>=2)img.src='assets/logo-neon.jpg';
+},true);
+/* Mobile bar: neeche scroll par chhup jaye taaki price/content na dhake,
+   upar scroll par wapas aaye. */
+var bar=document.querySelector('.bottombar'),lastY=window.scrollY||0;
+if(bar){window.addEventListener('scroll',function(){
+ var y=window.scrollY||0;
+ if(y>lastY+8&&y>240)bar.classList.add('ml106-bar-hide');
+ else if(y<lastY-8||y<120)bar.classList.remove('ml106-bar-hide');
+ lastY=y;
+},{passive:true});}
+window.__ml106fix={catimg:CATIMG};
+})();
+</script>
 </body>
 </html>
