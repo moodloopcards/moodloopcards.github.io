@@ -2209,8 +2209,6 @@ document.addEventListener('DOMContentLoaded',function(){
 #cardGrid.seg-mode{display:grid;grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
 #new-designs .nd-grid.seg-mode{display:grid;grid-template-columns:repeat(4,1fr)!important;gap:8px!important;justify-content:stretch}
 @media(min-width:761px){
- #new-designs .nd-grid.seg-mode{grid-template-columns:repeat(7,1fr)!important}
- #cardGrid.seg-mode{grid-template-columns:repeat(8,1fr)!important}
  .seg-tile .seg-name{font-size:12.5px}
 }
 </style><style>/* fresh-v38 segment hub + page */
@@ -3391,12 +3389,6 @@ section[id]{padding-top:36px!important;padding-bottom:32px!important}
 @media(max-width:640px){.search-row{grid-template-columns:minmax(0,1fr) 150px!important}
  .sort-select{font-size:13px!important;min-width:0}}
 /* grid aakhri row side khali nahi: card phail kar row bhare */
-#cardGrid,.nd-grid,.seg-hub{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
-#cardGrid>*{flex:1 1 11%!important;min-width:0}
-.nd-grid>*{flex:1 1 13%!important;min-width:0}
-.seg-hub>*{flex:1 1 18%!important;min-width:0}
-@media(max-width:1024px){#cardGrid>*{flex-basis:22%!important}.nd-grid>*{flex-basis:22%!important}.seg-hub>*{flex-basis:30%!important}}
-@media(max-width:640px){#cardGrid>*{flex-basis:45%!important}.nd-grid>*{flex-basis:30%!important}.seg-hub>*{flex-basis:45%!important}}
 /* pricing tab bhi row bhare */
 .ml64-tabs{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
 .ml64-tab{flex:1 1 140px!important;min-width:0!important;justify-content:center!important;text-align:center}
@@ -3427,13 +3419,6 @@ footer .links a{justify-content:center}
 .ml56-play{width:72px!important;height:72px!important;min-height:72px!important}
 @media(min-width:1025px){.ml56-play{width:84px!important;height:84px!important}}
 /* iPad/desktop aakhri tile/card phool kar bada na ho */
-.seg-hub>*{max-width:calc(20% - 8px)!important}
-#cardGrid>*{max-width:calc(14.28% - 9px)!important}
-.nd-grid>*{max-width:calc(16.66% - 9px)!important}
-@media(max-width:1024px){.seg-hub>*{max-width:calc(33.333% - 7px)!important}
- #cardGrid>*,.nd-grid>*{max-width:calc(25% - 8px)!important}}
-@media(max-width:640px){.seg-hub>*{max-width:calc(50% - 5px)!important}
- #cardGrid>*{max-width:calc(50% - 5px)!important}.nd-grid>*{max-width:calc(33.333% - 7px)!important}}
 /* footer/help link: gap bada tha, compact sundar */
 footer .links{gap:2px 6px!important}
 footer .links a{padding:6px 4px!important;min-height:36px!important;display:inline-flex;align-items:center;justify-content:center}
@@ -3986,7 +3971,6 @@ section{padding-top:32px!important;padding-bottom:16px!important}
  #cardGrid .card .for{display:none!important}
  #cardGrid{scroll-margin-top:104px}
 }
-@media(min-width:1025px){#ndGrid.seg-mode{grid-template-columns:repeat(5,1fr)!important}}
 </style><style id="ml115-fun-style">
 #ml107Sec img[data-ml115-open-cat]{cursor:pointer}
 #ml107Sec img[data-ml115-open-cat]:focus-visible{outline:3px solid #f6d98a;outline-offset:3px}
@@ -4866,6 +4850,7 @@ body .ml115-finder-hint p{flex:1 1 220px;margin:0!important;font-size:15.5px!imp
  body .finder-result .fr-body{padding:16px 18px 20px!important}
  body .finder-result .fr-actions .btn{flex:1 1 140px}}
 </style>
+<meta name="ml-version" content="v120">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -7496,8 +7481,19 @@ document.getElementById("mWrite").addEventListener("click",function(){
       return;
     }
     var pair=FIND_PAIRS[selWho][selMoment], who=WHO[selWho];
-    found=CARDS.filter(function(c){return c.name===pair[0].replace(/\s*\(free-batch\d\)/,"").replace(/\s+Batch 3$/,"")})[0];
-    if(!found) return;
+    var _want=pair[0].replace(/\s*\(free-batch\d+\)/,"").replace(/\s+Batch 3$/,"");
+    var _norm=function(s){return String(s||"").toLowerCase()
+      .replace(/\s*\(free-batch\d+\)/,"").replace(/\s+batch 3$/,"")
+      .replace(/\s*-\s*(dark premium|light and clean|cute cartoon).*$/,"").trim();};
+    found=CARDS.filter(function(c){return c.name===_want})[0]
+      ||CARDS.filter(function(c){return _norm(c.name)===_norm(_want)})[0]
+      ||CARDS.filter(function(c){return c.name.indexOf(_want)===0})[0];
+    if(!found){ /* naam phir badle to bhi placeholder nahi: mood ka free card */
+      var _mood={birthday:"birthday",thanks:"thanks",sorry:"sorry",cheer:"getwell",
+        congrats:"congrats",love:"love",morning:"morning",night:"night"}[selMoment];
+      found=CARDS.filter(function(c){return c.mood===_mood&&c.credits===0})[0]
+        ||CARDS.filter(function(c){return c.mood===_mood})[0]||CARDS[0];
+    }
     found={card:found,to:who.to,msg:pair[1]}; setSelectedCard(found.card);
     hint.hidden=true; box.hidden=false;
     document.getElementById("frImg").src=found.card.img; applyVariant(document.getElementById("frImg"),found.card);
@@ -10395,7 +10391,7 @@ window.__ml104={renders:0,debounced:0,webp:0,lazy:0,cacheHits:0,p95:null};
 /* 1 Redis caching ka free barabar: Cache API (service worker) + TTL cache
    public GET ke liye (visitors/currency). Private/POST kabhi cache nahi. */
 if('serviceWorker' in navigator && location.protocol==='https:'){
-  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js?v=120').catch(function(){});});
 }
 var ttlCache={};
 try{ttlCache=JSON.parse(localStorage.getItem('ml104cache')||'{}');}catch(e){ttlCache={};}
@@ -11682,9 +11678,11 @@ document.addEventListener('DOMContentLoaded',function(){
    var p=document.createElement('p');
    p.textContent='Your matched card will appear here — pick a person and a moment above.';
    hint.appendChild(p);fr.parentNode.insertBefore(hint,fr);
-   new MutationObserver(function(){
-     hint.style.display=(fr.innerText||'').trim()?'none':'flex';})
-     .observe(fr,{childList:true,subtree:true,characterData:true});
+   var _syncHint=function(){hint.style.display=fr.hidden?'flex':'none';};
+   _syncHint();
+   new MutationObserver(_syncHint)
+     .observe(fr,{attributes:true,attributeFilter:['hidden'],
+       childList:true,subtree:true,characterData:true});
  }
 });
 </script>
@@ -11882,5 +11880,48 @@ summary:focus-visible{outline:2px solid var(--gold,#e3b34e);outline-offset:2px}
  }
 })();
 </script>
+
+<style id="ml120">
+/* har grid: desktop 4 / iPad 3 / mobile 2, tile/card pura column.
+   html body + id specificity purani har layer se upar hai. */
+html body #cardGrid,html body #cardGrid.seg-mode,
+html body #ndGrid,html body #ndGrid.seg-mode,
+html body .nd-grid,html body .nd-grid.seg-mode,
+html body #segPageGrid,html body #segPageGrid.seg-items,
+html body .seg-hub,html body #segHub,html body #stickerGrid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:16px!important;justify-items:stretch!important;align-items:stretch!important}
+html body #cardGrid>*,html body #ndGrid>*,html body .nd-grid>*,
+html body #segPageGrid>*,html body .seg-hub>*,html body #segHub>*,
+html body #stickerGrid>*{
+  width:100%!important;max-width:none!important;flex:none!important;
+  justify-self:stretch!important;min-width:0!important;margin:0!important}
+@media(max-width:900px){
+  html body #cardGrid,html body #cardGrid.seg-mode,
+  html body #ndGrid,html body #ndGrid.seg-mode,
+  html body .nd-grid,html body .nd-grid.seg-mode,
+  html body #segPageGrid,html body #segPageGrid.seg-items,
+  html body .seg-hub,html body #segHub,html body #stickerGrid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}}
+@media(max-width:640px){
+  html body #cardGrid,html body #cardGrid.seg-mode,
+  html body #ndGrid,html body #ndGrid.seg-mode,
+  html body .nd-grid,html body .nd-grid.seg-mode,
+  html body #segPageGrid,html body #segPageGrid.seg-items,
+  html body .seg-hub,html body #segHub,html body #stickerGrid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+html body #cardGrid>.empty,html body .nd-grid>.empty,
+html body #cardGrid>[class*="empty"],html body .nd-grid>[class*="empty"],
+html body #cardGrid>.nd-empty,html body .nd-grid>.nd-empty,
+html body #stickerGrid>[class*="empty"]{grid-column:1/-1!important}
+/* segment tile naam shabd-shabd na tute, bada padhne layak */
+html body .seg-tile .seg-name{overflow-wrap:normal!important;
+  word-break:normal!important;hyphens:none!important}
+html body .seg-tile img{width:100%!important;height:auto!important;
+  aspect-ratio:4/3!important;object-fit:contain!important;display:block!important}
+/* finder: result khula ho to placeholder hint kabhi saath nahi */
+html body .finder-result:not([hidden])~.ml115-finder-hint{display:none!important}
+</style>
+<script id="ml120-marker">document.documentElement.dataset.ml120='grid-finder-fix';</script>
 </body>
 </html>
