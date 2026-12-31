@@ -8726,5 +8726,69 @@ header .logo{font-size:21px!important;white-space:nowrap;flex:none}
  setTimeout(function(){ui();fit();},600);
 })();
 </script>
+<style id="ml-v101-fit-filters">
+/* v101 Amisha 2026-12-31: "shi se fit kro side mai khai jagha hai hi n"
+   Chip row poori chaudi bhare, right side khali jagah na bache.
+   Har row ke chip barabar phail kar row fit karte hai, gap barabar 6px.
+   Icon 16px, height 38px mobile / 40px badi screen (v100 same). */
+#filters,#catFilters{justify-content:flex-start!important}
+#filters .chip,#catFilters .chip{flex:1 1 auto!important;min-width:0!important}
+</style>
+<style id="ml-v101-whole-fit">
+/* v101 Amisha: "khud ka dimag lago ek ek chize dekho aisha bhut jagha
+   milega sab ko fix kro" — poori website audit fix:
+   announcement kata, hero/stats/mood/helpstrip/finder/pricing-tab/calc/
+   polish/style/size chip row side khali, shelf naam kata, plan beech khali,
+   footer link row khali, grid aakhri row khali, section gap bada. */
+/* announcement: text kata nahi, pura dikhe */
+.ml98-ann{height:auto!important;min-height:32px!important}
+.ml98-ann span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3}
+/* hero button + stats: row poori bhare */
+.hero-cta{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important}
+.hero-cta .btn{flex:1 1 150px!important;min-width:0;justify-content:center;text-align:center}
+.stats{display:flex!important;flex-wrap:nowrap!important;gap:8px!important}
+.stats .stat{flex:1 1 0!important;min-width:0}
+/* shelf card naam kata nahi */
+.ml98-card .ml98-name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-height:30px}
+/* har chip row: side khali jagah nahi, barabar phail kar fit */
+.moods,.f-row,.ml-tabs,.calc-toggle,#ndCats,.style-row,.pv-size-row,.ml100-polish{
+ display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:6px!important;justify-content:flex-start!important}
+.moods .chip,.f-row .chip,.calc-toggle .chip,#ndCats .chip,.style-row .chip,.pv-size-row .chip,.ml100-polish .chip{
+ flex:1 1 auto!important;min-width:0!important;justify-content:center;text-align:center}
+.f-row .chip{flex-basis:100px!important;min-height:44px!important;height:44px!important}
+.ml-tabs button{flex:1 1 140px!important;min-width:0!important;justify-content:center}
+.ml100-polish .lbl{flex:none}
+#polishBtn{flex:1 1 180px!important}
+/* help strip: link row poori bhare */
+.ml52-helpstrip{display:flex!important;flex-wrap:wrap!important;gap:6px 14px!important;align-items:center}
+.ml52-helpstrip a{flex:1 1 auto;text-align:center}
+/* plan card beech khali: line barabar phail kar bhare */
+.plan{display:flex!important;flex-direction:column!important}
+.plan ul{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;margin:14px 0}
+/* footer link row poori bhare, gap kam */
+footer .links{gap:6px!important}
+footer .links a{flex:1 1 110px;text-align:center;padding:8px 4px}
+/* section gap bada tha, kam kiya */
+section[id]{padding-top:36px!important;padding-bottom:32px!important}
+@media(max-width:640px){section[id]{padding-top:24px!important;padding-bottom:20px!important}}
+/* search sort text kata nahi */
+@media(max-width:640px){.search-row{grid-template-columns:minmax(0,1fr) 150px!important}
+ .sort-select{font-size:13px!important;min-width:0}}
+/* grid aakhri row side khali nahi: card phail kar row bhare */
+#cardGrid,.nd-grid,.seg-hub{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+#cardGrid>*{flex:1 1 11%!important;min-width:0}
+.nd-grid>*{flex:1 1 13%!important;min-width:0}
+.seg-hub>*{flex:1 1 18%!important;min-width:0}
+@media(max-width:1024px){#cardGrid>*{flex-basis:22%!important}.nd-grid>*{flex-basis:22%!important}.seg-hub>*{flex-basis:30%!important}}
+@media(max-width:640px){#cardGrid>*{flex-basis:45%!important}.nd-grid>*{flex-basis:30%!important}.seg-hub>*{flex-basis:45%!important}}
+/* pricing tab bhi row bhare */
+.ml64-tabs{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+.ml64-tab{flex:1 1 140px!important;min-width:0!important;justify-content:center!important;text-align:center}
+.hero-cta .btn{white-space:nowrap;font-size:14.5px!important}
+.stats{width:100%}
+.f-row .chip{white-space:nowrap;font-size:13px!important;padding:0 8px!important}
+footer .links a{justify-content:center}
+@media(max-width:640px){.ml98-ann{padding-right:38px!important}.ml98-ann span{font-size:11px!important}}
+</style>
 </body>
 </html>
