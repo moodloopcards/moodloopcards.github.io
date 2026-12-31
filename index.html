@@ -2118,6 +2118,48 @@ img{max-width:100%;height:auto;-webkit-user-drag:none}
 </style><style>img{background:linear-gradient(135deg,#2a1245,#0a0c20)}img.ml-broken{object-fit:cover}</style>
 <script>(function(){var PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1245"/><stop offset="1" stop-color="#0a0c20"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><text x="400" y="520" font-size="180" text-anchor="middle" fill="#ff5fa2">\u221e</text><text x="400" y="610" font-size="42" text-anchor="middle" fill="#f7ead2" font-family="Georgia">MoodLoop Cards</text></svg>');
 document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.dataset.mlRetry){t.classList.add('ml-broken');if(t.src!==PH)t.src=PH;return;}t.dataset.mlRetry='1';var s=t.getAttribute('src')||'';if(s&&s.indexOf('data:')!==0)t.src=s+(s.indexOf('?')<0?'?':'&')+'r=88';},true);})();</script><link rel="preconnect" href="https://moodloop-dashboard.pages.dev" crossorigin>
+
+<!-- ml105 DEMO: premium dark polish, live nahi -->
+<style id="ml105-style">
+:root{--ml105-gold:#e3b34e;--ml105-gold2:#f6d98a;--ml105-glass:rgba(36,22,49,.72);--ml105-line:rgba(227,179,78,.28)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 520px at 85% -120px,rgba(124,58,237,.20),transparent 60%),radial-gradient(900px 480px at -10% 12%,rgba(0,180,200,.10),transparent 55%),#140a20}
+header,nav,.topbar{backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25)}
+.btn{border-radius:14px;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,filter .22s ease;will-change:transform}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn-gold{background:linear-gradient(135deg,var(--ml105-gold2),var(--ml105-gold) 55%,#c9932f);box-shadow:0 10px 28px rgba(227,179,78,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-gold::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s ease;pointer-events:none}
+.btn-gold:hover::after{transform:translateX(120%)}
+.btn-line{border:1px solid var(--ml105-line);background:var(--ml105-glass)}
+.btn-line:hover{border-color:rgba(227,179,78,.65);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.chip{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.chip:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+#cardGrid>*,#ndGrid>*,#segPageGrid>*,.shelf>*{border-radius:16px;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}
+#cardGrid>*:hover,#ndGrid>*:hover,#segPageGrid>*:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 0 1px var(--ml105-line)}
+#cardGrid img,#ndGrid img,#segPageGrid img{border-radius:16px}
+.sec-head{letter-spacing:.01em}
+.sec-rule{background:linear-gradient(90deg,var(--ml105-gold),transparent);height:2px;border:0;opacity:.8}
+.stat{background:var(--ml105-glass);border:1px solid var(--ml105-line);border-radius:16px;padding:10px 14px;backdrop-filter:blur(10px)}
+.ml96-offer{background:linear-gradient(135deg,#19c2a6,#0e8f78);color:#fff;border-radius:999px;padding:2px 10px;font-weight:700;box-shadow:0 6px 16px rgba(25,194,166,.35)}
+.ml103-digital{border:1px dashed rgba(25,194,166,.55);border-radius:12px;padding:8px 12px;background:rgba(25,194,166,.08)}
+:focus-visible{outline:2px solid var(--ml105-gold);outline-offset:3px;border-radius:8px}
+.ml105-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.ml105-reveal.ml105-in{opacity:1;transform:none}
+::selection{background:rgba(227,179,78,.45)}
+@media(max-width:640px){.btn{min-height:46px}.stat{padding:8px 10px}#cardGrid>*:hover,#ndGrid>*:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.chip,#cardGrid>*,#ndGrid>*,.ml105-reveal{transition:none!important;animation:none!important}.ml105-reveal{opacity:1;transform:none}.btn-gold::after{display:none}}
+</style>
+<script id="ml105-script">
+(function(){"use strict";
+if(!('IntersectionObserver' in window))return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('.sec-head,.stat,.ml103-digital');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('ml105-in');io.unobserve(e.target);}});},{threshold:.12});
+els.forEach(function(el){el.classList.add('ml105-reveal');io.observe(el);});
+setTimeout(function(){els.forEach(function(el){el.classList.add('ml105-in');});},2500);
+})();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
