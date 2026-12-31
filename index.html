@@ -4493,7 +4493,92 @@ footer .ml-neon-logo{align-items:center;gap:14px}
  header #cartCredits{display:none!important}
  header .nav nav{flex-basis:48%!important}
 }
-</style><style id="ml115-open-fix">.ml103-digital{display:none!important}#pricing .ml103-digital,footer .ml103-digital{display:block!important}@media(min-width:900px){.stats{min-height:101px!important}.stat{min-height:100px!important}.hero-grid{align-items:start!important}}</style></head>
+</style><style id="ml115-open-fix">.ml103-digital{display:none!important}#pricing .ml103-digital,footer .ml103-digital{display:block!important}@media(min-width:900px){.stats{min-height:101px!important}.stat{min-height:100px!important}.hero-grid{align-items:start!important}}</style>
+<style id="ml116-style">
+/* ---- film grain: halka, sirf mehsoos ho, text na dhake ---- */
+body::after{content:"";position:fixed;inset:-60px;z-index:9990;pointer-events:none;
+ opacity:.045;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+ animation:ml116-grain 1.2s steps(4) infinite}
+@keyframes ml116-grain{0%{transform:translate(0,0)}25%{transform:translate(-18px,12px)}
+ 50%{transform:translate(14px,-16px)}75%{transform:translate(-10px,-8px)}100%{transform:translate(0,0)}}
+html.ml107-day body::after{opacity:.025;mix-blend-mode:multiply}
+/* ---- hero: glow (colour shift) + trail ki jagah ---- */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.ml116-glow{position:absolute;inset:-20% -10% auto;height:70%;z-index:0;pointer-events:none;
+ background:radial-gradient(42% 60% at 22% 30%,rgba(255,95,162,.30),transparent 70%),
+            radial-gradient(42% 60% at 82% 18%,rgba(64,200,255,.26),transparent 70%),
+            radial-gradient(36% 52% at 58% 62%,rgba(246,217,138,.20),transparent 70%);
+ filter:blur(28px) hue-rotate(0deg);opacity:.85}
+.ml116-trail{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.ml116-trail img{position:absolute;width:64px;height:80px;object-fit:cover;border-radius:10px;
+ border:1px solid rgba(246,217,138,.5);box-shadow:0 14px 30px rgba(0,0,0,.35);
+ transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(.8);opacity:0;
+ transition:opacity .9s ease,transform .9s ease}
+.ml116-trail img.on{opacity:.92;transform:translate(-50%,-62%) rotate(var(--r,0deg)) scale(1)}
+/* ---- text mask: hero "feeling" gradient clip + reveal ---- */
+.hero h1 .mood-word{background:linear-gradient(92deg,#ff8fb8,#f6d98a 38%,#7fe3ff 72%,#ff8fb8);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;color:transparent;
+ animation:ml116-maskin .9s ease both,ml116-shift 9s ease-in-out infinite alternate}
+@keyframes ml116-maskin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ml116-shift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+ .hero h1 .mood-word{color:var(--gold,#e8c26a);-webkit-text-fill-color:currentColor}}
+/* ---- marquee: hero ke neeche patli patti, unchaai reserve (shift nahi) ---- */
+.ml116-marquee{height:44px;overflow:hidden;display:flex;align-items:center;
+ border-top:1px solid rgba(246,217,138,.28);border-bottom:1px solid rgba(246,217,138,.28);
+ background:rgba(23,17,38,.55)}
+html.ml107-day .ml116-marquee{background:rgba(255,253,247,.7)}
+.ml116-track{display:flex;gap:0;width:max-content;animation:ml116-marquee 30s linear infinite}
+.ml116-marquee:hover .ml116-track,.ml116-marquee:focus-within .ml116-track{animation-play-state:paused}
+.ml116-track span{flex:none;padding:0 18px;font-size:13px;font-weight:700;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--cream,#f7f0df);white-space:nowrap}
+.ml116-track i{flex:none;align-self:center;width:5px;height:5px;border-radius:50%;
+ background:var(--gold,#e8c26a)}
+@keyframes ml116-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ---- tilt card ---- */
+.ml98-card,.seg-tile{transform-style:preserve-3d}
+.ml116-tilting{transition:transform .14s ease-out;will-change:transform}
+/* ---- cursor label + purana bada ring chhota (audit galti) ---- */
+#mlCursor .ml-ring{width:34px!important;height:34px!important;margin:-17px 0 0 -17px!important}
+.ml116-cursor-label{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;
+ padding:5px 12px;border-radius:999px;background:#f6d98a;color:#241335;
+ font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+ transform:translate(-50%,18px) scale(.85);opacity:0;transition:opacity .16s ease}
+.ml116-cursor-label.on{opacity:1}
+/* ---- sideways scroll: category + filter kataar ---- */
+#ndCats,#filters,#catFilters{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;
+ overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:6px;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+#ndCats::-webkit-scrollbar,#filters::-webkit-scrollbar,#catFilters::-webkit-scrollbar{display:none}
+#ndCats>* ,#filters>* ,#catFilters>*{flex:0 0 auto!important;scroll-snap-align:start}
+.ml116-dragging{cursor:grabbing!important;scroll-snap-type:none!important}
+/* ---- sticky stack: How it works steps ---- */
+#how .rows .row-item{position:sticky;top:calc(88px + var(--i,0)*16px);
+ background:var(--ink-2,#171126);border:1px solid rgba(246,217,138,.25);
+ border-radius:16px;padding:18px 16px!important;margin:0 0 14px;
+ box-shadow:0 -10px 28px rgba(0,0,0,.28)}
+html.ml107-day #how .rows .row-item{background:#fffdf7}
+@media(max-width:760px){#how .rows .row-item{top:calc(128px + var(--i,0)*12px);padding:14px 12px!important}}
+/* ---- scroll scrub: shelf scroll ke saath halka uthe ---- */
+.ml98-shelf{transform:translateY(calc(var(--ml116-scrub,0)*-16px))}
+/* ---- micro-interaction + focus (ui-ux) ---- */
+.btn:active,.chip:active{transform:scale(.98)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+ outline:2px solid var(--gold,#e8c26a);outline-offset:2px}
+/* ---- reduced motion: sab asar band, page waisa hi kaam kare ---- */
+@media(prefers-reduced-motion:reduce){
+ body::after{animation:none}
+ .ml116-track{animation:none}
+ .hero h1 .mood-word{animation:none;clip-path:none}
+ .ml116-trail{display:none}
+ .ml98-shelf{transform:none}
+ #how .rows .row-item{position:static}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 16.6s-4.4-2.7-4.4-5.5c0-1.5 1.1-2.6 2.5-2.6.8 0 1.5.4 1.9 1 .4-.6 1.1-1 1.9-1 1.4 0 2.5 1.1 2.5 2.6 0 2.8-4.4 5.5-4.4 5.5z" fill="currentColor" stroke="none"/></symbol>
@@ -4521,7 +4606,7 @@ footer .ml-neon-logo{align-items:center;gap:14px}
 
 <!-- HERO -->
 <div class="hero" id="top">
-  <div class="stars"></div><div id="ml112SeasonSlot" aria-hidden="true"></div>
+  <div class="stars"></div><div class="ml116-glow" id="ml116Glow" aria-hidden="true"></div><div class="ml116-trail" id="ml116Trail" aria-hidden="true"></div><div id="ml112SeasonSlot" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><i></i>Every feeling, on loop</span>
@@ -4599,7 +4684,7 @@ footer .ml-neon-logo{align-items:center;gap:14px}
 
 
   <!-- FINDER -->
-  <!-- internal target only: USA UK Canada Japan Korea Europe Russia + Spanish --><section class="ml112-audience" aria-label="Popular cards"><div class="ml112-links"><a href="#/segment/cards" data-open-cat="birthday">Birthday cards</a><a href="#/segment/cards" data-open-cat="newyear">New Year 2027</a><a href="#/segment/cards" data-open-cat="love">Love cards</a><a href="#/segment/cards">Tarjetas en español</a></div></section>
+  <!-- internal target only: USA UK Canada Japan Korea Europe Russia + Spanish --><div class="ml116-marquee" aria-label="Card occasions"><div class="ml116-track"><span>Birthday</span><i aria-hidden="true"></i><span>Love</span><i aria-hidden="true"></i><span>Sorry</span><i aria-hidden="true"></i><span>Thanks</span><i aria-hidden="true"></i><span>Good Morning</span><i aria-hidden="true"></i><span>Good Night</span><i aria-hidden="true"></i><span>New Year</span><i aria-hidden="true"></i><span>Congrats</span><i aria-hidden="true"></i><span>Get Well Soon</span><i aria-hidden="true"></i><span>Miss You</span><i aria-hidden="true"></i><span aria-hidden="true" style="display:contents"><span aria-hidden="true">Birthday</span><i aria-hidden="true"></i><span aria-hidden="true">Love</span><i aria-hidden="true"></i><span aria-hidden="true">Sorry</span><i aria-hidden="true"></i><span aria-hidden="true">Thanks</span><i aria-hidden="true"></i><span aria-hidden="true">Good Morning</span><i aria-hidden="true"></i><span aria-hidden="true">Good Night</span><i aria-hidden="true"></i><span aria-hidden="true">New Year</span><i aria-hidden="true"></i><span aria-hidden="true">Congrats</span><i aria-hidden="true"></i><span aria-hidden="true">Get Well Soon</span><i aria-hidden="true"></i><span aria-hidden="true">Miss You</span><i aria-hidden="true"></i></span></div></div><section class="ml112-audience" aria-label="Popular cards"><div class="ml112-links"><a href="#/segment/cards" data-open-cat="birthday">Birthday cards</a><a href="#/segment/cards" data-open-cat="newyear">New Year 2027</a><a href="#/segment/cards" data-open-cat="love">Love cards</a><a href="#/segment/cards">Tarjetas en español</a></div></section>
 <section id="finder">
     <div class="sec-head">
       <span class="sec-num">01</span>
@@ -11332,5 +11417,90 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
 
+
+<div class="ml116-cursor-label" id="ml116CursorLabel" aria-hidden="true">Open</div>
+<script id="ml116-script">
+(function(){
+ document.documentElement.dataset.ml116='effects';
+ var reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* sticky stack kram */
+ document.querySelectorAll('#how .rows .row-item').forEach(function(el,i){
+   el.style.setProperty('--i',i);});
+ /* scroll scrub: rAF throttle, passive (32-point) */
+ var glow=document.getElementById('ml116Glow'),ticking=false;
+ function scrub(){
+   ticking=false;
+   var d=document.documentElement,max=d.scrollHeight-d.clientHeight;
+   var p=max>0?Math.min(1,Math.max(0,d.scrollTop/max)):0;
+   d.style.setProperty('--ml116-scrub',p.toFixed(4));
+   if(glow&&!reduced)glow.style.filter='blur(28px) hue-rotate('+Math.round(p*55)+'deg)';
+ }
+ window.addEventListener('scroll',function(){
+   if(!ticking){ticking=true;requestAnimationFrame(scrub);}},{passive:true});
+ scrub();
+ if(reduced)return; /* touch par pointerType check rokega */
+ /* tilt card: hero card + segment tile, delegation (naye card par bhi) */
+ var tiltEl=null;
+ document.addEventListener('pointermove',function(e){
+   if(e.pointerType&&e.pointerType!=='mouse')return;
+   var el=e.target.closest?e.target.closest('.ml98-card,.seg-tile'):null;
+   if(tiltEl&&tiltEl!==el){tiltEl.style.transform='';tiltEl.classList.remove('ml116-tilting');tiltEl=null;}
+   if(!el)return;
+   tiltEl=el;el.classList.add('ml116-tilting');
+   var r=el.getBoundingClientRect();
+   var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   el.style.transform='perspective(720px) translateY(-2px) rotateX('+(-y*7).toFixed(2)+'deg) rotateY('+(x*7).toFixed(2)+'deg)';
+ },{passive:true});
+ /* cursor label: card=Open, gallery=Play, finder result=Write */
+ var label=document.getElementById('ml116CursorLabel');
+ document.addEventListener('pointermove',function(e){
+   if(e.pointerType&&e.pointerType!=='mouse')return;
+   var t=e.target,txt='';
+   if(t.closest){
+     if(t.closest('.ml107-box,.ml107-cyl-wrap,.ml107-stack'))txt='Play';
+     else if(t.closest('#finder .fr-card,#finder .finder-result'))txt='Write';
+     else if(t.closest('.ml98-card,.seg-tile,#cardGrid .card,#ndGrid .nd-card'))txt='Open';
+   }
+   if(txt){label.textContent=txt;label.classList.add('on');
+     label.style.transform='translate('+(e.clientX)+'px,'+(e.clientY+20)+'px) translate(-50%,0) scale(1)';}
+   else label.classList.remove('on');
+ },{passive:true});
+ document.addEventListener('pointerleave',function(){label.classList.remove('on');});
+ /* image trail: hero me, throttle + doori + zyada se zyada 8 */
+ var hero=document.querySelector('.hero'),trail=document.getElementById('ml116Trail');
+ var srcs=[].slice.call(document.querySelectorAll('.ml98-card img')).map(function(i){return i.getAttribute('src');}).filter(Boolean);
+ var last=0,lx=0,ly=0,idx=0;
+ if(hero&&trail&&srcs.length){
+   hero.addEventListener('pointermove',function(e){
+     if(e.pointerType&&e.pointerType!=='mouse')return;
+     var now=performance.now();
+     if(now-last<95||Math.hypot(e.clientX-lx,e.clientY-ly)<72)return;
+     last=now;lx=e.clientX;ly=e.clientY;
+     while(trail.children.length>=8)trail.firstChild.remove();
+     var hr=hero.getBoundingClientRect(),img=document.createElement('img');
+     img.src=srcs[idx++%srcs.length];img.alt='';img.loading='lazy';img.decoding='async';
+     img.style.left=(e.clientX-hr.left)+'px';img.style.top=(e.clientY-hr.top)+'px';
+     img.style.setProperty('--r',(Math.random()*14-7).toFixed(1)+'deg');
+     trail.appendChild(img);
+     requestAnimationFrame(function(){img.classList.add('on');});
+     setTimeout(function(){img.classList.remove('on');
+       setTimeout(function(){img.remove();},450);},620);
+   },{passive:true});
+ }
+ /* sideways kataar mouse se kheench kar scroll */
+ document.querySelectorAll('#ndCats,#filters,#catFilters').forEach(function(row){
+   var down=false,sx=0,sl=0,moved=false;
+   row.addEventListener('pointerdown',function(e){
+     if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=row.scrollLeft;});
+   row.addEventListener('pointermove',function(e){
+     if(!down)return;var dx=e.clientX-sx;
+     if(Math.abs(dx)>6){moved=true;row.classList.add('ml116-dragging');}
+     if(moved)row.scrollLeft=sl-dx;});
+   ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+     row.addEventListener(ev,function(){down=false;row.classList.remove('ml116-dragging');});});
+   row.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+ });
+})();
+</script>
 </body>
 </html>
