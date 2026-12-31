@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded",function(){
 <noscript><style>body{opacity:1!important}</style></noscript>
 
 <meta name="description" content="MoodLoop Cards — 234 distinct greeting card designs in 11 languages. 136 free, 98 Premium HD, animated GIF cards and digital sticker designs. Digital download only — no physical card/product will be printed or shipped. No repeats. Pick a mood, press play, send the feeling.">
-<link rel="icon" type="image/png" href="assets/logo-neon-512.png"><link rel="apple-touch-icon" href="assets/logo-neon-512.png"><link rel="apple-touch-icon" href="assets/logo-neon-512.png"><meta name="theme-color" content="#0a0c20"><meta property="og:image" content="https://moodloopcards.github.io/videos/moodloop-demo.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:image" content="https://moodloopcards.github.io/videos/moodloop-demo.jpg">
+<link rel="icon" type="image/png" href="assets/logo-neon-512.png"><link rel="apple-touch-icon" href="assets/logo-neon-512.png"><link rel="apple-touch-icon" href="assets/logo-neon-512.png"><meta name="theme-color" content="#0a0c20"><meta property="og:image" content="https://moodloopcards.github.io/designs/new/96-new-year-cat-sparkler.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:image" content="https://moodloopcards.github.io/designs/new/96-new-year-cat-sparkler.jpg">
 <title>MoodLoop Cards — Press Play on a Feeling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4716,7 +4716,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
         <button type="button" class="chip" data-moment="morning" aria-pressed="false">Good morning</button>
         <button type="button" class="chip" data-moment="night" aria-pressed="false">Goodnight</button>
       </div>
-      <p class="finder-hint" id="finderHint">Pick <b>one from each row</b> — your card appears here.</p>
+      <p class="finder-hint" id="finderHint">Pick&nbsp;<b>one from each row</b> — your card appears here.</p>
       <div class="finder-result" id="finderResult" hidden>
         <img id="frImg" loading="lazy" decoding="async" data-img="i2" alt="Recommended card artwork">
         <div class="fr-body">
@@ -5039,7 +5039,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
     <h3 class="ml-demo-head">Watch: <span class="serif">how to use MoodLoop</span></h3>
     <div class="ml-demo-videos">
       <figure>
-        <video controls playsinline webkit-playsinline preload="none" data-poster="videos/moodloop-demo.jpg?v=65"
+        <video controls playsinline webkit-playsinline preload="none" data-poster="designs/new/96-new-year-cat-sparkler.jpg"
                src="videos/moodloop-demo.mp4?v=65"
                aria-label="Demo video: how to use MoodLoop Cards">
           Your browser cannot play this video.
@@ -5047,7 +5047,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
         <figcaption><b>Demo video</b>Pick a mood, write your line, pay on Gumroad, paste your license key and download.</figcaption>
       </figure>
       <figure>
-        <video controls playsinline webkit-playsinline preload="none" data-poster="videos/moodloop-step-by-step.jpg?v=65"
+        <video controls playsinline webkit-playsinline preload="none" data-poster="designs/new/64-birthday-mom.jpg"
                src="videos/moodloop-step-by-step.mp4?v=65"
                aria-label="Step-by-step video: search, write, verify, pay or use a coupon, then download">
           Your browser cannot play this video.
@@ -5150,6 +5150,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
       <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">Support</a>
     </div>
   </div>
+  <p class="ml117-copy">© 2026 MoodLoop Cards. All rights reserved.</p>
   <div class="visitor-count" id="visitorCount">Visitors: <b>\u2014</b></div>
 </footer>
 
@@ -7191,7 +7192,7 @@ document.getElementById("mWrite").addEventListener("click",function(){
     var hint=document.getElementById("finderHint"), box=document.getElementById("finderResult");
     if(!selWho||!selMoment){
       box.hidden=true; hint.hidden=false;
-      hint.innerHTML=!selWho&&!selMoment?"Pick <b>one from each row</b> — your card appears here."
+      hint.innerHTML=!selWho&&!selMoment?"Pick&nbsp;<b>one from each row</b> — your card appears here."
         :!selWho?"Got the moment — now pick <b>who it is for</b>."
         :"Got it — now pick <b>the moment</b>.";
       return;
@@ -8913,7 +8914,7 @@ if(btns&&!document.getElementById('ml59Cooldown')){
 /* v59-3 video poster artwork: real bright design image over dark poster.
    Demo poster file is very dark (mean ~37/255); use live design artwork
    as poster so preview is never dark/blank. Play still loads real video. */
-var ART=['videos/moodloop-demo.jpg?v=65','videos/moodloop-step-by-step.jpg?v=65'];
+var ART=['designs/new/96-new-year-cat-sparkler.jpg','designs/new/64-birthday-mom.jpg'];
 document.querySelectorAll('.ml56-vidwrap').forEach(function(w,i){
  var img=w.querySelector('.ml56-poster');
  if(img){img.src=ART[i]||ART[0];img.loading='eager';img.alt='';img.style.display='block';}
@@ -11502,5 +11503,31 @@ document.addEventListener('DOMContentLoaded',function(){
  });
 })();
 </script>
+
+<style id="ml117">
+/* grid: 8 chhote column tod kar bade card */
+body #cardGrid,body #cardGrid.seg-mode,body #ndGrid,body #ndGrid.seg-mode,body #new-designs .nd-grid,body #new-designs .nd-grid.seg-mode,body #segPageGrid,body #segPageGrid.seg-items{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+@media(max-width:900px){
+  body #cardGrid,body #cardGrid.seg-mode,body #ndGrid,body #ndGrid.seg-mode,body #new-designs .nd-grid,body #new-designs .nd-grid.seg-mode,body #segPageGrid,body #segPageGrid.seg-items{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}}
+@media(max-width:640px){
+  body #cardGrid,body #cardGrid.seg-mode,body #ndGrid,body #ndGrid.seg-mode,body #new-designs .nd-grid,body #new-designs .nd-grid.seg-mode,body #segPageGrid,body #segPageGrid.seg-items{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+/* stats: number aur label ke beech saaf doori */
+.stats{gap:8px 0}
+.stat{display:flex!important;flex-direction:column;gap:7px;padding-right:30px!important}
+.stat b{line-height:1.05!important}
+.stat span{line-height:1.35!important;letter-spacing:.06em!important}
+/* cursor: chhota ring, text nahi dhakta */
+#mlCursor .ml-ring{width:22px!important;height:22px!important;
+  margin:-11px 0 0 -11px!important;border-width:2px!important}
+#mlCursor.ml-buy .ml-ring,#mlCursor.ml-download .ml-ring{
+  width:34px!important;height:34px!important;margin:-17px 0 0 -17px!important}
+#mlCursor .ml-glyph{font-size:15px!important}
+#mlCursor.ml-buy .ml-glyph{font-size:19px!important}
+.ml117-copy{text-align:center;color:var(--faint,#9a93ad);font-size:13px;
+  margin:18px auto 4px;padding:0 16px}
+</style>
 </body>
 </html>
