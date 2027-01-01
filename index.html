@@ -7654,7 +7654,7 @@ document.addEventListener('DOMContentLoaded',function(){
   fit();
  }
  function fit(){
-  var maxH=card.clientHeight*0.34,size=32;
+  var maxH=card.clientHeight*0.46,size=28;
   nameEl.style.fontSize=size+'px';
   while(size>11&&(nameEl.scrollHeight>maxH||nameEl.scrollWidth>nameEl.clientWidth)){
    size-=1;nameEl.style.fontSize=size+'px';}
@@ -8377,6 +8377,7 @@ document.addEventListener('DOMContentLoaded',function(){
  body[data-mlzone]:not([data-mlzone="home"]) > section{display:none!important}
  body[data-mlzone="create"] > section#ml108-studio{display:block!important}
  body[data-mlzone="home"] #new-designs,body[data-mlzone="home"] #segments{display:block!important}
+ body[data-mlzone="home"] #ml108-studio{display:block!important}
  body[data-mlzone="cards"] #cards,body[data-mlzone="cards"] #stickers{display:block!important}
  body[data-mlzone="create"] #finder,body[data-mlzone="create"] #write{display:block!important}
  body[data-mlzone="premium"] #pricing,body[data-mlzone="premium"] #stores{display:block!important}
