@@ -3188,6 +3188,10 @@ var SIZE_ORDER=["story","post","square","wide","print","light"];
 function sizeOf(key){ return CARD_SIZES[key]||CARD_SIZES.post; }
 function sizeLabel(key){ var s=sizeOf(key); return s.label+" ("+s.w+" × "+s.h+")"; }
 function buildCardCanvas(snapSrc,snapMsg,snapFrom,snapTo,snapStyle,sizeKey,scale,cb,snapCard){
+  /* Paid download saaf HD: balance card cost cover kare to imgClean use karo,
+     watermark preview wali img nahi. Balance na ho to preview hi rahega. */
+  try{var _bal=parseInt(localStorage.getItem("ml_credits")||"0",10)||0;
+    if(snapCard&&snapCard.imgClean&&(snapCard.tier==="free"||_bal>=snapCard.credits))snapSrc=snapCard.imgClean;}catch(e){}
   var img=new Image();
   img.onload=function(){
     /* AUTO-FIT: artwork + paper panel + words re-layout for the chosen size.
@@ -4231,7 +4235,9 @@ function mlCard(){ return ML.getSelected()||ML.getQuick()||ML.CARDS.filter(funct
 window.mlCard=mlCard;
 function mlUnlocked(c){ return !c||c.tier==="free"||mlCredits>=c.credits; }
 function mlBalance(){ var el=document.getElementById("creditBalance");
-  if(el) el.textContent=mlCredits>0?("Your credits: "+mlCredits):"No credits yet — free designs are ready to send."; }
+  if(el) el.textContent=mlCredits>0?("Your credits: "+mlCredits):"No credits yet — free designs are ready to send.";
+  var hc=document.getElementById("cartCredits"); if(hc)hc.textContent=mlCredits>0?(mlCredits+" credits"):"";
+  if(typeof mlProtectAll==="function")try{mlProtectAll()}catch(e){} }
 function mlGuard(c){
   if(mlUnlocked(c)) return true;
   ML.toast("Locked — pay on Gumroad and paste your license key first. No download before payment.");
@@ -4241,6 +4247,7 @@ function mlGuard(c){
 }
 function mlSpend(c){
   if(!c||c.tier==="free") return true;
+  var stored=+(mlStore.getItem("ml_credits")||0); if(stored>mlCredits)mlCredits=stored;
   if(mlCredits<c.credits) return false;
   mlCredits-=c.credits; mlStore.setItem("ml_credits",mlCredits); mlBalance(); return true;
 }
@@ -4279,13 +4286,17 @@ function mlDeviceId(){var id=mlStore.getItem("ml_device_id");
   return id;}
 window.mlSpendAsync=function(c,cb){
   if(!c||c.tier==="free"){cb(true);return;}
-  var token=mlStore.getItem("ml_coupon_token");
-  if(!token){cb(mlSpend(c));return;}
+  var stored=+(mlStore.getItem("ml_credits")||0); if(stored>mlCredits)mlCredits=stored;
   if(mlCredits<c.credits){cb(false);return;}
+  var token=mlStore.getItem("ml_coupon_token");
+  var source=mlStore.getItem("ml_credits_source");
+  /* License se mile credits local hai: purana coupon token inhe roke nahi.
+     License key khali ho par stored balance hai to bhi download hoga. */
+  if(!token||source==="license"){cb(mlSpend(c));return;}
   fetch("https://moodloop-dashboard.pages.dev/api/coupon/consume",{method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({coupon_token:token,credits:c.credits,device_id:mlDeviceId()})})
-  .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,status:r.status,d:d}})})
   .then(function(x){
     if(x.ok&&x.d&&x.d.ok){
       if(typeof x.d.credits==="number") mlCredits=x.d.credits;
@@ -4296,10 +4307,18 @@ window.mlSpendAsync=function(c,cb){
       mlStore.setItem("ml_credits",mlCredits); mlBalance(); mlProtectAll();
       if(ML.syncCart)ML.syncCart();
       if(typeof x.d.balance_cents==="number"&&window.mlCouponPills)mlCouponPills(x.d.balance_cents,mlCredits);
-      ML.toast("Coupon balance updated: $"+(((x.d.balance_cents||0))/100).toFixed(2)+" USD · "+mlCredits+" credits left"); if(window.mlBillBalanceUpdate)mlBillBalanceUpdate(x.d.balance_cents,mlCredits);
+      ML.toast("Coupon balance updated: $"+(((x.d.balance_cents||0))/100).toFixed(2)+" USD \u00b7 "+mlCredits+" credits left"); if(window.mlBillBalanceUpdate)mlBillBalanceUpdate(x.d.balance_cents,mlCredits);
       cb(true);
-    }else cb(false);
-  }).catch(function(){cb(false);});
+    }else{
+      /* Purana/invalid token ya server mana kare, par stored balance card
+         cover karta hai: token saaf karke stored balance se katao, taaki
+         payment ke baad bhi sirf preview na mile. */
+      if(x.status===401||x.status===403||x.status===404||x.status===409){
+        mlStore.removeItem("ml_coupon_token"); mlStore.removeItem("ml_coupon_balance_cents");
+      }
+      cb(mlSpend(c));
+    }
+  }).catch(function(){ cb(mlSpend(c)); });
 };
 /* paid preview screenshot protection: watermark + slight blur/lower-res
    on Premium/Signature preview + cart verify until license unlock;
@@ -4381,7 +4400,7 @@ document.getElementById("licenseBtn").addEventListener("click",function(){
   .then(function(x){
     var got=x.d.credits!=null?x.d.credits:(x.d.credits_remaining!=null?x.d.credits_remaining:x.d.balance);
     if(x.ok&&typeof got==="number"&&got>0){
-      mlCredits=got; mlStore.setItem("ml_credits",mlCredits);
+      mlCredits=got; mlStore.setItem("ml_credits",mlCredits); mlStore.setItem("ml_credits_source","license");
       if(x.d.token) mlStore.setItem("ml_token",x.d.token);
       note.textContent="Unlocked. You have "+mlCredits+" credits. Pick your card and download.";
       mlBalance(); mlProtectAll(); if(ML.syncCart) ML.syncCart(); ML.toast("Unlocked ✓ "+mlCredits+" credits"); if(window.mlBillSave)mlBillSave({kind:"credits",receipt:x.d.receipt,order:x.d.order,credits:mlCredits});
@@ -4683,7 +4702,7 @@ mlCouponWire("cartCouponIn","cartCouponBtn","cartCouponCheckBtn","cartCouponNote
             if(window.mlSpendAsync) mlSpendAsync(c,_stk); else _stk(mlSpend(c));}
         },"image/png");
       };
-      img.src=c.img;
+      img.src=(c.imgClean&&(parseInt(localStorage.getItem("ml_credits")||"0",10)>=c.credits))?c.imgClean:c.img;
     });
     grid.appendChild(el);
   });
