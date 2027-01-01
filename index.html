@@ -4316,7 +4316,7 @@ window.mlSpendAsync=function(c,cb){
   if(!token){cb(false);return;}
   fetch("https://moodloop-dashboard.pages.dev/api/coupon/consume",{method:"POST",
     headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({coupon_token:token,credits:c.credits,device_id:mlDeviceId()})})
+    body:JSON.stringify({coupon_token:token,credits:c.credits,amount_cents:c.credits*99,device_id:mlDeviceId()})})
   .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,status:r.status,d:d}})})
   .then(function(x){
     if(x.ok&&x.d&&x.d.ok){
@@ -6053,7 +6053,22 @@ applyLang();
       "<p class=\"foot\">Digital product — nothing is shipped. Keep this bill with your Gumroad receipt.<br>"+
       "For payment help, contact MoodLoop Cards from your Gumroad order and include your order ID. "+
       "Never send your card number, password, or full coupon code.</p>"+
-      "</div></main></body></html>";}
+      "</div></main><script id="ml-easy-3step">
+(function(){try{
+ if(document.getElementById("mlEasy3"))return;
+ var lang=(navigator.language||"en").slice(0,2);
+ var T={en:["1 · Pick a card","2 · Write the name","3 · Download","Free cards: no payment. Premium: clean HD after payment."],
+ es:["1 · Elige una tarjeta","2 · Escribe el nombre","3 · Descarga","Tarjetas gratis: sin pago. Premium: HD limpio tras el pago."],
+ de:["1 · Karte wählen","2 · Namen schreiben","3 · Herunterladen","Gratis-Karten: ohne Zahlung. Premium: sauberes HD nach Zahlung."],
+ fr:["1 · Choisissez une carte","2 · Écrivez le nom","3 · Téléchargez","Cartes gratuites : sans paiement. Premium : HD propre après paiement."]};
+ var t=T[lang]||T.en;
+ var d=document.createElement("div");d.id="mlEasy3";
+ d.style.cssText="max-width:1100px;margin:14px auto;padding:14px 18px;background:rgba(255,215,106,.12);border:1px solid rgba(255,215,106,.45);border-radius:16px;text-align:center;font-family:Arial,sans-serif";
+ d.innerHTML="<b style=\"margin:0 10px\">"+t[0]+"</b>›<b style=\"margin:0 10px\">"+t[1]+"</b>›<b style=\"margin:0 10px\">"+t[2]+"</b><div style=\"margin-top:6px;font-size:13px;opacity:.9\">"+t[3]+"</div>";
+ var main=document.querySelector("main");if(main)main.insertBefore(d,main.firstChild);
+}catch(e){}})();
+</script>
+</body></html>";}
   function fileName(b){
     var id=(b.order_id||b.gumroad_order_id||"purchase").replace(/[^A-Za-z0-9-]+/g,"-");
     return "moodloop-bill-"+id+".html";}
@@ -8500,10 +8515,10 @@ function maskName(n){n=String(n||"").trim();if(!n)return "Guest customer";
 function maskEmail(e){e=String(e||"").trim();var p=e.split("@");
   if(p.length!==2)return "—";return p[0].charAt(0)+"•••@"+p[1];}
 var LOCALES={
-en:{word:"INVOICE",sub:"Computer-generated invoice · Purchase summary",no:"Invoice No.",date:"Date",from:"From",customer:"Customer",email:"Email",item:"Item",paidWith:"Paid with",coupon:"Coupon balance",credits:"Credits used",used:"Coupon balance used",bal:"Balance remaining",credLeft:"Credits remaining",guest:"Guest customer",pending:"Pending server confirmation",paid:"PAID BY COUPON",ready:"Your invoice is ready",download:"Download invoice",print:"Print invoice",close:"Close",note:"This download was paid from your MoodLoop coupon balance. Your Gumroad email receipt is the official payment receipt. This MoodLoop invoice is a purchase summary, not a tax invoice. Any tax/VAT, refunds and the final amount charged are shown on your Gumroad receipt.",foot:"Digital product — nothing is shipped. Keep this invoice with your Gumroad receipt. Never send your card number, password, or full coupon code."},
-es:{word:"FACTURA",sub:"Factura generada por computadora · Resumen de compra",no:"N.º de factura",date:"Fecha",from:"De",customer:"Cliente",email:"Correo",item:"Artículo",paidWith:"Pagado con",coupon:"Saldo del cupón",credits:"Créditos usados",used:"Saldo usado",bal:"Saldo restante",credLeft:"Créditos restantes",guest:"Cliente invitado",pending:"Confirmación del servidor pendiente",paid:"PAGADO CON CUPÓN",ready:"Tu factura está lista",download:"Descargar factura",print:"Imprimir factura",close:"Cerrar",note:"Esta descarga se pagó con tu saldo de cupón MoodLoop. Tu recibo de Gumroad por correo es el comprobante oficial. Esta factura es un resumen de compra, no una factura fiscal. Impuestos/IVA, reembolsos e importe final están en tu recibo de Gumroad.",foot:"Producto digital — no se envía nada físico. Guarda esta factura con tu recibo de Gumroad. Nunca envíes tu tarjeta, contraseña ni el código completo."},
-de:{word:"RECHNUNG",sub:"Computergenerierte Rechnung · Kaufübersicht",no:"Rechnungsnr.",date:"Datum",from:"Von",customer:"Kunde",email:"E-Mail",item:"Artikel",paidWith:"Bezahlt mit",coupon:"Gutscheinguthaben",credits:"Verwendete Credits",used:"Verwendetes Guthaben",bal:"Restguthaben",credLeft:"Verbleibende Credits",guest:"Gastkunde",pending:"Serverbestätigung ausstehend",paid:"MIT GUTSCHEIN BEZAHLT",ready:"Ihre Rechnung ist bereit",download:"Rechnung herunterladen",print:"Rechnung drucken",close:"Schließen",note:"Dieser Download wurde mit Ihrem MoodLoop-Gutscheinguthaben bezahlt. Ihre Gumroad-E-Mail ist der offizielle Zahlungsbeleg. Diese Rechnung ist eine Kaufübersicht, keine Steuerrechnung. Steuern/MwSt., Rückerstattungen und Endbetrag stehen auf Ihrem Gumroad-Beleg.",foot:"Digitales Produkt — kein Versand. Bewahren Sie diese Rechnung mit Ihrem Gumroad-Beleg auf. Senden Sie nie Kartennummer, Passwort oder den vollständigen Code."},
-fr:{word:"FACTURE",sub:"Facture générée par ordinateur · Résumé d’achat",no:"Nº de facture",date:"Date",from:"De",customer:"Client",email:"E-mail",item:"Article",paidWith:"Payé avec",coupon:"Solde du coupon",credits:"Crédits utilisés",used:"Solde utilisé",bal:"Solde restant",credLeft:"Crédits restants",guest:"Client invité",pending:"Confirmation du serveur en attente",paid:"PAYÉ PAR COUPON",ready:"Votre facture est prête",download:"Télécharger la facture",print:"Imprimer la facture",close:"Fermer",note:"Ce téléchargement a été payé avec votre solde MoodLoop. Votre reçu Gumroad par e-mail est le reçu officiel. Cette facture est un résumé d’achat, pas une facture fiscale. Taxes/TVA, remboursements et montant final figurent sur votre reçu Gumroad.",foot:"Produit numérique — rien n’est expédié. Gardez cette facture avec votre reçu Gumroad. N’envoyez jamais votre carte, mot de passe ou code complet."}};
+en:{word:"INVOICE",sub:"Computer-generated invoice · Purchase summary",no:"Invoice No.",date:"Date",from:"From",customer:"Customer",email:"Email",item:"Item",paidWith:"Paid with",coupon:"Coupon balance",credits:"Credits used",used:"Coupon balance used",bal:"Balance remaining",credLeft:"Credits remaining",guest:"Guest customer",pending:"Pending server confirmation",paid:"PAID BY COUPON",free:"FREE CARD",freeNote:"This card was free. No payment was made. Keep this invoice as your record.",ready:"Your invoice is ready",download:"Download invoice",print:"Print invoice",close:"Close",note:"This download was paid from your MoodLoop coupon balance. Your Gumroad email receipt is the official payment receipt. This MoodLoop invoice is a purchase summary, not a tax invoice. Any tax/VAT, refunds and the final amount charged are shown on your Gumroad receipt.",foot:"Digital product — nothing is shipped. Keep this invoice with your Gumroad receipt. Never send your card number, password, or full coupon code."},
+es:{word:"FACTURA",sub:"Factura generada por computadora · Resumen de compra",no:"N.º de factura",date:"Fecha",from:"De",customer:"Cliente",email:"Correo",item:"Artículo",paidWith:"Pagado con",coupon:"Saldo del cupón",credits:"Créditos usados",used:"Saldo usado",bal:"Saldo restante",credLeft:"Créditos restantes",guest:"Cliente invitado",pending:"Confirmación del servidor pendiente",paid:"PAGADO CON CUPÓN",free:"TARJETA GRATIS",freeNote:"Esta tarjeta fue gratis. No se hizo ningún pago. Guarda esta factura como tu comprobante.",ready:"Tu factura está lista",download:"Descargar factura",print:"Imprimir factura",close:"Cerrar",note:"Esta descarga se pagó con tu saldo de cupón MoodLoop. Tu recibo de Gumroad por correo es el comprobante oficial. Esta factura es un resumen de compra, no una factura fiscal. Impuestos/IVA, reembolsos e importe final están en tu recibo de Gumroad.",foot:"Producto digital — no se envía nada físico. Guarda esta factura con tu recibo de Gumroad. Nunca envíes tu tarjeta, contraseña ni el código completo."},
+de:{word:"RECHNUNG",sub:"Computergenerierte Rechnung · Kaufübersicht",no:"Rechnungsnr.",date:"Datum",from:"Von",customer:"Kunde",email:"E-Mail",item:"Artikel",paidWith:"Bezahlt mit",coupon:"Gutscheinguthaben",credits:"Verwendete Credits",used:"Verwendetes Guthaben",bal:"Restguthaben",credLeft:"Verbleibende Credits",guest:"Gastkunde",pending:"Serverbestätigung ausstehend",paid:"MIT GUTSCHEIN BEZAHLT",free:"KOSTENLOSE KARTE",freeNote:"Diese Karte war kostenlos. Es wurde nichts bezahlt. Bewahren Sie diese Rechnung als Beleg auf.",ready:"Ihre Rechnung ist bereit",download:"Rechnung herunterladen",print:"Rechnung drucken",close:"Schließen",note:"Dieser Download wurde mit Ihrem MoodLoop-Gutscheinguthaben bezahlt. Ihre Gumroad-E-Mail ist der offizielle Zahlungsbeleg. Diese Rechnung ist eine Kaufübersicht, keine Steuerrechnung. Steuern/MwSt., Rückerstattungen und Endbetrag stehen auf Ihrem Gumroad-Beleg.",foot:"Digitales Produkt — kein Versand. Bewahren Sie diese Rechnung mit Ihrem Gumroad-Beleg auf. Senden Sie nie Kartennummer, Passwort oder den vollständigen Code."},
+fr:{word:"FACTURE",sub:"Facture générée par ordinateur · Résumé d’achat",no:"Nº de facture",date:"Date",from:"De",customer:"Client",email:"E-mail",item:"Article",paidWith:"Payé avec",coupon:"Solde du coupon",credits:"Crédits utilisés",used:"Solde utilisé",bal:"Solde restant",credLeft:"Crédits restants",guest:"Client invité",pending:"Confirmation du serveur en attente",paid:"PAYÉ PAR COUPON",free:"CARTE GRATUITE",freeNote:"Cette carte était gratuite. Aucun paiement n’a été effectué. Gardez cette facture comme preuve.",ready:"Votre facture est prête",download:"Télécharger la facture",print:"Imprimer la facture",close:"Fermer",note:"Ce téléchargement a été payé avec votre solde MoodLoop. Votre reçu Gumroad par e-mail est le reçu officiel. Cette facture est un résumé d’achat, pas une facture fiscale. Taxes/TVA, remboursements et montant final figurent sur votre reçu Gumroad.",foot:"Produit numérique — rien n’est expédié. Gardez cette facture avec votre reçu Gumroad. N’envoyez jamais votre carte, mot de passe ou code complet."}};
 function localeTag(){var t=(navigator.language||"en-US");return t;}
 function L(){var k=localeTag().slice(0,2).toLowerCase();return LOCALES[k]||LOCALES.en;}
 function money(c){try{return new Intl.NumberFormat(localeTag(),{style:"currency",currency:"USD"}).format((c||0)/100);}catch(e){return "$"+((c||0)/100).toFixed(2)+" USD";}}
@@ -8519,7 +8534,7 @@ function invoiceHtml(inv){
     [L().customer,inv.customer_masked||L().guest],
     [L().email,inv.email_masked||"—"],
     [L().item,inv.card_name||"MoodLoop Premium card"],
-    [L().paidWith,inv.kind==="credits"?"Credits (Gumroad payment)":L().coupon],
+    [L().paidWith,inv.kind==="free"?L().free:inv.kind==="credits"?"Credits (Gumroad payment)":L().coupon],
     ["Coupon",inv.coupon_masked||"•••• (full code not printed)"],
     [L().credits,String(inv.credits)],
     [L().used,money(inv.amount_cents)],
@@ -8546,32 +8561,38 @@ function invoiceHtml(inv){
   "<main class=\"bill\"><div class=\"band\">"+
   "<img src=\"https://moodloopcards.github.io/assets/logo-neon-square.png\" alt=\"MoodLoop Cards\">"+
   "<h1>MOODLOOP <em>CARDS</em></h1><p class=\"invoice-word\">"+esc(L().word)+"</p><p class=\"sub\">"+esc(L().sub)+"</p></div>"+
-  "<div class=\"body\"><p class=\"total\">"+(inv.kind==="credits"?esc(inv.credits)+" credit"+(inv.credits===1?"":"s"):money(inv.amount_cents))+"</p>"+
-  "<p class=\"center\"><span class=\"paid\">"+esc(inv.kind==="credits"?(L().word==="FACTURA"?"PAGADO CON CRÉDITOS":L().word==="RECHNUNG"?"MIT CREDITS BEZAHLT":L().word==="FACTURE"?"PAYÉ PAR CRÉDITS":"PAID BY CREDITS"):L().paid)+"</span></p><table>"+rows+"</table>"+
-  "<div class=\"note\">"+esc(L().note)+"</div>"+
+  "<div class=\"body\"><p class=\"total\">"+(inv.kind==="free"?money(0):inv.kind==="credits"?esc(inv.credits)+" credit"+(inv.credits===1?"":"s"):money(inv.amount_cents))+"</p>"+
+  "<p class=\"center\"><span class=\"paid\">"+esc(inv.kind==="free"?L().free:inv.kind==="credits"?(L().word==="FACTURA"?"PAGADO CON CRÉDITOS":L().word==="RECHNUNG"?"MIT CREDITS BEZAHLT":L().word==="FACTURE"?"PAYÉ PAR CRÉDITS":"PAID BY CREDITS"):L().paid)+"</span></p><table>"+rows+"</table>"+
+  "<div class=\"note\">"+esc(inv.kind==="free"?L().freeNote:L().note)+"</div>"+
   "<p class=\"foot\">"+esc(L().foot)+"</p></div></main></body></html>";
 }
 function showInvoice(inv){
   var old=document.getElementById("mlInvoicePop");if(old)old.remove();
   var pop=document.createElement("div");pop.id="mlInvoicePop";
   pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Your MoodLoop invoice");
-  pop.style.cssText="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(5,6,20,.72);padding:16px";
-  pop.innerHTML="<div style=\"background:#fffaf0;color:#3a2f1d;max-width:440px;width:100%;border-radius:18px;padding:22px;border:1px solid #e3c98a;font-family:Arial,sans-serif\">"+
-    "<h3 style=\"margin:0 0 8px\">🧾 Your invoice is ready</h3>"+
-    "<p style=\"margin:0 0 6px;line-height:1.5\">"+esc(L().no)+" <b>"+esc(inv.invoice_no||"Pending server confirmation")+"</b><br>"+
-    esc(inv.card_name||"MoodLoop Premium card")+" · "+esc(inv.credits)+" credit(s) · "+money(inv.amount_cents)+" coupon balance used.</p>"+
-    "<p style=\"margin:0 0 14px;font-size:13px;line-height:1.5\">Purchase summary only — your Gumroad receipt stays the official payment receipt.</p>"+
+  pop.style.cssText="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(5,6,20,.72);padding:16px;overflow:auto";
+  var total=inv.kind==="free"?money(0):money(inv.amount_cents);
+  pop.innerHTML="<div style=\"background:#fffaf0;color:#3a2f1d;max-width:440px;width:100%;border-radius:18px;overflow:hidden;border:1px solid #e3c98a;font-family:Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.45)\">"+
+    "<div style=\"background:#0a0c20;text-align:center;padding:18px 20px 14px;border-bottom:3px solid #14d8ff\">"+
+    "<div style=\"color:#fff;font-weight:800;letter-spacing:.14em\">MOODLOOP <span style=\"color:#7ae1ff;letter-spacing:.3em;font-size:12px\">CARDS</span></div>"+
+    "<div style=\"color:#ffd76a;font-size:32px;font-weight:800;letter-spacing:.3em;margin-top:8px\">"+esc(L().word)+"</div>"+
+    "<div style=\"color:#a5b9eb;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:6px\">"+esc(L().sub)+"</div></div>"+
+    "<div style=\"padding:20px 22px\"><p style=\"margin:0;text-align:center;font-family:Georgia,serif;font-size:38px;color:#4a3510\">"+total+"</p>"+
+    "<p style=\"margin:8px 0 14px;text-align:center\"><span style=\"border:2px solid #b98a2e;color:#8a5a12;border-radius:999px;padding:3px 14px;font-weight:700;letter-spacing:.16em;font-size:11px\">"+esc(inv.kind==="free"?L().free:L().paid)+"</span></p>"+
+    "<p style=\"margin:0 0 6px;line-height:1.6\">"+esc(L().no)+" <b>"+esc(inv.invoice_no||L().pending)+"</b><br>"+
+    esc(inv.card_name||"MoodLoop card")+" · "+esc(inv.credits)+" credit(s) · "+total+"</p>"+
+    "<p style=\"margin:0 0 14px;font-size:13px;line-height:1.5\">"+esc(inv.kind==="free"?L().freeNote:L().note)+"</p>"+
     "<div style=\"display:flex;gap:8px;flex-wrap:wrap\">"+
     "<button type=\"button\" class=\"btn btn-gold\" id=\"mlInvDownload\">"+esc(L().download)+"</button>"+
     "<button type=\"button\" class=\"btn btn-line\" id=\"mlInvPrint\">"+esc(L().print)+"</button>"+
-    "<button type=\"button\" class=\"btn btn-line\" id=\"mlInvClose\">"+esc(L().close)+"</button></div></div>";
+    "<button type=\"button\" class=\"btn btn-line\" id=\"mlInvClose\">"+esc(L().close)+"</button></div></div></div>";
   document.body.appendChild(pop);
   pop.querySelector("#mlInvClose").addEventListener("click",function(){pop.remove();});
   pop.addEventListener("click",function(e){if(e.target===pop)pop.remove();});
   pop.querySelector("#mlInvDownload").addEventListener("click",function(){
     var blob=new Blob([invoiceHtml(inv)],{type:"text/html;charset=utf-8"});
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-    a.download="moodloop-invoice-"+String(inv.invoice_no||"coupon").replace(/[^A-Za-z0-9-]+/g,"-")+".html";
+    a.download="moodloop-invoice-"+String(inv.invoice_no||inv.kind||"card").replace(/[^A-Za-z0-9-]+/g,"-")+".html";
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});
   pop.querySelector("#mlInvPrint").addEventListener("click",function(){
@@ -8587,7 +8608,7 @@ function askDetails(done){
   pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Invoice details");
   pop.style.cssText="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(5,6,20,.72);padding:16px";
   pop.innerHTML="<form id=\"mlDetailsForm\" style=\"background:#fffaf0;color:#3a2f1d;max-width:440px;width:100%;border-radius:18px;padding:22px;border:1px solid #e3c98a;font-family:Arial,sans-serif\">"+
-    "<h3 style=\"margin:0 0 8px\">Invoice details</h3>"+
+    "<div style=\"background:#0a0c20;margin:-22px -22px 16px;padding:16px;text-align:center;border-bottom:3px solid #14d8ff;border-radius:18px 18px 0 0\"><div style=\"color:#ffd76a;font-size:28px;font-weight:800;letter-spacing:.3em\">"+esc(L().word)+"</div></div><h3 style=\"margin:0 0 8px\">Invoice details</h3>"+
     "<p style=\"margin:0 0 14px;line-height:1.5;font-size:14px\">Add your name and email for your invoice and future offers. "+
     "We save them <b>only if you tick the consent box</b>. Without consent, nothing is saved or sent.</p>"+
     "<label style=\"display:block;margin:0 0 10px;font-size:14px\">Name<br><input id=\"mlDetName\" autocomplete=\"name\" style=\"width:100%;padding:11px;border:1px solid #d8c491;border-radius:10px;margin-top:4px\"></label>"+
@@ -8610,7 +8631,7 @@ function askDetails(done){
     if(!consent){pop.remove();done(null);return;} /* bina consent details nahi liye jate */
     if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
       err.hidden=false;err.textContent="Please add your name and a valid email, or tap Skip details.";return;}
-    var rec={consent:true,name:name,email:email,consent_at:new Date().toISOString(),source:"coupon-download"};
+    var rec={consent:true,name:name,email:email,consent_at:new Date().toISOString(),source:"card-download"};
     var st=store();if(st)try{st.setItem(CONSENT_KEY,JSON.stringify(rec));}catch(x){}
     pop.remove();done(rec);
   });
@@ -8625,10 +8646,10 @@ function issueInvoice(card,details){
   var creditsLeft=st?Number(st.getItem("ml_credits")):null;
   var src=st?st.getItem("ml_credits_source"):null;
   var inv={
-    kind:src==="license"?"credits":"coupon",
+    kind:(card&&(card.tier==="free"||!card.credits))?"free":src==="license"?"credits":"coupon",
     invoice_no:null,issued_at:new Date().toISOString(),
-    card_name:(card&&(card.name||card.title))||"MoodLoop Premium card",
-    credits:card?card.credits:1,amount_cents:(card?card.credits:1)*99,
+    card_name:(card&&(card.name||card.title))||"MoodLoop card",
+    credits:(card&&card.credits)||0,amount_cents:((card&&card.credits)||0)*99,
     balance_cents:isFinite(balance)?balance:null,
     credits_remaining:isFinite(creditsLeft)?creditsLeft:null,
     customer_masked:details?maskName(details.name):"Guest customer",
@@ -8639,10 +8660,10 @@ function issueInvoice(card,details){
   var jobs=[];
   if(details&&details.consent){
     jobs.push(postJson("/api/customer/consent",{name:details.name,email:details.email,
-      offer_consent:true,source:"coupon-download",
+      offer_consent:true,source:"card-download",
       language:(navigator.language||"en").slice(0,8)}).catch(function(){}));
   }
-  if(token){
+  if(token&&inv.kind==="coupon"){
     jobs.push(postJson("/api/coupon/invoice",{
       coupon_token:token,device_id:(window.mlDeviceId?mlDeviceId():null),
       card_name:inv.card_name,credits:inv.credits,amount_cents:inv.amount_cents,
@@ -8667,7 +8688,8 @@ function wrap(){
     var token=st?st.getItem("ml_coupon_token"):null;
     var source=st?st.getItem("ml_credits_source"):null;
     var bal=st?Number(st.getItem("ml_credits")):0;
-    if(!card||card.tier==="free"||(!token&&source!=="license"&&!(bal>0))){orig(card,cb);return;}
+    if(!card){orig(card,cb);return;}
+    if(card.tier!=="free"&&!token&&source!=="license"&&!(bal>0)){orig(card,cb);return;}
     askDetails(function(details){
       orig(card,function(ok){cb(ok);if(ok)issueInvoice(card,details);});
     });
