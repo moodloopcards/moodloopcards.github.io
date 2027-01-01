@@ -6053,22 +6053,7 @@ applyLang();
       "<p class=\"foot\">Digital product — nothing is shipped. Keep this bill with your Gumroad receipt.<br>"+
       "For payment help, contact MoodLoop Cards from your Gumroad order and include your order ID. "+
       "Never send your card number, password, or full coupon code.</p>"+
-      "</div></main><script id="ml-easy-3step">
-(function(){try{
- if(document.getElementById("mlEasy3"))return;
- var lang=(navigator.language||"en").slice(0,2);
- var T={en:["1 · Pick a card","2 · Write the name","3 · Download","Free cards: no payment. Premium: clean HD after payment."],
- es:["1 · Elige una tarjeta","2 · Escribe el nombre","3 · Descarga","Tarjetas gratis: sin pago. Premium: HD limpio tras el pago."],
- de:["1 · Karte wählen","2 · Namen schreiben","3 · Herunterladen","Gratis-Karten: ohne Zahlung. Premium: sauberes HD nach Zahlung."],
- fr:["1 · Choisissez une carte","2 · Écrivez le nom","3 · Téléchargez","Cartes gratuites : sans paiement. Premium : HD propre après paiement."]};
- var t=T[lang]||T.en;
- var d=document.createElement("div");d.id="mlEasy3";
- d.style.cssText="max-width:1100px;margin:14px auto;padding:14px 18px;background:rgba(255,215,106,.12);border:1px solid rgba(255,215,106,.45);border-radius:16px;text-align:center;font-family:Arial,sans-serif";
- d.innerHTML="<b style=\"margin:0 10px\">"+t[0]+"</b>›<b style=\"margin:0 10px\">"+t[1]+"</b>›<b style=\"margin:0 10px\">"+t[2]+"</b><div style=\"margin-top:6px;font-size:13px;opacity:.9\">"+t[3]+"</div>";
- var main=document.querySelector("main");if(main)main.insertBefore(d,main.firstChild);
-}catch(e){}})();
-</script>
-</body></html>";}
+      "</div></main></body></html>";}
   function fileName(b){
     var id=(b.order_id||b.gumroad_order_id||"purchase").replace(/[^A-Za-z0-9-]+/g,"-");
     return "moodloop-bill-"+id+".html";}
@@ -6119,6 +6104,22 @@ applyLang();
   render();
 })();
 </script>
+<script id="ml-easy-3step">
+(function(){try{
+ if(document.getElementById("mlEasy3"))return;
+ var lang=(navigator.language||"en").slice(0,2);
+ var T={en:["1 · Pick a card","2 · Write the name","3 · Download","Free cards: no payment. Premium: clean HD after payment."],
+ es:["1 · Elige una tarjeta","2 · Escribe el nombre","3 · Descarga","Tarjetas gratis: sin pago. Premium: HD limpio tras el pago."],
+ de:["1 · Karte wählen","2 · Namen schreiben","3 · Herunterladen","Gratis-Karten: ohne Zahlung. Premium: sauberes HD nach Zahlung."],
+ fr:["1 · Choisissez une carte","2 · Écrivez le nom","3 · Téléchargez","Cartes gratuites : sans paiement. Premium : HD propre après paiement."]};
+ var t=T[lang]||T.en;
+ var d=document.createElement("div");d.id="mlEasy3";
+ d.style.cssText="max-width:1100px;margin:14px auto;padding:14px 18px;background:rgba(255,215,106,.12);border:1px solid rgba(255,215,106,.45);border-radius:16px;text-align:center;font-family:Arial,sans-serif";
+ d.innerHTML="<b style=\"margin:0 10px\">"+t[0]+"</b>›<b style=\"margin:0 10px\">"+t[1]+"</b>›<b style=\"margin:0 10px\">"+t[2]+"</b><div style=\"margin-top:6px;font-size:13px;opacity:.9\">"+t[3]+"</div>";
+ var main=document.querySelector("main");if(main)main.insertBefore(d,main.firstChild);
+}catch(e){}})();
+</script>
+
 
 
 
@@ -8498,7 +8499,8 @@ footer .foot-links,footer nav{display:flex;gap:14px 22px;flex-wrap:wrap}
 })();
 </script>
 <script id="ml-v134-invoice-upgrade">
-/* v133: coupon se download par customer details (sirf consent par) + invoice.
+/* v135: har download (free/premium/coupon) se pehle naam+email+consent
+   mandatory, tab hi card + invoice ek saath download, record backend me.
    Bina consent naam/email na store hota hai, na backend jata hai.
    Invoice = purchase summary, tax invoice nahi. Gumroad receipt official hai.
    Full coupon code kabhi invoice/storage me nahi, masked hi dikhta hai. */
@@ -8603,34 +8605,35 @@ function showInvoice(inv){
 }
 function askDetails(done){
   var saved=savedConsent();
-  if(saved){done(saved);return;}
   var pop=document.createElement("div");pop.id="mlDetailsPop";
   pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Invoice details");
   pop.style.cssText="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(5,6,20,.72);padding:16px";
-  pop.innerHTML="<form id=\"mlDetailsForm\" style=\"background:#fffaf0;color:#3a2f1d;max-width:440px;width:100%;border-radius:18px;padding:22px;border:1px solid #e3c98a;font-family:Arial,sans-serif\">"+
-    "<div style=\"background:#0a0c20;margin:-22px -22px 16px;padding:16px;text-align:center;border-bottom:3px solid #14d8ff;border-radius:18px 18px 0 0\"><div style=\"color:#ffd76a;font-size:28px;font-weight:800;letter-spacing:.3em\">"+esc(L().word)+"</div></div><h3 style=\"margin:0 0 8px\">Invoice details</h3>"+
-    "<p style=\"margin:0 0 14px;line-height:1.5;font-size:14px\">Add your name and email for your invoice and future offers. "+
-    "We save them <b>only if you tick the consent box</b>. Without consent, nothing is saved or sent.</p>"+
-    "<label style=\"display:block;margin:0 0 10px;font-size:14px\">Name<br><input id=\"mlDetName\" autocomplete=\"name\" style=\"width:100%;padding:11px;border:1px solid #d8c491;border-radius:10px;margin-top:4px\"></label>"+
-    "<label style=\"display:block;margin:0 0 12px;font-size:14px\">Email<br><input id=\"mlDetEmail\" type=\"email\" autocomplete=\"email\" style=\"width:100%;padding:11px;border:1px solid #d8c491;border-radius:10px;margin-top:4px\"></label>"+
+  pop.innerHTML="<form id=\"mlDetailsForm\" novalidate style=\"background:#fffaf0;color:#3a2f1d;max-width:440px;width:100%;border-radius:18px;padding:22px;border:1px solid #e3c98a;font-family:Arial,sans-serif\">"+
+    "<div style=\"background:#0a0c20;margin:-22px -22px 16px;padding:16px;text-align:center;border-bottom:3px solid #14d8ff;border-radius:18px 18px 0 0\"><div style=\"color:#ffd76a;font-size:28px;font-weight:800;letter-spacing:.3em\">"+esc(L().word)+"</div></div><h3 style=\"margin:0 0 8px\">Your details first</h3>"+
+    "<p style=\"margin:0 0 14px;line-height:1.5;font-size:14px\">Add your name and email and tick consent. "+
+    "Then your <b>card and invoice download together</b>. We keep a record of who downloaded what, and when, so we can email your invoice and offers. Opt out anytime.</p>"+
+    "<label style=\"display:block;margin:0 0 10px;font-size:14px\">Name *<br><input id=\"mlDetName\" autocomplete=\"name\" required value=\""+esc(saved?saved.name:"")+"\" style=\"width:100%;padding:11px;border:1px solid #d8c491;border-radius:10px;margin-top:4px\"></label>"+
+    "<label style=\"display:block;margin:0 0 12px;font-size:14px\">Email *<br><input id=\"mlDetEmail\" type=\"email\" autocomplete=\"email\" required value=\""+esc(saved?saved.email:"")+"\" style=\"width:100%;padding:11px;border:1px solid #d8c491;border-radius:10px;margin-top:4px\"></label>"+
     "<label style=\"display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;margin:0 0 14px\">"+
-    "<input id=\"mlDetConsent\" type=\"checkbox\" style=\"margin-top:3px\">"+
-    "<span>I agree MoodLoop Cards may save my name and email for my invoice and send me offers. I can opt out anytime.</span></label>"+
-    "<p id=\"mlDetErr\" style=\"color:#b00020;font-size:13px;margin:0 0 10px\" hidden></p>"+
+    "<input id=\"mlDetConsent\" type=\"checkbox\" required style=\"margin-top:3px\">"+
+    "<span>I agree MoodLoop Cards may save my name, email and download record for my invoice and send me offers. I can opt out anytime. *</span></label>"+
+    "<p id=\"mlDetErr\" role=\"alert\" style=\"color:#b00020;font-size:13px;margin:0 0 10px\" hidden></p>"+
     "<div style=\"display:flex;gap:8px;flex-wrap:wrap\">"+
-    "<button type=\"submit\" class=\"btn btn-gold\">Save &amp; download</button>"+
-    "<button type=\"button\" class=\"btn btn-line\" id=\"mlDetSkip\">Skip details &amp; download</button></div></form>";
+    "<button type=\"submit\" class=\"btn btn-gold\">Download card + invoice</button>"+
+    "<button type=\"button\" class=\"btn btn-line\" id=\"mlDetCancel\">Cancel</button></div></form>";
   document.body.appendChild(pop);
-  pop.querySelector("#mlDetSkip").addEventListener("click",function(){pop.remove();done(null);});
+  pop.querySelector("#mlDetCancel").addEventListener("click",function(){pop.remove();done(null);});
   pop.querySelector("#mlDetailsForm").addEventListener("submit",function(e){
     e.preventDefault();
     var name=pop.querySelector("#mlDetName").value.trim();
     var email=pop.querySelector("#mlDetEmail").value.trim();
     var consent=pop.querySelector("#mlDetConsent").checked;
     var err=pop.querySelector("#mlDetErr");
-    if(!consent){pop.remove();done(null);return;} /* bina consent details nahi liye jate */
-    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
-      err.hidden=false;err.textContent="Please add your name and a valid email, or tap Skip details.";return;}
+    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!consent){
+      err.hidden=false;
+      err.textContent=!consent?"Please tick the consent box — details are needed before the card and invoice can download."
+        :"Please add your name and a valid email — details are needed before the card and invoice can download.";
+      return;}
     var rec={consent:true,name:name,email:email,consent_at:new Date().toISOString(),source:"card-download"};
     var st=store();if(st)try{st.setItem(CONSENT_KEY,JSON.stringify(rec));}catch(x){}
     pop.remove();done(rec);
@@ -8639,6 +8642,13 @@ function askDetails(done){
 function postJson(path,body){
   return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{};});});
+}
+function downloadInvoiceFile(inv){
+  var blob=new Blob([invoiceHtml(inv)],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="moodloop-invoice-"+String(inv.invoice_no||inv.kind||"card").replace(/[^A-Za-z0-9-]+/g,"-")+".html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
 }
 function issueInvoice(card,details){
   var st=store();
@@ -8657,41 +8667,73 @@ function issueInvoice(card,details){
     coupon_masked:"•••• (full code not printed)"
   };
   var token=st?st.getItem("ml_coupon_token"):null;
-  var jobs=[];
-  if(details&&details.consent){
-    jobs.push(postJson("/api/customer/consent",{name:details.name,email:details.email,
-      offer_consent:true,source:"card-download",
-      language:(navigator.language||"en").slice(0,8)}).catch(function(){}));
-  }
-  if(token&&inv.kind==="coupon"){
-    jobs.push(postJson("/api/coupon/invoice",{
-      coupon_token:token,device_id:(window.mlDeviceId?mlDeviceId():null),
-      card_name:inv.card_name,credits:inv.credits,amount_cents:inv.amount_cents,
-      idempotency_key:"inv-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10),
-      customer:details&&details.consent?{name:details.name,email:details.email,offer_consent:true}:null
-    }).then(function(d){
-      if(d&&d.ok&&d.invoice_no)inv.invoice_no=d.invoice_no;
-      if(d&&typeof d.balance_cents==="number")inv.balance_cents=d.balance_cents;
-      if(d&&typeof d.credits_remaining==="number")inv.credits_remaining=d.credits_remaining;
-    }).catch(function(){}));
-  }
-  Promise.all(jobs).then(function(){
+  var payload={
+    kind:inv.kind,card_name:inv.card_name,credits:inv.credits,
+    amount_cents:inv.amount_cents,balance_cents:inv.balance_cents,
+    credits_remaining:inv.credits_remaining,coupon_token:token||null,
+    device_id:(window.mlDeviceId?mlDeviceId():null),
+    language:(navigator.language||"en").slice(0,8),
+    timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"").slice(0,60),
+    idempotency_key:"inv-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10),
+    customer:{name:details.name,email:details.email,offer_consent:true}
+  };
+  /* Record backend me: kon, kab, kya card, free/coupon/credits, kitna kata.
+     Backend na mile to pending queue me rakho, agli visit par dobara bhejo —
+     record khoye nahi. */
+  return postJson("/api/download/invoice",payload).then(function(d){
+    if(d&&d.ok&&d.invoice_no){inv.invoice_no=d.invoice_no;
+      if(typeof d.balance_cents==="number")inv.balance_cents=d.balance_cents;
+      if(typeof d.credits_remaining==="number")inv.credits_remaining=d.credits_remaining;
+    }else{queuePendingRecord(payload);}
+    return inv;
+  }).catch(function(){queuePendingRecord(payload);return inv;})
+  .then(function(inv){
     if(st)try{st.setItem(INVOICE_KEY,JSON.stringify(inv));}catch(e){}
-    setTimeout(function(){showInvoice(inv);},600);
+    return inv;
+  });
+}
+var PENDING_KEY="ml_pending_invoice_records_v1";
+function queuePendingRecord(payload){
+  var st=store();if(!st)return;
+  try{var q=JSON.parse(st.getItem(PENDING_KEY)||"[]");q.push(payload);
+    st.setItem(PENDING_KEY,JSON.stringify(q.slice(-20)));}catch(e){}
+}
+function retryPendingRecords(){
+  var st=store();if(!st)return;
+  var q;try{q=JSON.parse(st.getItem(PENDING_KEY)||"[]");}catch(e){q=[];}
+  if(!q.length)return;
+  var left=[];
+  q.reduce(function(chain,payload){
+    return chain.then(function(){
+      return postJson("/api/download/invoice",payload).then(function(d){
+        if(!(d&&d.ok))left.push(payload);
+      }).catch(function(){left.push(payload);});
+    });
+  },Promise.resolve()).then(function(){
+    try{st.setItem(PENDING_KEY,JSON.stringify(left));}catch(e){}
   });
 }
 function wrap(){
   if(!window.mlSpendAsync||window.mlSpendAsync.__mlV133)return false;
   var orig=window.mlSpendAsync;
   var wrapped=function(card,cb){
-    var st=store();
-    var token=st?st.getItem("ml_coupon_token"):null;
-    var source=st?st.getItem("ml_credits_source"):null;
-    var bal=st?Number(st.getItem("ml_credits")):0;
     if(!card){orig(card,cb);return;}
-    if(card.tier!=="free"&&!token&&source!=="license"&&!(bal>0)){orig(card,cb);return;}
+    var st=store();
+    var bal=st?Number(st.getItem("ml_credits")):0;
+    /* Premium locked hai (credit kam) to pehle locked wala rasta hi dikhao,
+       details maang kar pareshan mat karo. Free aur credit-cover Premium par
+       pehle sara details, tab hi download. */
+    if(card.tier!=="free"&&card.credits&&!(bal>=card.credits)){orig(card,cb);return;}
     askDetails(function(details){
-      orig(card,function(ok){cb(ok);if(ok)issueInvoice(card,details);});
+      if(!details){cb(false);return;} /* Cancel = card bhi nahi, invoice bhi nahi */
+      orig(card,function(ok){
+        if(!ok){cb(false);return;}
+        issueInvoice(card,details).then(function(inv){
+          cb(true);                 /* card download shuru */
+          downloadInvoiceFile(inv); /* invoice usi ke saath */
+          setTimeout(function(){showInvoice(inv);},600);
+        });
+      });
     });
   };
   wrapped.__mlV133=true;window.mlSpendAsync=wrapped;return true;
@@ -8699,6 +8741,7 @@ function wrap(){
 if(!wrap()){var tries=0;var iv=setInterval(function(){if(wrap()||++tries>40)clearInterval(iv);},250);}
 window.mlCouponInvoiceHtml=invoiceHtml;window.mlInvoiceLocale=L;
 window.mlCouponMask={name:maskName,email:maskEmail};
+retryPendingRecords();
 })();
 </script>
 
