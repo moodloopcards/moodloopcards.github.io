@@ -6014,12 +6014,12 @@ applyLang();
       return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>";}).join("");
     return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"+
       "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
-      "<title>MoodLoop Cards bill"+(b.order_id?" — "+esc(b.order_id):"")+"</title><style>*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;color:#3a2f1d;margin:0;padding:28px 16px;background:#f3ead8}.bill{max-width:680px;margin:auto;background:#fffaf0;border:1px solid #e3c98a;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(122,90,20,.16)}.band{background:#0a0c20;padding:24px 32px 18px;text-align:center;border-bottom:3px solid #14d8ff}.band h1{margin:0;font-family:Arial,sans-serif;font-size:30px;letter-spacing:.14em;color:#fff}.band h1 em{font-style:normal;color:#7ae1ff;letter-spacing:.3em;font-size:20px}.band svg{width:234px;height:auto;display:block;margin:0 auto 4px}.sub{margin:8px 0 0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a5b9eb}.body{padding:26px 32px 30px}.total{text-align:center;margin:0 0 6px;font-size:44px;color:#4a3510}.paid{display:inline-block;border:2px solid #b98a2e;color:#8a5a12;border-radius:999px;padding:3px 16px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:.18em;font-size:12px;transform:rotate(-3deg)}.center{text-align:center;margin:0 0 20px}table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14.5px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #eadfc4;vertical-align:top}th{width:42%;color:#7a5c1e;font-weight:700}td{color:#3a2f1d}.note{margin-top:22px;padding:14px 16px;background:#fdf3d8;border:1px solid #e3c98a;border-radius:12px;font-family:Arial,sans-serif;font-size:13.5px;line-height:1.55}.foot{margin-top:18px;text-align:center;color:#8a7a55;font-family:Arial,sans-serif;font-size:12.5px;line-height:1.6}@media print{body{background:#fff;padding:0}.bill{box-shadow:none}}@media(max-width:520px){.body{padding:20px}.band{padding:20px}.total{font-size:36px}th{width:46%}}</style>"+
+      "<title>MoodLoop Cards bill"+(b.order_id?" — "+esc(b.order_id):"")+"</title><style>*{box-sizing:border-box}body{font-family:Georgia,'Times New Roman',serif;color:#3a2f1d;margin:0;padding:28px 16px;background:#f3ead8}.bill{max-width:680px;margin:auto;background:#fffaf0;border:1px solid #e3c98a;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(122,90,20,.16)}.band{background:#0a0c20;padding:24px 32px 18px;text-align:center;border-bottom:3px solid #14d8ff}.band h1{margin:0;font-family:Arial,sans-serif;font-size:30px;letter-spacing:.14em;color:#fff}.band h1 em{font-style:normal;color:#7ae1ff;letter-spacing:.3em;font-size:20px}.band svg{width:234px;height:auto;display:block;margin:0 auto 4px}.sub{margin:8px 0 0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a5b9eb}.invoice-word{margin:14px 0 0;font-family:Arial,sans-serif;font-size:34px;font-weight:800;letter-spacing:.32em;color:#ffd76a}.body{padding:26px 32px 30px}.total{text-align:center;margin:0 0 6px;font-size:44px;color:#4a3510}.paid{display:inline-block;border:2px solid #b98a2e;color:#8a5a12;border-radius:999px;padding:3px 16px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:.18em;font-size:12px;transform:rotate(-3deg)}.center{text-align:center;margin:0 0 20px}table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14.5px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #eadfc4;vertical-align:top}th{width:42%;color:#7a5c1e;font-weight:700}td{color:#3a2f1d}.note{margin-top:22px;padding:14px 16px;background:#fdf3d8;border:1px solid #e3c98a;border-radius:12px;font-family:Arial,sans-serif;font-size:13.5px;line-height:1.55}.foot{margin-top:18px;text-align:center;color:#8a7a55;font-family:Arial,sans-serif;font-size:12.5px;line-height:1.6}@media print{body{background:#fff;padding:0}.bill{box-shadow:none}}@media(max-width:520px){.body{padding:20px}.band{padding:20px}.total{font-size:36px}th{width:46%}}</style>"+
       "</head><body>"+
       "<main class=\"bill\"><div class=\"band\">"+
       '<img class="ml-company-logo" src="https://moodloopcards.github.io/assets/logo-neon-square.png" alt="MoodLoop Cards" width="120" height="120">'+
       "<h1>MOODLOOP <em>CARDS</em></h1>"+
-      "<p class=\"sub\">Computer-generated bill · Purchase summary</p></div>"+
+      "<p class=\"invoice-word\">INVOICE</p><p class=\"sub\">Computer-generated bill · Purchase summary</p></div>"+
       "<div class=\"body\"><p class=\"total\">"+money(b.amount_cents,b.currency)+"</p>"+
       "<p class=\"center\"><span class=\"paid\">PAID</span></p>"+
       "<table>"+tr+"</table>"+
@@ -8452,5 +8452,203 @@ footer .foot-links,footer nav{display:flex;gap:14px 22px;flex-wrap:wrap}
  if(window.innerWidth<=760)setZone(hashZone[location.hash.replace('#','')]||'home');
 })();
 </script>
+<script id="ml-v134-invoice-upgrade">
+/* v133: coupon se download par customer details (sirf consent par) + invoice.
+   Bina consent naam/email na store hota hai, na backend jata hai.
+   Invoice = purchase summary, tax invoice nahi. Gumroad receipt official hai.
+   Full coupon code kabhi invoice/storage me nahi, masked hi dikhta hai. */
+(function(){
+"use strict";
+var API="https://moodloop-dashboard.pages.dev";
+var CONSENT_KEY="ml_customer_consent_v1";
+var INVOICE_KEY="ml_last_coupon_invoice_v1";
+function store(){try{return window.localStorage}catch(e){return null}}
+function esc(v){return String(v==null?"":v).replace(/[&<>\"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function maskName(n){n=String(n||"").trim();if(!n)return "Guest customer";
+  return n.split(/\s+/).map(function(w){return w.charAt(0).toUpperCase()+"•••";}).join(" ");}
+function maskEmail(e){e=String(e||"").trim();var p=e.split("@");
+  if(p.length!==2)return "—";return p[0].charAt(0)+"•••@"+p[1];}
+var LOCALES={
+en:{word:"INVOICE",sub:"Computer-generated invoice · Purchase summary",no:"Invoice No.",date:"Date",from:"From",customer:"Customer",email:"Email",item:"Item",paidWith:"Paid with",coupon:"Coupon balance",credits:"Credits used",used:"Coupon balance used",bal:"Balance remaining",credLeft:"Credits remaining",guest:"Guest customer",pending:"Pending server confirmation",paid:"PAID BY COUPON",ready:"Your invoice is ready",download:"Download invoice",print:"Print invoice",close:"Close",note:"This download was paid from your MoodLoop coupon balance. Your Gumroad email receipt is the official payment receipt. This MoodLoop invoice is a purchase summary, not a tax invoice. Any tax/VAT, refunds and the final amount charged are shown on your Gumroad receipt.",foot:"Digital product — nothing is shipped. Keep this invoice with your Gumroad receipt. Never send your card number, password, or full coupon code."},
+es:{word:"FACTURA",sub:"Factura generada por computadora · Resumen de compra",no:"N.º de factura",date:"Fecha",from:"De",customer:"Cliente",email:"Correo",item:"Artículo",paidWith:"Pagado con",coupon:"Saldo del cupón",credits:"Créditos usados",used:"Saldo usado",bal:"Saldo restante",credLeft:"Créditos restantes",guest:"Cliente invitado",pending:"Confirmación del servidor pendiente",paid:"PAGADO CON CUPÓN",ready:"Tu factura está lista",download:"Descargar factura",print:"Imprimir factura",close:"Cerrar",note:"Esta descarga se pagó con tu saldo de cupón MoodLoop. Tu recibo de Gumroad por correo es el comprobante oficial. Esta factura es un resumen de compra, no una factura fiscal. Impuestos/IVA, reembolsos e importe final están en tu recibo de Gumroad.",foot:"Producto digital — no se envía nada físico. Guarda esta factura con tu recibo de Gumroad. Nunca envíes tu tarjeta, contraseña ni el código completo."},
+de:{word:"RECHNUNG",sub:"Computergenerierte Rechnung · Kaufübersicht",no:"Rechnungsnr.",date:"Datum",from:"Von",customer:"Kunde",email:"E-Mail",item:"Artikel",paidWith:"Bezahlt mit",coupon:"Gutscheinguthaben",credits:"Verwendete Credits",used:"Verwendetes Guthaben",bal:"Restguthaben",credLeft:"Verbleibende Credits",guest:"Gastkunde",pending:"Serverbestätigung ausstehend",paid:"MIT GUTSCHEIN BEZAHLT",ready:"Ihre Rechnung ist bereit",download:"Rechnung herunterladen",print:"Rechnung drucken",close:"Schließen",note:"Dieser Download wurde mit Ihrem MoodLoop-Gutscheinguthaben bezahlt. Ihre Gumroad-E-Mail ist der offizielle Zahlungsbeleg. Diese Rechnung ist eine Kaufübersicht, keine Steuerrechnung. Steuern/MwSt., Rückerstattungen und Endbetrag stehen auf Ihrem Gumroad-Beleg.",foot:"Digitales Produkt — kein Versand. Bewahren Sie diese Rechnung mit Ihrem Gumroad-Beleg auf. Senden Sie nie Kartennummer, Passwort oder den vollständigen Code."},
+fr:{word:"FACTURE",sub:"Facture générée par ordinateur · Résumé d’achat",no:"Nº de facture",date:"Date",from:"De",customer:"Client",email:"E-mail",item:"Article",paidWith:"Payé avec",coupon:"Solde du coupon",credits:"Crédits utilisés",used:"Solde utilisé",bal:"Solde restant",credLeft:"Crédits restants",guest:"Client invité",pending:"Confirmation du serveur en attente",paid:"PAYÉ PAR COUPON",ready:"Votre facture est prête",download:"Télécharger la facture",print:"Imprimer la facture",close:"Fermer",note:"Ce téléchargement a été payé avec votre solde MoodLoop. Votre reçu Gumroad par e-mail est le reçu officiel. Cette facture est un résumé d’achat, pas une facture fiscale. Taxes/TVA, remboursements et montant final figurent sur votre reçu Gumroad.",foot:"Produit numérique — rien n’est expédié. Gardez cette facture avec votre reçu Gumroad. N’envoyez jamais votre carte, mot de passe ou code complet."}};
+function localeTag(){var t=(navigator.language||"en-US");return t;}
+function L(){var k=localeTag().slice(0,2).toLowerCase();return LOCALES[k]||LOCALES.en;}
+function money(c){try{return new Intl.NumberFormat(localeTag(),{style:"currency",currency:"USD"}).format((c||0)/100);}catch(e){return "$"+((c||0)/100).toFixed(2)+" USD";}}
+function fmtDate(v){try{return new Intl.DateTimeFormat(localeTag(),{dateStyle:"medium",timeStyle:"short"}).format(new Date(v));}catch(e){return String(v);}}
+function savedConsent(){var st=store();if(!st)return null;
+  try{var v=JSON.parse(st.getItem(CONSENT_KEY)||"null");
+  return v&&v.consent===true?v:null;}catch(e){return null;}}
+function invoiceHtml(inv){
+  var rows=[
+    [L().no,inv.invoice_no||L().pending],
+    [L().date,fmtDate(inv.issued_at)],
+    [L().from,"MoodLoop Cards"],
+    [L().customer,inv.customer_masked||L().guest],
+    [L().email,inv.email_masked||"—"],
+    [L().item,inv.card_name||"MoodLoop Premium card"],
+    [L().paidWith,inv.kind==="credits"?"Credits (Gumroad payment)":L().coupon],
+    ["Coupon",inv.coupon_masked||"•••• (full code not printed)"],
+    [L().credits,String(inv.credits)],
+    [L().used,money(inv.amount_cents)],
+    [L().bal,inv.balance_cents==null?"—":money(inv.balance_cents)],
+    [L().credLeft,inv.credits_remaining==null?"—":String(inv.credits_remaining)]
+  ].map(function(r){return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>";}).join("");
+  return "<!doctype html><html lang=\""+localeTag().slice(0,2)+"\"><head><meta charset=\"utf-8\">"+
+  "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
+  "<title>MoodLoop Cards "+L().word+" "+esc(inv.invoice_no||"")+"</title><style>"+
+  "*{box-sizing:border-box}body{font-family:Georgia,serif;color:#3a2f1d;margin:0;padding:28px 16px;background:#f3ead8}"+
+  ".bill{max-width:680px;margin:auto;background:#fffaf0;border:1px solid #e3c98a;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px rgba(122,90,20,.16)}"+
+  ".band{background:#0a0c20;padding:22px 32px 16px;text-align:center;border-bottom:3px solid #14d8ff}"+
+  ".band img{width:110px;height:110px;object-fit:contain}.band h1{margin:2px 0 0;font-family:Arial,sans-serif;font-size:28px;letter-spacing:.14em;color:#fff}"+
+  ".band h1 em{font-style:normal;color:#7ae1ff;letter-spacing:.3em;font-size:18px}"+
+  ".invoice-word{margin:14px 0 0;font-family:Arial,sans-serif;font-size:36px;font-weight:800;letter-spacing:.3em;color:#ffd76a}"+
+  ".sub{margin:8px 0 0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a5b9eb}"+
+  ".body{padding:24px 32px 28px}.total{text-align:center;margin:0 0 6px;font-size:42px;color:#4a3510}"+
+  ".paid{display:inline-block;border:2px solid #b98a2e;color:#8a5a12;border-radius:999px;padding:3px 16px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:.18em;font-size:12px;transform:rotate(-3deg)}"+
+  ".center{text-align:center;margin:0 0 18px}table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14.5px}"+
+  "th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #eadfc4;vertical-align:top}th{width:42%;color:#7a5c1e}"+
+  ".note{margin-top:20px;padding:14px 16px;background:#fdf3d8;border:1px solid #e3c98a;border-radius:12px;font-family:Arial,sans-serif;font-size:13.5px;line-height:1.55}"+
+  ".foot{margin-top:16px;text-align:center;color:#8a7a55;font-family:Arial,sans-serif;font-size:12.5px;line-height:1.6}"+
+  "@media print{body{background:#fff;padding:0}.bill{box-shadow:none}}@media(max-width:520px){.body{padding:20px}.total{font-size:34px}}</style></head><body>"+
+  "<main class=\"bill\"><div class=\"band\">"+
+  "<img src=\"https://moodloopcards.github.io/assets/logo-neon-square.png\" alt=\"MoodLoop Cards\">"+
+  "<h1>MOODLOOP <em>CARDS</em></h1><p class=\"invoice-word\">"+esc(L().word)+"</p><p class=\"sub\">"+esc(L().sub)+"</p></div>"+
+  "<div class=\"body\"><p class=\"total\">"+(inv.kind==="credits"?esc(inv.credits)+" credit"+(inv.credits===1?"":"s"):money(inv.amount_cents))+"</p>"+
+  "<p class=\"center\"><span class=\"paid\">"+esc(inv.kind==="credits"?(L().word==="FACTURA"?"PAGADO CON CRÉDITOS":L().word==="RECHNUNG"?"MIT CREDITS BEZAHLT":L().word==="FACTURE"?"PAYÉ PAR CRÉDITS":"PAID BY CREDITS"):L().paid)+"</span></p><table>"+rows+"</table>"+
+  "<div class=\"note\">"+esc(L().note)+"</div>"+
+  "<p class=\"foot\">"+esc(L().foot)+"</p></div></main></body></html>";
+}
+function showInvoice(inv){
+  var old=document.getElementById("mlInvoicePop");if(old)old.remove();
+  var pop=document.createElement("div");pop.id="mlInvoicePop";
+  pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Your MoodLoop invoice");
+  pop.style.cssText="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(5,6,20,.72);padding:16px";
+  pop.innerHTML="<div style=\"background:#fffaf0;color:#3a2f1d;max-width:440px;width:100%;border-radius:18px;padding:22px;border:1px solid #e3c98a;font-family:Arial,sans-serif\">"+
+    "<h3 style=\"margin:0 0 8px\">🧾 Your invoice is ready</h3>"+
+    "<p style=\"margin:0 0 6px;line-height:1.5\">"+esc(L().no)+" <b>"+esc(inv.invoice_no||"Pending server confirmation")+"</b><br>"+
+    esc(inv.card_name||"MoodLoop Premium card")+" · "+esc(inv.credits)+" credit(s) · "+money(inv.amount_cents)+" coupon balance used.</p>"+
+    "<p style=\"margin:0 0 14px;font-size:13px;line-height:1.5\">Purchase summary only — your Gumroad receipt stays the official payment receipt.</p>"+
+    "<div style=\"display:flex;gap:8px;flex-wrap:wrap\">"+
+    "<button type=\"button\" class=\"btn btn-gold\" id=\"mlInvDownload\">"+esc(L().download)+"</button>"+
+    "<button type=\"button\" class=\"btn btn-line\" id=\"mlInvPrint\">"+esc(L().print)+"</button>"+
+    "<button type=\"button\" class=\"btn btn-line\" id=\"mlInvClose\">"+esc(L().close)+"</button></div></div>";
+  document.body.appendChild(pop);
+  pop.querySelector("#mlInvClose").addEventListener("click",function(){pop.remove();});
+  pop.addEventListener("click",function(e){if(e.target===pop)pop.remove();});
+  pop.querySelector("#mlInvDownload").addEventListener("click",function(){
+    var blob=new Blob([invoiceHtml(inv)],{type:"text/html;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="moodloop-invoice-"+String(inv.invoice_no||"coupon").replace(/[^A-Za-z0-9-]+/g,"-")+".html";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});
+  pop.querySelector("#mlInvPrint").addEventListener("click",function(){
+    var w=window.open("","_blank");
+    if(!w){pop.querySelector("#mlInvDownload").click();return;}
+    w.document.open();w.document.write(invoiceHtml(inv));w.document.close();w.focus();
+    setTimeout(function(){try{w.print();}catch(e){}},350);});
+}
+function askDetails(done){
+  var saved=savedConsent();
+  if(saved){done(saved);return;}
+  var pop=document.createElement("div");pop.id="mlDetailsPop";
+  pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Invoice details");
+  pop.style.cssText="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(5,6,20,.72);padding:16px";
+  pop.innerHTML="<form id=\"mlDetailsForm\" style=\"background:#fffaf0;color:#3a2f1d;max-width:440px;width:100%;border-radius:18px;padding:22px;border:1px solid #e3c98a;font-family:Arial,sans-serif\">"+
+    "<h3 style=\"margin:0 0 8px\">Invoice details</h3>"+
+    "<p style=\"margin:0 0 14px;line-height:1.5;font-size:14px\">Add your name and email for your invoice and future offers. "+
+    "We save them <b>only if you tick the consent box</b>. Without consent, nothing is saved or sent.</p>"+
+    "<label style=\"display:block;margin:0 0 10px;font-size:14px\">Name<br><input id=\"mlDetName\" autocomplete=\"name\" style=\"width:100%;padding:11px;border:1px solid #d8c491;border-radius:10px;margin-top:4px\"></label>"+
+    "<label style=\"display:block;margin:0 0 12px;font-size:14px\">Email<br><input id=\"mlDetEmail\" type=\"email\" autocomplete=\"email\" style=\"width:100%;padding:11px;border:1px solid #d8c491;border-radius:10px;margin-top:4px\"></label>"+
+    "<label style=\"display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;margin:0 0 14px\">"+
+    "<input id=\"mlDetConsent\" type=\"checkbox\" style=\"margin-top:3px\">"+
+    "<span>I agree MoodLoop Cards may save my name and email for my invoice and send me offers. I can opt out anytime.</span></label>"+
+    "<p id=\"mlDetErr\" style=\"color:#b00020;font-size:13px;margin:0 0 10px\" hidden></p>"+
+    "<div style=\"display:flex;gap:8px;flex-wrap:wrap\">"+
+    "<button type=\"submit\" class=\"btn btn-gold\">Save &amp; download</button>"+
+    "<button type=\"button\" class=\"btn btn-line\" id=\"mlDetSkip\">Skip details &amp; download</button></div></form>";
+  document.body.appendChild(pop);
+  pop.querySelector("#mlDetSkip").addEventListener("click",function(){pop.remove();done(null);});
+  pop.querySelector("#mlDetailsForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=pop.querySelector("#mlDetName").value.trim();
+    var email=pop.querySelector("#mlDetEmail").value.trim();
+    var consent=pop.querySelector("#mlDetConsent").checked;
+    var err=pop.querySelector("#mlDetErr");
+    if(!consent){pop.remove();done(null);return;} /* bina consent details nahi liye jate */
+    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+      err.hidden=false;err.textContent="Please add your name and a valid email, or tap Skip details.";return;}
+    var rec={consent:true,name:name,email:email,consent_at:new Date().toISOString(),source:"coupon-download"};
+    var st=store();if(st)try{st.setItem(CONSENT_KEY,JSON.stringify(rec));}catch(x){}
+    pop.remove();done(rec);
+  });
+}
+function postJson(path,body){
+  return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{};});});
+}
+function issueInvoice(card,details){
+  var st=store();
+  var balance=st?Number(st.getItem("ml_coupon_balance_cents")):null;
+  var creditsLeft=st?Number(st.getItem("ml_credits")):null;
+  var src=st?st.getItem("ml_credits_source"):null;
+  var inv={
+    kind:src==="license"?"credits":"coupon",
+    invoice_no:null,issued_at:new Date().toISOString(),
+    card_name:(card&&(card.name||card.title))||"MoodLoop Premium card",
+    credits:card?card.credits:1,amount_cents:(card?card.credits:1)*199,
+    balance_cents:isFinite(balance)?balance:null,
+    credits_remaining:isFinite(creditsLeft)?creditsLeft:null,
+    customer_masked:details?maskName(details.name):"Guest customer",
+    email_masked:details?maskEmail(details.email):"—",
+    coupon_masked:"•••• (full code not printed)"
+  };
+  var token=st?st.getItem("ml_coupon_token"):null;
+  var jobs=[];
+  if(details&&details.consent){
+    jobs.push(postJson("/api/customer/consent",{name:details.name,email:details.email,
+      offer_consent:true,source:"coupon-download",
+      language:(navigator.language||"en").slice(0,8)}).catch(function(){}));
+  }
+  if(token){
+    jobs.push(postJson("/api/coupon/invoice",{
+      coupon_token:token,device_id:(window.mlDeviceId?mlDeviceId():null),
+      card_name:inv.card_name,credits:inv.credits,amount_cents:inv.amount_cents,
+      idempotency_key:"inv-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10),
+      customer:details&&details.consent?{name:details.name,email:details.email,offer_consent:true}:null
+    }).then(function(d){
+      if(d&&d.ok&&d.invoice_no)inv.invoice_no=d.invoice_no;
+      if(d&&typeof d.balance_cents==="number")inv.balance_cents=d.balance_cents;
+      if(d&&typeof d.credits_remaining==="number")inv.credits_remaining=d.credits_remaining;
+    }).catch(function(){}));
+  }
+  Promise.all(jobs).then(function(){
+    if(st)try{st.setItem(INVOICE_KEY,JSON.stringify(inv));}catch(e){}
+    setTimeout(function(){showInvoice(inv);},600);
+  });
+}
+function wrap(){
+  if(!window.mlSpendAsync||window.mlSpendAsync.__mlV133)return false;
+  var orig=window.mlSpendAsync;
+  var wrapped=function(card,cb){
+    var st=store();
+    var token=st?st.getItem("ml_coupon_token"):null;
+    var source=st?st.getItem("ml_credits_source"):null;
+    var bal=st?Number(st.getItem("ml_credits")):0;
+    if(!card||card.tier==="free"||(!token&&source!=="license"&&!(bal>0))){orig(card,cb);return;}
+    askDetails(function(details){
+      orig(card,function(ok){cb(ok);if(ok)issueInvoice(card,details);});
+    });
+  };
+  wrapped.__mlV133=true;window.mlSpendAsync=wrapped;return true;
+}
+if(!wrap()){var tries=0;var iv=setInterval(function(){if(wrap()||++tries>40)clearInterval(iv);},250);}
+window.mlCouponInvoiceHtml=invoiceHtml;window.mlInvoiceLocale=L;
+window.mlCouponMask={name:maskName,email:maskEmail};
+})();
+</script>
+
 </body>
 </html>
