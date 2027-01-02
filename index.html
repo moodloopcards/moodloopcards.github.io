@@ -1136,7 +1136,7 @@ document.addEventListener('load',function(e){
       <div class="ml124-cta">
         <button type="button" class="btn btn-gold ml124-main" data-jump-filter="free">Make a free card</button>
         <a class="btn btn-line ml124-buy" href="#pricing">Premium HD from $0.99</a>
-        <a class="ml124-browse" href="#cards">Browse all 299 card designs</a>
+        <a class="ml124-browse" href="#/segment/cards" data-ml-browse-collection="1">Browse all 299 card designs</a>
       </div>
       <p class="ml124-trust">158 free designs · 136 Premium HD · 5 Signature designs · Secure Gumroad checkout · Credits never expire</p>
       <div class="ml98-shelf"><h2>Start with a card <span>— free ones first</span></h2><div class="ml98-row"><a class="ml98-card" href="#/segment/cards" data-open-cat="love" aria-label="Open cards: Valentine Envelope of Love"><img src="designs/preview/72-valentine.jpg" alt="Valentine Envelope of Love card design" loading="eager" decoding="async" width="400" height="500"><span class="ml98-meta"><span class="ml98-name">Valentine Envelope of Love</span><span class="ml98-tag paid">1 credit</span></span></a><a class="ml98-card" href="#/segment/cards" data-open-cat="love" aria-label="Open cards: Be My Valentine"><img src="designs/preview/34-valentine-love.jpg" alt="Be My Valentine card design" loading="eager" decoding="async" width="400" height="500"><span class="ml98-meta"><span class="ml98-name">Be My Valentine</span><span class="ml98-tag paid">1 credit</span></span></a><a class="ml98-card" href="#/segment/cards" aria-label="Open cards: Happy Birthday Mom"><img src="designs/preview/64-birthday-mom.jpg" alt="Happy Birthday Mom card design" loading="eager" decoding="async" width="400" height="500"><span class="ml98-meta"><span class="ml98-name">Happy Birthday Mom</span><span class="ml98-tag paid">1 credit</span></span></a><a class="ml98-card" href="#/segment/cards" aria-label="Open cards: Easter Paper Bunny"><img src="designs/new/86-easter-paper-bunny.jpg" alt="Easter Paper Bunny card design" loading="eager" decoding="async" width="400" height="500"><span class="ml98-meta"><span class="ml98-name">Easter Paper Bunny</span><span class="ml98-tag free">FREE</span></span></a></div></div>
@@ -1646,7 +1646,7 @@ document.addEventListener('load',function(e){
     <details><summary>How do I download a free card?</summary><p>Free designs say <b>Free</b> on the card. Open one, write your line, then tap <b>Download card</b> or <b>Send this card</b>. No payment and no sign-up. A small MoodLoop mark stays on free cards; Premium HD removes it.</p></details>
     <details><summary>How does paid unlock work with a license key?</summary><p>Premium HD costs 1–2 credits by design. The Signature envelope card unlocks for 3 credits. Gumroad packs are separate products. Tap <b>Buy on Gumroad</b> (1 credit $0.99, 10 credits $9.99, 15 credits $12.99), pay securely on Gumroad, then come back here and paste the <b>license key from your Gumroad receipt</b> in the “Already paid?” box. Tap <b>Unlock instantly</b> — your credits appear right away and never expire. Credits are spent only when you actually download or send a paid card.</p></details>
     <details id="help-coupon"><summary>How do coupons work — check, apply, buy?</summary><p><b>Check balance</b> only shows the remaining balance. It never buys, never deducts, and works on any phone — even a friend's. <b>Apply coupon</b> moves the coupon to this device so you can spend it here; the balance stays the same, and the old device stops working. To <b>buy a coupon</b>, pay on Gumroad first, then come back here, paste your license key, and MoodLoop creates your unique strong ML-XXXX-XXXX balance code. Letters and numbers both type in the coupon box; spaces and hyphens are fine.</p></details>
-    <details id="help-bill"><summary>Will I get a bill after buying?</summary><p>Yes. After MoodLoop verifies your Gumroad payment here, a <b>Download bill</b> and <b>Print bill</b> button appears with your order ID, date, item, price paid and remaining coupon balance or credits. This computer-generated MoodLoop bill is a purchase summary, not a tax invoice. Gumroad processes the payment, so the Gumroad email receipt is your official payment receipt; any tax/VAT charged is shown there.</p></details>
+    <details id="help-bill"><summary>Will I get a bill after buying?</summary><p>Yes. After MoodLoop verifies your Gumroad payment here, a <b>Download bill (PDF)</b> and <b>Print bill</b> button appears with your order ID, date, item, price paid and remaining coupon balance or credits. This computer-generated MoodLoop bill is a purchase summary, not a tax invoice. Gumroad processes the payment, so the Gumroad email receipt is your official payment receipt; any tax/VAT charged is shown there.</p></details>
     <details id="help-payment"><summary>My payment is stuck or the key did not unlock. What do I do?</summary><p>Do not pay again. First check your email for the Gumroad receipt and copy the license key exactly, with no extra spaces. Paste it in the “Already paid?” box and tap <b>Unlock instantly</b> once more. If you bought a coupon, paste the license key in the coupon claim box instead — your ML-XXXX-XXXX balance code appears there. Still stuck? Open your order on Gumroad and use its contact-the-seller option with your order number, or reach us through the <a href="https://moodloopcards.gumroad.com/" target="_blank" rel="noopener">MoodLoop Cards Gumroad store</a>. Keep your receipt — it is your proof.</p></details>
     <details id="help-download"><summary>The download or send button is not working. What do I do?</summary><p>Try <b>Send this card</b> instead of Download — on iPhone, the share sheet lets you save to Photos or send on WhatsApp. If nothing opens, allow pop-ups/downloads for this site in your browser, check you have storage space, and tap once more. Premium and Signature cards stay locked until credits or a coupon are applied — the price on the card tells you how many credits it needs. Free cards always download without payment.</p></details>
     <details><summary>How does the cart work?</summary><p>Tap <b>Add to cart</b> on any card. In the cart you can give every card its own message, or use the same message for all. Then verify the cards one by one — each preview is exactly what will be sent — and download or send them together. The cart shows the cheapest credit pack that covers your cards.</p></details>
@@ -5977,6 +5977,222 @@ applyLang();
 </script>
 
 
+<script id="ml-invoice-pdf">
+/* Invoice/bill PDF: browser me hi asal PDF file banti hai (koi library,
+   koi server nahi). Download = .pdf, Print = wahi PDF naye tab me khulta
+   hai. HTML file ab download nahi hoti. */
+(function(){
+"use strict";
+function cleanText(v){
+  return String(v==null?"":v)
+    .replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">")
+    .replace(/&quot;/g,'"').replace(/&#39;/g,"'")
+    .replace(/\s+/g," ").trim();
+}
+function winAnsiCode(ch){
+  var map={"\u20AC":128,"\u2026":133,"\u2018":145,"\u2019":146,
+    "\u201C":147,"\u201D":148,"\u2022":149,"\u2013":150,"\u2014":151,
+    "\u2122":153,"\u0153":156,"\u0178":159};
+  if(Object.prototype.hasOwnProperty.call(map,ch))return map[ch];
+  var c=ch.charCodeAt(0);
+  return c<=255?c:63; /* anjaan akshar = ? , PDF kabhi tootta nahi */
+}
+function pdfStr(v){
+  var t=cleanText(v),out="";
+  for(var i=0;i<t.length;i++){
+    var ch=t.charAt(i),code=winAnsiCode(ch);
+    if(ch==="("||ch===")"||ch==="\\")out+="\\"+ch;
+    else if(code<32||code>126)out+="\\"+code.toString(8).padStart(3,"0");
+    else out+=ch;
+  }
+  return "("+out+")";
+}
+function rgb(hex){
+  var n=parseInt(hex.slice(1),16);
+  return [((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255]
+    .map(function(x){return x.toFixed(3);}).join(" ");
+}
+function textWidth(t,size,bold){
+  var w=0;t=cleanText(t);
+  for(var i=0;i<t.length;i++){
+    var ch=t.charAt(i),f=0.52;
+    if(ch===" ")f=0.278;
+    else if("iljtf.,:;!|'".indexOf(ch)>=0)f=0.30;
+    else if("mwMW".indexOf(ch)>=0)f=0.86;
+    else if(ch>="A"&&ch<="Z")f=0.68;
+    else if(ch>="0"&&ch<="9")f=0.556;
+    else if("()[]-/@".indexOf(ch)>=0)f=0.36;
+    w+=f*size*(bold?1.04:1);
+  }
+  return w;
+}
+function wrapText(v,maxWidth,size,bold){
+  var words=cleanText(v).split(" ").filter(Boolean),lines=[],line="";
+  words.forEach(function(word){
+    while(textWidth(word,size,bold)>maxWidth&&word.length>1){
+      var cut=word.length-1;
+      while(cut>1&&textWidth(word.slice(0,cut),size,bold)>maxWidth)cut--;
+      if(line){lines.push(line);line="";}
+      lines.push(word.slice(0,cut));word=word.slice(cut);
+    }
+    var trial=line?line+" "+word:word;
+    if(line&&textWidth(trial,size,bold)>maxWidth){lines.push(line);line=word;}
+    else line=trial;
+  });
+  if(line)lines.push(line);
+  return lines.length?lines:[""];
+}
+var logoJpeg=null,logoW=0,logoH=0;
+function setLogo(jpegBinary,w,h){logoJpeg=jpegBinary||null;logoW=w||256;logoH=h||256;}
+function preloadLogo(){
+  /* Neon logo pehle se load karke rakho taaki download ke time PDF ke
+     andar asal logo lage. Load na ho to naam wala design chalega. */
+  try{
+    var img=new Image();img.crossOrigin="anonymous";
+    img.onload=function(){try{
+      var c=document.createElement("canvas");c.width=256;c.height=256;
+      var x=c.getContext("2d");x.fillStyle="#0a0c20";x.fillRect(0,0,256,256);
+      x.drawImage(img,0,0,256,256);
+      setLogo(atob(c.toDataURL("image/jpeg",0.86).split(",")[1]),256,256);
+    }catch(e){}};
+    img.src="https://moodloopcards.github.io/assets/logo-neon-square.png";
+  }catch(e){}
+}
+function makePdfText(d){
+  d=d||{};
+  var W=595.28,H=841.89,ops=[];
+  function rect(x,y,w,h,fill,stroke,lw){
+    ops.push("q");
+    if(fill)ops.push(rgb(fill)+" rg");
+    if(stroke)ops.push(rgb(stroke)+" RG "+(lw||1)+" w");
+    ops.push(x.toFixed(2)+" "+(H-y-h).toFixed(2)+" "+w.toFixed(2)+" "+h.toFixed(2)+" re "+(fill&&stroke?"B":fill?"f":"S"));
+    ops.push("Q");
+  }
+  function line(x1,y1,x2,y2,color,lw){
+    ops.push("q "+rgb(color)+" RG "+(lw||1)+" w "+x1.toFixed(2)+" "+(H-y1).toFixed(2)+
+      " m "+x2.toFixed(2)+" "+(H-y2).toFixed(2)+" l S Q");
+  }
+  function text(v,x,y,size,font,color,align){
+    var t=cleanText(v),w=textWidth(t,size,font==="F2");
+    if(align==="center")x-=w/2;
+    else if(align==="right")x-=w;
+    ops.push("BT /"+font+" "+size+" Tf "+rgb(color)+" rg 1 0 0 1 "+
+      x.toFixed(2)+" "+(H-y).toFixed(2)+" Tm "+pdfStr(t)+" Tj ET");
+  }
+  var rows=(d.rows||[]).map(function(r){return [cleanText(r[0]),cleanText(r[1])];});
+  var rowSize=11,rowLine=13.5,rowPad=10;
+  function layout(){
+    var laid=rows.map(function(r){
+      var a=wrapText(r[0],178,rowSize,true),b=wrapText(r[1],276,rowSize,false);
+      return {a:a,b:b,h:Math.max(a.length,b.length)*rowLine+rowPad};
+    });
+    var note=wrapText(d.note||"",423,10.5,false);
+    var foot=wrapText(d.foot||"",447,9.5,false);
+    var total=330+laid.reduce(function(x,r){return x+r.h;},0)+16+(note.length*14+24)+20+foot.length*13;
+    return {laid:laid,note:note,foot:foot,total:total};
+  }
+  var lay=layout();
+  while(lay.total>796&&rowLine>10.5){rowLine-=0.7;rowPad=Math.max(7,rowPad-1.2);lay=layout();}
+
+  rect(0,0,W,H,"#f3ead8",null);
+  rect(42,36,511.28,769.89,"#fffaf0","#e3c98a",1.2);
+  rect(42,36,511.28,196,"#0a0c20",null);
+  rect(42,229,511.28,3,"#14d8ff",null);
+  if(logoJpeg){
+    ops.push("q 94 0 0 94 "+(W/2-47).toFixed(2)+" "+(H-134).toFixed(2)+" cm /Im1 Do Q");
+  }else{
+    text("MOODLOOP  CARDS",W/2,96,25,"F2","#ffffff","center");
+  }
+  text(cleanText(d.word||"INVOICE").split("").join(" "),W/2,172,35,"F2","#ffd76a","center");
+  wrapText((d.sub||"").toUpperCase(),470,9.5,true).slice(0,2).forEach(function(t,i){
+    text(t,W/2,190+i*13,9.5,"F2","#a5b9eb","center");
+  });
+  text(d.total||"",W/2,272,39,"F3","#4a3510","center");
+  var badge=cleanText(d.badge||"PAID"),bw=textWidth(badge,10,true)+38;
+  rect((W-bw)/2,286,bw,26,null,"#b98a2e",1.6);
+  text(badge,W/2,303,10,"F2","#8a5a12","center");
+
+  var y=330;
+  lay.laid.forEach(function(r){
+    r.a.forEach(function(t,i){text(t,74,y+16+i*rowLine,rowSize,"F2","#7a5c1e");});
+    r.b.forEach(function(t,i){text(t,272,y+16+i*rowLine,rowSize,"F1","#3a2f1d");});
+    y+=r.h;
+    line(74,y,521.28,y,"#eadfc4",0.8);
+  });
+  y+=16;
+  var noteH=lay.note.length*14+24;
+  rect(74,y,447.28,noteH,"#fdf3d8","#e3c98a",1);
+  lay.note.forEach(function(t,i){text(t,86,y+20+i*14,10.5,"F1","#3a2f1d");});
+  y+=noteH+22;
+  lay.foot.forEach(function(t,i){text(t,W/2,y+i*13,9.5,"F1","#8a7a55","center");});
+
+  var content=ops.join("\n");
+  var objects=[
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] "+
+      "/Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >>"+
+      (logoJpeg?" /XObject << /Im1 9 0 R >>":"")+" >> /Contents 4 0 R >>",
+    "<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>",
+    "<< /Title "+pdfStr("MoodLoop Cards "+(d.word||"INVOICE"))+" /Creator (MoodLoop Cards) >>"
+  ];
+  if(logoJpeg)objects.push(
+    "<< /Type /XObject /Subtype /Image /Width "+logoW+" /Height "+logoH+
+    " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+
+    logoJpeg.length+" >>\nstream\n"+logoJpeg+"\nendstream");
+  var pdf="%PDF-1.4\n",offsets=[];
+  objects.forEach(function(body,i){
+    offsets.push(pdf.length);
+    pdf+=(i+1)+" 0 obj\n"+body+"\nendobj\n";
+  });
+  var xref=pdf.length;
+  pdf+="xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n";
+  offsets.forEach(function(off){pdf+=String(off).padStart(10,"0")+" 00000 n \n";});
+  pdf+="trailer\n<< /Size "+(objects.length+1)+" /Root 1 0 R /Info 8 0 R >>\n"+
+    "startxref\n"+xref+"\n%%EOF\n";
+  return pdf;
+}
+function pdfBlob(d){
+  var t=makePdfText(d),bytes=new Uint8Array(t.length);
+  for(var i=0;i<t.length;i++)bytes[i]=t.charCodeAt(i)&255;
+  return new Blob([bytes],{type:"application/pdf"});
+}
+function safeName(name){
+  name=String(name||"moodloop-invoice.pdf").replace(/[^A-Za-z0-9._-]+/g,"-");
+  return /\.pdf$/i.test(name)?name:name.replace(/\.[^.]*$/,"")+".pdf";
+}
+function downloadPdf(d,name){
+  var url=URL.createObjectURL(pdfBlob(d)),a=document.createElement("a");
+  a.href=url;a.download=safeName(name);
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+  return true;
+}
+function printPdf(d,name){
+  var url=URL.createObjectURL(pdfBlob(d)),w=window.open(url,"_blank");
+  if(!w){ /* popup band hai to PDF download hi de do, HTML kabhi nahi */
+    var a=document.createElement("a");a.href=url;a.download=safeName(name);
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},4000);
+    return false;
+  }
+  try{w.focus();}catch(e){}
+  setTimeout(function(){try{w.print();}catch(e){}},800);
+  setTimeout(function(){URL.revokeObjectURL(url);},120000);
+  return true;
+}
+window.mlInvoicePdfText=makePdfText;
+window.mlInvoicePdfSetLogo=setLogo;
+preloadLogo();
+window.mlInvoicePdfBlob=pdfBlob;
+window.mlDownloadInvoicePdf=downloadPdf;
+window.mlPrintInvoicePdf=printPdf;
+})();
+</script>
+
 <script id="ml-v68-js">
 (function(){
   "use strict";
@@ -6069,27 +6285,27 @@ applyLang();
       "</div></main></body></html>";}
   function fileName(b){
     var id=(b.order_id||b.gumroad_order_id||"purchase").replace(/[^A-Za-z0-9-]+/g,"-");
-    return "moodloop-bill-"+id+".html";}
+    return "moodloop-bill-"+id+".pdf";}
+  function billPdfData(b){
+    return {word:"INVOICE",sub:"Computer-generated bill · Purchase summary",
+      total:money(b.amount_cents,b.currency),badge:"PAID",rows:rows(b),
+      note:"Payment note: Gumroad processed this payment. Your Gumroad email receipt is the official payment receipt. This MoodLoop bill is a purchase summary, not a tax invoice. Any tax/VAT charged, refunds, and the final amount charged are shown on your Gumroad receipt.",
+      foot:"Digital product — nothing is shipped. Keep this bill with your Gumroad receipt. For payment help, contact MoodLoop Cards from your Gumroad order and include your order ID. Never send your card number, password, or full coupon code."};}
   function download(){
     var b=load(); if(!b)return;
-    var blob=new Blob([billHtml(b)],{type:"text/html;charset=utf-8"});
-    var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
-    a.download=fileName(b); document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    if(window.ML&&ML.toast)ML.toast("Bill downloaded ✓");}
+    window.mlDownloadInvoicePdf(billPdfData(b),fileName(b));
+    if(window.ML&&ML.toast)ML.toast("Bill PDF downloaded ✓");}
   function printBill(){
     var b=load(); if(!b)return;
-    var w=window.open("","_blank");
-    if(!w){download(); if(window.ML&&ML.toast)ML.toast("Print window was blocked, so the bill was downloaded instead."); return;}
-    w.document.open(); w.document.write(billHtml(b)); w.document.close();
-    w.focus(); setTimeout(function(){try{w.print();}catch(e){}},350);}
+    if(!window.mlPrintInvoicePdf(billPdfData(b),fileName(b))&&window.ML&&ML.toast)
+      ML.toast("Print window was blocked, so the bill PDF was downloaded instead.");}
   function makeBox(afterId){
     var after=document.getElementById(afterId); if(!after)return null;
     var box=document.createElement("div"); box.className="ml-bill-box"; box.hidden=true;
     box.innerHTML="<h4>🧾 Your MoodLoop bill is ready</h4>"+
       "<p class=\"ml-bill-summary\"></p>"+
       "<div class=\"ml-bill-actions\">"+
-      "<button type=\"button\" class=\"btn btn-gold ml-bill-download\">Download bill</button>"+
+      "<button type=\"button\" class=\"btn btn-gold ml-bill-download\">Download bill (PDF)</button>"+
       "<button type=\"button\" class=\"btn btn-line ml-bill-print\">Print bill</button></div>"+
       "<p style=\"margin-top:10px\">Computer-generated purchase summary. Your Gumroad email receipt stays the official payment receipt.</p>";
     after.insertAdjacentElement("afterend",box);
@@ -8541,8 +8757,8 @@ function fmtDate(v){try{return new Intl.DateTimeFormat(localeTag(),{dateStyle:"m
 function savedConsent(){var st=store();if(!st)return null;
   try{var v=JSON.parse(st.getItem(CONSENT_KEY)||"null");
   return v&&v.consent===true?v:null;}catch(e){return null;}}
-function invoiceHtml(inv){
-  var rows=[
+function invoiceRows(inv){
+  return [
     [L().no,inv.invoice_no||L().pending],
     [L().date,fmtDate(inv.issued_at)],
     [L().from,"MoodLoop Cards"],
@@ -8555,7 +8771,14 @@ function invoiceHtml(inv){
     [L().used,money(inv.amount_cents)],
     [L().bal,inv.balance_cents==null?"—":money(inv.balance_cents)],
     [L().credLeft,inv.credits_remaining==null?"—":String(inv.credits_remaining)]
-  ].map(function(r){return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>";}).join("");
+  ];}
+function invoiceTotal(inv){return inv.kind==="free"?money(0):inv.kind==="credits"?String(inv.credits)+" credit"+(inv.credits===1?"":"s"):money(inv.amount_cents);}
+function invoiceBadge(inv){return inv.kind==="free"?L().free:inv.kind==="credits"?(L().word==="FACTURA"?"PAGADO CON CRÉDITOS":L().word==="RECHNUNG"?"MIT CREDITS BEZAHLT":L().word==="FACTURE"?"PAYÉ PAR CRÉDITS":"PAID BY CREDITS"):L().paid;}
+function invoiceNote(inv){return inv.kind==="free"?L().freeNote:L().note;}
+function invoicePdfData(inv){return {word:L().word,sub:L().sub,total:invoiceTotal(inv),badge:invoiceBadge(inv),rows:invoiceRows(inv),note:invoiceNote(inv),foot:L().foot};}
+function invoiceFileName(inv){return "moodloop-invoice-"+String(inv.invoice_no||inv.kind||"card").replace(/[^A-Za-z0-9-]+/g,"-")+".pdf";}
+function invoiceHtml(inv){
+  var rows=invoiceRows(inv).map(function(r){return "<tr><th>"+esc(r[0])+"</th><td>"+esc(r[1])+"</td></tr>";}).join("");
   return "<!doctype html><html lang=\""+localeTag().slice(0,2)+"\"><head><meta charset=\"utf-8\">"+
   "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
   "<title>MoodLoop Cards "+L().word+" "+esc(inv.invoice_no||"")+"</title><style>"+
@@ -8576,9 +8799,9 @@ function invoiceHtml(inv){
   "<main class=\"bill\"><div class=\"band\">"+
   "<img src=\"https://moodloopcards.github.io/assets/logo-neon-square.png\" alt=\"MoodLoop Cards\">"+
   "<h1>MOODLOOP <em>CARDS</em></h1><p class=\"invoice-word\">"+esc(L().word)+"</p><p class=\"sub\">"+esc(L().sub)+"</p></div>"+
-  "<div class=\"body\"><p class=\"total\">"+(inv.kind==="free"?money(0):inv.kind==="credits"?esc(inv.credits)+" credit"+(inv.credits===1?"":"s"):money(inv.amount_cents))+"</p>"+
-  "<p class=\"center\"><span class=\"paid\">"+esc(inv.kind==="free"?L().free:inv.kind==="credits"?(L().word==="FACTURA"?"PAGADO CON CRÉDITOS":L().word==="RECHNUNG"?"MIT CREDITS BEZAHLT":L().word==="FACTURE"?"PAYÉ PAR CRÉDITS":"PAID BY CREDITS"):L().paid)+"</span></p><table>"+rows+"</table>"+
-  "<div class=\"note\">"+esc(inv.kind==="free"?L().freeNote:L().note)+"</div>"+
+  "<div class=\"body\"><p class=\"total\">"+esc(invoiceTotal(inv))+"</p>"+
+  "<p class=\"center\"><span class=\"paid\">"+esc(invoiceBadge(inv))+"</span></p><table>"+rows+"</table>"+
+  "<div class=\"note\">"+esc(invoiceNote(inv))+"</div>"+
   "<p class=\"foot\">"+esc(L().foot)+"</p></div></main></body></html>";
 }
 function showInvoice(inv){
@@ -8586,35 +8809,28 @@ function showInvoice(inv){
   var pop=document.createElement("div");pop.id="mlInvoicePop";
   pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Your MoodLoop invoice");
   pop.style.cssText="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(5,6,20,.72);padding:16px;overflow:auto";
-  var total=inv.kind==="free"?money(0):money(inv.amount_cents);
+  var total=invoiceTotal(inv);
   pop.innerHTML="<div style=\"background:#fffaf0;color:#3a2f1d;max-width:440px;width:100%;border-radius:18px;overflow:hidden;border:1px solid #e3c98a;font-family:Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.45)\">"+
     "<div style=\"background:#0a0c20;text-align:center;padding:18px 20px 14px;border-bottom:3px solid #14d8ff\">"+
     "<div style=\"color:#fff;font-weight:800;letter-spacing:.14em\">MOODLOOP <span style=\"color:#7ae1ff;letter-spacing:.3em;font-size:12px\">CARDS</span></div>"+
     "<div style=\"color:#ffd76a;font-size:32px;font-weight:800;letter-spacing:.3em;margin-top:8px\">"+esc(L().word)+"</div>"+
     "<div style=\"color:#a5b9eb;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:6px\">"+esc(L().sub)+"</div></div>"+
     "<div style=\"padding:20px 22px\"><p style=\"margin:0;text-align:center;font-family:Georgia,serif;font-size:38px;color:#4a3510\">"+total+"</p>"+
-    "<p style=\"margin:8px 0 14px;text-align:center\"><span style=\"border:2px solid #b98a2e;color:#8a5a12;border-radius:999px;padding:3px 14px;font-weight:700;letter-spacing:.16em;font-size:11px\">"+esc(inv.kind==="free"?L().free:L().paid)+"</span></p>"+
+    "<p style=\"margin:8px 0 14px;text-align:center\"><span style=\"border:2px solid #b98a2e;color:#8a5a12;border-radius:999px;padding:3px 14px;font-weight:700;letter-spacing:.16em;font-size:11px\">"+esc(invoiceBadge(inv))+"</span></p>"+
     "<p style=\"margin:0 0 6px;line-height:1.6\">"+esc(L().no)+" <b>"+esc(inv.invoice_no||L().pending)+"</b><br>"+
-    esc(inv.card_name||"MoodLoop card")+" · "+esc(inv.credits)+" credit(s) · "+total+"</p>"+
-    "<p style=\"margin:0 0 14px;font-size:13px;line-height:1.5\">"+esc(inv.kind==="free"?L().freeNote:L().note)+"</p>"+
+    esc(inv.card_name||"MoodLoop card")+" · "+esc(inv.credits)+" credit(s) · "+esc(total)+"</p>"+
+    "<p style=\"margin:0 0 14px;font-size:13px;line-height:1.5\">"+esc(invoiceNote(inv))+"</p>"+
     "<div style=\"display:flex;gap:8px;flex-wrap:wrap\">"+
-    "<button type=\"button\" class=\"btn btn-gold\" id=\"mlInvDownload\">"+esc(L().download)+"</button>"+
+    "<button type=\"button\" class=\"btn btn-gold\" id=\"mlInvDownload\">"+esc(L().download)+" (PDF)</button>"+
     "<button type=\"button\" class=\"btn btn-line\" id=\"mlInvPrint\">"+esc(L().print)+"</button>"+
     "<button type=\"button\" class=\"btn btn-line\" id=\"mlInvClose\">"+esc(L().close)+"</button></div></div></div>";
   document.body.appendChild(pop);
   pop.querySelector("#mlInvClose").addEventListener("click",function(){pop.remove();});
   pop.addEventListener("click",function(e){if(e.target===pop)pop.remove();});
   pop.querySelector("#mlInvDownload").addEventListener("click",function(){
-    var blob=new Blob([invoiceHtml(inv)],{type:"text/html;charset=utf-8"});
-    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-    a.download="moodloop-invoice-"+String(inv.invoice_no||inv.kind||"card").replace(/[^A-Za-z0-9-]+/g,"-")+".html";
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);});
+    window.mlDownloadInvoicePdf(invoicePdfData(inv),invoiceFileName(inv));});
   pop.querySelector("#mlInvPrint").addEventListener("click",function(){
-    var w=window.open("","_blank");
-    if(!w){pop.querySelector("#mlInvDownload").click();return;}
-    w.document.open();w.document.write(invoiceHtml(inv));w.document.close();w.focus();
-    setTimeout(function(){try{w.print();}catch(e){}},350);});
+    window.mlPrintInvoicePdf(invoicePdfData(inv),invoiceFileName(inv));});
 }
 function askDetails(done){
   var saved=savedConsent();
@@ -8657,11 +8873,8 @@ function postJson(path,body){
     body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{};});});
 }
 function downloadInvoiceFile(inv){
-  var blob=new Blob([invoiceHtml(inv)],{type:"text/html;charset=utf-8"});
-  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="moodloop-invoice-"+String(inv.invoice_no||inv.kind||"card").replace(/[^A-Za-z0-9-]+/g,"-")+".html";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  /* card ke saath invoice PDF hi download hoga, HTML kabhi nahi */
+  window.mlDownloadInvoicePdf(invoicePdfData(inv),invoiceFileName(inv));
 }
 function issueInvoice(card,details){
   var st=store();
@@ -8753,6 +8966,7 @@ function wrap(){
 }
 if(!wrap()){var tries=0;var iv=setInterval(function(){if(wrap()||++tries>40)clearInterval(iv);},250);}
 window.mlCouponInvoiceHtml=invoiceHtml;window.mlInvoiceLocale=L;
+window.mlInvoicePdfData=invoicePdfData;window.mlInvoiceFileName=invoiceFileName;
 window.mlCouponMask={name:maskName,email:maskEmail};
 retryPendingRecords();
 })();
@@ -8779,6 +8993,84 @@ retryPendingRecords();
 @media(max-width:760px){.toast{left:50%!important;right:auto!important;width:max-content!important;transform:translate(-50%,16px)!important;top:auto!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;z-index:90!important}
  .toast.show{transform:translate(-50%,0)!important}}
 @media(min-width:761px){.toast{bottom:24px!important;z-index:90!important}}
+
+/* Bug fix 2027-01-02: browse/collection, header overlap, wheel, train,
+   video tap, Pinterest jagah, quick-link gap. Count 299 waisa hi. */
+html{scroll-padding-top:96px!important}html body section[id]{scroll-margin-top:0!important}
+.ml124-browse{display:flex!important;align-items:center;justify-content:center;gap:8px;
+ width:100%;min-height:58px;padding:14px 20px;box-sizing:border-box;border-radius:999px;
+ border:1px solid rgba(246,217,138,.72);background:linear-gradient(135deg,rgba(246,217,138,.2),rgba(255,95,162,.14));
+ color:#ffe9b0!important;font-size:17px!important;font-weight:900;line-height:1.25;
+ text-align:center;text-decoration:none;opacity:1!important}
+.ml124-browse::after{content:"→";font-size:20px;line-height:1}
+.ml51-hero{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.ml51-hero a{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:44px;padding:10px 14px;box-sizing:border-box;border-radius:999px;
+ border:1px solid rgba(246,217,138,.42);background:rgba(255,255,255,.06);
+ color:#f7eefc;text-decoration:none;font-weight:800;line-height:1.25}
+header .ml53-pin-follow{align-items:center;justify-content:center}
+header .ml76-pin-mark{display:block;margin:auto}
+.ml56-play{inset:0!important;width:100%!important;height:100%!important;min-height:0!important;
+ padding:16px;box-sizing:border-box;gap:8px!important;overflow:visible}
+.ml56-play .ml56-disc{flex:0 0 auto;width:56px!important;height:56px!important}
+.ml56-play .ml56-tap{display:inline-block;padding:5px 12px;border-radius:999px;
+ background:rgba(10,6,24,.78);color:#fff;font-size:15px;line-height:1.25;white-space:nowrap}
+.ml56-err{padding:18px;box-sizing:border-box;text-align:center;gap:8px}
+.ml56-err p{margin:0;line-height:1.4}
+@media(max-width:760px){
+ html{scroll-padding-top:140px!important}
+ html body header{position:static!important;top:auto!important}
+ html body section[id],html body #segPage,html body #cards,html body #new-designs,html body #segments{scroll-margin-top:0!important}
+ .ml-appbar{top:0!important}
+ html body header .wrap.nav{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto!important;
+  grid-template-areas:"logo lang pin cart" "nav nav nav nav"!important;
+  gap:6px!important;align-items:center!important}
+ html body header .logo{grid-area:logo!important;min-width:0!important;font-size:15px!important;overflow:hidden!important}
+ header .logo img.ml-company-logo{width:38px!important;height:30px!important;flex:0 0 auto}
+ html body header nav{grid-area:nav!important;order:initial!important;flex:none!important;width:100%!important}
+ html body header .wrap.nav #langSel.chip{grid-area:lang!important;width:82px!important;max-width:82px!important;margin:0!important}
+ html body header .wrap.nav a.ml53-pin-follow.ml76-pin{grid-area:pin!important;flex:none!important;width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;padding:0!important;margin:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important}
+ header .ml76-pin-mark{width:24px!important;height:24px!important;margin:0!important}
+ html body header .wrap.nav #cartOpen.cart-btn{grid-area:cart!important;min-width:52px!important;height:40px!important;min-height:40px!important;
+  padding:0 8px!important;font-size:12px!important;white-space:nowrap}
+ .ml51-hero{gap:10px}
+ .ml51-hero a{flex:1 1 150px;text-align:center}
+ #ml107Sec .ml107-box:has(#ml107Wheel),#ml107Sec .ml107-box:has(.ml107-road){grid-column:1/-1!important;padding:14px!important}
+ #ml107Sec .ml107-wheel-wrap{height:224px!important;overflow:visible}
+ #ml107Sec .ml107-wheel{width:196px!important;height:196px!important;border-width:6px!important;box-sizing:border-box}
+ #ml107Sec .ml107-wheel span{left:50%!important;top:50%!important;transform-origin:center!important;
+  font-size:9.5px!important;padding:2px 5px!important;line-height:1.2}
+ #ml107Sec .ml107-wheel span:nth-child(1){transform:translate(-50%,-50%) rotate(22deg) translateY(-70px) rotate(-22deg)!important}
+ #ml107Sec .ml107-wheel span:nth-child(2){transform:translate(-50%,-50%) rotate(67deg) translateY(-70px) rotate(-67deg)!important}
+ #ml107Sec .ml107-wheel span:nth-child(3){transform:translate(-50%,-50%) rotate(112deg) translateY(-70px) rotate(-112deg)!important}
+ #ml107Sec .ml107-wheel span:nth-child(4){transform:translate(-50%,-50%) rotate(157deg) translateY(-70px) rotate(-157deg)!important}
+ #ml107Sec .ml107-wheel span:nth-child(5){transform:translate(-50%,-50%) rotate(202deg) translateY(-70px) rotate(-202deg)!important}
+ #ml107Sec .ml107-wheel span:nth-child(6){transform:translate(-50%,-50%) rotate(247deg) translateY(-70px) rotate(-247deg)!important}
+ #ml107Sec .ml107-wheel span:nth-child(7){transform:translate(-50%,-50%) rotate(292deg) translateY(-70px) rotate(-292deg)!important}
+ #ml107Sec .ml107-wheel span:nth-child(8){transform:translate(-50%,-50%) rotate(337deg) translateY(-70px) rotate(-337deg)!important}
+ #ml107Sec .ml107-road{height:104px!important}
+ #ml107Sec .ml107-train{left:10px!important;bottom:30px!important;gap:6px!important;
+  animation:mlBugTrain 9s ease-in-out infinite alternate!important}
+ #ml107Sec .ml107-train img{width:34px!important;height:46px!important}
+ @keyframes mlBugTrain{from{transform:translateX(0)}to{transform:translateX(calc(100cqw - 100% - 20px))}}
+
+ .search-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:"search search" "clear sort" "count count"!important;gap:8px!important}
+ .search-row .search-box{grid-area:search;width:100%;box-sizing:border-box}
+ .search-row #ml119ClearSearch{grid-area:clear;width:100%;min-height:44px}
+ .search-row .sort-select{grid-area:sort;width:100%;min-height:44px;box-sizing:border-box}
+ .search-row .result-count{grid-area:count}
+ #cards .filters,#cards .cat-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;overflow:visible!important}
+ #cards .filters .chip,#cards .cat-row .chip{flex:0 1 auto;min-height:44px;white-space:normal;line-height:1.25}
+ #ml107Sec .ml107-nav .ml107-btn{min-width:0;white-space:normal!important;line-height:1.2;padding:8px 6px!important}
+ .ml-demo-videos{grid-template-columns:1fr!important;gap:14px!important}
+ .ml56-vidwrap{min-height:190px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ #ml107Sec .ml107-train{animation:none!important;transform:none!important}
+}
 </style>
 <script id="ml-qa-final-script">
 (function(){
@@ -8846,6 +9138,30 @@ function openLegalFromHash(){
  if(h==="privacy"||h==="refund"){var a=document.querySelector('[data-ml58-open="'+h+'"]');if(a)a.click();}
 }
 window.addEventListener("hashchange",openLegalFromHash);setTimeout(openLegalFromHash,400);
+
+/* Browse all seedha collection par: mobile zone bhi Cards, phir #cards
+   sticky search bar ke neeche sahi scroll-margin ke saath dikhe. */
+function mlGoCollection(){
+  if(window.innerWidth<=760&&window.mlSetZone)window.mlSetZone('cards');
+  [80,380].forEach(function(ms){setTimeout(function(){
+    var c=document.getElementById('cards');
+    if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
+  },ms);});
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('[data-ml-browse-collection],header nav a[href="#cards"]'):null;
+  if(a)mlGoCollection();
+});
+window.addEventListener('hashchange',function(){
+  if(location.hash==='#/segment/cards')mlGoCollection();
+});
+
+var mlClear=document.getElementById('ml119ClearSearch');
+var mlSearchRow=document.querySelector('#cards .search-row');
+var mlSort=document.getElementById('sortSelect');
+if(mlClear&&mlSearchRow&&mlSort&&mlClear.parentNode!==mlSearchRow){
+  mlSearchRow.insertBefore(mlClear,mlSort);
+}
 paintFooter();
 var sel=document.getElementById("langSel");
 if(sel)sel.addEventListener("change",function(){setTimeout(paintFooter,80);setTimeout(paintFooter,600);});
